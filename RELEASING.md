@@ -39,3 +39,6 @@ The script refuses a dirty tree, creates or updates the GitHub release v<version
 2. main always holds the manifest installed apps read.
 3. Never release the same version twice with different bytes without updating latest.json through the script.
 4. The build machine needs app\src-tauri\resources\ffmpeg\ffmpeg.exe and app\src-tauri\resources\ytdlp\yt-dlp.exe present (gitignored) and app\src-tauri\resources\mpv\mpv.exe.
+## What's New rule
+
+Every version bump MUST rewrite the What's New lines (wn_* in app\src\main.js, English and Ukrainian), about_version, whats_sub and whats_date. build-release.ps1 runs scripts\check-whatsnew.ps1 and stops the build if the version/date/lines are stale.

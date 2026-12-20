@@ -11,6 +11,8 @@ if (-not (Test-Path $pwPath)) { Write-Output 'FATAL: missing .updater-key-passwo
 $env:TAURI_SIGNING_PRIVATE_KEY = ([IO.File]::ReadAllText($keyPath)).Trim()
 $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = ([IO.File]::ReadAllText($pwPath)).Trim()
 $env:CARGO_BUILD_JOBS = '2'
+& (Join-Path $PSScriptRoot 'check-whatsnew.ps1')
+if ($LASTEXITCODE -ne 0) { exit 1 }
 Push-Location $appRoot
 try {
   & (Join-Path $appRoot 'node_modules\.bin\tauri.cmd') build

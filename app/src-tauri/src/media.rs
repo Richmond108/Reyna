@@ -207,10 +207,10 @@ mod win {
     }
 
     pub fn save_profile(hwnd: isize, json: &str, suggested: &str) -> Result<Option<String>, String> {
-        let filter = "Reyna profile\0*.json\0All files\0*.*\0";
+        let filter = "Reyna profile\0*.rprf\0All files\0*.*\0";
         let filter_w: Vec<u16> = filter.encode_utf16().collect();
         let title = wide("Save Reyna profile");
-        let ext = wide("json");
+        let ext = wide("rprf");
         let mut buf = vec![0u16; 1024];
         let name_utf16: Vec<u16> = suggested.encode_utf16().take(900).collect();
         for (i, c) in name_utf16.iter().enumerate() { buf[i] = *c; }
@@ -265,7 +265,7 @@ mod win {
     }
 
     pub fn open_profile(hwnd: isize) -> Result<Option<String>, String> {
-        let filter = "Reyna profile\0*.json\0All files\0*.*\0";
+        let filter = "Reyna profile\0*.rprf;*.rypf;*.reyna;*.reyna-profile;*.reyna-profile.json;*.json\0All files\0*.*\0";
         let filter_w: Vec<u16> = filter.encode_utf16().collect();
         let title = wide("Open Reyna profile");
         let mut buf = vec![0u16; 4096];
@@ -649,6 +649,12 @@ pub fn open_in_explorer(path: &str) -> Result<(), String> {
         p.to_path_buf()
     } else if p.is_file() {
         p.parent().map(|d| d.to_path_buf()).unwrap_or_else(|| p.to_path_buf())
+    } else if let Some(parent) = p.parent() {
+        if parent.is_dir() {
+            parent.to_path_buf()
+        } else {
+            return Err(format!("path does not exist: {path}"));
+        }
     } else {
         return Err(format!("path does not exist: {path}"));
     };

@@ -5,7 +5,7 @@ Rule from Richard: prefer native Slavic words over loanwords where they stay nat
 | English | Ukrainian |
 | --- | --- |
 | Player | програвач |
-| Mini player | малий програвач |
+| Mini player | малограй |
 | Application | додаток |
 | Applies immediately | діє одразу |
 | Settings | настройки |

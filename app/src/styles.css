@@ -2402,3 +2402,77 @@ html.is-resizing .player.mini-mode .video-surface, html.is-resizing .player.mini
 @keyframes resumeLeftIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .resume-note.is-out { opacity: 0; transform: translateY(8px) !important; pointer-events: none; }
 @media (max-width: 720px) { .resume-note { top: auto !important; right: auto !important; bottom: 190px !important; left: 12px !important; } }
+
+/* ==== Round 5 feedback 20.12.2026 (0.1.12) ==== */
+
+/* Controls page live preview: compact, flat, without cluster veil */
+.settings .ccard .stage { height: 76px !important; margin-top: 10px; border-radius: 12px !important; padding: 0 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.settings .ccard .stage .pbar { transform: none !important; width: 100% !important; height: 64px; }
+.settings .ccard .stage .pcl { height: auto !important; min-height: 0 !important; padding: 0 2px !important; background: transparent !important; border: 0 !important; gap: 4px !important; box-shadow: none !important; }
+.settings .ccard .stage .pbtn { width: 36px; height: 36px; border-radius: 10px; background: rgb(255 255 255 / .085) !important; border: 1px solid rgb(255 255 255 / .11); color: #fff; }
+.settings .ccard .stage .pbtn .pic { width: 17px; height: 17px; }
+.settings .ccard .stage .pplay-p { width: 42px; height: 42px; margin: 0; }
+.settings .ccard .stage .pplay-p .pic { width: 18px; height: 18px; }
+.settings .ccard .stage .pvol { height: 36px !important; padding: 0 9px !important; gap: 6px !important; border-radius: 10px !important; }
+.settings .ccard .stage .pvol > .pic { width: 18px; height: 18px; }
+.settings .ccard .stage .pvol .vtrk-p { width: 54px !important; }
+.settings .ccard .stage .pbar .pspeed.spd-ctl { height: 36px !important; padding: 0 7px !important; gap: 3px !important; border-radius: 10px !important; font-size: 13px !important; }
+.settings .ccard .stage .pbar .pspeed.spd-ctl span { font-size: 13px !important; }
+.settings .ccard .stage .pbar .pspeed.spd-ctl .spd-ic { width: 12px !important; height: 12px !important; }
+.settings .ccard .stage.stage-bubbly .pbtn { border-radius: 50% !important; }
+.settings .ccard .stage.stage-bubbly .pvol { border-radius: 10px !important; }
+
+/* Customize board: available buttons are compact vertical tiles with captions under icons */
+.ct-dlg .ct-avail-box { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)) !important; gap: 6px !important; align-items: start !important; padding: 8px !important; }
+.ct-dlg .ct-achip { width: 100% !important; height: 64px !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; padding: 5px 3px !important; gap: 4px !important; border-radius: 10px !important; font-size: 10px !important; line-height: 11px !important; }
+.ct-dlg .ct-achip .ct-tile { width: 28px !important; height: 28px !important; border-radius: 8px !important; background: #23232B !important; border: 1px solid rgb(255 255 255 / .07) !important; }
+.ct-dlg .ct-achip .ct-tile .ct-pic { width: 16px !important; height: 16px !important; }
+.ct-dlg .ct-achip .ct-cap { display: block !important; max-width: 58px !important; height: auto !important; font-size: 9.5px !important; line-height: 11.5px !important; text-align: center !important; white-space: normal !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+
+/* Top bar: equal gaps and equal 34px controls, update button keeps full colour */
+.top-right { gap: 8px !important; }
+.topbar .top-right .icon-ghost { width: 34px !important; height: 34px !important; flex: 0 0 34px !important; }
+.topbar .up-head { width: 34px !important; height: 34px !important; flex: 0 0 34px !important; margin: 0 !important; opacity: 1 !important; }
+.topbar .up-head.downloading { opacity: 1 !important; }
+.topbar .win-controls { margin-left: 0 !important; gap: 8px !important; }
+.topbar .win-controls .win-btn { width: 34px !important; height: 32px !important; }
+
+/* Profile card: inline rename button next to picker */
+.profile-pick-wrap { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; max-width: 100%; }
+.profile-rename { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; display: grid; place-items: center; color: var(--muted); background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .12); transition: background .14s ease, border-color .14s ease, color .14s ease; }
+.profile-rename:hover { background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .22); color: var(--text); }
+.profile-rename .ic { width: 16px; height: 16px; }
+.profile-rename.is-disabled, .profile-rename:disabled { opacity: .38; pointer-events: none; }
+
+/* Tool dialogs: custom app styled dropdowns instead of native selects */
+.tool-dlg { overflow: visible !important; }
+.tool-dlg .tool-body { overflow: visible !important; }
+.tool-pick { position: relative; width: 100%; }
+.tool-pick-btn { width: 100% !important; min-width: 0 !important; max-width: none !important; height: 38px !important; border-radius: 10px !important; background: #18181B !important; border: 1px solid rgb(255 255 255 / .14) !important; justify-content: space-between; padding: 0 10px 0 12px !important; font-size: 13px !important; }
+.tool-pick-btn:hover { border-color: rgb(255 255 255 / .26) !important; }
+.tool-pick .pb-pick-val { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool-pick-menu { left: 0 !important; right: auto !important; top: calc(100% + 5px) !important; min-width: 100% !important; width: max-content; max-width: min(420px, calc(100vw - 80px)) !important; max-height: 240px; z-index: 95; }
+.sp-pick { flex: 1 1 auto; min-width: 0; width: 100%; }
+.sp-pick .tool-pick-btn { height: 30px !important; border-radius: 8px !important; font-size: 12px !important; padding: 0 8px 0 10px !important; }
+.sp-pick .pb-pick-menu { left: 0 !important; right: auto !important; max-width: 260px !important; }
+
+/* Resize smoothness: permanent cleanup of expensive blur and SVG filters on persistent chrome */
+.speed-ctl, .p-osd, .mini-glass, .mini-dock, .resume-note, .toast.file-toast, .player.style-bubbly .bare-btn, .player.style-bubbly .vol-btn, .player.style-bubbly .speed-btn, .pip-return, .sp-pv-tag, .card .card-play, .card .card-x { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.speed-ctl { background: rgb(18 18 26 / .92) !important; }
+.p-osd { background: rgb(15 15 22 / .94) !important; }
+.mini-glass { background: rgb(15 15 17 / .92) !important; }
+.mini-dock { background: rgb(6 6 7 / .92) !important; }
+.toast.file-toast { background: rgb(13 13 18 / .94) !important; }
+.player.style-bubbly .bare-btn, .player.style-bubbly .vol-btn, .player.style-bubbly .speed-btn { background: rgb(255 255 255 / .20) !important; }
+.pip-return { background: rgb(32 32 36 / .92) !important; }
+.sp-pv-tag { background: rgb(8 8 10 / .68) !important; }
+.card .card-play { background: rgb(10 10 14 / .84) !important; }
+.card .card-x { background: rgb(8 8 12 / .84) !important; }
+.tpi { filter: none !important; }
+.mp::before { filter: none !important; background: radial-gradient(circle, var(--p3) 0%, rgb(0 0 0 / 0) 70%) !important; }
+
+/* General settings: trim vertical spacing so the page fits without a scrollbar */
+.settings .s-body { padding-bottom: 8px !important; }
+.settings .gsection + .gsection { margin-top: 16px !important; }
+.settings .section-label { margin-top: 16px !important; margin-bottom: 6px !important; }
+.settings .grow { min-height: 58px !important; padding: 9px 0 !important; }

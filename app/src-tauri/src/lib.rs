@@ -344,7 +344,7 @@ mod pipwin {
     use windows_sys::Win32::Foundation::{BOOL, HWND, LPARAM, RECT};
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         EnumChildWindows, GetClassNameW, GetClientRect, IsWindowVisible, SetParent, SetWindowPos, HWND_BOTTOM,
-        SWP_NOACTIVATE, SWP_SHOWWINDOW,
+        SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOZORDER, SWP_SHOWWINDOW,
     };
 
     unsafe extern "system" fn find_mpv_cb(hwnd: HWND, lparam: LPARAM) -> BOOL {
@@ -375,23 +375,26 @@ mod pipwin {
         }
     }
 
-    fn fit_child(child: HWND, parent: HWND) -> Result<(), String> {
+    fn fit_child(child: HWND, parent: HWND, initial: bool) -> Result<(), String> {
         let mut rect: RECT = unsafe { std::mem::zeroed() };
         if unsafe { GetClientRect(parent, &mut rect) } == 0 {
             return Err("cannot read picture in picture size".into());
         }
         let w = (rect.right - rect.left).max(1);
         let h = (rect.bottom - rect.top).max(1);
-        unsafe {
-            SetWindowPos(
-                child,
+        let (after, flags) = if initial {
+            (
                 HWND_BOTTOM,
-                0,
-                0,
-                w,
-                h,
-                SWP_NOACTIVATE | SWP_SHOWWINDOW,
-            );
+                SWP_ASYNCWINDOWPOS | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOSENDCHANGING | SWP_SHOWWINDOW,
+            )
+        } else {
+            (
+                std::ptr::null_mut(),
+                SWP_ASYNCWINDOWPOS | SWP_NOACTIVATE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOSENDCHANGING,
+            )
+        };
+        unsafe {
+            SetWindowPos(child, after, 0, 0, w, h, flags);
         }
         Ok(())
     }
@@ -400,18 +403,18 @@ mod pipwin {
         unsafe {
             SetParent(child, parent);
         }
-        fit_child(child, parent)
+        fit_child(child, parent, true)
     }
 
     pub fn refit_child(child: HWND, parent: HWND) -> Result<(), String> {
-        fit_child(child, parent)
+        fit_child(child, parent, false)
     }
 
     pub fn refit_child_if_visible(child: HWND, parent: HWND) -> Result<(), String> {
         if unsafe { IsWindowVisible(child) } == 0 {
             return Ok(());
         }
-        fit_child(child, parent)
+        fit_child(child, parent, false)
     }
 }
 
@@ -827,6 +830,11 @@ fn media_scan_folder(path: String) -> Result<Value, String> {
 }
 
 #[tauri::command(async)]
+fn paths_exist(paths: Vec<String>) -> Vec<bool> {
+    paths.iter().map(|p| std::path::Path::new(p).is_file()).collect()
+}
+
+#[tauri::command(async)]
 fn media_probe(app: AppHandle, path: String) -> Result<Value, String> {
     media::probe(&app, &path)
 }
@@ -1088,19 +1096,9 @@ pub fn run() {
                     _ => {}
                 }
             }
-            #[cfg(windows)]
-            if window.label() == "main" {
-                if let tauri::WindowEvent::Resized(_) = event {
-                    let app = window.app_handle();
-                    if let Some(main) = app.get_webview_window("main") {
-                        if let Ok(h) = tauri_window_hwnd(&main) {
-                            if let Some(child) = pipwin::find_mpv_child(h) {
-                                let _ = pipwin::refit_child_if_visible(child, h);
-                            }
-                        }
-                    }
-                }
-            }
+            // Main window resize: mpv hooks the parent thread and follows
+            // WM_WINDOWPOSCHANGED asynchronously itself. Do not refit the
+            // cross-process child from Tauri's resize handler.
         })
         .invoke_handler(tauri::generate_handler![
             mpv_start,
@@ -1128,6 +1126,7 @@ pub fn run() {
             profile_import_dialog,
             pick_save_path,
             media_scan_folder,
+            paths_exist,
             media_probe,
             media_thumb,
             default_snapshot_dir,

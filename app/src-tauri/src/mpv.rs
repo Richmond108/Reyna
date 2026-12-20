@@ -425,6 +425,7 @@ impl MpvController {
             "--vo=gpu-next".into(),
             "--gpu-api=d3d11".into(),
             "--gpu-context=d3d11".into(),
+            "--auto-window-resize=no".into(),
             "--hwdec=auto-safe".into(),
             "--volume-max=200".into(),
             "--sub-auto=fuzzy".into(),

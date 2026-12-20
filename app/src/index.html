@@ -33,6 +33,7 @@
       <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.2h6l1.8 2h9.2v9.3a1.2 1.2 0 0 1-1.2 1.2H4.7a1.2 1.2 0 0 1-1.2-1.2V7.2z"/></symbol>
       <symbol id="i-open-file" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18.5 8.5v12H7z"/><path d="M13.5 3.5v5h5"/><path d="M10.4 12.1l4.3 2.4-4.3 2.4z" fill="currentColor" stroke="none"/></symbol>
       <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l4 4"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2"/><path d="M16 16l4.5 4.5"/></symbol>
       <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
@@ -113,7 +114,7 @@
           <div class="sec-head">
             <h2 data-i18n="continue_watching">Continue Watching</h2>
             <span class="count" id="continueCount">0</span>
-            <button class="clear-btn" id="clearContinue" type="button"><svg class="ic ic-xs"><use href="#i-trash"/></svg><span data-i18n="clear">Clear</span></button>
+            <button class="clear-btn" id="clearContinue" type="button" title="Clear" aria-label="Clear" data-i18n-title="clear" data-i18n-aria="clear"><svg class="ic ic-xs"><use href="#i-trash"/></svg></button>
           </div>
           <div class="cards" id="continueCards"></div>
         </section>
@@ -122,7 +123,7 @@
           <div class="sec-head">
             <h2 data-i18n="recent_media">Recent Media</h2>
             <span class="count" id="recentCount">0</span>
-            <button class="clear-btn" id="clearRecent" type="button"><svg class="ic ic-xs"><use href="#i-trash"/></svg><span data-i18n="clear_all">Clear all</span></button>
+            <button class="clear-btn" id="clearRecent" type="button" title="Clear all" aria-label="Clear all" data-i18n-title="clear_all" data-i18n-aria="clear_all"><svg class="ic ic-xs"><use href="#i-trash"/></svg></button>
           </div>
           <div class="cards" id="recentCards"></div>
         </section>
@@ -135,7 +136,7 @@
               <button class="vt is-on" data-view="list" type="button"><svg class="ic ic-xs"><use href="#i-list"/></svg><span data-i18n="list">List</span></button>
               <button class="vt" data-view="grid" type="button"><svg class="ic ic-xs"><use href="#i-grid"/></svg><span data-i18n="grid">Grid</span></button>
             </div>
-            <button class="clear-btn" id="clearLibrary" type="button"><svg class="ic ic-xs"><use href="#i-trash"/></svg><span data-i18n="clear">Clear</span></button>
+            <button class="clear-btn" id="clearLibrary" type="button" title="Clear" aria-label="Clear" data-i18n-title="clear" data-i18n-aria="clear"><svg class="ic ic-xs"><use href="#i-trash"/></svg></button>
           </div>
           <div class="lib-wrap">
             <div class="lib-list" id="libraryList"></div>
