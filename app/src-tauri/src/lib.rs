@@ -544,6 +544,7 @@ async fn check_update(app: AppHandle) -> Result<Option<Value>, String> {
     let token = github_token();
     let updater = app
         .updater_builder()
+        .target("windows-x86_64-nsis")
         .header("Authorization", format!("Bearer {token}"))
         .map_err(|e| e.to_string())?
         .header("Accept", "application/vnd.github.raw")
@@ -571,6 +572,7 @@ async fn install_update(app: AppHandle) -> Result<(), String> {
     let token = github_token();
     let updater = app
         .updater_builder()
+        .target("windows-x86_64-nsis")
         .header("Authorization", format!("Bearer {token}"))
         .map_err(|e| e.to_string())?
         .header("Accept", "application/vnd.github.raw")

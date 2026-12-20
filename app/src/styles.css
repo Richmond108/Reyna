@@ -2631,11 +2631,11 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
 /* Settings window resize handles at every edge and corner */
 .win-resize-handles { position: fixed; inset: 0; z-index: 400; pointer-events: none; }
 .win-resize-h { position: absolute; pointer-events: auto; touch-action: none; }
-.win-resize-h.n { top: 0; left: 10px; right: 10px; height: 6px; cursor: ns-resize; }
-.win-resize-h.s { bottom: 0; left: 10px; right: 10px; height: 6px; cursor: ns-resize; }
-.win-resize-h.e { right: 0; top: 10px; bottom: 10px; width: 6px; cursor: ew-resize; }
-.win-resize-h.w { left: 0; top: 10px; bottom: 10px; width: 6px; cursor: ew-resize; }
-.win-resize-h.ne { top: 0; right: 0; width: 14px; height: 14px; cursor: nesw-resize; }
-.win-resize-h.nw { top: 0; left: 0; width: 14px; height: 14px; cursor: nwse-resize; }
-.win-resize-h.se { bottom: 0; right: 0; width: 14px; height: 14px; cursor: nwse-resize; }
-.win-resize-h.sw { bottom: 0; left: 0; width: 14px; height: 14px; cursor: nesw-resize; }
+.win-resize-h.n { top: 0; left: 10px; right: 10px; height: 8px; cursor: ns-resize; }
+.win-resize-h.s { bottom: 0; left: 10px; right: 10px; height: 8px; cursor: ns-resize; }
+.win-resize-h.e { right: 0; top: 10px; bottom: 10px; width: 8px; cursor: ew-resize; }
+.win-resize-h.w { left: 0; top: 10px; bottom: 10px; width: 8px; cursor: ew-resize; }
+.win-resize-h.ne { top: 0; right: 0; width: 16px; height: 16px; cursor: nesw-resize; }
+.win-resize-h.nw { top: 0; left: 0; width: 16px; height: 16px; cursor: nwse-resize; }
+.win-resize-h.se { bottom: 0; right: 0; width: 16px; height: 16px; cursor: nwse-resize; }
+.win-resize-h.sw { bottom: 0; left: 0; width: 16px; height: 16px; cursor: nesw-resize; }

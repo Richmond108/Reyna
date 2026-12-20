@@ -116,6 +116,7 @@ function New-Manifest([string]$url) {
     pub_date = $pubDate
     platforms = [ordered]@{
       'windows-x86_64-nsis' = [ordered]@{ signature = $nsisSig; url = $url }
+      'windows-x86_64'      = [ordered]@{ signature = $nsisSig; url = $url }
     }
   }
 }
