@@ -1,6 +1,6 @@
 [package]
 name = "reyna"
-version = "0.1.17"
+version = "0.1.18"
 description = "Windows video and audio player shell (Tauri 2 + mpv sidecar)"
 authors = ["Richard"]
 license = "GPL-3.0-or-later"

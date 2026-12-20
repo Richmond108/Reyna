@@ -65,7 +65,7 @@
       key_play: 'Play / Pause', key_seek_back: 'Skip back', key_seek_fwd: 'Skip forward',
       key_volume: 'Volume up / down', key_mute: 'Mute', key_fs: 'Fullscreen', key_cc: 'Subtitles on / off',
       key_snap: 'Save snapshot', key_back: 'Back / exit fullscreen',
-      whats_title: "What's new", whats_sub: 'Reyna 0.1.17', got_it: 'Got it', close: 'Close',
+      whats_title: "What's new", whats_sub: 'Reyna 0.1.18', got_it: 'Got it', close: 'Close',
       whats1: 'Real video thumbnails and a two column library with A to Z index',
       whats2: 'Continue Watching remembers your place in every file',
       whats3: 'mpv engine with subtitle tracks, audio tracks, speed and snapshots',
@@ -246,7 +246,7 @@
       key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
       key_volume: 'Гучніше / тихіше', key_mute: 'Без звуку', key_fs: 'Повний екран', key_cc: 'Субтитри увімк / вимк',
       key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.17', got_it: 'Зрозуміло', close: 'Закрити',
+      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.18', got_it: 'Зрозуміло', close: 'Закрити',
       whats1: 'Справжні мініатюри відео та бібліотека у дві колонки з покажчиком А до Я',
       whats2: 'Продовжити перегляд пам\'ятає позицію в кожному файлі',
       whats3: 'Рушій mpv: доріжки субтитрів, звуку, бистрота відтворення і знімки',
@@ -496,7 +496,7 @@
     close_panel: 'Close',
     subs_auto_foreign: 'Foreign only',
     tool_no_file: 'Open a file first',
-    about_version: '0.1.17',
+    about_version: '0.1.18',
     wallpaper_set: 'Wallpaper set',
     record_started: 'Recording started',
     canceling: 'Cancelling...',
@@ -508,7 +508,7 @@
     lic_copyright_ytdlp: 'Copyright © yt-dlp contributors',
     lic_copyright_whisper: 'Copyright © ggml-org and whisper.cpp contributors',
     lic_text_ytdlp: 'yt-dlp is free software. Its source code is released under the Unlicense; the prebuilt Windows executable bundles GPLv3+ components and is distributed under GPLv3+. This software is provided without warranty; see the project repository for the full licence text.',
-    whats_date: 'v0.1.17 · 20 December 2026',
+    whats_date: 'v0.1.18 · 20 December 2026',
     wn_player: 'Player', wn_subtitles: 'Subtitles', wn_settings: 'Settings and tools',
     wn_p1: 'Back from Settings now brings the main window to the front instead of leaving it behind, and the main window keeps a solid dark backdrop while resizing so it no longer turns transparent.',
     wn_p2: 'The update button keeps full colour and stays opaque while an update is downloading; the Saved badge in Settings now fades out smoothly.',
@@ -560,7 +560,7 @@
     key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
     key_volume: 'Гучніше / тихіше', key_mute: 'Вимкнути звук', key_fs: 'На весь екран', key_cc: 'Підписи увімк / вимк',
     key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.17', got_it: 'Зрозуміло', close: 'Закрити',
+    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.18', got_it: 'Зрозуміло', close: 'Закрити',
     whats1: 'Справжні мініатюри відео та збірка у дві колонки з покажчиком від А до Я',
     whats2: 'Продовжити перегляд пам’ятає час у кожному файлі',
     whats3: 'Рушій mpv: доріжки підписів і звуку, бистрота відтворення та знімки',
@@ -701,7 +701,7 @@
     aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
     aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
     aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Управління чередом відтворення',
-    kbd_to: 'до.', about_version: '0.1.17', about_build: 'збірка 2026.12.20',
+    kbd_to: 'до.', about_version: '0.1.18', about_build: 'збірка 2026.12.20',
     lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
     lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
     lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
@@ -797,7 +797,7 @@
     job_cancel: 'Відмінити завдання',
     close_panel: 'Закрити',
     tool_no_file: 'Спершу відкрийте файл',
-    about_version: '0.1.17',
+    about_version: '0.1.18',
     wallpaper_set: 'Шпалери змінено',
     record_started: 'Запис почато',
     canceling: 'Відміняю...',
@@ -809,7 +809,7 @@
     lic_copyright_ytdlp: 'Авторське право © учасники yt-dlp',
     lic_copyright_whisper: 'Авторське право © ggml-org і учасники whisper.cpp',
     lic_text_ytdlp: 'yt-dlp є вільним програмним забезпеченням. Вихідний код випущено під Unlicense; готова збірка для Windows містить складники GPLv3+ і поширюється під GPLv3+. Програмне забезпечення надається без гарантій; повний текст ліцензії дивіться в репозиторії проєкту.',
-    whats_date: 'v0.1.17 · 20 грудня 2026',
+    whats_date: 'v0.1.18 · 20 грудня 2026',
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і знаряддя',
     wn_p1: '«Назад» у настройках тепер повертає головне вікно на передній план, а під час зміни розміру вікно має суцільне темне тло й більше не стає прозорим.',
     wn_p2: 'Кнопка оновлення не втрачає насиченості й не стає прозорою, поки триває завантаження, а напис «Збережено» в настройках тепер плавно згасає.',
@@ -961,7 +961,7 @@
   "key_snap": "Zapisz zrzut",
   "key_back": "Wstecz / wyjście z pełnego ekranu",
   "whats_title": "Co nowego",
-  "whats_sub": "Reyna 0.1.17",
+  "whats_sub": "Reyna 0.1.18",
   "got_it": "Rozumiem",
   "close": "Zamknij",
   "whats1": "Prawdziwe miniatury wideo i dwukolumnowa biblioteka z indeksem od A do Z",
@@ -1130,19 +1130,19 @@
   "resume_continue": "Kontynuuj",
   "esc_dismiss": "aby zamknąć",
   "esc_close": "aby zamknąć",
-  "whats_date": "v0.1.17 · 20 grudnia 2026",
+  "whats_date": "v0.1.18 · 20 grudnia 2026",
   "wn_player": "Odtwarzacz",
-  "wn_subtitles": "Panel i ikony",
-  "wn_settings": "Ustawienia i język",
-  "wn_p1": "Linia postępu małego odtwarzacza nie dubluje się już przy szybkim wyjściu i powrocie kursora; jedna linia płynnie zjeżdża do dolnej krawędzi i wraca.",
-  "wn_p2": "Pasek postępu w spoczynku przejmuje linię z docka i ukrywa jej pas do chwili powrotu.",
-  "wn_p3": "Akcenty motywu obejmują teraz także linię spoczynku małego odtwarzacza i wszystkie podglądy paska.",
-  "wn_s1": "Każda grupa paska ma teraz maksymalnie pięć przycisków, więc duże układy nie nakładają się w odtwarzaczu ani w oknie dostosowywania.",
-  "wn_s2": "Przyciski ponad pięć w grupie wracają do listy Dostępne przyciski, a próba dodania do pełnej grupy pokazuje czytelny komunikat.",
-  "wn_s3": "Dział „Ścieżki” ma teraz ikonę warstw, więc nie wygląda już jak suwaki „Narzędzia”.",
-  "wn_f1": "Okno ustawień otwiera się większe, a przycisk maksymalizacji maksymalizuje i przywraca je zamiast włączać pełny ekran.",
-  "wn_f2": "Wybór języka pokazuje najpierw dostępne języki: angielski, ukraiński, polski, a potem resztę w dotychczasowej kolejności.",
-  "wn_f3": "Polskie etykiety i podpowiedzi napisów są krótsze, więc wybór języka napisów się mieści, a opisy mieszczą się w jednej linii.",
+  "wn_subtitles": "Ustawienia i okno",
+  "wn_settings": "Język i pasek",
+  "wn_p1": "Linia spoczynku małego odtwarzacza dolatuje teraz do docka bez znikania, więc nie znika i nie pojawia się ponownie przy szybkim ruchu kursora.",
+  "wn_p2": "Dock i linia spoczynku przekazują sobie linię w tym samym punkcie dopiero po zakończeniu płynnego ruchu, więc pasek postępu pozostaje ciągły.",
+  "wn_p3": "Szybkie wjazdy i zjazdy kursora nie tworzą już dwóch linii w małym odtwarzaczu.",
+  "wn_s1": "Krawędzie i narożniki okna ustawień można teraz swobodnie przeciągać myszą, żeby zmienić jego rozmiar.",
+  "wn_s2": "Okno ustawień otwiera się większe, a przycisk maksymalizacji maksymalizuje i przywraca je zamiast włączać pełny ekran.",
+  "wn_s3": "Na wszystkich ośmiu krawędziach okna ustawień działają uchwyty zmiany rozmiaru, a uprawnienia pozwalają maksymalizować, przywracać i przeciągać okno.",
+  "wn_f1": "Lista języków trzyma aktywne języki u góry: angielski, ukraiński, polski, a potem resztę w dotychczasowej kolejności.",
+  "wn_f2": "Grupy paska mają limit pięciu przycisków i nie zachodzą na siebie, a nadmiarowe przyciski wracają do listy dostępnych.",
+  "wn_f3": "Ikona Ścieżki pokazuje warstwy, a polskie podpisy napisów są krótsze i mieszczą się w jednej linii.",
   "mi_general": "Ogólne",
   "mi_metadata": "Metadane",
   "mi_codec": "Kodek",
@@ -1285,7 +1285,7 @@
   "aria_queue_items": "Elementy kolejki",
   "aria_queue_controls": "Sterowanie kolejką odtwarzania",
   "kbd_to": "do.",
-  "about_version": "0.1.17",
+  "about_version": "0.1.18",
   "about_build": "kompilacja 2026.12.20",
   "lic_app_title": "Odtwarzacz multimedialny",
   "lic_ffmpeg_title": "FFmpeg 9.1, kompilacja",
@@ -1454,42 +1454,42 @@
 
   Object.assign(I18N.en, {
   "extra_compress_desc": "Shrinks the file size.",
-  "about_version": "0.1.17",
+  "about_version": "0.1.18",
   "about_build": "build 2026.12.20",
-  "whats_sub": "Reyna 0.1.17",
-  "whats_date": "v0.1.17 · 20 December 2026",
+  "whats_sub": "Reyna 0.1.18",
+  "whats_date": "v0.1.18 · 20 December 2026",
   "whats5": "English, Ukrainian and Polish interface",
   "wn_player": "Player",
-  "wn_subtitles": "Control board and icons",
-  "wn_settings": "Settings and language",
-  "wn_p1": "The mini player progress line no longer doubles up when the pointer leaves and returns quickly; one line glides to the bottom edge and back.",
-  "wn_p2": "The idle progress bar takes over from the dock seek rail and keeps the dock rail hidden until the line returns.",
-  "wn_p3": "Theme accent colours now also cover the mini player idle line and all toolbar previews.",
-  "wn_s1": "Each toolbar group now holds at most five buttons, so large layouts never overlap in the player or in the Customize toolbar window.",
-  "wn_s2": "Buttons beyond five per group move back to Available buttons, and adding to a full group shows a clear message.",
-  "wn_s3": "Tracks now uses a stacked layers icon, so it no longer looks like the Tools sliders icon.",
-  "wn_f1": "The Settings window opens larger and its maximize button now maximizes and restores the window instead of toggling fullscreen.",
-  "wn_f2": "The language picker shows available languages first: English, Ukrainian, Polish, then the rest in the existing order.",
-  "wn_f3": "Polish subtitle labels and helpers are shorter, so the preferred language picker fits and descriptions stay on one line."
+  "wn_subtitles": "Settings and window",
+  "wn_settings": "Language and board",
+  "wn_p1": "The mini player idle line now stays visible all the way back to the dock, so it no longer disappears and reappears during a quick mouse move.",
+  "wn_p2": "The dock seek rail and the idle line swap at the same spot only after the glide finishes, keeping one continuous progress line.",
+  "wn_p3": "Quick pointer passes in and out of the mini player keep the same single line without doubling it.",
+  "wn_s1": "You can now drag the edges and corners of the Settings window to resize it freely.",
+  "wn_s2": "The Settings window opens larger and its maximize button maximizes and restores the window instead of toggling fullscreen.",
+  "wn_s3": "Resize handles sit on all eight edges of Settings, and window permissions now allow maximizing, restoring and edge dragging.",
+  "wn_f1": "The language picker keeps available languages above the rest: English, Ukrainian, Polish, then the existing order.",
+  "wn_f2": "Toolbar groups hold up to five buttons without overlapping, extra buttons return to Available buttons, and Tracks has its own layers icon.",
+  "wn_f3": "Polish subtitle labels and helpers stay short so the subtitle picker and descriptions fit cleanly on one line."
 });
   Object.assign(I18N.uk, {
-  "about_version": "0.1.17",
+  "about_version": "0.1.18",
   "about_build": "збірка 2026.12.20",
-  "whats_sub": "Reyna 0.1.17",
-  "whats_date": "v0.1.17 · 20 грудня 2026",
+  "whats_sub": "Reyna 0.1.18",
+  "whats_date": "v0.1.18 · 20 грудня 2026",
   "whats5": "Інтерфейс англійською, українською та польською",
   "wn_player": "Програвач",
-  "wn_subtitles": "Дошка та позначки",
-  "wn_settings": "Налаштування і мова",
-  "wn_p1": "Коли вказівник іде геть і вертається, лінія поступу в малограї більше не двоїться: вона плавно рухається до нижнього краю та назад.",
-  "wn_p2": "Смуга поступу заступає доріжку пошуку у малограї, а ховає її до повернення.",
-  "wn_p3": "Барва теми тепер має лінію поступу у спокої та всі зразки дошки.",
-  "wn_s1": "Кожна група дошки має до пʼяти кнопок, а великі набори більше не накладаються у програвачі та самому настроюванні.",
-  "wn_s2": "Зайві кнопки після пʼяти у групі повертаються до списку доступних, а спроба додати шосту показує зрозуміле повідомлення.",
-  "wn_s3": "Позначка «Доріжки» тепер має вигляд охайного стосу шарів, а вона більше не схожа на повзунки «Знаряддя».",
-  "wn_f1": "Вікно настроювання вже більше, і кнопка зверху розгортає та повертає його, а не вмикає повний екран.",
-  "wn_f2": "Меню вибору мови показує доступні мови зверху: англійська, українська, польська, а далі решта у звичному порядку.",
-  "wn_f3": "Польські підписи у блоці субтитрів вже коротші, тому меню мови вміщається, а підказки лишаються однорядковими."
+  "wn_subtitles": "Налаштування та вікно",
+  "wn_settings": "Мова та дошка",
+  "wn_p1": "Лінія спокою у малограї лишається видимою до самого доку, а вона перестала щезати та зʼявлятися знову при швидкому русі мишею.",
+  "wn_p2": "Доріжка пошуку у доку передає лінію спокою у точці тільки після завершення плавного ходу, і смуга лишається суцільною.",
+  "wn_p3": "Швидкі рухи вказівника за межі малограю більше не роздвоюють її надвоє.",
+  "wn_s1": "Вікно настроювання можна розтягувати мишею за краї та роги.",
+  "wn_s2": "Кнопка зверху розгортає вікно до розміру робочого столу та повертає його у попередню форму, а не вмикає повний екран.",
+  "wn_s3": "Ручки зміни розміру є на восьми краях, а права вікна вже дозволяють охайно тягнути їх.",
+  "wn_f1": "Активні мови стоять угорі списку: англійська, українська, польська, далі решта у старому порядку.",
+  "wn_f2": "Групи дошки мають обмеження до пʼяти кнопок, а зайві повертаються до списку доступних.",
+  "wn_f3": "Іконка «Доріжки» показує шари стосом, а польські субтитри лишаються короткими та вміщаються у рядок."
 });
 
   function t(key, vars) {
@@ -4470,7 +4470,7 @@
     try {
       if (IS_SETTINGS_WINDOW) {
         const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
-        $('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', maxed ? '#i-restore' : '#i-max'));
+        $$('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', maxed ? '#i-restore' : '#i-max'));
         return;
       }
       if (typeof appWindow.isFullscreen !== 'function') return;
@@ -4482,11 +4482,14 @@
     if (!appWindow) return;
     try {
       if (IS_SETTINGS_WINDOW) {
-        const wasMax = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
-        if (wasMax) await appWindow.unmaximize();
-        else await appWindow.maximize();
-        const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => !wasMax) : !wasMax;
-        $('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', maxed ? '#i-restore' : '#i-max'));
+        if (typeof appWindow.toggleMaximize === 'function') await appWindow.toggleMaximize();
+        else {
+          const wasMax = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
+          if (wasMax) await appWindow.unmaximize();
+          else await appWindow.maximize();
+        }
+        const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
+        $$('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', maxed ? '#i-restore' : '#i-max'));
         return;
       }
     } catch {}
@@ -6944,6 +6947,24 @@
       if (typeof b.x === 'number' && typeof b.y === 'number' && tauri.window.PhysicalPosition) await appWindow.setPosition(new tauri.window.PhysicalPosition(b.x, b.y));
     } catch {}
   }
+  function ensureWindowResizeHandles() {
+    if (!IS_SETTINGS_WINDOW || !appWindow || typeof appWindow.startResizeDragging !== 'function') return;
+    if ($('#winResizeHandles')) return;
+    const wrap = el('div');
+    wrap.id = 'winResizeHandles';
+    wrap.className = 'win-resize-handles';
+    [['n', 'North'], ['e', 'East'], ['s', 'South'], ['w', 'West'], ['ne', 'NorthEast'], ['nw', 'NorthWest'], ['se', 'SouthEast'], ['sw', 'SouthWest']].forEach(([cls, dir]) => {
+      const h = el('div', 'win-resize-h ' + cls);
+      h.addEventListener('pointerdown', async (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        try { await appWindow.startResizeDragging(dir); } catch {}
+      });
+      wrap.appendChild(h);
+    });
+    document.body.appendChild(wrap);
+  }
   async function initSettingsWindow() {
     document.documentElement.classList.add('settings-window');
     document.body.classList.add('settings-window');
@@ -6955,6 +6976,8 @@
     bindSettings();
     bindModalRoot();
     bindWindowControls();
+    ensureWindowResizeHandles();
+    try { if (appWindow && typeof appWindow.setResizable === 'function') await appWindow.setResizable(true); } catch {}
     bindKeyboard();
     bindDocument();
     setupUpdaterEvents();

@@ -2607,7 +2607,7 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
   opacity: 0;
   transform-origin: left top;
   transform: translate(var(--idle-dx, 0px), var(--idle-dy, 0px)) scale(var(--idle-sx, 1), var(--idle-sy, 1));
-  transition: transform .34s cubic-bezier(.22, .8, .22, 1), opacity .14s ease .14s, border-radius .34s ease;
+  transition: transform .34s cubic-bezier(.22, .8, .22, 1), opacity .04s linear .34s, border-radius .34s ease;
   will-change: transform, opacity;
 }
 .player .mini-ui.mini-idle .mini-idle-bar {
@@ -2616,7 +2616,7 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
   transform: translate(0px, 0px) scale(1, 1);
   transition: transform .34s cubic-bezier(.22, .8, .22, 1), opacity 0s linear 0s, border-radius .34s ease;
 }
-.player .mini-ui .mini-seek { opacity: 1; transition: opacity .10s ease .30s; }
+.player .mini-ui .mini-seek { opacity: 1; transition: opacity .06s ease .34s; }
 .player .mini-ui.mini-idle .mini-seek { opacity: 0; transition: opacity 0s linear 0s; pointer-events: none; }
 .player .mini-idle-bar i { border-radius: inherit; }
 @media (prefers-reduced-motion: reduce) {
@@ -2626,3 +2626,16 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
 
 /* Previews never spill one cluster over another */
 .stage .pcl, .ct-pcl { overflow: hidden; }
+
+
+/* Settings window resize handles at every edge and corner */
+.win-resize-handles { position: fixed; inset: 0; z-index: 400; pointer-events: none; }
+.win-resize-h { position: absolute; pointer-events: auto; touch-action: none; }
+.win-resize-h.n { top: 0; left: 10px; right: 10px; height: 6px; cursor: ns-resize; }
+.win-resize-h.s { bottom: 0; left: 10px; right: 10px; height: 6px; cursor: ns-resize; }
+.win-resize-h.e { right: 0; top: 10px; bottom: 10px; width: 6px; cursor: ew-resize; }
+.win-resize-h.w { left: 0; top: 10px; bottom: 10px; width: 6px; cursor: ew-resize; }
+.win-resize-h.ne { top: 0; right: 0; width: 14px; height: 14px; cursor: nesw-resize; }
+.win-resize-h.nw { top: 0; left: 0; width: 14px; height: 14px; cursor: nwse-resize; }
+.win-resize-h.se { bottom: 0; right: 0; width: 14px; height: 14px; cursor: nwse-resize; }
+.win-resize-h.sw { bottom: 0; left: 0; width: 14px; height: 14px; cursor: nesw-resize; }
