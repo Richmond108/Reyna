@@ -455,7 +455,7 @@ pub fn tool_transcribe(
     ];
     run_ffmpeg(&app, &job_id, &ffmpeg, &args, 0.0, &wav)?;
     let (dir, stem) = stem_and_parent(&src);
-    let suffix = match language.as_str() { "uk" => "_uk", "en" => "_en", _ => "_transcript" };
+    let suffix = match language.as_str() { "uk" => "_uk", "en" => "_en", "pl" => "_pl", _ => "_transcript" };
     let base_out = match out_path.filter(|p| !p.trim().is_empty()) {
         Some(raw) => {
             let p = PathBuf::from(raw.trim());
@@ -467,7 +467,7 @@ pub fn tool_transcribe(
         None => unique_file(&dir, &stem, suffix, ""),
     };
     let out_base = base_out.to_string_lossy().to_string();
-    let lang = match language.as_str() { "uk" => "uk", "en" => "en", _ => "auto" };
+    let lang = match language.as_str() { "uk" => "uk", "en" => "en", "pl" => "pl", _ => "auto" };
     let wargs: Vec<String> = vec![
         "-m".into(), model_path.to_string_lossy().to_string(),
         "-f".into(), wav.to_string_lossy().to_string(),

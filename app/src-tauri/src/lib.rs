@@ -1052,8 +1052,8 @@ pub fn run() {
             }
             if let Some(icon) = app.default_window_icon().cloned() {
                 let lang = startup_language();
-                let show_label = if lang == "en" { "Show Reyna" } else { "Показати Reyna" };
-                let quit_label = if lang == "en" { "Quit" } else { "Вийти" };
+                let show_label = match lang.as_str() { "en" => "Show Reyna", "pl" => "Pokaż Reyna", _ => "Показати Reyna" };
+                let quit_label = match lang.as_str() { "en" => "Quit", "pl" => "Zakończ", _ => "Вийти" };
                 let show = MenuItem::with_id(app, "show", show_label, true, None::<&str>)?;
                 let quit = MenuItem::with_id(app, "quit", quit_label, true, None::<&str>)?;
                 let menu = Menu::with_items(app, &[&show, &quit])?;
