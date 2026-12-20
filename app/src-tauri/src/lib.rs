@@ -627,6 +627,20 @@ fn open_settings_window(app: AppHandle, page: Option<String>) -> Result<(), Stri
     Ok(())
 }
 
+/// Toggle the opaque dark backdrop behind the main window so resize gaps never show the desktop.
+#[tauri::command]
+fn set_main_backdrop(app: AppHandle, enabled: bool) -> Result<(), String> {
+    let Some(win) = app.get_window("main") else {
+        return Ok(());
+    };
+    win.set_background_color(if enabled {
+        Some(tauri::window::Color(7, 6, 13, 255))
+    } else {
+        None
+    })
+    .map_err(|e| e.to_string())
+}
+
 /// Bring the main window forward and close the separate Settings window.
 #[tauri::command]
 fn settings_to_main(app: AppHandle) -> Result<(), String> {
@@ -1033,6 +1047,9 @@ pub fn run() {
             close_to_tray: AtomicBool::new(false),
         })
         .setup(|app| {
+            if let Some(main) = app.get_window("main") {
+                let _ = main.set_background_color(Some(tauri::window::Color(7, 6, 13, 255)));
+            }
             if let Some(icon) = app.default_window_icon().cloned() {
                 let lang = startup_language();
                 let show_label = if lang == "en" { "Show Reyna" } else { "Показати Reyna" };
@@ -1151,6 +1168,7 @@ pub fn run() {
             delete_to_recycle_bin,
             open_settings_window,
             settings_to_main,
+            set_main_backdrop,
             set_wallpaper,
             check_update,
             install_update,

@@ -2529,3 +2529,6 @@ html[data-theme="emerald"] {
 /* Saved badge fades out calmly instead of disappearing at once */
 .s-saved { overflow: hidden; max-width: 140px; transition: opacity .24s ease, transform .24s ease, max-width .24s ease, padding .24s ease, margin .24s ease; }
 .s-saved.is-off { opacity: 0; transform: translateY(-2px) scale(.96); max-width: 0; padding-left: 0; padding-right: 0; margin-left: 0 !important; gap: 0; pointer-events: none; }
+
+/* Main window keeps an opaque base in home mode and covers resize gaps in the player */
+html:not(.settings-window)[data-mode="home"], html:not(.settings-window)[data-mode="home"] body, html:not(.settings-window)[data-mode="home"] #app { background-color: #07060D; }

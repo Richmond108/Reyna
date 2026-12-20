@@ -65,7 +65,7 @@
       key_play: 'Play / Pause', key_seek_back: 'Skip back', key_seek_fwd: 'Skip forward',
       key_volume: 'Volume up / down', key_mute: 'Mute', key_fs: 'Fullscreen', key_cc: 'Subtitles on / off',
       key_snap: 'Save snapshot', key_back: 'Back / exit fullscreen',
-      whats_title: "What's new", whats_sub: 'Reyna 0.1.14', got_it: 'Got it', close: 'Close',
+      whats_title: "What's new", whats_sub: 'Reyna 0.1.15', got_it: 'Got it', close: 'Close',
       whats1: 'Real video thumbnails and a two column library with A to Z index',
       whats2: 'Continue Watching remembers your place in every file',
       whats3: 'mpv engine with subtitle tracks, audio tracks, speed and snapshots',
@@ -246,7 +246,7 @@
       key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
       key_volume: 'Гучніше / тихіше', key_mute: 'Без звуку', key_fs: 'Повний екран', key_cc: 'Субтитри увімк / вимк',
       key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.14', got_it: 'Зрозуміло', close: 'Закрити',
+      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.15', got_it: 'Зрозуміло', close: 'Закрити',
       whats1: 'Справжні мініатюри відео та бібліотека у дві колонки з покажчиком А до Я',
       whats2: 'Продовжити перегляд пам\'ятає позицію в кожному файлі',
       whats3: 'Рушій mpv: доріжки субтитрів, звуку, бистрота відтворення і знімки',
@@ -496,7 +496,7 @@
     close_panel: 'Close',
     subs_auto_foreign: 'Foreign only',
     tool_no_file: 'Open a file first',
-    about_version: '0.1.14',
+    about_version: '0.1.15',
     wallpaper_set: 'Wallpaper set',
     record_started: 'Recording started',
     canceling: 'Cancelling...',
@@ -508,12 +508,12 @@
     lic_copyright_ytdlp: 'Copyright © yt-dlp contributors',
     lic_copyright_whisper: 'Copyright © ggml-org and whisper.cpp contributors',
     lic_text_ytdlp: 'yt-dlp is free software. Its source code is released under the Unlicense; the prebuilt Windows executable bundles GPLv3+ components and is distributed under GPLv3+. This software is provided without warranty; see the project repository for the full licence text.',
-    whats_date: 'v0.1.14 · 20 December 2026',
+    whats_date: 'v0.1.15 · 20 December 2026',
     wn_player: 'Player', wn_subtitles: 'Subtitles', wn_settings: 'Settings and tools',
-    wn_p1: 'Back from Settings now brings the main window to the front instead of leaving it behind.',
+    wn_p1: 'Back from Settings now brings the main window to the front instead of leaving it behind, and the main window keeps a solid dark backdrop while resizing so it no longer turns transparent.',
     wn_p2: 'The update button keeps full colour and stays opaque while an update is downloading; the Saved badge in Settings now fades out smoothly.',
     wn_p3: 'Home clear buttons are small, tidy icons sitting next to each section count, and the play triangle in square logo buttons is nudged 1 or 2 pixels right.',
-    wn_s1: 'Appearance adds two backdrops: Mint and Emerald, shown as six theme cards in two rows.',
+    wn_s1: 'Appearance adds two backdrops: Mint and Rye, shown as six theme cards in two rows.',
     wn_s2: 'Minimal board controls use Back and Forward by the skip step instead of unclear Previous and Next.',
     wn_s3: 'Customize board shows a neat short accent marker between buttons while dragging.',
     wn_f1: 'Available button tiles now fit captions like Copy snapshot and Open file completely.',
@@ -560,7 +560,7 @@
     key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
     key_volume: 'Гучніше / тихіше', key_mute: 'Вимкнути звук', key_fs: 'На весь екран', key_cc: 'Підписи увімк / вимк',
     key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.14', got_it: 'Зрозуміло', close: 'Закрити',
+    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.15', got_it: 'Зрозуміло', close: 'Закрити',
     whats1: 'Справжні мініатюри відео та збірка у дві колонки з покажчиком від А до Я',
     whats2: 'Продовжити перегляд пам’ятає час у кожному файлі',
     whats3: 'Рушій mpv: доріжки підписів і звуку, бистрота відтворення та знімки',
@@ -701,7 +701,7 @@
     aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
     aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
     aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Управління чередом відтворення',
-    kbd_to: 'до.', about_version: '0.1.14', about_build: 'збірка 2026.12.20',
+    kbd_to: 'до.', about_version: '0.1.15', about_build: 'збірка 2026.12.20',
     lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
     lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
     lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
@@ -797,7 +797,7 @@
     job_cancel: 'Відмінити завдання',
     close_panel: 'Закрити',
     tool_no_file: 'Спершу відкрийте файл',
-    about_version: '0.1.14',
+    about_version: '0.1.15',
     wallpaper_set: 'Шпалери змінено',
     record_started: 'Запис почато',
     canceling: 'Відміняю...',
@@ -809,12 +809,12 @@
     lic_copyright_ytdlp: 'Авторське право © учасники yt-dlp',
     lic_copyright_whisper: 'Авторське право © ggml-org і учасники whisper.cpp',
     lic_text_ytdlp: 'yt-dlp є вільним програмним забезпеченням. Вихідний код випущено під Unlicense; готова збірка для Windows містить складники GPLv3+ і поширюється під GPLv3+. Програмне забезпечення надається без гарантій; повний текст ліцензії дивіться в репозиторії проєкту.',
-    whats_date: 'v0.1.14 · 20 грудня 2026',
+    whats_date: 'v0.1.15 · 20 грудня 2026',
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і знаряддя',
-    wn_p1: '«Назад» у настройках тепер повертає головне вікно на передній план, а не лишає його позаду.',
+    wn_p1: '«Назад» у настройках тепер повертає головне вікно на передній план, а під час зміни розміру вікно має суцільне темне тло й більше не стає прозорим.',
     wn_p2: 'Кнопка оновлення не втрачає насиченості й не стає прозорою, поки триває завантаження, а напис «Збережено» в настройках тепер плавно згасає.',
     wn_p3: 'Кнопки очищення на головній тепер маленькі й охайні, стоять поруч із числом біля заголовка розділу, а трикутник гри в квадратних позначках посунуто на один чи два пікселі праворуч.',
-    wn_s1: 'У вигляді додано два тла: «М’ята» й «Смарагд», шість карток тем у два охайні ряди.',
+    wn_s1: 'У вигляді додано два тла: «М’ята» й «Жито», шість карток тем у два охайні ряди.',
     wn_s2: 'У «Найменшому» наборі дошки замість попереднього й наступного працюють «Назад» і «Уперед» на крок стрибка.',
     wn_s3: '«Настроїти дошку» показує охайну коротку фіолетову позначку між кнопками під час перетягування.',
     wn_f1: 'Плитки доступних кнопок тепер повністю вміщають підписи «Копіювати знімок» і «Відкрити файл».',
@@ -828,7 +828,7 @@
     profile_name_title: 'Profile name', profile_name_edit: 'Rename profile', profile_name_ph: 'For example, Evening', profile_name_desc: 'The name is stored inside the profile and its file.',
     profile_name_empty: 'Enter a profile name.', profile_name_reserved: 'This name is reserved.', profile_exists: 'A profile with this name already exists.',
     profile_created: 'Profile saved', profile_imported: 'Profile imported', profile_exported: 'Profile saved to file', profile_bad_file: 'This is not a Reyna profile', profile_reset_done: 'Profile reset', profile_deleted: 'Profile deleted', profile_renamed: 'Profile renamed',
-    profile_reset_confirm: 'Reset this profile to defaults? Other profiles stay.', profile_delete_confirm: 'Delete this profile?', profile_default_protected: 'The default profile stays.', theme_mint: 'Mint', theme_mint_d: 'Cool mint and aqua', theme_emerald: 'Emerald', theme_emerald_d: 'Deep emerald and lime', about_changes_view: 'View changes'
+    profile_reset_confirm: 'Reset this profile to defaults? Other profiles stay.', profile_delete_confirm: 'Delete this profile?', profile_default_protected: 'The default profile stays.', theme_mint: 'Mint', theme_mint_d: 'Cool mint and aqua', theme_emerald: 'Rye', theme_emerald_d: 'Deep rye green and lime', about_changes_view: 'View changes'
   });
   Object.assign(I18N.uk, {
     profile_label: 'Обліковка', profile_desc: 'Управління, тло, підписи та відтворення', profile_default: 'Звичайна', profile_mine: 'Моя обліковка',
@@ -836,7 +836,7 @@
     profile_name_title: 'Ім’я обліковки', profile_name_edit: 'Змінити ім’я', profile_name_ph: 'Наприклад, Вечірня', profile_name_desc: 'Ім’я зберігається в обліковці та її файлі.',
     profile_name_empty: 'Введіть ім’я обліковки.', profile_name_reserved: 'Це ім’я зарезервоване.', profile_exists: 'Обліковка з таким ім’ям уже є.',
     profile_created: 'Обліковку збережено', profile_imported: 'Обліковку імпортовано', profile_exported: 'Обліковку збережено у файл', profile_bad_file: 'Це не обліковка Reyna', profile_reset_done: 'Обліковку скинуто', profile_deleted: 'Обліковку видалено', profile_renamed: 'Обліковку перейменовано',
-    profile_reset_confirm: 'Скинути цю обліковку до стандарту? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.', theme_mint: 'М’ята', theme_mint_d: 'Прохолодна м’ята й аква', theme_emerald: 'Смарагд', theme_emerald_d: 'Глибокий смарагд і лайм', about_changes_view: 'Переглянути зміни'
+    profile_reset_confirm: 'Скинути цю обліковку до стандарту? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.', theme_mint: 'М’ята', theme_mint_d: 'Прохолодна м’ята й аква', theme_emerald: 'Жито', theme_emerald_d: 'Глибока зелень жита й лайм', about_changes_view: 'Переглянути зміни'
   });
   function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
@@ -2124,6 +2124,7 @@
     await setLogicalWindowSize(520, 320);
     try { if (appWindow && settings.keepMiniOnTop) await appWindow.setAlwaysOnTop(true); } catch {}
     if (appWindow) { try { if (appWindow.setSize) await appWindow.setSize(new tauri.window.LogicalSize(520, 320)); } catch {} }
+    try { await invoke('set_main_backdrop', { enabled: false }); } catch {}
   }
   async function restoreWindowMode(fromEvent) {
     if (winMode === 'normal') return;
@@ -2136,6 +2137,7 @@
     try { if (appWindow) await appWindow.setAlwaysOnTop(false); } catch {}
     customWindowSize = false;
     if (prev === 'mini') {
+      try { await invoke('set_main_backdrop', { enabled: true }); } catch {}
       await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
       if (validNormalBounds(savedNormalBounds)) await setPhysicalWindowBounds(savedNormalBounds);
       else await resetWindowToNormalBounds();
