@@ -610,7 +610,7 @@ fn open_settings_window(app: AppHandle, page: Option<String>) -> Result<(), Stri
         .decorations(false)
         .transparent(true)
         .background_color(tauri::window::Color(0, 0, 0, 0))
-        .shadow(true)
+        .shadow(false)
         .visible(false)
         .center();
     builder.build().map_err(|e| format!("cannot open settings window: {e}"))?;
