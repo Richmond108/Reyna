@@ -513,7 +513,7 @@
     wn_p1: 'Back from Settings now brings the main window to the front instead of leaving it behind, and the main window keeps a solid dark backdrop while resizing so it no longer turns transparent.',
     wn_p2: 'The update button keeps full colour and stays opaque while an update is downloading; the Saved badge in Settings now fades out smoothly.',
     wn_p3: 'Home clear buttons are small, tidy icons sitting next to each section count, and the play triangle in square logo buttons is nudged 1 or 2 pixels right.',
-    wn_s1: 'Appearance adds two backdrops: Mint and Rye, shown as six theme cards in two rows.',
+    wn_s1: 'Appearance adds two backdrops: Mint and Meadow, shown as six theme cards in two rows.',
     wn_s2: 'Minimal board controls use Back and Forward by the skip step instead of unclear Previous and Next.',
     wn_s3: 'Customize board shows a neat short accent marker between buttons while dragging.',
     wn_f1: 'Available button tiles now fit captions like Copy snapshot and Open file completely.',
@@ -814,7 +814,7 @@
     wn_p1: '«Назад» у настройках тепер повертає головне вікно на передній план, а під час зміни розміру вікно має суцільне темне тло й більше не стає прозорим.',
     wn_p2: 'Кнопка оновлення не втрачає насиченості й не стає прозорою, поки триває завантаження, а напис «Збережено» в настройках тепер плавно згасає.',
     wn_p3: 'Кнопки очищення на головній тепер маленькі й охайні, стоять поруч із числом біля заголовка розділу, а трикутник гри в квадратних позначках посунуто на один чи два пікселі праворуч.',
-    wn_s1: 'У вигляді додано два тла: «М’ята» й «Жито», шість карток тем у два охайні ряди.',
+    wn_s1: 'У вигляді додано два тла: «М’ята» й «Луг», шість карток тем у два охайні ряди.',
     wn_s2: 'У «Найменшому» наборі дошки замість попереднього й наступного працюють «Назад» і «Уперед» на крок стрибка.',
     wn_s3: '«Настроїти дошку» показує охайну коротку фіолетову позначку між кнопками під час перетягування.',
     wn_f1: 'Плитки доступних кнопок тепер повністю вміщають підписи «Копіювати знімок» і «Відкрити файл».',
@@ -828,7 +828,7 @@
     profile_name_title: 'Profile name', profile_name_edit: 'Rename profile', profile_name_ph: 'For example, Evening', profile_name_desc: 'The name is stored inside the profile and its file.',
     profile_name_empty: 'Enter a profile name.', profile_name_reserved: 'This name is reserved.', profile_exists: 'A profile with this name already exists.',
     profile_created: 'Profile saved', profile_imported: 'Profile imported', profile_exported: 'Profile saved to file', profile_bad_file: 'This is not a Reyna profile', profile_reset_done: 'Profile reset', profile_deleted: 'Profile deleted', profile_renamed: 'Profile renamed',
-    profile_reset_confirm: 'Reset this profile to defaults? Other profiles stay.', profile_delete_confirm: 'Delete this profile?', profile_default_protected: 'The default profile stays.', theme_mint: 'Mint', theme_mint_d: 'Cool mint and aqua', theme_emerald: 'Rye', theme_emerald_d: 'Deep rye green and lime', about_changes_view: 'View changes'
+    profile_reset_confirm: 'Reset this profile to defaults? Other profiles stay.', profile_delete_confirm: 'Delete this profile?', profile_default_protected: 'The default profile stays.', theme_mint: 'Mint', theme_mint_d: 'Cool mint and aqua', theme_emerald: 'Meadow', theme_emerald_d: 'Deep meadow green and lime', about_changes_view: 'View changes'
   });
   Object.assign(I18N.uk, {
     profile_label: 'Обліковка', profile_desc: 'Управління, тло, підписи та відтворення', profile_default: 'Звичайна', profile_mine: 'Моя обліковка',
@@ -836,7 +836,7 @@
     profile_name_title: 'Ім’я обліковки', profile_name_edit: 'Змінити ім’я', profile_name_ph: 'Наприклад, Вечірня', profile_name_desc: 'Ім’я зберігається в обліковці та її файлі.',
     profile_name_empty: 'Введіть ім’я обліковки.', profile_name_reserved: 'Це ім’я зарезервоване.', profile_exists: 'Обліковка з таким ім’ям уже є.',
     profile_created: 'Обліковку збережено', profile_imported: 'Обліковку імпортовано', profile_exported: 'Обліковку збережено у файл', profile_bad_file: 'Це не обліковка Reyna', profile_reset_done: 'Обліковку скинуто', profile_deleted: 'Обліковку видалено', profile_renamed: 'Обліковку перейменовано',
-    profile_reset_confirm: 'Скинути цю обліковку до стандарту? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.', theme_mint: 'М’ята', theme_mint_d: 'Прохолодна м’ята й аква', theme_emerald: 'Жито', theme_emerald_d: 'Глибока зелень жита й лайм', about_changes_view: 'Переглянути зміни'
+    profile_reset_confirm: 'Скинути цю обліковку до стандарту? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.', theme_mint: 'М’ята', theme_mint_d: 'Прохолодна м’ята й аква', theme_emerald: 'Луг', theme_emerald_d: 'Глибокий зелений луг і лайм', about_changes_view: 'Переглянути зміни'
   });
   function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
