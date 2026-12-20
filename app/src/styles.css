@@ -2525,3 +2525,7 @@ html[data-theme="emerald"] {
   --grad-play: linear-gradient(135deg, #34D399 0%, #6EE7B7 50%, #BEF264 100%);
   --grad-progress: linear-gradient(90deg, #34D399 0%, #9AF0A0 50%, #D9F99D 100%);
 }
+
+/* Saved badge fades out calmly instead of disappearing at once */
+.s-saved { overflow: hidden; max-width: 140px; transition: opacity .24s ease, transform .24s ease, max-width .24s ease, padding .24s ease, margin .24s ease; }
+.s-saved.is-off { opacity: 0; transform: translateY(-2px) scale(.96); max-width: 0; padding-left: 0; padding-right: 0; margin-left: 0 !important; gap: 0; pointer-events: none; }

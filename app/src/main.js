@@ -511,7 +511,7 @@
     whats_date: 'v0.1.14 · 20 December 2026',
     wn_player: 'Player', wn_subtitles: 'Subtitles', wn_settings: 'Settings and tools',
     wn_p1: 'Back from Settings now brings the main window to the front instead of leaving it behind.',
-    wn_p2: 'The update button keeps full colour and stays opaque while an update is downloading.',
+    wn_p2: 'The update button keeps full colour and stays opaque while an update is downloading; the Saved badge in Settings now fades out smoothly.',
     wn_p3: 'Home clear buttons are small, tidy icons sitting next to each section count, and the play triangle in square logo buttons is nudged 1 or 2 pixels right.',
     wn_s1: 'Appearance adds two backdrops: Mint and Emerald, shown as six theme cards in two rows.',
     wn_s2: 'Minimal board controls use Back and Forward by the skip step instead of unclear Previous and Next.',
@@ -812,7 +812,7 @@
     whats_date: 'v0.1.14 · 20 грудня 2026',
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і знаряддя',
     wn_p1: '«Назад» у настройках тепер повертає головне вікно на передній план, а не лишає його позаду.',
-    wn_p2: 'Кнопка оновлення не втрачає насиченості й не стає прозорою, поки триває завантаження.',
+    wn_p2: 'Кнопка оновлення не втрачає насиченості й не стає прозорою, поки триває завантаження, а напис «Збережено» в настройках тепер плавно згасає.',
     wn_p3: 'Кнопки очищення на головній тепер маленькі й охайні, стоять поруч із числом біля заголовка розділу, а трикутник гри в квадратних позначках посунуто на один чи два пікселі праворуч.',
     wn_s1: 'У вигляді додано два тла: «М’ята» й «Смарагд», шість карток тем у два охайні ряди.',
     wn_s2: 'У «Найменшому» наборі дошки замість попереднього й наступного працюють «Назад» і «Уперед» на крок стрибка.',
@@ -1345,9 +1345,16 @@
   function showSaved() {
     const badge = $('#sSaved');
     if (!badge) return;
-    badge.hidden = false;
     clearTimeout(savedTimer);
-    savedTimer = setTimeout(() => { badge.hidden = true; }, 1600);
+    badge.hidden = false;
+    badge.classList.remove('is-off');
+    savedTimer = setTimeout(() => {
+      badge.classList.add('is-off');
+      savedTimer = setTimeout(() => {
+        badge.hidden = true;
+        badge.classList.remove('is-off');
+      }, 260);
+    }, 1600);
   }
   const thumbCache = new Map();
   const probeDone = new Set();
