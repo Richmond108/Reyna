@@ -5,6 +5,8 @@ src-tauri/gen
 src-tauri/resources/mpv/mpv.exe
 src-tauri/resources/mpv/d3dcompiler_43.dll
 src-tauri/resources/mpv/mpv.com
+src-tauri/resources/ffmpeg/ffmpeg.exe
+src-tauri/resources/ytdlp/yt-dlp.exe
 src-tauri/*.key
 src-tauri/*.key.pub
 src-tauri/.updater-key-password
@@ -12,5 +14,4 @@ src-tauri/.updater-key-password
 .DS_Store
 Thumbs.db
 *.bak
-*.bak-*
 *.bak-*

@@ -6,3 +6,6 @@ app/src-tauri/gen/
 *.bak
 *.bak-*
 build-release.done
+reyna-updater.key
+reyna-updater.key.pub
+.updater-key-password

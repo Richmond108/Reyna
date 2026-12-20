@@ -6,6 +6,7 @@
 
 mod media;
 mod mpv;
+mod tools;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -186,13 +187,7 @@ fn mpv_set_volume(state: State<'_, AppState>, level: f64) -> Result<Value, Strin
 
 #[tauri::command(async)]
 fn mpv_set_mute(state: State<'_, AppState>, mute: bool) -> Result<Value, String> {
-    with_mpv(&state, |c| {
-        c.command_strs(&[
-            "set_property",
-            "mute",
-            if mute { "yes" } else { "no" },
-        ])
-    })
+    with_mpv(&state, |c| c.request(json!(["set_property", "mute", mute])))
 }
 
 #[tauri::command(async)]
@@ -233,6 +228,8 @@ fn mpv_set_prop(state: State<'_, AppState>, name: String, value: Value) -> Resul
         "sub-pos", "sub-margin-y", "sub-margin-y-offset", "sub-delay",
         "sub-ass-override", "sub-font", "sub-spacing", "sub-line-spacing",
         "sub-bold", "sub-italic",
+        "video-zoom", "video-aspect-override", "video-crop", "deinterlace",
+        "vf", "panscan", "keepaspect-window", "stream-record",
     ];
     if !ALLOWED.contains(&name.as_str()) {
         return Err(format!("property not allowed: {name}"));
@@ -274,35 +271,369 @@ fn copy_image_to_clipboard(path: String) -> Result<(), String> {
     Ok(())
 }
 
+#[cfg(windows)]
+#[repr(C)]
+struct ShFileOpStructW {
+    hwnd: *mut core::ffi::c_void,
+    w_func: u32,
+    p_from: *const u16,
+    p_to: *const u16,
+    f_flags: u16,
+    f_any_operations_aborted: i32,
+    h_name_mappings: *mut core::ffi::c_void,
+    lpsz_progress_title: *const u16,
+}
+
+#[cfg(windows)]
+const FO_DELETE: u32 = 0x0003;
+#[cfg(windows)]
+const FOF_SILENT: u16 = 0x0004;
+#[cfg(windows)]
+const FOF_NOCONFIRMATION: u16 = 0x0010;
+#[cfg(windows)]
+const FOF_ALLOWUNDO: u16 = 0x0040;
+#[cfg(windows)]
+const FOF_NOERRORUI: u16 = 0x0400;
+
+#[cfg(windows)]
+#[link(name = "shell32")]
+extern "system" {
+    fn SHFileOperationW(file_op: *mut ShFileOpStructW) -> i32;
+}
+
+#[cfg(windows)]
+fn recycle_one_file(path: &str) -> Result<(), String> {
+    let from: Vec<u16> = path.encode_utf16().chain([0u16, 0u16]).collect();
+    let mut op = ShFileOpStructW {
+        hwnd: std::ptr::null_mut(),
+        w_func: FO_DELETE,
+        p_from: from.as_ptr(),
+        p_to: std::ptr::null(),
+        f_flags: FOF_ALLOWUNDO | FOF_SILENT | FOF_NOCONFIRMATION | FOF_NOERRORUI,
+        f_any_operations_aborted: 0,
+        h_name_mappings: std::ptr::null_mut(),
+        lpsz_progress_title: std::ptr::null(),
+    };
+    let code = unsafe { SHFileOperationW(&mut op) };
+    if code != 0 || op.f_any_operations_aborted != 0 {
+        return Err("The file could not be moved to the Recycle Bin".to_string());
+    }
+    Ok(())
+}
+
+#[cfg(not(windows))]
+fn recycle_one_file(_path: &str) -> Result<(), String> {
+    Err("The Recycle Bin is only available on Windows".to_string())
+}
+
 #[tauri::command(async)]
 fn delete_to_recycle_bin(path: String) -> Result<(), String> {
     let target = std::path::Path::new(&path);
     if !target.is_file() {
         return Err(format!("file does not exist: {path}"));
     }
-    let script = "Add-Type -AssemblyName Microsoft.VisualBasic; [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($env:REYNA_RECYCLE_PATH, [Microsoft.VisualBasic.FileIO.UIOption]::DoNothing, [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin, [Microsoft.VisualBasic.FileIO.UICancelOption]::ThrowException)";
-    let mut cmd = std::process::Command::new("powershell.exe");
-    cmd.args(["-NoProfile", "-NonInteractive", "-Command", script]);
-    cmd.env("REYNA_RECYCLE_PATH", &path);
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        cmd.creation_flags(0x0800_0000);
-    }
-    let output = cmd.output().map_err(|e| format!("cannot run recycle bin helper: {e}"))?;
-    if !output.status.success() {
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        let detail = stderr.trim();
-        return Err(if detail.is_empty() {
-            "failed to send file to recycle bin".to_string()
-        } else {
-            format!("failed to send file to recycle bin: {detail}")
-        });
-    }
+    recycle_one_file(&path)?;
     if target.exists() {
         return Err(format!("file is still present after recycle bin request: {path}"));
     }
     Ok(())
+}
+
+#[cfg(windows)]
+mod pipwin {
+    use windows_sys::Win32::Foundation::{BOOL, HWND, LPARAM, RECT};
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        EnumChildWindows, GetClassNameW, GetClientRect, SetParent, SetWindowPos, HWND_BOTTOM,
+        SWP_NOACTIVATE, SWP_SHOWWINDOW,
+    };
+
+    unsafe extern "system" fn find_mpv_cb(hwnd: HWND, lparam: LPARAM) -> BOOL {
+        let mut buf = [0u16; 64];
+        let n = GetClassNameW(hwnd, buf.as_mut_ptr(), buf.len() as i32);
+        let len = if n > 0 { n as usize } else { 0 };
+        let class = String::from_utf16_lossy(&buf[..len]);
+        if class == "mpv" {
+            *(lparam as *mut HWND) = hwnd;
+            return 0;
+        }
+        1
+    }
+
+    pub fn find_mpv_child(parent: HWND) -> Option<HWND> {
+        let mut found: HWND = std::ptr::null_mut();
+        unsafe {
+            EnumChildWindows(
+                parent,
+                Some(find_mpv_cb),
+                &mut found as *mut HWND as LPARAM,
+            );
+        }
+        if found.is_null() {
+            None
+        } else {
+            Some(found)
+        }
+    }
+
+    fn fit_child(child: HWND, parent: HWND) -> Result<(), String> {
+        let mut rect: RECT = unsafe { std::mem::zeroed() };
+        if unsafe { GetClientRect(parent, &mut rect) } == 0 {
+            return Err("cannot read picture in picture size".into());
+        }
+        let w = (rect.right - rect.left).max(1);
+        let h = (rect.bottom - rect.top).max(1);
+        unsafe {
+            SetWindowPos(
+                child,
+                HWND_BOTTOM,
+                0,
+                0,
+                w,
+                h,
+                SWP_NOACTIVATE | SWP_SHOWWINDOW,
+            );
+        }
+        Ok(())
+    }
+
+    pub fn set_parent_fill(child: HWND, parent: HWND) -> Result<(), String> {
+        unsafe {
+            SetParent(child, parent);
+        }
+        fit_child(child, parent)
+    }
+
+    pub fn refit_child(child: HWND, parent: HWND) -> Result<(), String> {
+        fit_child(child, parent)
+    }
+}
+
+#[cfg(windows)]
+fn tauri_window_hwnd(window: &WebviewWindow) -> Result<windows_sys::Win32::Foundation::HWND, String> {
+    let h = window.hwnd().map_err(|e| e.to_string())?;
+    Ok(h.0 as isize as windows_sys::Win32::Foundation::HWND)
+}
+
+#[cfg(windows)]
+fn find_mpv_child_in(app: &AppHandle, labels: &[&str]) -> Option<windows_sys::Win32::Foundation::HWND> {
+    for label in labels {
+        if let Some(win) = app.get_webview_window(label) {
+            if let Ok(h) = tauri_window_hwnd(&win) {
+                if let Some(child) = pipwin::find_mpv_child(h) {
+                    return Some(child);
+                }
+            }
+        }
+    }
+    None
+}
+
+/// Move the mpv child window into a separate always on top PiP window.
+#[tauri::command(async)]
+fn enter_pip(app: AppHandle) -> Result<(), String> {
+    let pip = if let Some(win) = app.get_webview_window("pip") {
+        win
+    } else {
+        let url = tauri::WebviewUrl::App("pip.html".into());
+        tauri::WebviewWindowBuilder::new(&app, "pip", url)
+            .title("Reyna")
+            .inner_size(420.0, 236.0)
+            .min_inner_size(240.0, 135.0)
+            .resizable(true)
+            .decorations(false)
+            .transparent(true)
+            .shadow(true)
+            .always_on_top(true)
+            .skip_taskbar(true)
+            .build()
+            .map_err(|e| format!("cannot open picture in picture window: {e}"))?
+    };
+    let _ = pip.unminimize();
+    let _ = pip.show();
+    #[cfg(windows)]
+    {
+        let child = find_mpv_child_in(&app, &["main", "pip"])
+            .ok_or_else(|| "video window is not ready".to_string())?;
+        let target = tauri_window_hwnd(&pip)?;
+        pipwin::set_parent_fill(child, target)?;
+        let _ = pip.set_focus();
+    }
+    Ok(())
+}
+
+/// Move the mpv child window back into the main window and close PiP.
+#[tauri::command(async)]
+fn exit_pip(app: AppHandle) -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        if let Some(main) = app.get_webview_window("main") {
+            if let Some(child) = find_mpv_child_in(&app, &["pip", "main"]) {
+                if let Ok(target) = tauri_window_hwnd(&main) {
+                    let _ = pipwin::set_parent_fill(child, target);
+                }
+            }
+        }
+    }
+    if let Some(pip) = app.get_webview_window("pip") {
+        let _ = pip.close();
+    }
+    let _ = app.emit("pip-closed", ());
+    Ok(())
+}
+
+/// Create or focus the separate Settings window and optionally switch page.
+/// Read-only GitHub token for the private Reyna repository update manifest.
+/// Stored base64, matching the MarkIt updater pattern; never printed.
+const GH_TOKEN_B64: &str = "REDACTED";
+
+fn decode_b64(input: &str) -> Vec<u8> {
+    fn val(c: u8) -> Option<u8> {
+        match c {
+            b'A'..=b'Z' => Some(c - b'A'),
+            b'a'..=b'z' => Some(c - b'a' + 26),
+            b'0'..=b'9' => Some(c - b'0' + 52),
+            b'+' => Some(62),
+            b'/' => Some(63),
+            _ => None,
+        }
+    }
+    let bytes: Vec<u8> = input.bytes().filter(|b| !b.is_ascii_whitespace() && *b != b'=').collect();
+    let mut out = Vec::with_capacity(bytes.len() * 3 / 4);
+    let mut chunk = [0u8; 4];
+    let mut n = 0;
+    for b in bytes {
+        if let Some(v) = val(b) {
+            chunk[n] = v;
+            n += 1;
+            if n == 4 {
+                out.push((chunk[0] << 2) | (chunk[1] >> 4));
+                out.push((chunk[1] << 4) | (chunk[2] >> 2));
+                out.push((chunk[2] << 6) | chunk[3]);
+                n = 0;
+            }
+        }
+    }
+    if n == 2 {
+        out.push((chunk[0] << 2) | (chunk[1] >> 4));
+    } else if n == 3 {
+        out.push((chunk[0] << 2) | (chunk[1] >> 4));
+        out.push((chunk[1] << 4) | (chunk[2] >> 2));
+    }
+    out
+}
+
+fn github_token() -> String {
+    String::from_utf8_lossy(&decode_b64(GH_TOKEN_B64)).to_string()
+}
+
+/// Check the main branch latest.json manifest for a newer signed build.
+#[tauri::command(async)]
+async fn check_update(app: AppHandle) -> Result<Option<Value>, String> {
+    use tauri_plugin_updater::UpdaterExt;
+    let token = github_token();
+    let updater = app
+        .updater_builder()
+        .header("Authorization", format!("Bearer {token}"))
+        .map_err(|e| e.to_string())?
+        .header("Accept", "application/vnd.github.raw")
+        .map_err(|e| e.to_string())?
+        .header("User-Agent", "reyna-updater")
+        .map_err(|e| e.to_string())?
+        .timeout(std::time::Duration::from_secs(20))
+        .build()
+        .map_err(|e| e.to_string())?;
+    let update = updater.check().await.map_err(|e| e.to_string())?;
+    Ok(update.map(|u| {
+        json!({
+            "version": u.version,
+            "currentVersion": u.current_version,
+            "body": u.body,
+            "date": u.date.map(|d| d.to_string()),
+        })
+    }))
+}
+
+/// Download and install the available signed update from GitHub.
+#[tauri::command(async)]
+async fn install_update(app: AppHandle) -> Result<(), String> {
+    use tauri_plugin_updater::UpdaterExt;
+    let token = github_token();
+    let updater = app
+        .updater_builder()
+        .header("Authorization", format!("Bearer {token}"))
+        .map_err(|e| e.to_string())?
+        .header("User-Agent", "reyna-updater")
+        .map_err(|e| e.to_string())?
+        .timeout(std::time::Duration::from_secs(600))
+        .build()
+        .map_err(|e| e.to_string())?;
+    let update = updater
+        .check()
+        .await
+        .map_err(|e| e.to_string())?
+        .ok_or_else(|| "no update available".to_string())?;
+    let emit_app = app.clone();
+    update
+        .download_and_install(
+            move |chunk, total| {
+                let _ = emit_app.emit("update-progress", json!({ "chunk": chunk, "total": total }));
+            },
+            || {},
+        )
+        .await
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+#[tauri::command(async)]
+fn open_settings_window(app: AppHandle, page: Option<String>) -> Result<(), String> {
+    let target_page = page.unwrap_or_else(|| "general".to_string());
+    if let Some(win) = app.get_webview_window("settings") {
+        let _ = win.unminimize();
+        let _ = win.show();
+        let _ = win.set_focus();
+        let _ = win.emit("settings-page", &target_page);
+        return Ok(());
+    }
+    let url = tauri::WebviewUrl::App(format!("index.html?window=settings&page={target_page}").into());
+    let builder = tauri::WebviewWindowBuilder::new(&app, "settings", url)
+        .title("Reyna Settings")
+        .inner_size(1040.0, 720.0)
+        .min_inner_size(860.0, 600.0)
+        .resizable(true)
+        .decorations(false)
+        .transparent(true)
+        .shadow(true)
+        .center();
+    builder.build().map_err(|e| format!("cannot open settings window: {e}"))?;
+    Ok(())
+}
+
+/// Set the Windows desktop wallpaper to an image file (used by the frame snapshot menu).
+#[tauri::command(async)]
+fn set_wallpaper(path: String) -> Result<(), String> {
+    if !std::path::Path::new(&path).is_file() {
+        return Err(format!("wallpaper file does not exist: {path}"));
+    }
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::UI::WindowsAndMessaging::{
+            SystemParametersInfoW, SPI_SETDESKWALLPAPER, SPIF_SENDCHANGE, SPIF_UPDATEINIFILE,
+        };
+        let wide: Vec<u16> = path.encode_utf16().chain(std::iter::once(0)).collect();
+        let flags = SPIF_UPDATEINIFILE | SPIF_SENDCHANGE;
+        let ok = unsafe {
+            SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, wide.as_ptr() as *mut core::ffi::c_void, flags)
+        };
+        if ok == 0 {
+            return Err("Windows refused to set the wallpaper".into());
+        }
+        Ok(())
+    }
+    #[cfg(not(windows))]
+    {
+        Err("Setting the wallpaper is only available on Windows".into())
+    }
 }
 
 #[tauri::command(async)]
@@ -361,11 +692,31 @@ fn mpv_get_info(state: State<'_, AppState>) -> Result<Value, String> {
         "paused-for-cache",
     ];
     with_mpv(&state, |controller| {
+        // Pipeline all property requests at once: mpv answers each one with a
+        // small delay, so querying 20 properties one after another was adding
+        // most of a second to file load and Media information.
+        let results: Vec<(&str, Result<Value, String>)> = std::thread::scope(|scope| {
+            let handles: Vec<_> = INFO_PROPS
+                .iter()
+                .map(|prop| {
+                    scope.spawn(move || {
+                        (
+                            *prop,
+                            controller.command_strs(&["get_property", prop]),
+                        )
+                    })
+                })
+                .collect();
+            handles
+                .into_iter()
+                .filter_map(|h| h.join().ok())
+                .collect()
+        });
         let mut out = serde_json::Map::new();
-        for prop in INFO_PROPS {
-            if let Ok(reply) = controller.command_strs(&["get_property", prop]) {
+        for (prop, reply) in results {
+            if let Ok(reply) = reply {
                 if let Some(data) = reply.get("data") {
-                    out.insert((*prop).to_string(), data.clone());
+                    out.insert(prop.to_string(), data.clone());
                 }
             }
         }
@@ -603,6 +954,7 @@ pub fn run() {
         }
     }
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(AppState {
             mpv: Mutex::new(None),
             close_to_tray: AtomicBool::new(false),
@@ -645,11 +997,41 @@ pub fn run() {
         })
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if window.label() != "main" {
+                    return;
+                }
                 if let Some(state) = window.try_state::<AppState>() {
                     if state.close_to_tray.load(Ordering::Relaxed) {
                         api.prevent_close();
                         let _ = window.hide();
                     }
+                }
+                return;
+            }
+            #[cfg(windows)]
+            if window.label() == "pip" {
+                let app = window.app_handle();
+                match event {
+                    tauri::WindowEvent::Resized(_) => {
+                        if let Some(pip) = app.get_webview_window("pip") {
+                            if let Ok(h) = tauri_window_hwnd(&pip) {
+                                if let Some(child) = pipwin::find_mpv_child(h) {
+                                    let _ = pipwin::refit_child(child, h);
+                                }
+                            }
+                        }
+                    }
+                    tauri::WindowEvent::Destroyed => {
+                        if let Some(main) = app.get_webview_window("main") {
+                            if let Some(child) = find_mpv_child_in(app, &["main", "pip"]) {
+                                if let Ok(target) = tauri_window_hwnd(&main) {
+                                    let _ = pipwin::set_parent_fill(child, target);
+                                }
+                            }
+                        }
+                        let _ = app.emit("pip-closed", ());
+                    }
+                    _ => {}
                 }
             }
         })
@@ -683,7 +1065,19 @@ pub fn run() {
             startup_files,
             load_settings_file,
             save_settings_file,
-            delete_to_recycle_bin
+            delete_to_recycle_bin,
+            open_settings_window,
+            set_wallpaper,
+            check_update,
+            install_update,
+            enter_pip,
+            exit_pip,
+            tools::tool_trim,
+            tools::tool_compress,
+            tools::tool_mp3,
+            tools::tool_transcribe,
+            tools::tool_cancel,
+            tools::recording_path
         ])
         .build(tauri::generate_context!())
         .expect("error while building the Tauri application")

@@ -122,49 +122,65 @@ impl Drop for JobObject {
 }
 
 /// Line-delimited JSON IPC client for `--input-ipc-server`.
+struct IpcJob {
+    id: u64,
+    line: String,
+    expect_reply: bool,
+}
+
 struct IpcClient {
-    writer: Mutex<File>,
+    jobs: Mutex<mpsc::Sender<IpcJob>>,
     pending: Arc<Mutex<HashMap<u64, mpsc::Sender<Value>>>>,
     next_id: AtomicU64,
     pipe_name: String,
 }
 
+fn open_pipe(pipe_name: &str, deadline: Instant) -> Result<File, String> {
+    loop {
+        match OpenOptions::new().read(true).write(true).open(pipe_name) {
+            Ok(f) => return Ok(f),
+            Err(err) => {
+                if Instant::now() >= deadline {
+                    return Err(format!("IPC pipe not available ({pipe_name}): {err}"));
+                }
+                thread::sleep(Duration::from_millis(50));
+            }
+        }
+    }
+}
+
 impl IpcClient {
     fn connect(app: AppHandle, pipe_name: &str) -> Result<Arc<Self>, String> {
         let deadline = Instant::now() + Duration::from_secs(10);
-        let file = loop {
-            match OpenOptions::new().read(true).write(true).open(pipe_name) {
-                Ok(f) => break f,
-                Err(err) => {
-                    if Instant::now() >= deadline {
-                        return Err(format!("IPC pipe not available ({pipe_name}): {err}"));
-                    }
-                    thread::sleep(Duration::from_millis(50));
-                }
-            }
-        };
-
-        let reader = file
-            .try_clone()
-            .map_err(|e| format!("failed to clone IPC pipe handle: {e}"))?;
+        // Two separate client connections: one is dedicated to events, one to
+        // command writes and their replies. A blocking ReadFile and a WriteFile
+        // on the same synchronous Windows pipe handle deadlock once mpv goes
+        // idle at the end of a file; separate connections remove that entirely.
+        let mut read_file = open_pipe(pipe_name, deadline)?;
+        for (idx, prop) in OBSERVED_PROPERTIES.iter().enumerate() {
+            let msg = json!({ "command": ["observe_property", idx + 1, prop] });
+            let mut line = msg.to_string();
+            line.push('\n');
+            read_file
+                .write_all(line.as_bytes())
+                .map_err(|e| format!("failed to send observe commands: {e}"))?;
+        }
+        let _ = read_file.flush();
 
         let pending: Arc<Mutex<HashMap<u64, mpsc::Sender<Value>>>> =
             Arc::new(Mutex::new(HashMap::new()));
         let pending_reader = Arc::clone(&pending);
 
         thread::Builder::new()
-            .name("mpv-ipc-reader".into())
+            .name("mpv-ipc-events".into())
             .spawn(move || {
-                let mut buf_reader = BufReader::new(reader);
+                let mut buf_reader = BufReader::new(read_file);
                 let mut line = String::new();
                 loop {
                     line.clear();
                     match buf_reader.read_line(&mut line) {
                         Ok(0) => {
-                            let _ = app.emit(
-                                "mpv-disconnected",
-                                json!({ "reason": "ipc-eof" }),
-                            );
+                            let _ = app.emit("mpv-disconnected", json!({ "reason": "ipc-eof" }));
                             break;
                         }
                         Ok(_) => {
@@ -176,18 +192,13 @@ impl IpcClient {
                                 Ok(v) => v,
                                 Err(_) => continue,
                             };
-
                             if value.get("event").is_some() {
-                                // Forward events (property-change, file-loaded, end-file, ...).
                                 let _ = app.emit("mpv-event", &value);
-                                if value.get("event").and_then(Value::as_str)
-                                    == Some("queue-overflow")
-                                {
+                                if value.get("event").and_then(Value::as_str) == Some("queue-overflow") {
                                     let _ = app.emit("mpv-queue-overflow", ());
                                 }
                                 continue;
                             }
-
                             if let Some(req_id) = value.get("request_id").and_then(Value::as_u64) {
                                 if let Some(tx) = pending_reader
                                     .lock()
@@ -199,15 +210,11 @@ impl IpcClient {
                             }
                         }
                         Err(_) => {
-                            let _ = app.emit(
-                                "mpv-disconnected",
-                                json!({ "reason": "ipc-read-error" }),
-                            );
+                            let _ = app.emit("mpv-disconnected", json!({ "reason": "ipc-read-error" }));
                             break;
                         }
                     }
                 }
-                // Wake every pending caller with the error reply.
                 if let Ok(mut map) = pending_reader.lock() {
                     for (_, tx) in map.drain() {
                         let _ = tx.send(json!({ "error": "ipc-disconnected" }));
@@ -216,8 +223,85 @@ impl IpcClient {
             })
             .map_err(|e| format!("failed to start IPC reader thread: {e}"))?;
 
+        let write_file = open_pipe(pipe_name, Instant::now() + Duration::from_secs(10))?;
+        let (job_tx, job_rx) = mpsc::channel::<IpcJob>();
+        let pending_worker = Arc::clone(&pending);
+        thread::Builder::new()
+            .name("mpv-ipc-writer".into())
+            .spawn(move || {
+                let mut reader = BufReader::new(write_file);
+                let mut line = String::new();
+                while let Ok(job) = job_rx.recv() {
+                    if let Err(err) = reader
+                        .get_mut()
+                        .write_all(job.line.as_bytes())
+                        .and_then(|_| reader.get_mut().flush())
+                    {
+                        if let Some(tx) = pending_worker
+                            .lock()
+                            .ok()
+                            .and_then(|mut map| map.remove(&job.id))
+                        {
+                            let _ = tx.send(json!({ "error": format!("IPC write failed: {err}") }));
+                        }
+                        continue;
+                    }
+                    if !job.expect_reply {
+                        continue;
+                    }
+                    loop {
+                        line.clear();
+                        match reader.read_line(&mut line) {
+                            Ok(0) => {
+                                if let Some(tx) = pending_worker
+                                    .lock()
+                                    .ok()
+                                    .and_then(|mut map| map.remove(&job.id))
+                                {
+                                    let _ = tx.send(json!({ "error": "ipc-disconnected" }));
+                                }
+                                break;
+                            }
+                            Ok(_) => {
+                                let trimmed = line.trim();
+                                if trimmed.is_empty() {
+                                    continue;
+                                }
+                                let value: Value = match serde_json::from_str(trimmed) {
+                                    Ok(v) => v,
+                                    Err(_) => continue,
+                                };
+                                if let Some(req_id) = value.get("request_id").and_then(Value::as_u64) {
+                                    if let Some(tx) = pending_worker
+                                        .lock()
+                                        .ok()
+                                        .and_then(|mut map| map.remove(&req_id))
+                                    {
+                                        let _ = tx.send(value);
+                                    }
+                                    if req_id == job.id {
+                                        break;
+                                    }
+                                }
+                            }
+                            Err(_) => {
+                                if let Some(tx) = pending_worker
+                                    .lock()
+                                    .ok()
+                                    .and_then(|mut map| map.remove(&job.id))
+                                {
+                                    let _ = tx.send(json!({ "error": "ipc-disconnected" }));
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            })
+            .map_err(|e| format!("failed to start IPC writer thread: {e}"))?;
+
         Ok(Arc::new(IpcClient {
-            writer: Mutex::new(file),
+            jobs: Mutex::new(job_tx),
             pending,
             next_id: AtomicU64::new(1),
             pipe_name: pipe_name.to_string(),
@@ -229,14 +313,11 @@ impl IpcClient {
         let msg = json!({ "command": command });
         let mut line = msg.to_string();
         line.push('\n');
-        let mut writer = self
-            .writer
+        self.jobs
             .lock()
-            .map_err(|_| "IPC writer poisoned".to_string())?;
-        writer
-            .write_all(line.as_bytes())
-            .and_then(|_| writer.flush())
-            .map_err(|e| format!("IPC write failed: {e}"))
+            .map_err(|_| "IPC job channel poisoned".to_string())?
+            .send(IpcJob { id: 0, line, expect_reply: false })
+            .map_err(|_| "IPC writer stopped".to_string())
     }
 
     /// Send one JSON IPC command and wait for its correlated reply.
@@ -247,24 +328,20 @@ impl IpcClient {
             .lock()
             .map_err(|_| "IPC pending map poisoned".to_string())?
             .insert(id, tx);
-
         let msg = json!({ "command": command, "request_id": id });
         let mut line = msg.to_string();
         line.push('\n');
-
-        {
-            let mut writer = self
-                .writer
-                .lock()
-                .map_err(|_| "IPC writer poisoned".to_string())?;
-            if let Err(err) = writer.write_all(line.as_bytes()).and_then(|_| writer.flush()) {
-                if let Ok(mut map) = self.pending.lock() {
-                    map.remove(&id);
-                }
-                return Err(format!("IPC write failed: {err}"));
+        let sent = self
+            .jobs
+            .lock()
+            .map_err(|_| "IPC job channel poisoned".to_string())?
+            .send(IpcJob { id, line, expect_reply: true });
+        if sent.is_err() {
+            if let Ok(mut map) = self.pending.lock() {
+                map.remove(&id);
             }
+            return Err("IPC writer stopped".into());
         }
-
         match rx.recv_timeout(Duration::from_secs(10)) {
             Ok(reply) => {
                 if let Some(err) = reply.get("error").and_then(Value::as_str) {
@@ -287,7 +364,6 @@ impl IpcClient {
         self.request(json!(args))
     }
 }
-
 pub struct MpvController {
     child: Mutex<Child>,
     _job: JobObject,
@@ -336,9 +412,12 @@ impl MpvController {
             "--no-config".into(),
             "--idle=yes".into(),
             "--force-window=yes".into(),
-            "--keep-open=always".into(),
+            // keep-open=always freezes this mpv build's JSON IPC client at EOF;
+            // keep-open=no lets end-file fire and mpv stay idle for the next loadfile.
+            "--keep-open=no".into(),
             "--no-osc".into(),
             "--osd-level=0".into(),
+            "--ytdl=yes".into(),
             "--input-default-bindings=no".into(),
             "--input-builtin-bindings=no".into(),
             "--input-vo-keyboard=no".into(),
@@ -361,6 +440,13 @@ impl MpvController {
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(stderr);
+        // Make the bundled yt-dlp visible to mpv's ytdl_hook.
+        if let Some(ytdlp) = crate::tools::resolve_ytdlp(app) {
+            if let Some(dir) = ytdlp.parent() {
+                let old = std::env::var("PATH").unwrap_or_default();
+                cmd.env("PATH", format!("{};{}", dir.display(), old));
+            }
+        }
         #[cfg(windows)]
         cmd.creation_flags(CREATE_NO_WINDOW);
 
@@ -393,11 +479,6 @@ impl MpvController {
             pid,
         };
 
-        // Observe only the properties the UI needs; fire and forget so startup
-        // cannot deadlock while property events are being delivered.
-        for (idx, prop) in OBSERVED_PROPERTIES.iter().enumerate() {
-            let _ = controller.ipc.send(json!(["observe_property", idx + 1, prop]));
-        }
 
         Ok(controller)
     }

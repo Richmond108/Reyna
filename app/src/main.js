@@ -5,9 +5,16 @@
   const tauri = window.__TAURI__ || null;
   const invoke = tauri ? tauri.core.invoke : mockInvoke;
   const listen = tauri ? tauri.event.listen : async () => () => {};
+  const QUERY = new URLSearchParams(location.search);
+  const IS_SETTINGS_WINDOW = QUERY.get('window') === 'settings';
   const PREVIEW = !tauri || location.search.includes('preview');
   const appWindow = tauri && tauri.window ? tauri.window.getCurrentWindow() : null;
   const webview = tauri && tauri.webview ? tauri.webview.getCurrentWebview() : null;
+  const emitEvent = async (name, payload) => {
+    if (tauri && tauri.event && typeof tauri.event.emit === 'function') {
+      try { await tauri.event.emit(name, payload); } catch {}
+    }
+  };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -146,7 +153,7 @@
       kbd_tracks: 'Show or hide tracks', kbd_queue: 'Go to the previous or next queue item',
       kbd_speed: 'Step playback speed down or up', kbd_percent: 'Jump to 0 to 90% of video',
       kbd_open: 'Open a file', kbd_shortcuts: 'Show keyboard shortcuts',
-      lic_title: 'Licences', lic_sub: 'Media Player uses open-source software. Licence texts and source links are included below.',
+      lic_title: 'Licences', lic_sub: 'Reyna uses open-source software. Licence texts and source links are included below.',
       lic_application: 'Application', lic_third: 'Third-party components',
       lic_view: 'View licence', lic_source: 'Source code', lic_back: 'Back',
       lic_app_desc: 'Free software, provided without warranty.',
@@ -388,7 +395,388 @@
       lic_text_phosphor: 'Авторське право (c) 2023 Phosphor Icons\n\nЦим безоплатно надається дозвіл будь-якій особі, яка отримала копію цього програмного забезпечення та супутніх файлів документації (далі «Програмне забезпечення»), розповсюджувати Програмне забезпечення без обмежень, включно з правами на використання, копіювання, зміну, об’єднання, публікацію, розповсюдження, субліцензування та/або продаж копій Програмного забезпечення, а також дозволяти особам, яким надано Програмне забезпечення, робити це, за таких умов:\n\nЗазначення авторського права та повідомлення про дозвіл мають бути включені до всіх копій або істотних частин Програмного забезпечення.\n\nПРОГРАМНЕ ЗАБЕЗПЕЧЕННЯ НАДАЄТЬСЯ «ЯК Є», БЕЗ БУДЬ-ЯКИХ ГАРАНТІЙ, ЯВНИХ АБО НЕЯВНИХ, ВКЛЮЧНО З ГАРАНТІЯМИ ТОВАРНОЇ ПРИДАТНОСТІ, ПРИДАТНОСТІ ДЛЯ ПЕВНОЇ МЕТИ ТА НЕПОРУШЕННЯ ПРАВ. У ЖОДНОМУ РАЗІ АВТОРИ АБО ВЛАСНИКИ АВТОРСЬКИХ ПРАВ НЕ ВІДПОВІДАЮТЬ ЗА БУДЬ-ЯКІ ПРЕТЕНЗІЇ, ЗБИТКИ АБО ІНШУ ВІДПОВІДАЛЬНІСТЬ, ЧИ ТО ЗА ДОГОВОРОМ, ДЕЛІКТОМ ЧИ ІНШИМ ЧИНОМ, ЩО ВИНИКЛИ З ПРОГРАМНОГО ЗАБЕЗПЕЧЕННЯ, ЙОГО ВИКОРИСТАННЯ АБО ІНШИХ ДІЙ ІЗ НИМ.',
     },
   };
-  function t(key, vars) {
+  Object.assign(I18N.en, {
+    empty_text_video: 'Drop a video here or open a file to start watching.',
+    empty_text_music: 'Drop music here or open a file to start listening.',
+    exit_fullscreen: 'Exit fullscreen',
+    osd_muted: 'Muted',
+    sub_style_desc: 'Default subtitle look for every file.',
+    ui_scale_heading: 'Interface scale',
+    ui_scale_desc: 'Size of the whole interface. Applies at once in every window.',
+    about_checking: 'Checking for updates...',
+    about_found: 'New version {v} is available',
+    about_install: 'Download and install',
+    about_downloading: 'Downloading the update...',
+    about_error: 'Could not check for updates',
+    about_uptodate_title: 'You are up to date',
+    about_checked_now: 'Checked just now',
+    about_release_notes: 'What is new',
+    update_restart: 'Reyna will restart after installing the update.',
+    update_toast_title: 'Update available',
+    update_toast_action: 'Install',
+    ct_profile: 'Profile',
+    ct_profile_default: 'Default',
+    ct_profile_custom: 'My own',
+    ct_icon_palette_hint: 'Drag an icon into a lane, drag inside a lane to reorder, drag out to remove.',
+    extras_menu: 'Tools',
+    extra_url: 'Open URL',
+    extra_trim: 'Trim or cut',
+    extra_compress: 'Compress video',
+    extra_mp3: 'Extract audio to MP3',
+    extra_transcribe: 'Transcribe',
+    extra_display: 'Video view',
+    extra_record: 'Record',
+    url_title: 'Open URL',
+    url_desc: 'Paste a video or stream link. YouTube links play through yt-dlp when it is available.',
+    url_placeholder: 'https://...',
+    url_open: 'Open',
+    url_failed: 'Could not open this link',
+    trim_title: 'Trim or cut',
+    trim_start: 'Start',
+    trim_end: 'End',
+    trim_lossless: 'Lossless stream copy',
+    trim_lossless_desc: 'Keeps the original quality. The start snaps to the nearest keyframe before the chosen time.',
+    trim_export: 'Export',
+    trim_running: 'Cutting...',
+    trim_done: 'Saved',
+    compress_title: 'Compress video',
+    compress_quality: 'Quality',
+    compress_high: 'High',
+    compress_balanced: 'Balanced',
+    compress_small: 'Small',
+    compress_fps: 'Frame rate',
+    compress_keep: 'Keep original',
+    compress_start: 'Start compression',
+    compress_running: 'Compressing...',
+    compress_done: 'Compressed file saved',
+    mp3_title: 'Extract audio to MP3',
+    mp3_quality: 'MP3 quality',
+    mp3_v0: 'Best (V0)',
+    mp3_192: 'Good (192 kbps)',
+    mp3_128: 'Small (128 kbps)',
+    mp3_start: 'Extract MP3',
+    mp3_running: 'Extracting...',
+    mp3_done: 'MP3 saved',
+    transcribe_title: 'Transcribe',
+    transcribe_language: 'Language',
+    transcribe_auto: 'Detect automatically',
+    transcribe_model: 'Model',
+    transcribe_model_base: 'Base (fast, 141 MB download)',
+    transcribe_model_small: 'Small (better, 465 MB download)',
+    transcribe_model_state: 'The model downloads on first use.',
+    transcribe_start: 'Start transcription',
+    transcribe_running: 'Transcribing...',
+    transcribe_done: 'Transcript saved',
+    transcribe_no_engine: 'Speech engine is missing. Download it on first use.',
+    display_title: 'Video view',
+    display_zoom: 'Zoom',
+    display_aspect: 'Aspect ratio',
+    display_aspect_auto: 'Auto',
+    display_crop: 'Crop',
+    display_crop_auto: 'Off',
+    display_fit: 'Fit window to video',
+    display_deinterlace: 'Deinterlace',
+    display_3d: '3D mode',
+    display_3d_off: 'Off',
+    display_3d_anaglyph: 'Red and cyan',
+    display_wallpaper: 'Set current frame as wallpaper',
+    display_reset: 'Reset view',
+    record_title: 'Record',
+    record_desc: 'Record the stream currently playing to a file in the background.',
+    record_start: 'Start recording',
+    record_stop: 'Stop recording',
+    record_running: 'Recording',
+    record_done: 'Recording saved',
+    job_failed: 'Task failed',
+    job_cancel: 'Cancel task',
+    close_panel: 'Close',
+    subs_auto_foreign: 'Foreign only',
+    tool_no_file: 'Open a file first',
+    about_version: 'Alpha 1.1',
+    wallpaper_set: 'Wallpaper set',
+    record_started: 'Recording started',
+    canceling: 'Cancelling...',
+  });
+  Object.assign(I18N.uk, {
+    tab_home: 'Головна', tab_video: 'Відео', tab_music: 'Музика',
+    open_file: 'Відкрити файл', open_folder: 'Відкрити теку', update: 'Що нового', whats_new_btn: 'Що нового',
+    continue_watching: 'Продовжити перегляд', library: 'Збірка', clear: 'Очистити',
+    list: 'Список', grid: 'Сітка',
+    empty_title: 'Збірка порожня', empty_text: 'Перетягніть відео сюди або відкрийте файл, щоб почати перегляд.',
+    empty_text_video: 'Перетягніть відео сюди або відкрийте файл, щоб почати перегляд.',
+    empty_text_music: 'Перетягніть музику сюди або відкрийте файл, щоб почати слухати.',
+    drop_play: 'Відпустіть, щоб відтворити', settings: 'Настройки', back: 'Назад', no_file: 'Файл не відкрито',
+    playqueue: 'Череда', tracks: 'Доріжки', mute: 'Вимкнути звук', previous: 'Попередній', next: 'Наступний',
+    subtitles: 'Підписи', snapshot: 'Знімок', more: 'Більше', fullscreen: 'На весь екран', exit_fullscreen: 'Вийти з повного екрана',
+    shuffle: 'Перемішати', loop_off: 'Повтор вимкнено', loop_one: 'Повтор одного', loop_all: 'Повтор усіх',
+    saved: 'Збережено', s_general: 'Загальні', s_playback: 'Відтворення', s_controls: 'Управління',
+    s_appearance: 'Вигляд', s_about: 'Про додаток', made_in_ukraine: 'Зроблено в Україні',
+    search: 'Пошук', snapshot_saved: 'Знімок збережено', open_folder_small: 'Відкрити теку',
+    min_left: 'залишилось {n} хв', items: '{n} елементів', item: '{n} елемент', queue_empty: 'Череда порожня',
+    media_info: 'Відомості про медіа', save_snapshot: 'Зберегти знімок', open_containing: 'Відкрити теку з файлом',
+    loop: 'Повтор', add_subtitle: 'Додати файл підписів...', off: 'Вимкнено', unknown: 'Невідомо',
+    resume_from: 'Продовжити з {t}', start_beginning: 'Почати спочатку', resume_title: 'Продовжити перегляд?',
+    lang_label: 'Мова', lang_desc: 'Мова інтерфейсу', snap_label: 'Тека знімків', change: 'Змінити...',
+    resume_label: 'Продовження відтворення', resume_desc: 'Коли ви знову відкриваєте недодивлений файл',
+    resume_always: 'Завжди продовжувати', resume_always_d: 'Починає зі збереженого місця без запитання.',
+    resume_ask: 'Питати щоразу', resume_ask_d: 'Питає, чи продовжити, коли збережений файл відкривається знову.',
+    resume_never: 'Ніколи', resume_never_d: 'Починає кожен файл з 00:00.',
+    skip_label: 'Стрибок', skip_desc: 'Для кнопок стрибка та клавіш J / L',
+    quit_label: 'Виходити після кінця череди', quit_desc: 'Закриває програвач після останнього елемента.',
+    style_label: 'Стиль управління', style_desc: 'Як виглядають кнопки на панелі',
+    style_clean: 'Чистий', style_clean_d: 'Прості значки поверх відео',
+    style_bubbly: 'Округлий', style_bubbly_d: 'М’які круглі кнопки', shortcuts_btn: 'Скорочення',
+    shortcuts_label: 'Скорочення', shortcuts_desc: 'Клавіші, що працюють під час перегляду',
+    theme_label: 'Акцентна тема', theme_desc: 'Акцентні краски програвача й настроїв',
+    theme_violet: 'Сливова', theme_violet_d: 'Сливова дуга, звичайна', theme_orchid: 'Бузкова', theme_orchid_d: 'Тепліший рожевий бузок',
+    theme_cobalt: 'Синявець', theme_cobalt_d: 'Холодний синій і лазур',
+    version_label: 'Версія', version_desc: 'Рання альфа збірка', engine_label: 'Працює на mpv',
+    engine_desc: 'Рушій відтворення й аналіз файлів у комплекті Reyna', licences_btn: 'Ліцензії', whats_new_btn2: 'Що нового',
+    latest_build: 'У вас остання збірка.',
+    key_play: 'Відтворити / пауза', key_seek_back: 'Назад', key_seek_fwd: 'Вперед',
+    key_volume: 'Гучніше / тихіше', key_mute: 'Вимкнути звук', key_fs: 'На весь екран', key_cc: 'Підписи увімк / вимк',
+    key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
+    whats_title: 'Що нового', whats_sub: 'Reyna Альфа 1', got_it: 'Зрозуміло', close: 'Закрити',
+    whats1: 'Справжні мініатюри відео та збірка у дві колонки з покажчиком від А до Я',
+    whats2: 'Продовжити перегляд пам’ятає місце у кожному файлі',
+    whats3: 'Рушій mpv: доріжки підписів і звуку, бистрота відтворення та знімки',
+    whats4: 'Череда з перетягуванням, перемішуванням і повтором',
+    whats5: 'Англійський та український інтерфейс',
+    snap_failed: 'Не вдалося зробити знімок', play_failed: 'Не вдалося відтворити файл', no_media: 'У цій теці немає відео чи звукових файлів',
+    lib_clear_confirm: 'Очистити збірку? Файли на диску не зміняться.', cancel: 'Відмінити',
+    remove_library: 'Прибрати зі збірки', play: 'Відтворити',
+    tracks_sub: 'Підписи', tracks_audio: 'Звук', tracks_video: 'Відео', none: 'Немає', add_sub_file: 'Додати файл підписів...',
+    on_video_lang: 'Мова', track: 'Доріжка',
+    match_folder: 'Тека', empty_video: 'Відео ще немає', empty_music: 'Музики ще немає',
+    lang_files: 'Мова і файли', lang_applies: 'Діє одразу.', open_files_label: 'Відкриття файлів',
+    open_files_desc: 'Де починають відтворюватися нові файли.', same_window: 'Те саме вікно', new_window: 'Нове вікно',
+    snap_desc: 'Де зберігаються знімки.', window_tray: 'Вікно й таця', tray_label: 'Закривати в тацю',
+    tray_desc: 'Відтворення триває в таці; вихід через значок у таці.',
+    remember_label: 'Пам’ятати розмір і місце вікна', remember_desc: 'Відкривається того самого розміру й на тому самому місці.',
+    minitop_label: 'Тримати малий програвач поверх інших вікон', minitop_desc: 'Малий програвач лишається поверх інших вікон, навіть коли ви перемикаєте додатки.',
+    saved_auto: 'Збережено', theme_heading: 'Тема',
+    theme_arc: 'Сливова дуга', theme_arc_d: 'Лаванда й рожевий',
+    theme_orchid: 'Бузковий спокій', theme_orchid_d: 'Бузок і слива',
+    theme_cobalt: 'Синявець', theme_cobalt_d: 'Лазур і слива',
+    theme_ion: 'Райдужне сяйво', theme_ion_d: 'Слива й лазур', opacity_heading: 'Прозорість',
+    op_controls: 'Управління поверх відео', op_controls_d: 'Наскільки прозора панель управління. Від 40% до 100%, щоб текст лишався читабельним.',
+    op_mini: 'Малий програвач', op_mini_d: 'Наскільки прозорий увесь малий програвач. Від 30% до 100%, щоб текст лишався читабельним.',
+    toolbar_label: 'Дошка знарядь', live_preview: 'Живий перегляд на 1280 px.', preset_label: 'Набір',
+    preset_default: 'Звичайний', preset_minimal: 'Найменший', preset_compact: 'Стиснений', preset_custom: 'Свій',
+    customize_toolbar: 'Настроїти дошку...', control_style_label: 'Стиль управління',
+    ct_title: 'Настроїти дошку', ct_saves_cap: 'Зберігається як ваш свій набір. Звичайний не змінюється.',
+    ct_live_preview: 'Живий перегляд', ct_ref_width: 'Еталонна ширина 1280 px',
+    ct_left_cluster: 'Лівий бік', ct_right_cluster: 'Правий бік', ct_drag_reorder: 'Перетягніть, щоб змінити порядок',
+    ct_center_locked: 'Середина, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
+    ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у бік, щоб додати',
+    ct_reset_default: 'Скинути до звичайного', ct_cancel: 'Відмінити', ct_done: 'Готово',
+    ct_cluster_full: '{side} бік заповнено (6 додаткових кнопок). Спершу приберіть одну.',
+    tb_queue: 'Череда', tb_tracks: 'Доріжки', tb_speed: 'Бистрота', tb_snapshot: 'Знімок',
+    tb_bookmark: 'Закладка', tb_mini_player: 'Малий програвач', tb_pip: 'Зображення в зображенні',
+    tb_loop: 'Повтор', tb_media_info: 'Відомості про медіа', tb_volume: 'Гучність', tb_more: 'Ще', tb_fullscreen: 'На весь екран',
+    control_style_desc: 'Прості значки або тьмяні плашки.', style_clean_d2: 'Прості білі значки',
+    style_bubbly_d2: 'Тьмяні круглі плашки', shortcuts_open: 'Скорочення клавіш...',
+    about_updates: 'Оновлення', about_uptodate: 'Остання версія', about_checked: 'Щойно перевірено',
+    about_check: 'Перевірити оновлення', about_check_desc: 'Загрузка з GitHub Releases.',
+    about_licences: 'Ліцензії', about_view: 'Переглянути ліцензію', about_third: 'Ліцензії інших сторін',
+    about_third_desc: 'Відкриті складники, включені до Reyna.', about_view_licences: 'Переглянути ліцензії', about_nw: 'GPL-3.0-or-later · Без гарантій.',
+    mini_player: 'Малий програвач', pip: 'Зображення в зображенні', restore_window: 'Відновити вікно',
+    sub_preview_1: 'Ліс прокидається ще до сходу сонця.', sub_preview_2: 'Тиша говорить гучніше, ніж здається.',
+    sub_track: 'Доріжка', sub_style: 'Стиль', sub_preset: 'Набір', sub_preset_balanced: 'Врівноважений', sub_preset_safe: 'Надійний', sub_preset_clean: 'Чистий',
+    sub_size: 'Розмір', sub_font: 'Шрифт', sub_colour: 'Краска', sub_opacity: 'Прозорість', sub_edge: 'Край',
+    sub_edge_shadow: 'Тінь', sub_edge_outline: 'Обведення', sub_edge_off: 'Вимк', sub_strength: 'Сила',
+    sub_strength_thin: 'Тонке', sub_strength_normal: 'Звичайне', sub_strength_thick: 'Товсте', sub_backplate: 'Підкладка',
+    sub_override: 'Свій стиль для оформлених підписів', sub_position: 'Місце', sub_anchor: 'Орієнтир',
+    sub_anchor_lower: 'Нижче', sub_anchor_middle: 'Посередині', sub_anchor_upper: 'Вище', sub_height: 'Висота',
+    sub_sync: 'Синхронізація', sub_delay: 'Затримка', sub_reset: 'Скинути стиль', sub_settings: 'Настроїти підписи...',
+    sub_style_desc: 'Звичайний вигляд підписів для всіх файлів.',
+    sub_external: 'Зовнішня', sub_locked_image: 'Ця доріжка растрова. Вона зберігає свій вигляд і місце; час змінювати можна.',
+    sub_locked_ass: 'Ця доріжка має свій вигляд. Увімкніть «Свій стиль», щоб його перекрити.', on: 'Увімк',
+    key_frame: 'Кадр назад / вперед', key_position: 'Місце підписів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
+    play_as_audio: 'Відтворити як звук', enqueue: 'Додати в череду', queued: 'Додано в череду', add_favorite: 'Додати в обрані',
+    add_playlist: 'Додати в список', add_video_playlist: 'Додати у відеосписок', mark_unseen: 'Позначити як небачений',
+    delete_file: 'Видалити файл', delete_btn: 'Видалити', delete_confirm: 'Видалити цей файл? Файл переміститься в кошик.',
+    delete_needs_backend: 'Для видалення файлів потрібна команда бекенду. Нічого не видалено.',
+    fav_added: 'Додано в обрані', fav_removed: 'Прибрано з обраних',
+    playlist_added: 'Додано в список', video_playlist_added: 'Додано у відеосписок', unseen_done: 'Позначено як небачений',
+    resume_continue: 'Продовжити', esc_dismiss: 'щоб закрити', esc_close: 'щоб закрити',
+    whats_date: 'v1.0.0-alpha.1.2 · 20 грудня 2026',
+    wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і файли',
+    wn_p1: 'Нова майже чорна оболонка з м’яким сяйвом угорі, тепер у чотирьох темах.',
+    wn_p2: 'Клік лівою кнопкою по відео ставить на паузу або продовжує. Елементи управління та меню не реагують на нього.',
+    wn_p3: 'Кнопка CC на панелі програвача з простим меню «Вимкнено» і повною панеллю підписів.',
+    wn_s1: 'Набори стилю «Врівноважений», «Надійний» і «Чистий», а також точне настроювання розміру, краски, прозорості, краю, підкладки й місця.',
+    wn_s2: 'Живий перегляд зі світлою і темною половинами та справжнім текстом рядка, коли він доступний.',
+    wn_s3: 'Підписи піднімаються над управлінням і стають посередині поруч із чередою.',
+    wn_f1: 'Вибір теки знімків у розділі «Загальні».',
+    wn_f2: 'Вибір мови тепер відповідає MarkIt: повний список, активні англійська та українська.',
+    wn_f3: 'Теми отримали власне верхнє світло, зроблене так, щоб фон лишався майже чорним.',
+    mi_general: 'Загальні', mi_metadata: 'Метадані', mi_codec: 'Кодек', mi_statistics: 'Статистика',
+    mi_title: 'Назва', mi_duration: 'Тривалість', mi_size: 'Розмір', mi_resolution: 'Роздільність', mi_path: 'Путь',
+    mi_video: 'Відео', mi_audio: 'Звук', mi_subtitles: 'Підписи', mi_bitrate: 'Бітрейт', mi_fps: 'FPS',
+    mi_dropped: 'Пропущені кадри', mi_hwdec: 'Апаратне декодування', mi_container: 'Формат',
+    mi_no_metadata: 'Доданих метаданих не знайдено', copy_details: 'Копіювати відомості', details_copied: 'Відомості скопійовано в кишеньку',
+    kbd_title: 'Скорочення клавіш', kbd_sub: 'Скорочення програвача. Рядок J / L відповідає вибраному стрибку.',
+    kbd_left_label: 'Відтворення і гучність', kbd_right_label: 'Інтерфейс і навігація',
+    kbd_play_pause: 'Відтворити або пауза', kbd_frame: 'Один кадр назад або вперед',
+    kbd_jl: 'Назад або вперед на {n} секунд', kbd_seek: 'Назад або вперед на 5 секунд',
+    kbd_volume: 'Гучніше або тихіше на 5%', kbd_mute: 'Вимкнути або увімкнути звук', kbd_snapshot: 'Зберегти знімок',
+    kbd_cc: 'Увімкнути або вимкнути підписи', kbd_fs: 'Увійти в повний екран або вийти з нього', kbd_esc: 'Вийти з повного екрана або закрити панель',
+    kbd_tracks: 'Показати або сховати доріжки', kbd_queue: 'Попередній або наступний елемент череди',
+    kbd_speed: 'Зменшити або збільшити бистроту відтворення', kbd_percent: 'Перейти до 0 - 90% відео',
+    kbd_open: 'Відкрити файл', kbd_shortcuts: 'Показати скорочення клавіш',
+    lic_title: 'Ліцензії', lic_sub: 'Програвач Reyna використовує відкрите програмне забезпечення. Тексти ліцензій і посилання на джерела наведено нижче.',
+    lic_application: 'Додаток', lic_third: 'Компоненти інших сторін',
+    lic_view: 'Переглянути ліцензію', lic_source: 'Вихідний код', lic_back: 'Назад',
+    lic_app_desc: 'Вільне програмне забезпечення, без гарантій.',
+    lic_mpv_desc: 'Рушій відтворення: відтворює відео, звук і підписи.',
+    lic_ffmpeg_desc: 'Медіаоснова для декодування звукових і відеоформатів.',
+    lic_inter_desc: 'Запасний шрифт інтерфейсу.', lic_phosphor_desc: 'Набір значків інтерфейсу.',
+    lic_source_app: 'Вихідний код Reyna додається до кожного випуску.',
+    lic_source_mpv: 'Вихідний код і скрипти збірки для Windows:',
+    lic_source_ffmpeg: 'Вихідний код і скрипти збірки для Windows:',
+    lic_copy_link: 'Копіювати посилання', lic_link_copied: 'Посилання скопійовано в кишеньку',
+    copy_frame: 'Копіювати знімок', save_frame: 'Зберегти знімок', frame_copied: 'Знімок скопійовано в кишеньку',
+    search_queue: 'Пошук у череді', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череди',
+    subtitles_hidden: 'Підписи приховано', load_subtitle: 'Загрузити підписи', delay: 'Затримка',
+    off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Тлове відтворення', default_label: 'Звичайно',
+    sort_queue: 'Упорядкувати череду', repeat: 'Повтор', clear_queue: 'Очистити череду', sort_az: 'Упорядковано від А до Я', sort_za: 'Упорядковано від Я до А',
+    sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Відмінити',
+    subs_card: 'Підписи', subs_lang_label: 'Бажана мова підписів',
+    subs_lang_desc: 'Коли показано підписи та є доріжка цією мовою.',
+    subs_lang_original: 'Первісна мова', subs_lang_any: 'Первісна мова',
+    subs_auto_label: 'Показувати підписи самочинно',
+    subs_auto_desc: 'Лише чужомовні: коли мова звуку не збігається з бажаною, або для перекладу чужомовних рядків примусовою доріжкою.',
+    subs_auto_off: 'Вимкнено', subs_auto_foreign: 'Чужомовні', subs_auto_always: 'Завжди',
+    subs_sdh_label: 'Підписи SDH', subs_sdh_desc: 'Доріжки SDH також описують звуки та називають мовців.',
+    subs_sdh_standard: 'Звичайні першими', subs_sdh_prefer: 'Перевага SDH', subs_sdh_only: 'Лише SDH',
+    subs_sidecar_label: 'Загружати підписи з теки відео',
+    subs_sidecar_desc: 'Файли на зразок Movie.uk.srt поруч із відео загружаються самочинно.',
+    subs_series_label: 'Пам’ятати вибір для кожного серіалу',
+    subs_series_desc: 'Повторно використовує вибрану доріжку підписів із попереднього епізоду.',
+    subs_style_label: 'Звичайний стиль підписів', subs_customize: 'Настроїти...',
+    subs_no_file: 'Файл не відкрито. Відкрийте відео, щоб настроїти підписи.',
+    recent_media: 'Нещодавні файли', clear_all: 'Очистити все',
+    spotlight: 'У фокусі', leave_spotlight: 'Вийти з режиму «У фокусі»', spotlight_hint: 'Для режиму «У фокусі» потрібне ширше вікно',
+    up_next: 'Далі', lyrics: 'Текст пісні', tracks_count: '{n} доріжок',
+    no_lyrics: 'Немає тексту для цієї доріжки', no_lyrics_h: 'Текст пісні для цієї доріжки недоступний.',
+    view_up_next: 'Переглянути «Далі»', nothing_up_next: 'Далі нічого немає',
+    nothing_up_next_h: 'Додайте доріжки зі своєї збірки, щоб продовжити слухати.', keep_on_top: 'Тримати поверх вікон',
+    pause: 'Призупинити', remove: 'Прибрати',
+    skip_back_title: 'Назад на {n} с', skip_fwd_title: 'Вперед на {n} с',
+    mpv_disconnected: 'Зв’язок із mpv втрачено', track_external: 'зовнішня',
+    osd_speed: 'Бистрота {v}', osd_volume: 'Гучність: {v}%', osd_muted: 'Звук вимкнено', sec_short: '{n} с',
+    dur_hm: '{h} год {m} хв', dur_m: '{m} хв',
+    now: 'Зараз', now_playing: 'Зараз відтворюється', sub_style_locked: 'стиль заблоковано',
+    sub_colour_white: 'Білий', sub_colour_cream: 'Вершковий', sub_colour_yellow: 'Ніжно жовтий',
+    sub_colour_cyan: 'Небесний', sub_colour_green: 'М’яко зелений',
+    aria_sub_tracks: 'Доріжки підписів', aria_sub_delay: 'Затримка підписів',
+    aria_dec_delay: 'Зменшити затримку', aria_inc_delay: 'Збільшити затримку',
+    aria_audio_tracks: 'Звукові доріжки', aria_video_tracks: 'Відеодоріжки',
+    aria_library_sections: 'Розділи збірки', aria_az: 'Від А до Я', aria_audio_player: 'Звуковий програвач',
+    aria_open_spotlight: 'Відкрити вид «У фокусі»', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
+    aria_up_next_queue: 'Череда «Далі»', aria_supporting_pane: 'Додаткова панель',
+    aria_close_queue: 'Закрити череду відтворення', aria_queue_items: 'Елементи череди', aria_queue_controls: 'Управління чередою відтворення',
+    kbd_to: 'до', about_version: 'Альфа 1.1', about_build: 'збірка 2026.12.20',
+    lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
+    lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
+    lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
+    lic_copyright_ffmpeg: 'Авторське право © розробники FFmpeg',
+    ui_scale_heading: 'Масштаб інтерфейсу',
+    ui_scale_desc: 'Розмір усього інтерфейсу. Діє одразу в усіх вікнах.',
+    about_checking: 'Перевірка оновлень...',
+    about_found: 'Є нова версія {v}',
+    about_install: 'Загрузити й установити',
+    about_downloading: 'Загружаю оновлення...',
+    about_error: 'Не вдалося перевірити оновлення',
+    about_uptodate_title: 'У вас остання версія',
+    about_checked_now: 'Щойно перевірено',
+    about_release_notes: 'Що нового',
+    update_restart: 'Reyna перезапуститься після встановлення оновлення.',
+    update_toast_title: 'Є оновлення',
+    update_toast_action: 'Установити',
+    ct_profile: 'Обліковка',
+    ct_profile_default: 'Звичайна',
+    ct_profile_custom: 'Своя',
+    ct_icon_palette_hint: 'Перетягніть значок у бік, перетягуйте всередині для порядку, витягніть назовні, щоб прибрати.',
+    extras_menu: 'Знаряддя',
+    extra_url: 'Відкрити посилання',
+    extra_trim: 'Обрізати',
+    extra_compress: 'Стиснути відео',
+    extra_mp3: 'Витягти звук у MP3',
+    extra_transcribe: 'Розшифрувати',
+    extra_display: 'Вигляд відео',
+    extra_record: 'Запис',
+    url_title: 'Відкрити посилання',
+    url_desc: 'Вставте посилання на відео або потік. Посилання YouTube відтворюються через yt-dlp, коли він є.',
+    url_placeholder: 'https://...',
+    url_open: 'Відкрити',
+    url_failed: 'Не вдалося відкрити це посилання',
+    trim_title: 'Обрізати',
+    trim_start: 'Початок',
+    trim_end: 'Кінець',
+    trim_lossless: 'Копіювання потоку без втрат',
+    trim_lossless_desc: 'Зберігає початкову якість. Початок прив’язується до найближчого ключового кадру перед вибраним часом.',
+    trim_export: 'Експортувати',
+    trim_running: 'Обрізання...',
+    trim_done: 'Збережено',
+    compress_title: 'Стиснути відео',
+    compress_quality: 'Якість',
+    compress_high: 'Висока',
+    compress_balanced: 'Звичайна',
+    compress_small: 'Мала',
+    compress_fps: 'Частота кадрів',
+    compress_keep: 'Залишити початкову',
+    compress_start: 'Почати стиснення',
+    compress_running: 'Стиснення...',
+    compress_done: 'Стиснений файл збережено',
+    mp3_title: 'Витягти звук у MP3',
+    mp3_quality: 'Якість MP3',
+    mp3_v0: 'Найкраща (V0)',
+    mp3_192: 'Добра (192 кбіт/с)',
+    mp3_128: 'Мала (128 кбіт/с)',
+    mp3_start: 'Витягти MP3',
+    mp3_running: 'Витягання...',
+    mp3_done: 'MP3 збережено',
+    transcribe_title: 'Розшифрувати',
+    transcribe_language: 'Мова',
+    transcribe_auto: 'Визначити самочинно',
+    transcribe_model: 'Модель',
+    transcribe_model_base: 'Базова (швидка, загрузка 141 МБ)',
+    transcribe_model_small: 'Мала (краща, загрузка 465 МБ)',
+    transcribe_model_state: 'Модель загружається під час першого використання.',
+    transcribe_start: 'Почати розшифрування',
+    transcribe_running: 'Розшифрування...',
+    transcribe_done: 'Розшифровку збережено',
+    transcribe_no_engine: 'Немає рушія мовлення. Він загрузиться під час першого використання.',
+    display_title: 'Вигляд відео',
+    display_zoom: 'Збільшення',
+    display_aspect: 'Співвідношення сторін',
+    display_aspect_auto: 'Самочинно',
+    display_crop: 'Обрізання країв',
+    display_crop_auto: 'Вимкнено',
+    display_fit: 'Підігнати вікно під відео',
+    display_deinterlace: 'Черезрядкове згладжування',
+    display_3d: 'Режим 3D',
+    display_3d_off: 'Вимкнено',
+    display_3d_anaglyph: 'Червоний і синій',
+    display_wallpaper: 'Поставити кадр на шпалери',
+    display_reset: 'Скинути вигляд',
+    record_title: 'Запис',
+    record_desc: 'Записує потік, що відтворюється, у файл у тлі.',
+    record_start: 'Почати запис',
+    record_stop: 'Зупинити запис',
+    record_running: 'Запис',
+    record_done: 'Запис збережено',
+    job_failed: 'Завдання не вдалося',
+    job_cancel: 'Відмінити завдання',
+    close_panel: 'Закрити',
+    tool_no_file: 'Спершу відкрийте файл',
+    about_version: 'Альфа 1.1',
+    wallpaper_set: 'Шпалери змінено',
+    record_started: 'Запис почато',
+    canceling: 'Відміняю...',
+  });  function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
     let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
     if (vars) for (const k of Object.keys(vars)) s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
@@ -419,14 +807,14 @@
     get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
   };
-  const DEFAULT_SETTINGS = { language: 'en', resume: 'always', skipStep: 10, quitWhenQueueEnds: false, snapshotDir: '', controlStyle: 'clean', theme: 'ion', libraryView: 'list', openFiles: 'same', closeToTray: false, rememberWindow: true, keepMiniOnTop: true, controlsOpacity: 100, miniOpacity: 100, spotlightPreferred: false, toolbarPreset: 'default', toolbarHidden: [], toolbarLayout: null, subLang: '', subAuto: 'foreign', subSdh: 'standard', subSidecar: true, subSeries: true };
+  const DEFAULT_SETTINGS = { language: 'en', resume: 'always', skipStep: 10, quitWhenQueueEnds: false, snapshotDir: '', controlStyle: 'clean', theme: 'ion', uiScale: 100, libraryView: 'list', openFiles: 'same', closeToTray: false, rememberWindow: true, keepMiniOnTop: true, controlsOpacity: 100, miniOpacity: 100, spotlightPreferred: false, toolbarPreset: 'default', toolbarHidden: [], toolbarLayout: null, subLang: 'original', subAuto: 'foreign', subSidecar: true };
   let settings = Object.assign({}, DEFAULT_SETTINGS, store.get('reyna.settings', {}));
   function normalizeSettings() {
-    if (settings.subLang == null) settings.subLang = '';
+    if (settings.subLang == null || settings.subLang === '' || settings.subLang === 'any') settings.subLang = 'original';
     if (!settings.subAuto) settings.subAuto = 'foreign';
-    if (!settings.subSdh) settings.subSdh = 'standard';
     if (typeof settings.subSidecar !== 'boolean') settings.subSidecar = true;
-    if (typeof settings.subSeries !== 'boolean') settings.subSeries = true;
+    if (Number(settings.uiScale) !== 50 && ![75, 90, 100, 110, 125, 150, 175, 200].includes(Number(settings.uiScale))) settings.uiScale = 100;
+    settings.uiScale = Number(settings.uiScale) || 100;
     if (settings.theme === 'violet') settings.theme = 'ion';
     if (settings.style_clean_d) delete settings.style_clean_d;
     if (!Array.isArray(settings.favorites)) settings.favorites = [];
@@ -481,8 +869,30 @@
     store.set('reyna.settings', settings);
     if (!PREVIEW) {
       try { invoke('save_settings_file', { json: JSON.stringify(settings) }).catch(() => {}); } catch {}
+      emitEvent('settings-changed', settings);
     }
   };
+  function applyExternalSettings(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return;
+    settings = Object.assign({}, DEFAULT_SETTINGS, settings, raw);
+    normalizeSettings();
+    store.set('reyna.settings', settings);
+    applyTheme();
+    applyControlsOpacity();
+    applyUiScale();
+    applyToolbarCustomization();
+    applyControlStyle();
+    if (!PREVIEW) { try { invoke('set_close_to_tray', { enabled: !!settings.closeToTray }); } catch {} }
+    if (IS_SETTINGS_WINDOW) {
+      applyStaticI18n();
+      renderSettings(currentSettingsPage);
+    } else {
+      applyLanguage();
+      if (P.file) { updatePlayerChrome(); updatePlayIcon(); updateTimes(); updateSeek(); updateVolumeUI(); updateSpeedUI(); updateCC(); renderMiniUi(); renderQueue(); }
+      updateMiniPin();
+      if (appWindow && winMode === 'mini') { appWindow.setAlwaysOnTop(!!settings.keepMiniOnTop).catch(() => {}); }
+    }
+  }
   async function loadSettingsFile() {
     if (PREVIEW) return;
     try {
@@ -687,10 +1097,17 @@
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', settings.theme || 'ion');
   }
+  function uiScale() {
+    const v = Number(settings.uiScale) || 100;
+    return Math.max(50, Math.min(200, v));
+  }
+  function applyUiScale() {
+    try { document.documentElement.style.zoom = String(uiScale() / 100); } catch {}
+  }
   function applyControlsOpacity() {
-    const v = Math.max(80, Math.min(100, Number(settings.controlsOpacity) || 100));
+    const v = Math.max(40, Math.min(100, Number(settings.controlsOpacity) || 100));
     document.documentElement.style.setProperty('--ctrl-op', String(v / 100));
-    const m = Math.max(70, Math.min(100, Number(settings.miniOpacity) || 100));
+    const m = Math.max(30, Math.min(100, Number(settings.miniOpacity) || 100));
     document.documentElement.style.setProperty('--mini-op', String(m / 100));
   }
   function hexAlpha(hex, pct) {
@@ -809,7 +1226,7 @@
       empty.hidden = false;
       const h1 = $('#emptyState h1'), p = $('#emptyState p');
       h1.textContent = t(currentTab === 'music' ? 'empty_music' : currentTab === 'video' ? 'empty_video' : 'empty_title');
-      p.textContent = t('empty_text');
+      p.textContent = t(currentTab === 'music' ? 'empty_text_music' : currentTab === 'video' ? 'empty_text_video' : 'empty_text');
     } else {
       libSec.hidden = false;
       empty.hidden = true;
@@ -917,7 +1334,7 @@
       <button class="menu-item" data-hm="unseen" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-refresh"/></svg><span>${esc(t('mark_unseen'))}</span></button>
       <div class="menu-sep"></div>
       <button class="menu-item" data-hm="folder" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-folder-open"/></svg><span>${esc(t('open_containing'))}</span></button>
-      <button class="menu-item" data-hm="delete" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-trash"/></svg><span>${esc(t('delete_file'))}</span></button>
+      <button class="menu-item danger" data-hm="delete" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-trash"/></svg><span>${esc(t('delete_file'))}</span></button>
       <button class="menu-item" data-hm="info" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-info"/></svg><span>${esc(t('media_info'))}</span></button>
     `);
     node.style.position = 'fixed';
@@ -926,8 +1343,9 @@
     node.style.visibility = 'hidden';
     document.body.appendChild(node);
     const w = node.offsetWidth || 276, h = node.offsetHeight || 430;
-    node.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + 'px';
-    node.style.top = Math.max(8, Math.min(y, window.innerHeight - h - 8)) + 'px';
+    const k = uiK(); const view = layoutView();
+    node.style.left = Math.max(8, Math.min(x / k, view.w - w - 8)) + 'px';
+    node.style.top = Math.max(8, Math.min(y / k, view.h - h - 8)) + 'px';
     node.style.visibility = '';
     libMenuNode = node;
   }
@@ -981,7 +1399,7 @@
         } catch (err) {
           toast(esc(String(err)));
         }
-      });
+      }, true);
       return;
     }
     if (a === 'info') {
@@ -1079,6 +1497,7 @@
     speed: 1, tracks: [], sid: null, aid: null, vid: null,
     queue: [], qIndex: -1, loop: 'off', shuffle: false, loading: false, ended: false, qSearch: '', qSortDir: 'asc', dropAfter: false,
     idleTimer: null, lastSave: 0, saveTimer: null, dragSrc: -1, dropTarget: -1, isFs: false,
+    view: null, videoW: 0, videoH: 0, recording: null,
   };
   let audioOnlyPath = null;
   function queueEntry(item) {
@@ -1190,6 +1609,7 @@
     P.tracks = [];
     P.sid = null; P.aid = null; P.vid = null;
     P.speed = 1;
+    P.view = null; P.videoW = 0; P.videoH = 0;
     subStyle.delay = 0;
     $('#pSpinner').hidden = true;
     $('#pEmpty').hidden = true;
@@ -1205,6 +1625,7 @@
       await invoke('mpv_load', { file: item.path, start: startAt && startAt > 4 ? startAt : null, paused: false });
       await invoke('mpv_set_speed', { speed: P.speed || 1 });
       applySubStyle();
+      applyDisplayView();
     } catch (e) {
       P.loading = false;
       toast(esc(t('play_failed') + ': ' + String(e)));
@@ -1291,15 +1712,17 @@
   async function enterPip() {
     if (!P.active || !P.file) return;
     if (winMode !== 'normal') await restoreWindowMode();
-    savedNormalBounds = await readWindowBounds();
+    if (!PREVIEW) {
+      try { await invoke('enter_pip'); } catch (e) { toast(esc(String(e))); return; }
+    }
     winMode = 'pip';
     $('#playerView').classList.add('pip-mode');
-    $('#pipUi').hidden = false;
+    const pipUi = $('#pipUi');
+    if (pipUi) { pipUi.hidden = false; pipUi.dataset.label = t('pip'); }
     closePopovers();
-    await setLogicalWindowSize(320, 180);
-    try { if (appWindow) await appWindow.setAlwaysOnTop(true); } catch {}
+    wakeUi();
   }
-  async function restoreWindowMode() {
+  async function restoreWindowMode(fromEvent) {
     if (winMode === 'normal') return;
     const prev = winMode;
     winMode = 'normal';
@@ -1310,7 +1733,9 @@
     const mini = $('#miniUi');
     if (mini) mini.hidden = true;
     try { if (appWindow) await appWindow.setAlwaysOnTop(false); } catch {}
-    if (savedNormalBounds) await setPhysicalWindowBounds(savedNormalBounds);
+    // when leaving PiP from the main window the Rust side moves the video back.
+    if (prev === 'pip' && !fromEvent && !PREVIEW) { try { await invoke('exit_pip'); } catch {} }
+    if (prev === 'mini' && savedNormalBounds) await setPhysicalWindowBounds(savedNormalBounds);
     if (prev === 'mini' || prev === 'pip') wakeUi();
     applyAudioLayout();
   }
@@ -1385,23 +1810,40 @@
     if (miniThumb) miniThumb.style.left = pct + '%';
   }
   function updateVolumeUI() {
-    const level = Math.max(0, Math.min(200, P.volume));
-    const pct = level / 2;
+    const level = Math.max(0, Math.min(200, Number(P.volume) || 0));
+    const mutedVisual = !!P.muted || level === 0;
+    const shown = mutedVisual ? 0 : level;
+    const pct = shown / 2;
     $('#volFill').style.width = pct + '%';
     $('#volKnob').style.left = pct + '%';
-    const href = (P.muted || level === 0) ? '#i-mute' : '#i-volume';
+    const href = mutedVisual ? '#i-mute' : '#i-volume';
     const use = $('#volIcon use');
     if (use) use.setAttribute('href', href);
+    const volBtn = $('#volBtn');
+    if (volBtn) { volBtn.classList.toggle('is-muted', mutedVisual); volBtn.setAttribute('aria-pressed', mutedVisual ? 'true' : 'false'); }
     $$('[data-avol="fill"]').forEach((n) => { n.style.width = pct + '%'; });
     $$('[data-avol="knob"]').forEach((n) => { n.style.left = pct + '%'; });
     $$('[data-aicon="vol"] use').forEach((n) => n.setAttribute('href', href));
+    $$('[data-aact="mute"]').forEach((n) => n.classList.toggle('is-muted', mutedVisual));
     const mv = $('#miniVolFill'), mk = $('#miniVolKnob'), mvu = $('#miniVolIcon use');
     if (mv) mv.style.width = pct + '%';
     if (mk) mk.style.left = pct + '%';
     if (mvu) mvu.setAttribute('href', href);
+    const miniVol = document.querySelector('.mini-vol');
+    if (miniVol) miniVol.classList.toggle('is-muted', mutedVisual);
   }
   function updateSpeedUI() {
-    $('#speedBtn').textContent = fmtSpeed(P.speed || 1);
+    const node = $('#speedBtn');
+    if (node) node.textContent = fmtSpeed(P.speed || 1);
+  }
+  function stepSpeed(delta) {
+    const cur = Number(P.speed) || 1;
+    let idx = SPEEDS.findIndex((s) => Math.abs(s - cur) < 0.001);
+    let target;
+    if (idx >= 0) target = SPEEDS[Math.max(0, Math.min(SPEEDS.length - 1, idx + delta))];
+    else if (delta > 0) target = SPEEDS.find((s) => s > cur) || SPEEDS[SPEEDS.length - 1];
+    else target = SPEEDS.slice().reverse().find((s) => s < cur) || SPEEDS[0];
+    if (target !== cur) { setSpeed(target); osd(t('osd_speed', { v: fmtSpeed(target) })); wakeUi(); }
   }
   function updateCC() {
     const btn = $('#ccBtn');
@@ -1495,7 +1937,11 @@
         P.aid = currentTrackId(info, 'audio');
         P.vid = currentTrackId(info, 'video');
         if (P.file) {
+          if (P.file.isUrl && P.file.kind !== 'audio' && typeof info['media-title'] === 'string' && info['media-title'].trim()) {
+            P.file.name = info['media-title'].trim().slice(0, 120) + '.url';
+          }
           const dw = info.dwidth, dh = info.dheight;
+          if (dw && dh) { P.videoW = dw; P.videoH = dh; }
           if (dw && dh && (!P.file.width || !P.file.height) && P.file.kind !== 'audio') { P.file.width = dw; P.file.height = dh; saveLibrary(); }
           if (!P.file.duration && P.duration) { P.file.duration = P.duration; saveLibrary(); }
         }
@@ -1576,16 +2022,35 @@
       if (id !== exceptId) { const n = document.getElementById(id); if (n) n.hidden = true; }
     });
   }
+  function uiK() { return uiScale() / 100; }
+  function layoutView() {
+    const k = uiK();
+    return { w: window.innerWidth / k, h: window.innerHeight / k };
+  }
   function placePop(node, anchor) {
+    if (!anchor) return;
+    const k = uiK();
     const r = anchor.getBoundingClientRect();
+    const view = layoutView();
     const w = node.offsetWidth, h = node.offsetHeight;
-    let left = r.right - w;
+    const ar = { left: r.left / k, right: r.right / k, top: r.top / k, bottom: r.bottom / k };
+    let left = ar.right - w;
     if (left < 10) left = 10;
-    if (left + w > window.innerWidth - 10) left = window.innerWidth - w - 10;
-    let top = r.top - h - 12;
-    if (top < 10) top = Math.min(r.bottom + 10, window.innerHeight - h - 10);
+    if (left + w > view.w - 10) left = Math.max(10, view.w - w - 10);
+    let top = ar.top - h - 12;
+    if (top < 10) top = Math.min(ar.bottom + 10, view.h - h - 10);
+    if (top + h > view.h - 10) top = Math.max(10, view.h - h - 10);
     node.style.left = Math.max(10, left) + 'px';
     node.style.top = Math.max(10, top) + 'px';
+  }
+  function repositionOpenPopovers() {
+    ['tracksPop', 'speedMenu', 'ccMenu', 'moreMenu', 'snapMenu'].forEach((id) => {
+      const node = document.getElementById(id);
+      if (!node || node.hidden) return;
+      if (id === 'tracksPop') return;
+      const anchor = node._anchor || (node.dataset.anchorId ? document.getElementById(node.dataset.anchorId) : null);
+      if (anchor && anchor.isConnected) placePop(node, anchor);
+    });
   }
   function togglePopover(id, anchor, renderFn) {
     const node = document.getElementById(id);
@@ -1594,7 +2059,7 @@
     renderFn();
     node.hidden = false;
     if (id === 'tracksPop') { node.style.left = ''; node.style.top = ''; }
-    else placePop(node, anchor);
+    else { node._anchor = anchor; if (anchor && anchor.id) node.dataset.anchorId = anchor.id; placePop(node, anchor); }
     wakeUi();
   }
   function renderSpeedMenu() {
@@ -1716,14 +2181,12 @@
           <div class="sp-row"><span class="sp-lab">${esc(t('sub_anchor'))}</span><div class="sp-seg">${[['lower', 'sub_anchor_lower'], ['middle', 'sub_anchor_middle'], ['upper', 'sub_anchor_upper']].map(([v, k]) => `<button class="${s.anchor === v ? 'is-sel' : ''}" data-act="sp-anchor" data-val="${v}">${esc(t(k))}</button>`).join('')}</div></div>
           <div class="sp-row"><span class="sp-lab">${esc(t('sub_height'))}</span><div class="sp-slider"><input class="sp-range" type="range" min="0" max="70" step="2" value="${s.lift}" data-sub="lift"><span class="sp-val">${s.lift} %</span></div></div>
         </section>
-        <section class="sp-sec"><h3>${esc(t('sub_sync'))}</h3>
-          <div class="sp-row"><span class="sp-lab">${esc(t('sub_delay'))}</span><div class="sp-sync"><button class="sp-step" data-act="sub-delay" data-delta="-0.1">−${esc(t('sec_short', { n: '0.1' }))}</button><button class="sp-step sp-mid" data-act="sub-delay-reset"><span>${fmtDelay(s.delay)}</span></button><button class="sp-step" data-act="sub-delay" data-delta="0.1">+${esc(t('sec_short', { n: '0.1' }))}</button></div></div>
-        </section>
       </div>
       <footer class="sp-foot"><button class="sp-fbtn" data-act="sp-reset">${esc(t('sub_reset'))}</button><button class="sp-fbtn" data-act="sp-settings">${esc(t('sub_settings'))}</button></footer>
     </div>`;
     const menu = $('#ccMenu');
     menu.innerHTML = html;
+    initSegIndicators(menu);
     const cue = document.getElementById('spPreviewCue');
     if (cue) applySubPreview(cue);
     bindPreviewDrag();
@@ -1756,14 +2219,6 @@
           <div class="col-head"><span class="lbl">${esc(t('tracks_sub'))}</span><span class="tcount">${subRows.length}</span></div>
           <div class="rows">${subRows.join('')}</div>
           <button class="loadbtn" type="button" data-act="cc-add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>${esc(t('load_subtitle'))}</span></button>
-          <div class="delayrow">
-            <span class="dl">${esc(t('delay'))}</span>
-            <div class="stepper" role="group" aria-label="${escAttr(t('aria_sub_delay'))}">
-              <button class="stbtn" type="button" data-act="track-delay" data-delta="-0.1" aria-label="${escAttr(t('aria_dec_delay'))}"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
-              <span class="val" id="trkDelayVal">${esc(fmtDelayPlain(subStyle.delay))}</span>
-              <button class="stbtn" type="button" data-act="track-delay" data-delta="0.1" aria-label="${escAttr(t('aria_inc_delay'))}"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
-            </div>
-          </div>
         </section>
         <section class="col" role="radiogroup" aria-label="${escAttr(t('aria_audio_tracks'))}">
           <div class="col-head"><span class="lbl">${esc(t('tracks_audio'))}</span><span class="tcount">${audioList.length}</span></div>
@@ -1781,11 +2236,15 @@
       <button class="menu-item" data-act="more-mini"><svg class="mi-ic"><use href="#i-mini"/></svg><span>${esc(t('mini_player'))}</span></button>
       <button class="menu-item" data-act="more-pip"><svg class="mi-ic"><use href="#i-pip"/></svg><span>${esc(t('pip'))}</span></button>
       <button class="menu-item" data-act="more-loop"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
-      <button class="menu-item" data-act="more-info"><svg class="mi-ic"><use href="#i-info"/></svg><span>${esc(t('media_info'))}</span></button>`;
+      <button class="menu-item" data-act="more-info"><svg class="mi-ic"><use href="#i-info"/></svg><span>${esc(t('media_info'))}</span></button>
+      <div class="menu-sep"></div>
+      <button class="menu-item" data-act="more-tools"><svg class="mi-ic"><use href="#i-sliders"/></svg><span>${esc(t('extras_menu'))}</span></button>`;
   }
   function showContextMenu(x, y) {
     closePopovers('ctxMenu');
     const node = $('#ctxMenu');
+    const k = uiK();
+    const view = layoutView();
     const loopOn = P.loop !== 'off';
     node.innerHTML = `
       <button class="menu-item" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
@@ -1799,8 +2258,8 @@
       <button class="menu-item" data-act="ctx-info"><svg class="mi-ic"><use href="#i-info"/></svg><span>${esc(t('media_info'))}</span></button>`;
     node.hidden = false;
     const w = node.offsetWidth, h = node.offsetHeight;
-    node.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + 'px';
-    node.style.top = Math.max(8, Math.min(y, window.innerHeight - h - 8)) + 'px';
+    node.style.left = Math.max(8, Math.min(x / k, view.w - w - 8)) + 'px';
+    node.style.top = Math.max(8, Math.min(y / k, view.h - h - 8)) + 'px';
     wakeUi();
   }
   function togglePlay() {
@@ -1836,7 +2295,7 @@
     P.muted = !P.muted;
     updateVolumeUI();
     invoke('mpv_set_mute', { mute: P.muted }).catch(() => {});
-    osd(P.muted ? t('mute') : t('osd_volume', { v: Math.round(P.volume) }));
+    osd(P.muted ? t('osd_muted') : t('osd_volume', { v: Math.round(P.volume) }));
   }
   function setTrack(kind, track) {
     const val = (track === 'no' || track === null || track === undefined || track === 'off') ? 'no' : track;
@@ -1999,6 +2458,7 @@
   }  // ---------------------------------------------------------------- queue
   function fmtDurationLong(sec) {
     sec = Math.round(sec || 0);
+    if (sec < 60) return t('sec_short', { n: sec });
     const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
     return h > 0 ? t('dur_hm', { h, m }) : t('dur_m', { m });
   }
@@ -2047,6 +2507,8 @@
     if (loop) {
       loop.classList.toggle('is-on', P.loop !== 'off');
       loop.setAttribute('aria-pressed', P.loop !== 'off' ? 'true' : 'false');
+      const loopIcon = loop.querySelector('use');
+      if (loopIcon) loopIcon.setAttribute('href', P.loop === 'one' ? '#i-repeat-one' : '#i-repeat');
       const loopLabel = P.loop === 'one' ? t('loop_one') : P.loop === 'all' ? t('loop_all') : t('repeat');
       loop.setAttribute('aria-label', loopLabel);
       loop.title = loopLabel;
@@ -2110,13 +2572,16 @@
       <button class="menu-item" type="button" data-act="qmenu-play" data-idx="${idx}"><svg class="mi-ic"><use href="#i-play"/></svg><span>${esc(t('play'))}</span></button>
       <button class="menu-item" type="button" data-act="qmenu-remove" data-idx="${idx}"><svg class="mi-ic"><use href="#i-trash"/></svg><span>${esc(t('queue_remove'))}</span></button>`;
     node.hidden = false;
+    node._anchor = anchor;
+    const k = uiK();
+    const view = layoutView();
     const r = anchor.getBoundingClientRect();
     const w = node.offsetWidth, h = node.offsetHeight;
-    let left = r.right - w;
+    let left = r.right / k - w;
     if (left < 8) left = 8;
-    if (left + w > window.innerWidth - 8) left = window.innerWidth - w - 8;
-    let top = r.bottom + 4;
-    if (top + h > window.innerHeight - 8) top = r.top - h - 4;
+    if (left + w > view.w - 8) left = view.w - w - 8;
+    let top = r.bottom / k + 4;
+    if (top + h > view.h - 8) top = r.top / k - h - 4;
     node.style.left = Math.max(8, left) + 'px';
     node.style.top = Math.max(8, top) + 'px';
     wakeUi();
@@ -2192,6 +2657,23 @@
     const show = force !== undefined ? force : panel.hidden;
     if (show) { renderQueue(); panel.hidden = false; } else panel.hidden = true;
     wakeUi();
+  }
+  function repositionQueueItemMenu() {
+    const node = $('#qItemMenu');
+    if (!node || node.hidden) return;
+    const anchor = node._anchor;
+    if (!anchor || !anchor.isConnected) return;
+    const k = uiK();
+    const view = layoutView();
+    const r = anchor.getBoundingClientRect();
+    const w = node.offsetWidth, h = node.offsetHeight;
+    let left = r.right / k - w;
+    if (left < 8) left = 8;
+    if (left + w > view.w - 8) left = view.w - w - 8;
+    let top = r.bottom / k + 4;
+    if (top + h > view.h - 8) top = r.top / k - h - 4;
+    node.style.left = Math.max(8, left) + 'px';
+    node.style.top = Math.max(8, top) + 'px';
   }
 
   // ---------------------------------------------------------------- audio only, mini player and ticks
@@ -2352,6 +2834,8 @@
       const on = P.loop !== 'off';
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const use = b.querySelector('use');
+      if (use) use.setAttribute('href', P.loop === 'one' ? '#i-repeat-one' : '#i-repeat');
       const lbl = P.loop === 'one' ? t('loop_one') : P.loop === 'all' ? t('loop_all') : t('repeat');
       b.title = lbl; b.setAttribute('aria-label', lbl);
     });
@@ -2400,12 +2884,6 @@
   function renderSeekTicks(container) {
     if (!container) return;
     container.innerHTML = '';
-    for (let i = 1; i <= 9; i++) {
-      const tick = document.createElement('i');
-      tick.className = 's-tick';
-      tick.style.left = (i * 10) + '%';
-      container.appendChild(tick);
-    }
   }
   function bindSeekSurface(bar) {
     if (!bar) return;
@@ -2492,7 +2970,7 @@
     const pv = $('#playerView');
     pv.addEventListener('mousemove', () => { if (P.active) wakeUi(); });
     pv.addEventListener('wheel', (e) => {
-      if (!P.file || e.target.closest('#queuePanel')) return;
+      if (!P.file || e.target.closest('#queuePanel, .popover, .ctx-menu, .lang-menu, .modal-back, select, input[type="range"]')) return;
       e.preventDefault();
       setVolume(P.volume + (e.deltaY < 0 ? 5 : -5));
       osd(t('osd_volume', { v: Math.round(P.volume) }));
@@ -2500,7 +2978,7 @@
     }, { passive: false });
 
     $('#pBack').addEventListener('click', () => { if (winMode !== 'normal') restoreWindowMode(); else leavePlayer(); });
-    $('#pipReturn').addEventListener('click', restoreWindowMode);
+    $('#pipReturn').addEventListener('click', () => restoreWindowMode(false));
     const timerow = document.querySelector('#playerView .timerow');
     if (timerow) timerow.addEventListener('click', () => { showRemaining = !showRemaining; updateTimes(); });
     $('#playBtn').addEventListener('click', togglePlay);
@@ -2517,7 +2995,10 @@
     const qSearch = $('#qSearch');
     if (qSearch) qSearch.addEventListener('input', () => { P.qSearch = qSearch.value || ''; renderQueue(); });
     $('#tracksBtn').addEventListener('click', (e) => { e.stopPropagation(); togglePopover('tracksPop', e.currentTarget, renderTracksPop); });
-    $('#speedBtn').addEventListener('click', (e) => { e.stopPropagation(); togglePopover('speedMenu', e.currentTarget, renderSpeedMenu); });
+    $('#speedBtn').addEventListener('click', (e) => { e.stopPropagation(); togglePopover('speedMenu', e.currentTarget.closest('.speed-ctl') || e.currentTarget, renderSpeedMenu); });
+    const speedDown = $('#speedDown'), speedUp = $('#speedUp');
+    if (speedDown) speedDown.addEventListener('click', (e) => { e.stopPropagation(); closePopovers(); stepSpeed(-1); });
+    if (speedUp) speedUp.addEventListener('click', (e) => { e.stopPropagation(); closePopovers(); stepSpeed(1); });
     $('#ccBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       if (e.shiftKey) { toggleCC(); return; }
@@ -2580,8 +3061,9 @@
       const pvRect = pv.getBoundingClientRect();
       const barRect = seekBar.getBoundingClientRect();
       seekTip.textContent = fmtTime(ratio * P.duration);
-      seekTip.style.left = Math.max(26, Math.min(pvRect.width - 26, e.clientX - pvRect.left)) + 'px';
-      seekTip.style.top = Math.max(8, barRect.top - pvRect.top - 26) + 'px';
+      const k = uiK();
+      seekTip.style.left = Math.max(26, Math.min(pvRect.width / k - 26, (e.clientX - pvRect.left) / k)) + 'px';
+      seekTip.style.top = Math.max(8, (barRect.top - pvRect.top) / k - 26) + 'px';
       seekTip.hidden = false;
     };
     const seekRatio = (e) => { const r = seekBar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
@@ -2633,6 +3115,7 @@
       if (aactBtn) { handleAudioAction(aactBtn.dataset.aact); return; }
       const act = e.target.closest('[data-act]');
       if (!act) return;
+      e.stopPropagation();
       const a = act.dataset.act;
       switch (a) {
         case 'set-speed': setSpeed(parseFloat(act.dataset.val)); closePopovers(); break;
@@ -2702,6 +3185,7 @@
         case 'more-folder': case 'ctx-folder': closePopovers(); if (P.file) invoke('open_in_explorer', { path: P.file.path }).catch(() => {}); break;
         case 'more-mini': case 'ctx-mini': closePopovers(); enterMiniPlayer(); break;
         case 'more-pip': case 'ctx-pip': closePopovers(); enterPip(); break;
+        case 'more-tools': closePopovers(); showToolsDialog(); break;
         case 'more-loop': P.loop = P.loop === 'off' ? 'all' : 'off'; renderQueue(); renderMoreMenu(); osd(t(P.loop === 'all' ? 'loop_all' : 'loop_off')); break;
         case 'ctx-loop-toggle': P.loop = P.loop === 'off' ? 'all' : 'off'; renderQueue(); closePopovers(); osd(t(P.loop === 'all' ? 'loop_all' : 'loop_off')); break;
         case 'ctx-copy': closePopovers(); copyFrame(); break;
@@ -2735,27 +3219,144 @@
     const next = force === undefined ? !P.isFs : !!force;
     if (next === P.isFs) return;
     P.isFs = next;
-    $('#playerView').classList.toggle('fs', next);
-    const use = $('#fsIcon use');
-    if (use) use.setAttribute('href', next ? '#i-fs-exit' : '#i-fullscreen');
+    applyFullscreenUi();
     try { if (appWindow) await appWindow.setFullscreen(next); } catch {}
+    closePopovers();
+    setTimeout(repositionOpenPopovers, 60);
     wakeUi();
+  }
+  function applyFullscreenUi() {
+    const pv = $('#playerView');
+    if (pv) pv.classList.toggle('fs', !!P.isFs);
+    const use = $('#fsIcon use');
+    if (use) use.setAttribute('href', P.isFs ? '#i-fs-exit' : '#i-fullscreen');
+    const btn = $('#fullscreenBtn');
+    if (btn) btn.title = t(P.isFs ? 'exit_fullscreen' : 'fullscreen');
+  }
+  async function syncFullscreenState() {
+    if (!appWindow || typeof appWindow.isFullscreen !== 'function') return;
+    try {
+      const real = await appWindow.isFullscreen();
+      if (!!real !== !!P.isFs) { P.isFs = !!real; applyFullscreenUi(); }
+    } catch {}
   }
   // ---------------------------------------------------------------- modals
   function openModal(html) {
     const root = $('#modalRoot');
     root.innerHTML = `<div class="modal-back" data-modal-back><div class="modal">${html}</div></div>`;
+    initSegIndicators(root);
     wakeUi();
   }
   function closeModal() {
     pendingResume = null;
-    $('#modalRoot').innerHTML = '';
+    const root = $('#modalRoot');
+    const back = root.querySelector('.modal-back');
+    if (back) {
+      back.classList.add('is-closing');
+      setTimeout(() => { if (root.querySelector('.modal-back.is-closing') === back) root.innerHTML = ''; }, 150);
+    } else {
+      root.innerHTML = '';
+    }
     wakeUi();
+  }
+  function closeModalImmediate() {
+    pendingResume = null;
+    $('#modalRoot').innerHTML = '';
+  }
+  function showSubStyleDialog() {
+    const s = subStyle;
+    const colours = [['White', '#FFFFFF'], ['Cream', '#FFF1D6'], ['Soft Yellow', '#FFE27A'], ['Cyan', '#9EEBFF'], ['Soft Green', '#B8F5C8']];
+    const presets = [['balanced', 'sub_preset_balanced'], ['safe', 'sub_preset_safe'], ['clean', 'sub_preset_clean']];
+    const html = `<section class="ssd" role="dialog" aria-modal="true" aria-labelledby="ssdTitle">
+      <header class="ssd-head"><div><h2 id="ssdTitle">${esc(t('subs_style_label'))}</h2><p class="helper">${esc(t('sub_style_desc'))}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <div class="ssd-body">
+        <div class="sp-preview ssd-preview"><div class="sp-pv-half sp-pv-bright"></div><div class="sp-pv-half sp-pv-dark"></div><div class="sp-pv-cue"><span id="ssdCue">${esc(t('sub_preview_1'))}<br>${esc(t('sub_preview_2'))}</span></div><span class="sp-pv-tag"><i></i>${esc(t('sub_live_preview'))}</span></div>
+        <section class="sp-sec"><h3>${esc(t('sub_style'))}</h3>
+          <div class="sp-row"><span class="sp-lab">${esc(t('sub_preset'))}</span><div class="sp-seg">${presets.map(([v, k]) => `<button class="${s.preset === v ? 'is-sel' : ''}" data-sd="preset" data-val="${v}">${esc(t(k))}</button>`).join('')}</div></div>
+          <div class="sp-row"><span class="sp-lab">${esc(t('sub_size'))}</span><div class="sp-seg sp-seg-size">${[80, 100, 125, 150, 175, 200].map((v) => `<button class="${s.size === v ? 'is-sel' : ''}" data-sd="size" data-val="${v}">${v}</button>`).join('')}</div></div>
+          <div class="sp-row"><span class="sp-lab">${esc(t('sub_font'))}</span><select class="sp-select" id="ssdFont">${['Segoe UI Semibold', 'Arial', 'Verdana'].map((f) => `<option value="${f}" ${s.font === f ? 'selected' : ''}>${f}</option>`).join('')}</select></div>
+          <div class="sp-row sp-row-colour"><span class="sp-lab">${esc(t('sub_colour'))}</span><div class="sp-swatches">${colours.map(([name, hex]) => `<button class="sp-swbtn ${s.hex === hex ? 'is-sel' : ''}" data-sd="colour" data-hex="${hex}" data-name="${escAttr(name)}" title="${escAttr(subColourLabel(name))}"><span class="sp-dot" style="background:${hex}"></span></button>`).join('')}<span class="sp-swval">${esc(subColourLabel(s.colour))}</span></div></div>
+          <div class="sp-row"><span class="sp-lab">${esc(t('sub_opacity'))}</span><div class="sp-slider"><input class="sp-range" type="range" min="50" max="100" step="5" value="${s.opacity}" data-sub="opacity"><span class="sp-val">${s.opacity} %</span></div></div>
+          <div class="sp-row"><span class="sp-lab">${esc(t('sub_edge'))}</span><div class="sp-seg">${[['shadow', 'sub_edge_shadow'], ['outline', 'sub_edge_outline'], ['off', 'sub_edge_off']].map(([v, k]) => `<button class="${s.edge === v ? 'is-sel' : ''}" data-sd="edge" data-val="${v}">${esc(t(k))}</button>`).join('')}</div></div>
+          <div class="sp-row ${s.edge === 'off' ? 'is-disabled' : ''}"><span class="sp-lab">${esc(t('sub_strength'))}</span><div class="sp-seg">${[['thin', 'sub_strength_thin'], ['normal', 'sub_strength_normal'], ['thick', 'sub_strength_thick']].map(([v, k]) => `<button class="${s.strength === v ? 'is-sel' : ''}" data-sd="strength" data-val="${v}" ${s.edge === 'off' ? 'disabled' : ''}>${esc(t(k))}</button>`).join('')}</div></div>
+          <div class="sp-row"><span class="sp-lab">${esc(t('sub_backplate'))}</span><div class="sp-back"><button class="sp-switch ${s.backplate ? 'is-on' : ''}" data-sd="back" role="switch" aria-checked="${s.backplate ? 'true' : 'false'}"></button><span class="sp-state">${esc(s.backplate ? t('on') : t('off'))}</span><div class="sp-slider"><input class="sp-range" type="range" min="0" max="100" step="5" value="${s.bpOpacity}" data-sub="bpOpacity" ${s.backplate ? '' : 'disabled'}><span class="sp-val">${s.bpOpacity} %</span></div></div></div>
+          <div class="sp-row"><label class="sp-check"><input type="checkbox" data-sub="assOverride" ${s.assOverride ? 'checked' : ''}><span>${esc(t('sub_override'))}</span></label></div>
+        </section>
+        <section class="sp-sec"><h3>${esc(t('sub_position'))}</h3>
+          <div class="sp-row"><span class="sp-lab">${esc(t('sub_anchor'))}</span><div class="sp-seg">${[['lower', 'sub_anchor_lower'], ['middle', 'sub_anchor_middle'], ['upper', 'sub_anchor_upper']].map(([v, k]) => `<button class="${s.anchor === v ? 'is-sel' : ''}" data-sd="anchor" data-val="${v}">${esc(t(k))}</button>`).join('')}</div></div>
+          <div class="sp-row"><span class="sp-lab">${esc(t('sub_height'))}</span><div class="sp-slider"><input class="sp-range" type="range" min="0" max="70" step="2" value="${s.lift}" data-sub="lift"><span class="sp-val">${s.lift} %</span></div></div>
+        </section>
+      </div>
+      <footer class="ssd-foot"><button class="btn secondary" type="button" data-sd="reset">${esc(t('sub_reset'))}</button><button class="btn primary" type="button" data-close-modal>${esc(t('close'))}</button></footer>
+    </section>`;
+    openModal(html);
+    initSegIndicators($('#modalRoot'));
+    const cue = $('#ssdCue');
+    if (cue) applySubPreview(cue);
   }
   function bindModalRoot() {
     $('#modalRoot').addEventListener('click', (e) => {
       if (e.target.closest('[data-close-modal]')) { closeModal(); return; }
       if (e.target.hasAttribute('data-modal-back')) { closeModal(); return; }
+      const toolCard = e.target.closest('[data-tool]');
+      if (toolCard) {
+        if (toolCard.disabled) return;
+        const id = toolCard.dataset.tool;
+        if (id === 'url') { closeModalImmediate(); showUrlDialog(); }
+        else if (id === 'trim') { closeModalImmediate(); showTrimDialog(); }
+        else if (id === 'compress') { closeModalImmediate(); showCompressDialog(); }
+        else if (id === 'mp3') { closeModalImmediate(); showMp3Dialog(); }
+        else if (id === 'transcribe') { closeModalImmediate(); showTranscribeDialog(); }
+        else if (id === 'display') { closeModalImmediate(); showDisplayDialog(); }
+        else if (id === 'record') { toggleRecording(); }
+        return;
+      }
+      if (e.target.closest('[data-url-open]')) { submitUrlDialog(); return; }
+      if (e.target.closest('[data-run-trim]')) { submitTrimDialog(); return; }
+      if (e.target.closest('[data-run-compress]')) { submitCompressDialog(); return; }
+      if (e.target.closest('[data-run-mp3]')) { submitMp3Dialog(); return; }
+      if (e.target.closest('[data-run-transcribe]')) { submitTranscribeDialog(); return; }
+      const dz = e.target.closest('[data-disp-zoom]');
+      if (dz) { const v = viewState(); v.zoom = Math.max(-1, Math.min(2, Math.round(((Number(v.zoom) || 0) + parseFloat(dz.dataset.dispZoom)) * 10) / 10)); applyDisplayView(); showDisplayDialog(); return; }
+      const dt = e.target.closest('[data-disp-toggle]');
+      if (dt) { const v = viewState(); const key = dt.dataset.dispToggle; v[key] = !v[key]; applyDisplayView(); showDisplayDialog(); return; }
+      if (e.target.closest('[data-disp-fit]')) { fitWindowToVideo(); closeModal(); return; }
+      if (e.target.closest('[data-disp-wallpaper]')) { setFrameAsWallpaper(); closeModal(); return; }
+      if (e.target.closest('[data-disp-reset]')) { P.view = { zoom: 0, aspect: 'auto', crop: 'off', deinterlace: false, stereo: 'off' }; applyDisplayView(); showDisplayDialog(); return; }
+      if (e.target.closest('[data-job-cancel]')) {
+        if (activeToolJob && activeToolJob.running) {
+          activeToolJob.statusText = t('canceling') || 'Cancelling...';
+          const st = document.getElementById('jobStatus'); if (st) st.textContent = activeToolJob.statusText;
+          invoke('tool_cancel', { jobId: activeToolJob.id }).catch(() => {});
+        }
+        return;
+      }
+      if (e.target.closest('[data-job-open]')) {
+        if (activeToolJob && activeToolJob.result) invoke('open_in_explorer', { path: activeToolJob.result }).catch(() => {});
+        return;
+      }
+      const sd = e.target.closest('[data-sd]');
+      if (sd) {
+        const a = sd.dataset.sd;
+        if (a === 'preset') {
+          const presets = {
+            balanced: { preset: 'balanced', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'shadow', strength: 'normal', backplate: false, bpOpacity: 65 },
+            safe: { preset: 'safe', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'outline', strength: 'normal', backplate: true, bpOpacity: 65 },
+            clean: { preset: 'clean', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'off', strength: 'normal', backplate: false, bpOpacity: 65 },
+          };
+          Object.assign(subStyle, presets[sd.dataset.val] || presets.balanced);
+        } else if (a === 'size') { subStyle.size = parseInt(sd.dataset.val, 10); subStyle.preset = null; }
+        else if (a === 'colour') { subStyle.colour = sd.dataset.name; subStyle.hex = sd.dataset.hex; subStyle.preset = null; }
+        else if (a === 'edge') { subStyle.edge = sd.dataset.val; subStyle.preset = null; }
+        else if (a === 'strength') { subStyle.strength = sd.dataset.val; subStyle.preset = null; }
+        else if (a === 'back') { subStyle.backplate = !subStyle.backplate; subStyle.preset = null; }
+        else if (a === 'anchor') { subStyle.anchor = sd.dataset.val; subStyle.preset = null; }
+        else if (a === 'reset') {
+          Object.assign(subStyle, { preset: 'balanced', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'shadow', strength: 'normal', backplate: false, bpOpacity: 65, size: 100, font: 'Segoe UI Semibold', anchor: 'lower', lift: 0, assOverride: false });
+        } else if (a === 'close') { closeModal(); return; }
+        saveSubStyle(); applySubStyle(); showSubStyleDialog();
+        return;
+      }
       const choice = e.target.closest('[data-choice]');
       if (choice) {
         const fn = pendingResume;
@@ -2791,6 +3392,29 @@
         e.preventDefault();
         copyText(copyLink.dataset.copyUrl || '').then((ok) => { if (ok) toast(esc(t('lic_link_copied'))); });
       }
+    });
+    $('#modalRoot').addEventListener('input', (e) => {
+      const r = e.target.closest('.ssd [data-sub]');
+      if (!r || r.type === 'checkbox') return;
+      const key = r.dataset.sub;
+      const val = parseInt(r.value, 10);
+      subStyle[key] = val;
+      subStyle.preset = null;
+      saveSubStyle();
+      applySubStyle();
+      const wrap = r.closest('.sp-slider');
+      const valNode = wrap && wrap.querySelector('.sp-val');
+      if (valNode) valNode.textContent = val + ' %';
+      const cue = $('#ssdCue');
+      if (cue) applySubPreview(cue);
+    });
+    $('#modalRoot').addEventListener('change', (e) => {
+      const disp = e.target.closest('.disp-select');
+      if (disp) { const v = viewState(); v[disp.dataset.disp] = disp.value; applyDisplayView(); return; }
+      const sel = e.target.closest('.ssd #ssdFont');
+      if (sel) { subStyle.font = sel.value; subStyle.preset = null; saveSubStyle(); applySubStyle(); const cue = $('#ssdCue'); if (cue) applySubPreview(cue); return; }
+      const cb = e.target.closest('.ssd input[type="checkbox"][data-sub]');
+      if (cb) { subStyle[cb.dataset.sub] = cb.checked; saveSubStyle(); applySubStyle(); }
     });
   }
   let infoCopyText = '';
@@ -2882,11 +3506,26 @@
     }
     return def;
   }
-  function tbPresetLayout(preset) {
-    if (preset === 'custom') return tbCustomLayout();
+  function tbBuiltinLayout(preset) {
     if (preset === 'minimal') return { left: [], right: [] };
     if (preset === 'compact') return { left: [], right: ['speed', 'snapshot'] };
     return tbCloneLayout(TB_DEFAULT_LAYOUT);
+  }
+  function tbProfileLayout(preset) {
+    const map = settings.toolbarProfiles;
+    const saved = map && typeof map === 'object' ? map[preset] : null;
+    if (saved && typeof saved === 'object' && (Array.isArray(saved.left) || Array.isArray(saved.right))) return tbNormalizeLayout(saved);
+    if (preset === 'custom') return tbCustomLayout();
+    return tbCloneLayout(tbBuiltinLayout(preset));
+  }
+  function tbPresetLayout(preset) {
+    return tbProfileLayout(preset);
+  }
+  function updateToolbarLabels() {
+    const setLbl = (sel, key) => { const n = document.querySelector(sel); if (!n) return; const lbl = t(key); n.title = lbl; n.setAttribute('aria-label', lbl); };
+    setLbl('#queueBtn', 'playqueue'); setLbl('#tracksBtn', 'tracks'); setLbl('#snapshotBtn', 'snapshot'); setLbl('#moreBtn', 'more'); setLbl('#fullscreenBtn', P.isFs ? 'exit_fullscreen' : 'fullscreen'); setLbl('#ccBtn', 'subtitles');
+    const spd = document.querySelector('.speed-ctl'); if (spd) { spd.title = t('tb_speed'); }
+    $$('[data-tb-item]').forEach((n) => { const lbl = tbLabel(n.dataset.tbItem); n.title = lbl; n.setAttribute('aria-label', lbl); });
   }
   function tbBarEl(id) {
     const map = { queue: '#queueBtn', tracks: '#tracksBtn', speed: '#speedBtn', snapshot: '#snapshotBtn' };
@@ -2971,15 +3610,21 @@
     </div>`;
   }
   function showCustomizeToolbar() {
-    const startLayout = settings.toolbarPreset === 'custom' ? tbCustomLayout() : tbPresetLayout(settings.toolbarPreset || 'default');
-    const draft = tbCloneLayout(startLayout);
+    let activeProfile = settings.toolbarPreset || 'default';
+    if (!['default', 'minimal', 'compact', 'custom'].includes(activeProfile)) activeProfile = 'default';
+    let draft = tbCloneLayout(tbProfileLayout(activeProfile));
     const grip = '<svg class="ct-grip" viewBox="0 0 8 14" aria-hidden="true"><circle cx="2" cy="2" r="1.25"/><circle cx="6" cy="2" r="1.25"/><circle cx="2" cy="7" r="1.25"/><circle cx="6" cy="7" r="1.25"/><circle cx="2" cy="12" r="1.25"/><circle cx="6" cy="12" r="1.25"/></svg>';
     const html = `<section class="ct-dlg" role="dialog" aria-modal="true" aria-labelledby="ctTitle">
       <header class="ct-head">
         <h2 class="ct-title" id="ctTitle">${esc(t('ct_title'))}</h2>
+        <div class="ct-profile-row">
+          <label class="ct-profile-label" for="ctProfile">${esc(t('ct_profile'))}</label>
+          <select class="sp-select ct-profile-select" id="ctProfile">${['default', 'minimal', 'compact', 'custom'].map((p) => `<option value="${p}" ${p === activeProfile ? 'selected' : ''}>${esc(t('preset_' + p))}</option>`).join('')}</select>
+        </div>
         <button class="ct-close" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ct-ic"><use href="#i-close"/></svg></button>
       </header>
       <p class="ct-cap">${esc(t('ct_saves_cap'))}</p>
+      <p class="ct-hintline">${esc(t('ct_icon_palette_hint'))}</p>
       <div class="ct-pvblock">
         <div class="ct-pv-head"><span class="ct-pv-title">${esc(t('ct_live_preview'))}</span><span class="ct-pv-ref">${esc(t('ct_ref_width'))}</span></div>
         <div class="ct-pstage" aria-hidden="true" id="ctPreview"></div>
@@ -3027,8 +3672,9 @@
     let drag = null;
     let hintTimer = 0;
     const hiddenIds = () => TB_OPTIONAL.filter((id) => !draft.left.includes(id) && !draft.right.includes(id));
-    const chipHtml = (id, from) => `<span class="ct-chip${from === 'avail' ? ' ct-add' : ''}" draggable="true" tabindex="0" role="listitem" data-tb-id="${id}" data-tb-from="${from}" aria-label="${escAttr(tbLabel(id))}">${grip}${esc(tbLabel(id))}</span>`;
-    const lockHtml = (labelKey) => `<span class="ct-chip ct-lock" role="listitem"><svg class="ct-lk" aria-hidden="true"><use href="#i-lock"/></svg>${esc(t(labelKey))}</span>`;
+    const chipIcon = (id) => id === 'speed' ? '<span class="ct-speedval">1×</span>' : `<svg class="ct-pic"><use href="#${TB_ICON[id] || 'i-more'}"/></svg>`;
+    const chipHtml = (id, from) => `<span class="ct-chip${from === 'avail' ? ' ct-add' : ''}" draggable="true" tabindex="0" role="listitem" data-tb-id="${id}" data-tb-from="${from}" aria-label="${escAttr(tbLabel(id))}" title="${escAttr(tbLabel(id))}"><span class="ct-tile">${chipIcon(id)}</span><span class="ct-cap">${esc(tbLabel(id))}</span></span>`;
+    const lockHtml = (labelKey, icon) => `<span class="ct-chip ct-lock" role="listitem" title="${escAttr(t(labelKey))}"><span class="ct-tile"><svg class="ct-pic"><use href="#${icon}"/></svg></span><span class="ct-cap">${esc(t(labelKey))}</span></span>`;
     const flashHint = (msg) => {
       if (!hintRight) return;
       hintRight.textContent = msg;
@@ -3037,8 +3683,8 @@
     };
     const renderDraft = () => {
       if (preview) preview.innerHTML = tbDialogPreviewHtml(draft);
-      if (laneLeft) laneLeft.innerHTML = draft.left.map((id) => chipHtml(id, 'left')).join('') + lockHtml('tb_volume');
-      if (laneRight) laneRight.innerHTML = draft.right.map((id) => chipHtml(id, 'right')).join('') + lockHtml('tb_more') + lockHtml('tb_fullscreen');
+      if (laneLeft) laneLeft.innerHTML = draft.left.map((id) => chipHtml(id, 'left')).join('') + lockHtml('tb_volume', 'i-volume');
+      if (laneRight) laneRight.innerHTML = draft.right.map((id) => chipHtml(id, 'right')).join('') + lockHtml('tb_more', 'i-more') + lockHtml('tb_fullscreen', 'i-fullscreen');
       if (availBox) availBox.innerHTML = hiddenIds().map((id) => chipHtml(id, 'avail')).join('');
     };
     const moveItem = (id, from, toSide, index) => {
@@ -3203,12 +3849,22 @@
         if (moveItem(id, from, other, draft[other].length)) focusBack(); else failFull(other);
       }
     });
+    const profileSel = $('#ctProfile');
+    if (profileSel) profileSel.addEventListener('change', () => {
+      activeProfile = profileSel.value;
+      draft = tbCloneLayout(tbProfileLayout(activeProfile));
+      renderDraft();
+    });
     const doneBtn = $('#ctDone');
     if (doneBtn) doneBtn.addEventListener('click', () => {
       const next = tbNormalizeLayout(draft);
-      settings.toolbarLayout = { left: next.left.slice(), right: next.right.slice() };
-      settings.toolbarHidden = TB_OPTIONAL.filter((id) => !next.left.includes(id) && !next.right.includes(id));
-      settings.toolbarPreset = 'custom';
+      if (!settings.toolbarProfiles || typeof settings.toolbarProfiles !== 'object') settings.toolbarProfiles = {};
+      settings.toolbarProfiles[activeProfile] = { left: next.left.slice(), right: next.right.slice() };
+      settings.toolbarPreset = activeProfile;
+      if (activeProfile === 'custom') {
+        settings.toolbarLayout = { left: next.left.slice(), right: next.right.slice() };
+        settings.toolbarHidden = TB_OPTIONAL.filter((id) => !next.left.includes(id) && !next.right.includes(id));
+      }
       saveSettings();
       applyToolbarCustomization();
       renderSettings('controls');
@@ -3217,18 +3873,316 @@
     });
     const resetBtn = $('#ctReset');
     if (resetBtn) resetBtn.addEventListener('click', () => {
-      settings.toolbarPreset = 'default';
-      settings.toolbarLayout = tbCloneLayout(TB_DEFAULT_LAYOUT);
-      settings.toolbarHidden = [];
-      saveSettings();
-      applyToolbarCustomization();
-      renderSettings('controls');
-      closeModal();
-      showSaved();
+      draft = tbCloneLayout(activeProfile === 'custom' ? TB_DEFAULT_LAYOUT : tbBuiltinLayout(activeProfile));
+      renderDraft();
+      if (profileSel) profileSel.value = activeProfile;
     });
   }
 
-  function showShortcuts() {
+  // ---------------------------------------------------------------- tools and jobs
+  let activeToolJob = null;
+  function timeInputValue(sec) {
+    sec = Math.max(0, Number(sec) || 0);
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = Math.floor(sec % 60);
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+  function parseTimeValue(raw) {
+    const s = String(raw == null ? '' : raw).trim().replace(',', '.');
+    if (!s) return NaN;
+    const parts = s.split(':').map((x) => Number(x));
+    if (parts.some((n) => !isFinite(n))) return NaN;
+    if (parts.length === 1) return parts[0];
+    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    return NaN;
+  }
+  function currentLocalFile() {
+    if (!P.file) return null;
+    if (/^https?:/i.test(P.file.path)) return null;
+    return P.file;
+  }
+  function urlTitle(url) {
+    try { const u = new URL(url); const last = u.pathname.split('/').filter(Boolean).pop() || u.hostname; return decodeURIComponent(last).slice(0, 80); } catch { return url.slice(0, 80); }
+  }
+  async function playUrl(url) {
+    const item = { path: url, name: urlTitle(url), kind: 'video', duration: 0, folder: '', isUrl: true };
+    audioOnlyPath = null;
+    P.queue = [queueEntry(item)];
+    P.qIndex = 0;
+    renderQueue();
+    await playItem(item, 0);
+  }
+  function showToolsDialog() {
+    const local = currentLocalFile();
+    const kind = local ? (local.kind || kindOf(local.path)) : '';
+    const item = (id, icon, titleKey, descKey, disabled) => `<button class="tool-card" type="button" data-tool="${id}" ${disabled ? 'disabled' : ''}><span class="tool-ic"><svg class="ic"><use href="#${icon}"/></svg></span><span class="tool-tx"><span class="tool-name">${esc(t(titleKey))}</span><span class="tool-desc">${esc(t(descKey))}</span></span></button>`;
+    const html = `<section class="tools-dlg" role="dialog" aria-modal="true" aria-labelledby="toolsTitle">
+      <header class="tools-head"><div><h2 id="toolsTitle">${esc(t('extras_menu'))}</h2><p class="helper">${esc(P.file ? (P.file.name || P.file.path) : t('tool_no_file'))}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <div class="tool-grid">
+        ${item('url', 'i-link', 'extra_url', 'url_desc', false)}
+        ${item('trim', 'i-open-file', 'extra_trim', 'trim_lossless_desc', !local)}
+        ${item('compress', 'i-doc', 'extra_compress', 'compress_title', !local || kind === 'audio')}
+        ${item('mp3', 'i-volume', 'extra_mp3', 'mp3_title', !local)}
+        ${item('transcribe', 'i-kbd', 'extra_transcribe', 'transcribe_model_state', !local)}
+        ${item('display', 'i-sliders', 'extra_display', 'display_title', !P.active || !P.file || P.file.kind === 'audio')}
+        ${item('record', 'i-camera', 'extra_record', P.recording ? 'record_stop' : 'record_desc', !P.active || !P.file)}
+      </div>
+    </section>`;
+    openModal(html);
+  }
+  function showUrlDialog() {
+    const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="urlTitle2">
+      <header class="tools-head"><div><h2 id="urlTitle2">${esc(t('url_title'))}</h2><p class="helper">${esc(t('url_desc'))}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <div class="tool-body"><input class="fld-input" id="urlInput" type="url" placeholder="${escAttr(t('url_placeholder'))}" autocomplete="off" spellcheck="false"><div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" type="button" data-url-open>${esc(t('url_open'))}</button></div></div>
+    </section>`;
+    openModal(html);
+    const input = $('#urlInput');
+    if (input) {
+      setTimeout(() => input.focus(), 30);
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitUrlDialog(); } });
+    }
+  }
+  function submitUrlDialog() {
+    const input = $('#urlInput');
+    const url = input ? input.value.trim() : '';
+    if (!/^https?:\/\/\S+$/i.test(url)) { toast(esc(t('url_failed'))); return; }
+    closeModal();
+    playUrl(url);
+  }
+  function showTrimDialog() {
+    const file = currentLocalFile();
+    if (!file) { toast(esc(t('tool_no_file'))); return; }
+    const dur = P.duration || file.duration || 0;
+    const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="trimTitle2">
+      <header class="tools-head"><div><h2 id="trimTitle2">${esc(t('trim_title'))}</h2><p class="helper">${esc(file.name || file.path)}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <div class="tool-body">
+        <div class="tool-row2"><label class="tool-lab">${esc(t('trim_start'))}<input class="fld-input" id="trimStart" value="${esc(timeInputValue(0))}" spellcheck="false"></label><label class="tool-lab">${esc(t('trim_end'))}<input class="fld-input" id="trimEnd" value="${esc(timeInputValue(dur))}" spellcheck="false"></label></div>
+        <label class="tool-check"><input type="checkbox" id="trimLossless" checked><span><b>${esc(t('trim_lossless'))}</b><span class="helper">${esc(t('trim_lossless_desc'))}</span></span></label>
+        <div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" type="button" data-run-trim>${esc(t('trim_export'))}</button></div>
+      </div>
+    </section>`;
+    openModal(html);
+  }
+  function submitTrimDialog() {
+    const file = currentLocalFile();
+    if (!file) return;
+    const start = parseTimeValue($('#trimStart') ? $('#trimStart').value : '');
+    const end = parseTimeValue($('#trimEnd') ? $('#trimEnd').value : '');
+    if (!isFinite(start) || !isFinite(end) || end <= start) { toast(esc(t('job_failed'))); return; }
+    const lossless = $('#trimLossless') ? $('#trimLossless').checked : true;
+    closeModal();
+    runToolJob('trim_title', 'tool_trim', { path: file.path, start, end, lossless });
+  }
+  function showCompressDialog() {
+    const file = currentLocalFile();
+    if (!file) { toast(esc(t('tool_no_file'))); return; }
+    const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="cmpTitle2">
+      <header class="tools-head"><div><h2 id="cmpTitle2">${esc(t('compress_title'))}</h2><p class="helper">${esc(file.name || file.path)}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <div class="tool-body">
+        <label class="tool-lab">${esc(t('compress_quality'))}<select class="fld-input" id="cmpQuality"><option value="high">${esc(t('compress_high'))}</option><option value="balanced" selected>${esc(t('compress_balanced'))}</option><option value="small">${esc(t('compress_small'))}</option></select></label>
+        <label class="tool-lab">${esc(t('compress_fps'))}<select class="fld-input" id="cmpFps"><option value="0">${esc(t('compress_keep'))}</option><option value="60">60</option><option value="30">30</option><option value="24">24</option></select></label>
+        <div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" type="button" data-run-compress>${esc(t('compress_start'))}</button></div>
+      </div>
+    </section>`;
+    openModal(html);
+  }
+  function submitCompressDialog() {
+    const file = currentLocalFile();
+    if (!file) return;
+    const quality = $('#cmpQuality') ? $('#cmpQuality').value : 'balanced';
+    const fps = $('#cmpFps') ? parseInt($('#cmpFps').value, 10) : 0;
+    closeModal();
+    runToolJob('compress_title', 'tool_compress', { path: file.path, quality, fps: fps > 0 ? fps : null, duration: P.duration || file.duration || 0 });
+  }
+  function showMp3Dialog() {
+    const file = currentLocalFile();
+    if (!file) { toast(esc(t('tool_no_file'))); return; }
+    const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="mp3Title2">
+      <header class="tools-head"><div><h2 id="mp3Title2">${esc(t('mp3_title'))}</h2><p class="helper">${esc(file.name || file.path)}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <div class="tool-body">
+        <label class="tool-lab">${esc(t('mp3_quality'))}<select class="fld-input" id="mp3Quality"><option value="v0">${esc(t('mp3_v0'))}</option><option value="192" selected>${esc(t('mp3_192'))}</option><option value="128">${esc(t('mp3_128'))}</option></select></label>
+        <div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" type="button" data-run-mp3>${esc(t('mp3_start'))}</button></div>
+      </div>
+    </section>`;
+    openModal(html);
+  }
+  function submitMp3Dialog() {
+    const file = currentLocalFile();
+    if (!file) return;
+    const quality = $('#mp3Quality') ? $('#mp3Quality').value : '192';
+    closeModal();
+    runToolJob('mp3_title', 'tool_mp3', { path: file.path, quality, duration: P.duration || file.duration || 0 });
+  }
+  function showTranscribeDialog() {
+    const file = currentLocalFile();
+    if (!file) { toast(esc(t('tool_no_file'))); return; }
+    const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="trTitle2">
+      <header class="tools-head"><div><h2 id="trTitle2">${esc(t('transcribe_title'))}</h2><p class="helper">${esc(file.name || file.path)}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <div class="tool-body">
+        <label class="tool-lab">${esc(t('transcribe_language'))}<select class="fld-input" id="trLang"><option value="auto">${esc(t('transcribe_auto'))}</option><option value="uk">Українська</option><option value="en">English</option></select></label>
+        <label class="tool-lab">${esc(t('transcribe_model'))}<select class="fld-input" id="trModel"><option value="base">${esc(t('transcribe_model_base'))}</option><option value="small">${esc(t('transcribe_model_small'))}</option></select></label>
+        <p class="helper">${esc(t('transcribe_model_state'))}</p>
+        <div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" type="button" data-run-transcribe>${esc(t('transcribe_start'))}</button></div>
+      </div>
+    </section>`;
+    openModal(html);
+  }
+  function submitTranscribeDialog() {
+    const file = currentLocalFile();
+    if (!file) return;
+    const language = $('#trLang') ? $('#trLang').value : 'auto';
+    const model = $('#trModel') ? $('#trModel').value : 'base';
+    closeModal();
+    runToolJob('transcribe_title', 'tool_transcribe', { path: file.path, language, model });
+  }
+  function viewState() {
+    if (!P.view) P.view = { zoom: 0, aspect: 'auto', crop: 'off', deinterlace: false, stereo: 'off' };
+    return P.view;
+  }
+  function cropValueFor(v, w, h) {
+    if (v === 'off') return '';
+    const ratio = v === '2.39' ? 2.39 : v === '16:9' ? 16 / 9 : v === '4:3' ? 4 / 3 : 1;
+    const sw = w || P.videoW || 1920, sh = h || P.videoH || 1080;
+    const srcRatio = sw / sh;
+    if (srcRatio > ratio) {
+      const cw = Math.max(2, Math.round((sh * ratio) / 2) * 2);
+      const x = Math.round((sw - cw) / 2);
+      return `${cw}x${sh}+${x}+0`;
+    }
+    const ch = Math.max(2, Math.round((sw / ratio) / 2) * 2);
+    const y = Math.round((sh - ch) / 2);
+    return `${sw}x${ch}+0+${y}`;
+  }
+  function applyDisplayView() {
+    if (!P.active || !P.file) return;
+    const v = viewState();
+    const setProp = (name, value) => invoke('mpv_set_prop', { name, value }).catch(() => {});
+    setProp('video-zoom', Number(v.zoom) || 0);
+    const aspect = v.aspect === '16:9' ? 16 / 9 : v.aspect === '4:3' ? 4 / 3 : v.aspect === '21:9' ? 21 / 9 : v.aspect === '1:1' ? 1 : -2;
+    setProp('video-aspect-override', aspect);
+    setProp('video-crop', cropValueFor(v.crop, P.videoW, P.videoH));
+    setProp('deinterlace', !!v.deinterlace);
+    setProp('vf', v.stereo === 'anaglyph' ? 'lavfi=[stereo3d=sbsl:ar]' : '');
+  }
+  function showDisplayDialog() {
+    if (!P.active || !P.file) { toast(esc(t('tool_no_file'))); return; }
+    const v = viewState();
+    const zoomPct = Math.round(((Number(v.zoom) || 0) + 1) * 100);
+    const opt = (val, label, cur) => `<option value="${escAttr(val)}" ${cur === val ? 'selected' : ''}>${esc(label)}</option>`;
+    const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="dispTitle">
+      <header class="tools-head"><div><h2 id="dispTitle">${esc(t('display_title'))}</h2><p class="helper">${esc(P.file.name || P.file.path)}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <div class="tool-body">
+        <div class="tool-row2">
+          <div class="tool-lab">${esc(t('display_zoom'))}<div class="zoom-row"><button class="btn secondary zoom-btn" type="button" data-disp-zoom="-0.1">−</button><span class="zoom-val" id="dispZoomVal">${zoomPct}%</span><button class="btn secondary zoom-btn" type="button" data-disp-zoom="0.1">+</button></div></div>
+          <label class="tool-lab">${esc(t('display_aspect'))}<select class="fld-input disp-select" data-disp="aspect">${opt('auto', t('display_aspect_auto'), v.aspect)}${opt('16:9', '16:9', v.aspect)}${opt('4:3', '4:3', v.aspect)}${opt('21:9', '21:9', v.aspect)}${opt('1:1', '1:1', v.aspect)}</select></label>
+        </div>
+        <div class="tool-row2">
+          <label class="tool-lab">${esc(t('display_crop'))}<select class="fld-input disp-select" data-disp="crop">${opt('off', t('display_crop_auto'), v.crop)}${opt('2.39', '2.39:1', v.crop)}${opt('16:9', '16:9', v.crop)}${opt('4:3', '4:3', v.crop)}${opt('1:1', '1:1', v.crop)}</select></label>
+          <label class="tool-lab">${esc(t('display_3d'))}<select class="fld-input disp-select" data-disp="stereo">${opt('off', t('display_3d_off'), v.stereo)}${opt('anaglyph', t('display_3d_anaglyph'), v.stereo)}</select></label>
+        </div>
+        <div class="tool-toggles">
+          <button class="btn secondary ${v.deinterlace ? 'is-on' : ''}" type="button" data-disp-toggle="deinterlace"><span>${esc(t('display_deinterlace'))}</span><b>${v.deinterlace ? esc(t('on')) : esc(t('off'))}</b></button>
+          <button class="btn secondary" type="button" data-disp-fit>${esc(t('display_fit'))}</button>
+          <button class="btn secondary" type="button" data-disp-wallpaper>${esc(t('display_wallpaper'))}</button>
+          <button class="btn secondary" type="button" data-disp-reset>${esc(t('display_reset'))}</button>
+        </div>
+      </div>
+    </section>`;
+    openModal(html);
+  }
+  async function fitWindowToVideo() {
+    if (!appWindow) return;
+    const w = P.videoW || 1920, h = P.videoH || 1080;
+    try {
+      const size = await appWindow.innerSize();
+      const factor = (typeof appWindow.scaleFactor === 'function') ? await appWindow.scaleFactor() : 1;
+      const logicalW = Math.max(960, Math.round(size.width / (factor || 1)));
+      const targetH = Math.max(600, Math.round(logicalW * h / Math.max(1, w)));
+      if (tauri.window && tauri.window.LogicalSize) await appWindow.setSize(new tauri.window.LogicalSize(logicalW, targetH));
+    } catch {}
+  }
+  async function setFrameAsWallpaper() {
+    if (!P.file) return;
+    try {
+      const out = await invoke('mpv_snapshot', { dir: settings.snapshotDir, stem: stemOf(P.file.name || 'frame') });
+      if (out) { await invoke('set_wallpaper', { path: out }); toast(esc(t('wallpaper_set'))); }
+    } catch (e) { toast(esc(String(e))); }
+  }
+  async function toggleRecording() {
+    if (!P.file) return;
+    try {
+      if (P.recording) {
+        await invoke('mpv_set_prop', { name: 'stream-record', value: '' });
+        const done = P.recording;
+        P.recording = null;
+        toast(esc(t('record_done') + ': ' + done), 5000);
+      } else {
+        const stem = stemOf(P.file.name || 'stream');
+        const path = await invoke('recording_path', { stem });
+        await invoke('mpv_set_prop', { name: 'stream-record', value: path });
+        P.recording = path;
+        toast(esc(t('record_started') + ': ' + path), 5000);
+      }
+    } catch (e) { toast(esc(String(e))); }
+    const dlg = document.querySelector('#modalRoot .tools-dlg');
+    if (dlg) showToolsDialog();
+  }
+  function jobDialogHtml() {
+    const job = activeToolJob;
+    if (!job) return '';
+    const title = t(job.titleKey);
+    const pct = Math.max(0, Math.min(100, job.percent || 0));
+    let body = '';
+    if (job.running) {
+      body = `<div class="job-bar ${job.percent > 0 ? '' : 'is-indeterminate'}"><i id="jobBar" style="width:${pct}%"></i></div><div class="job-row"><span id="jobStatus">${esc(job.statusText || t(job.titleKey))}</span><span id="jobPct">${job.percent > 0 ? pct + '%' : ''}</span></div><div class="tool-actions"><button class="btn secondary" type="button" data-job-cancel>${esc(t('job_cancel'))}</button></div>`;
+    } else if (job.result) {
+      body = `<div class="job-path" title="${escAttr(job.result)}">${esc(job.result)}</div><div class="tool-actions"><button class="btn secondary" type="button" data-job-open>${esc(t('open_folder_small'))}</button><button class="btn primary" type="button" data-close-modal>${esc(t('close'))}</button></div>`;
+    } else {
+      body = `<div class="job-error">${esc(job.error || t('job_failed'))}</div><div class="tool-actions"><button class="btn primary" type="button" data-close-modal>${esc(t('close'))}</button></div>`;
+    }
+    return `<section class="tool-dlg job-dlg" role="dialog" aria-modal="true"><header class="tools-head"><div><h2>${esc(title)}</h2></div></header><div class="tool-body">${body}</div></section>`;
+  }
+  function refreshJobDialog() {
+    const root = $('#modalRoot');
+    if (!root) return;
+    if (!activeToolJob) return;
+    if (root.querySelector('.job-dlg')) root.innerHTML = `<div class="modal-back" data-modal-back><div class="modal">${jobDialogHtml()}</div></div>`;
+  }
+  async function runToolJob(titleKey, cmd, args) {
+    const jobId = 'job-' + Date.now() + '-' + Math.floor(Math.random() * 100000);
+    activeToolJob = { id: jobId, titleKey, running: true, result: '', error: '', percent: 0, statusText: '' };
+    openModal(jobDialogHtml());
+    try {
+      const res = await invoke(cmd, Object.assign({}, args, { jobId }));
+      activeToolJob.running = false;
+      activeToolJob.result = res || '';
+      refreshJobDialog();
+      if (res) toast(esc(t(titleKey) + ': ' + res), 5000);
+    } catch (err) {
+      activeToolJob.running = false;
+      activeToolJob.error = String(err || '');
+      refreshJobDialog();
+      toast(esc(t('job_failed') + ': ' + String(err || '')), 5000);
+    }
+  }
+  async function setupToolEvents() {
+    try {
+      await listen('tool-progress', (evt) => {
+        const p = (evt && evt.payload) || {};
+        if (!activeToolJob || p.jobId !== activeToolJob.id) return;
+        if (typeof p.percent === 'number') activeToolJob.percent = p.percent;
+        if (p.text && !/^\d+%$/.test(String(p.text))) activeToolJob.statusText = String(p.text);
+        const bar = document.getElementById('jobBar');
+        if (bar) bar.style.width = Math.max(0, Math.min(100, activeToolJob.percent || 0)) + '%';
+        const pctNode = document.getElementById('jobPct');
+        if (pctNode) pctNode.textContent = activeToolJob.percent > 0 ? activeToolJob.percent + '%' : '';
+        const barWrap = document.querySelector('.job-bar');
+        if (barWrap) barWrap.classList.toggle('is-indeterminate', !(activeToolJob.percent > 0));
+        const st = document.getElementById('jobStatus');
+        if (st && activeToolJob.statusText) st.textContent = activeToolJob.statusText;
+      });
+    } catch {}
+  }  function showShortcuts() {
     const step = settings.skipStep || 10;
     const kbds = (...keys) => keys.map((k) => {
       if (k === '/') return '<span class="kbd-sep">/</span>';
@@ -3325,8 +4279,8 @@
       <footer class="lic-foot"><span class="lic-esc"><kbd>Esc</kbd><span>${esc(t('esc_close'))}</span></span><span class="lic-foot-actions"><button class="lic-back-btn" type="button" data-lic-back>${esc(t('lic_back'))}</button><button class="lic-close-btn" type="button" data-close-modal>${esc(t('close'))}</button></span></footer>
     </section>`;
     openModal(html);
-  }  function showConfirm(text, yesLabel, cb) {
-    const html = `<div class="confirm-box"><h3>${esc(text)}</h3><div class="m-foot"><button class="btn secondary" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" id="confirmYes">${esc(yesLabel)}</button></div></div>`;
+  }  function showConfirm(text, yesLabel, cb, danger) {
+    const html = `<div class="confirm-box"><h3>${esc(text)}</h3><div class="m-foot"><button class="btn secondary" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary${danger ? ' danger' : ''}" id="confirmYes">${esc(yesLabel)}</button></div></div>`;
     openModal(html);
     const btn = $('#confirmYes');
     if (btn) btn.addEventListener('click', () => { closeModal(); cb(); });
@@ -3349,14 +4303,8 @@
     return topH + 20 + headH + bodyH + 16;
   }
   async function applySettingsWindowSize(page) {
-    if (!appWindow || PREVIEW || currentMode !== 'settings') return;
-    const mockH = SETTINGS_PAGE_HEIGHTS[page] || 500;
-    const measuredH = measureSettingsContentHeight();
-    const wantH = Math.max(WINDOW_MIN_HEIGHT, mockH, Math.ceil(measuredH));
-    if (settingsWindowWidth == null) settingsWindowWidth = Math.max(WINDOW_MIN_WIDTH, SETTINGS_WINDOW_WIDTH);
-    const wantW = Math.max(WINDOW_MIN_WIDTH, settingsWindowWidth);
-    settingsWindowWidth = wantW;
-    await setLogicalWindowSize(wantW, wantH);
+    // The Settings window owns its own size now; the page never resizes the window.
+    return;
   }
   const FLAGS = {
     en: '<svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><g fill="#B22234"><rect y="0" width="22" height="1.15"/><rect y="2.3" width="22" height="1.15"/><rect y="4.6" width="22" height="1.15"/><rect y="6.9" width="22" height="1.15"/><rect y="9.2" width="22" height="1.15"/><rect y="11.5" width="22" height="1.15"/><rect y="13.8" width="22" height="1.2"/></g><rect width="9.5" height="8.1" fill="#3C3B6E"/><g fill="#fff"><circle cx="1.5" cy="1.5" r=".4"/><circle cx="3.3" cy="1.5" r=".4"/><circle cx="5.1" cy="1.5" r=".4"/><circle cx="6.9" cy="1.5" r=".4"/><circle cx="8.3" cy="1.5" r=".4"/><circle cx="2.4" cy="3" r=".4"/><circle cx="4.2" cy="3" r=".4"/><circle cx="6" cy="3" r=".4"/><circle cx="7.6" cy="3" r=".4"/><circle cx="1.5" cy="4.5" r=".4"/><circle cx="3.3" cy="4.5" r=".4"/><circle cx="5.1" cy="4.5" r=".4"/><circle cx="6.9" cy="4.5" r=".4"/><circle cx="2.4" cy="6" r=".4"/><circle cx="4.2" cy="6" r=".4"/><circle cx="6" cy="6" r=".4"/><circle cx="7.6" cy="6" r=".4"/><circle cx="1.5" cy="7.3" r=".4"/><circle cx="3.3" cy="7.3" r=".4"/><circle cx="5.1" cy="7.3" r=".4"/><circle cx="6.9" cy="7.3" r=".4"/></g></svg>',
@@ -3388,19 +4336,26 @@
   ];
   const ENABLED_LANGS = ['en', 'uk'];
   async function openSettings(page) {
+    const target = page || currentSettingsPage || 'general';
+    if (IS_SETTINGS_WINDOW) { renderSettings(target); return; }
     closePopovers(); closeLangMenu(); closeHomeMenu();
+    if (!PREVIEW) {
+      try { await invoke('open_settings_window', { page: target }); return; } catch (e) { toast(esc(String(e))); }
+    }
     if (currentMode !== 'settings') {
-      settingsWindowWidth = null;
       if (appWindow && !PREVIEW) settingsReturnBounds = await readWindowBounds();
     }
     setMode('settings');
-    renderSettings(page || currentSettingsPage || 'general');
+    renderSettings(target);
   }
   async function closeSettings() {
     closeLangMenu();
+    if (IS_SETTINGS_WINDOW) {
+      try { if (appWindow) await appWindow.close(); } catch {}
+      return;
+    }
     const restore = settingsReturnBounds;
     settingsReturnBounds = null;
-    settingsWindowWidth = null;
     setMode('home');
     renderHome();
     if (restore) await setPhysicalWindowBounds(restore);
@@ -3410,6 +4365,8 @@
     if (currentMode === 'settings') renderSettings(currentSettingsPage);
     else if (currentMode === 'home') renderHome();
     updateSkipLabels();
+    applyFullscreenUi();
+    updateToolbarLabels();
     if (P.file) { updatePlayerChrome(); updatePlayIcon(); renderMiniUi(); }
   }
   function shortSnapPath(p) {
@@ -3424,6 +4381,130 @@
     };
     const w = v === 'bubbly';
     return ic('skipback', w) + ic('prev', w) + `<span class="tplay"><svg class="tpi"><use href="#i-play"/></svg></span>` + ic('next', w) + ic('skipfwd', w);
+  }
+  const UI_SCALES = [50, 75, 90, 100, 110, 125, 150, 175, 200];
+  let updaterState = { status: 'idle', version: '', body: '', date: '', error: '', done: 0, total: 0, progress: 0 };
+  let updateToastNode = null;
+  function updateToastText() {
+    if (!updateToastNode) return;
+    const label = updateToastNode.querySelector('.t-label');
+    const btn = updateToastNode.querySelector('.t-btn');
+    if (updaterState.status === 'found') {
+      if (label) label.textContent = t('update_toast_title') + ': ' + updaterState.version;
+      if (btn) { btn.textContent = t('update_toast_action'); btn.disabled = false; }
+    } else if (updaterState.status === 'downloading') {
+      if (label) label.textContent = t('about_downloading') + ' ' + (updaterState.progress || 0) + '%';
+      if (btn) { btn.textContent = t('about_install'); btn.disabled = true; }
+    }
+  }
+  function updateAboutUi() {
+    if (currentSettingsPage !== 'about') return;
+    const stateEl = document.getElementById('upState');
+    if (!stateEl) return;
+    const checkEl = document.getElementById('upCheck');
+    const btn = document.getElementById('upActionBtn');
+    const icon = document.getElementById('upIcon');
+    const statusBox = document.getElementById('upStatus');
+    if (!checkEl || !btn) return;
+    if (statusBox) statusBox.classList.remove('up-status-new', 'up-status-warn');
+    const st = updaterState.status;
+    if (st === 'checking') {
+      stateEl.textContent = t('about_checking');
+      checkEl.textContent = '';
+      if (icon) icon.setAttribute('href', '#i-refresh');
+      btn.disabled = true;
+      btn.dataset.sact = 'check-updates';
+      btn.innerHTML = `<svg class="ic"><use href="#i-refresh"/></svg><span>${esc(t('about_check'))}</span>`;
+    } else if (st === 'found') {
+      stateEl.textContent = t('about_found', { v: updaterState.version });
+      checkEl.textContent = updaterState.body || updaterState.date || '';
+      if (icon) icon.setAttribute('href', '#i-sparkle');
+      if (statusBox) statusBox.classList.add('up-status-new');
+      btn.disabled = false;
+      btn.dataset.sact = 'update-install';
+      btn.innerHTML = `<svg class="ic"><use href="#i-open-file"/></svg><span>${esc(t('about_install'))}</span>`;
+    } else if (st === 'downloading') {
+      stateEl.textContent = t('about_downloading');
+      checkEl.textContent = (updaterState.progress || 0) + '%';
+      if (icon) icon.setAttribute('href', '#i-refresh');
+      btn.disabled = true;
+      btn.dataset.sact = 'update-install';
+      btn.innerHTML = `<svg class="ic"><use href="#i-refresh"/></svg><span>${esc(t('about_install'))}</span>`;
+    } else if (st === 'error') {
+      stateEl.textContent = t('about_error');
+      checkEl.textContent = updaterState.error || '';
+      if (icon) icon.setAttribute('href', '#i-info');
+      if (statusBox) statusBox.classList.add('up-status-warn');
+      btn.disabled = false;
+      btn.dataset.sact = 'check-updates';
+      btn.innerHTML = `<svg class="ic"><use href="#i-refresh"/></svg><span>${esc(t('about_check'))}</span>`;
+    } else {
+      stateEl.textContent = t(st === 'uptodate' ? 'about_uptodate_title' : 'about_uptodate');
+      checkEl.textContent = t(st === 'uptodate' ? 'about_checked_now' : 'about_checked');
+      if (icon) icon.setAttribute('href', '#i-checkcircle');
+      btn.disabled = false;
+      btn.dataset.sact = 'check-updates';
+      btn.innerHTML = `<svg class="ic"><use href="#i-refresh"/></svg><span>${esc(t('about_check'))}</span>`;
+    }
+  }
+  async function checkForUpdates(manual) {
+    if (PREVIEW) { if (manual) toast(esc(t('latest_build'))); return; }
+    if (updaterState.status === 'checking' || updaterState.status === 'downloading') return;
+    updaterState = { status: 'checking', version: '', body: '', date: '', error: '', done: 0, total: 0, progress: 0 };
+    updateAboutUi();
+    try {
+      const res = await invoke('check_update');
+      if (res && res.version) {
+        updaterState = { status: 'found', version: String(res.version), body: res.body ? String(res.body) : '', date: res.date ? String(res.date) : '', error: '', done: 0, total: 0, progress: 0 };
+        updateAboutUi();
+        showUpdateToast(updaterState.version);
+      } else {
+        updaterState.status = 'uptodate';
+        updateAboutUi();
+      }
+    } catch (err) {
+      updaterState.status = 'error';
+      updaterState.error = String(err || '');
+      updateAboutUi();
+    }
+  }
+  function showUpdateToast(version) {
+    if (!document.getElementById('toastRoot')) return;
+    if (updateToastNode) updateToastNode.remove();
+    const node = el('div', 'toast update-toast', `<span class="t-label">${esc(t('update_toast_title'))}: ${esc(version)}</span><button class="t-btn" type="button">${esc(t('update_toast_action'))}</button>`);
+    const btn = node.querySelector('.t-btn');
+    btn.addEventListener('click', () => installAvailableUpdate());
+    $('#toastRoot').appendChild(node);
+    while ($('#toastRoot').children.length > 3) $('#toastRoot').removeChild($('#toastRoot').firstChild);
+    updateToastNode = node;
+    setTimeout(() => { if (updateToastNode === node) { node.remove(); updateToastNode = null; } }, 25000);
+  }
+  async function installAvailableUpdate() {
+    if (PREVIEW || updaterState.status === 'downloading') return;
+    updaterState.status = 'downloading';
+    updaterState.done = 0; updaterState.total = 0; updaterState.progress = 0;
+    updateAboutUi(); updateToastText();
+    try {
+      await invoke('install_update');
+      toast(esc(t('update_restart')));
+    } catch (err) {
+      updaterState.status = 'error';
+      updaterState.error = String(err || '');
+      updateAboutUi();
+      toast(esc(t('job_failed') + ': ' + String(err || '')));
+    }
+  }
+  async function setupUpdaterEvents() {
+    try {
+      await listen('update-progress', (evt) => {
+        const p = (evt && evt.payload) || {};
+        if (typeof p.chunk === 'number') updaterState.done = (updaterState.done || 0) + p.chunk;
+        if (typeof p.total === 'number' && p.total > 0) updaterState.total = p.total;
+        updaterState.progress = updaterState.total ? Math.min(100, Math.round((updaterState.done || 0) / updaterState.total * 100)) : 0;
+        updateAboutUi();
+        updateToastText();
+      });
+    } catch {}
   }
   function renderSettings(page) {
     currentSettingsPage = page;
@@ -3451,7 +4532,7 @@
             </div>
             <div class="grow">
               <div class="grow-tx"><div class="row-title">${esc(t('open_files_label'))}</div><p class="helper">${esc(t('open_files_desc'))}</p></div>
-              <div class="sseg c2" role="radiogroup">${[['same', 'same_window'], ['new', 'new_window']].map(([v, l]) => `<button class="sseg-btn ${settings.openFiles === v ? 'is-on' : ''}" data-sact="openfiles" data-val="${v}">${esc(t(l))}</button>`).join('')}</div>
+              <div class="sseg c2" role="radiogroup">${[['same', 'same_window'], ['new', 'new_window']].map(([v, l]) => `<button class="sseg-btn ${settings.openFiles === v ? 'is-on' : ''}" data-sact="openfiles" data-val="${v}">${esc(t(l))}</button>`).join('')}<span class="seg-ind" aria-hidden="true"></span></div>
             </div>
             <div class="grow">
               <div class="grow-tx"><div class="row-title">${esc(t('snap_label'))}</div><p class="helper">${esc(t('snap_desc'))}</p></div>
@@ -3468,83 +4549,72 @@
     } else if (page === 'playback') {
       const resumeOpts = [['always', 'resume_always', 'resume_always_d'], ['ask', 'resume_ask', 'resume_ask_d'], ['never', 'resume_never', 'resume_never_d']];
       const uiLang = settings.language === 'uk' ? 'uk' : 'en';
-      const preferredSub = settings.subLang || uiLang;
-      const subLangOpts = [['en', 'English'], ['uk', 'Українська'], ['original', t('subs_lang_original')], ['any', t('subs_lang_any')]];
+      let preferredSub = settings.subLang || 'original';
+      if (preferredSub === 'any') preferredSub = 'original';
+      const subLangOpts = [['original', t('subs_lang_original')], ['uk', 'Українська'], ['en', 'English']];
       const autoOpts = [['off', 'subs_auto_off'], ['foreign', 'subs_auto_foreign'], ['always', 'subs_auto_always']];
-      const sdhOpts = [['standard', 'subs_sdh_standard'], ['prefer', 'subs_sdh_prefer'], ['only', 'subs_sdh_only']];
       const edgeKey = subStyle.edge === 'outline' ? 'sub_edge_outline' : subStyle.edge === 'off' ? 'sub_edge_off' : 'sub_edge_shadow';
       const anchorKey = subStyle.anchor === 'middle' ? 'sub_anchor_middle' : subStyle.anchor === 'upper' ? 'sub_anchor_upper' : 'sub_anchor_lower';
       const styleSummary = [subColourLabel(subStyle.colour || 'White'), (subStyle.size || 100) + ' %', t(edgeKey), t(anchorKey)].join(' · ');
       html = `
-        <div class="pb-stack">
-          <section class="card pb-card" aria-labelledby="h-continue">
-            <h2 class="pb-card-title" id="h-continue">${esc(t('resume_label'))}</h2>
-            <div class="pb-radios" role="radiogroup" aria-label="${escAttr(t('resume_label'))}">
-              ${resumeOpts.map(([v, l, d]) => `<button class="pb-radio ${settings.resume === v ? 'is-on' : ''}" type="button" role="radio" aria-checked="${settings.resume === v ? 'true' : 'false'}" data-sact="resume" data-val="${v}"><span class="pb-rdot"><i></i></span><span class="pb-rtitle">${esc(t(l))}</span><span class="pb-rhelper">${esc(t(d))}</span></button>`).join('')}
-            </div>
-          </section>
-          <section class="card pb-skip" aria-label="${escAttr(t('skip_label'))}">
-            <span class="pb-skip-label">${esc(t('skip_label'))}</span>
-            <div class="sseg c7 pb-skip-seg" role="radiogroup" aria-label="${escAttr(t('skip_label'))}">
-              ${[5, 10, 15, 20, 30, 60, 120].map((v) => `<button class="sseg-btn ${settings.skipStep === v ? 'is-on' : ''}" type="button" role="radio" aria-checked="${settings.skipStep === v ? 'true' : 'false'}" data-sact="skip" data-val="${v}">${esc(t('sec_short', { n: v }))}</button>`).join('')}
-            </div>
-          </section>
-          <section class="card pb-qcard" aria-label="${escAttr(t('playqueue'))}">
-            <span class="pb-qtitle">${esc(t('quit_label'))}</span>
-            <p class="helper pb-qhelper">${esc(t('quit_desc'))}</p>
-            <button class="switch ${settings.quitWhenQueueEnds ? 'is-on' : ''}" type="button" role="switch" aria-checked="${settings.quitWhenQueueEnds ? 'true' : 'false'}" data-sact="toggle-quit" aria-label="${escAttr(t('quit_label'))}"></button>
-          </section>
-          <section class="card pb-subs" aria-labelledby="h-subs">
-            <h2 class="pb-card-title pb-subs-title" id="h-subs">${esc(t('subs_card'))}</h2>
-            <div class="pb-subrow">
-              <div class="pb-subtop">
-                <div class="row-title">${esc(t('subs_lang_label'))}</div>
-                <select class="pb-select" data-ssub="subLang" aria-label="${escAttr(t('subs_lang_label'))}">
-                  ${subLangOpts.map(([v, l]) => `<option value="${v}" ${preferredSub === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}
-                </select>
+        <div class="pb-grid">
+          <div class="pb-col">
+            <section class="card pb-card" aria-labelledby="h-continue">
+              <h2 class="pb-card-title" id="h-continue">${esc(t('resume_label'))}</h2>
+              <div class="pb-radios" role="radiogroup" aria-label="${escAttr(t('resume_label'))}">
+                ${resumeOpts.map(([v, l, d]) => `<button class="pb-radio ${settings.resume === v ? 'is-on' : ''}" type="button" role="radio" aria-checked="${settings.resume === v ? 'true' : 'false'}" data-sact="resume" data-val="${v}"><span class="pb-rdot"><i></i></span><span class="pb-rtitle">${esc(t(l))}</span><span class="pb-rhelper">${esc(t(d))}</span></button>`).join('')}
               </div>
-              <p class="helper">${esc(t('subs_lang_desc'))}</p>
-            </div>
-            <div class="pb-subrow">
-              <div class="pb-subtop"><div class="row-title">${esc(t('subs_auto_label'))}</div></div>
-              <div class="sseg c3" role="radiogroup" aria-label="${escAttr(t('subs_auto_label'))}">
-                ${autoOpts.map(([v, k]) => `<button class="sseg-btn ${(settings.subAuto || 'foreign') === v ? 'is-on' : ''}" type="button" role="radio" aria-checked="${(settings.subAuto || 'foreign') === v ? 'true' : 'false'}" data-sact="subauto" data-val="${v}">${esc(t(k))}</button>`).join('')}
+            </section>
+            <section class="card pb-skip" aria-label="${escAttr(t('skip_label'))}">
+              <span class="pb-skip-label">${esc(t('skip_label'))}</span>
+              <div class="sseg c7 pb-skip-seg" role="radiogroup" aria-label="${escAttr(t('skip_label'))}">
+                ${[5, 10, 15, 20, 30, 60, 120].map((v) => `<button class="sseg-btn ${settings.skipStep === v ? 'is-on' : ''}" type="button" role="radio" aria-checked="${settings.skipStep === v ? 'true' : 'false'}" data-sact="skip" data-val="${v}">${esc(t('sec_short', { n: v }))}</button>`).join('')}<span class="seg-ind" aria-hidden="true"></span>
               </div>
-              <p class="helper">${esc(t('subs_auto_desc'))}</p>
-            </div>
-            <div class="pb-subrow">
-              <div class="pb-subtop"><div class="row-title">${esc(t('subs_sdh_label'))}</div></div>
-              <div class="sseg c3" role="radiogroup" aria-label="${escAttr(t('subs_sdh_label'))}">
-                ${sdhOpts.map(([v, k]) => `<button class="sseg-btn ${(settings.subSdh || 'standard') === v ? 'is-on' : ''}" type="button" role="radio" aria-checked="${(settings.subSdh || 'standard') === v ? 'true' : 'false'}" data-sact="subsdh" data-val="${v}">${esc(t(k))}</button>`).join('')}
+            </section>
+            <section class="card pb-qcard" aria-label="${escAttr(t('quit_label'))}">
+              <div class="pb-qtext"><span class="pb-qtitle">${esc(t('quit_label'))}</span><p class="helper pb-qhelper">${esc(t('quit_desc'))}</p></div>
+              <button class="switch ${settings.quitWhenQueueEnds ? 'is-on' : ''}" type="button" role="switch" aria-checked="${settings.quitWhenQueueEnds ? 'true' : 'false'}" data-sact="toggle-quit" aria-label="${escAttr(t('quit_label'))}"></button>
+            </section>
+          </div>
+          <div class="pb-col">
+            <section class="card pb-subs" aria-labelledby="h-subs">
+              <h2 class="pb-card-title pb-subs-title" id="h-subs">${esc(t('subs_card'))}</h2>
+              <div class="pb-subrow">
+                <div class="pb-subtop">
+                  <div class="row-title">${esc(t('subs_lang_label'))}</div>
+                  <select class="pb-select" data-ssub="subLang" aria-label="${escAttr(t('subs_lang_label'))}">
+                    ${subLangOpts.map(([v, l]) => `<option value="${v}" ${preferredSub === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}
+                  </select>
+                </div>
+                <p class="helper">${esc(t('subs_lang_desc'))}</p>
               </div>
-              <p class="helper">${esc(t('subs_sdh_desc'))}</p>
-            </div>
-            <div class="pb-subrow">
-              <div class="pb-subtop">
-                <div class="row-title">${esc(t('subs_sidecar_label'))}</div>
-                <button class="switch ${settings.subSidecar !== false ? 'is-on' : ''}" type="button" role="switch" aria-checked="${settings.subSidecar !== false ? 'true' : 'false'}" data-sact="toggle-subsidecar" aria-label="${escAttr(t('subs_sidecar_label'))}"></button>
+              <div class="pb-subrow">
+                <div class="pb-subtop"><div class="row-title">${esc(t('subs_auto_label'))}</div></div>
+                <div class="sseg c3" role="radiogroup" aria-label="${escAttr(t('subs_auto_label'))}">
+                  ${autoOpts.map(([v, k]) => `<button class="sseg-btn ${(settings.subAuto || 'foreign') === v ? 'is-on' : ''}" type="button" role="radio" aria-checked="${(settings.subAuto || 'foreign') === v ? 'true' : 'false'}" data-sact="subauto" data-val="${v}">${esc(t(k))}</button>`).join('')}<span class="seg-ind" aria-hidden="true"></span>
+                </div>
+                <p class="helper">${esc(t('subs_auto_desc'))}</p>
               </div>
-              <p class="helper">${esc(t('subs_sidecar_desc'))}</p>
-            </div>
-            <div class="pb-subrow">
-              <div class="pb-subtop">
-                <div class="row-title">${esc(t('subs_series_label'))}</div>
-                <button class="switch ${settings.subSeries !== false ? 'is-on' : ''}" type="button" role="switch" aria-checked="${settings.subSeries !== false ? 'true' : 'false'}" data-sact="toggle-subseries" aria-label="${escAttr(t('subs_series_label'))}"></button>
+              <div class="pb-subrow">
+                <div class="pb-subtop">
+                  <div class="row-title">${esc(t('subs_sidecar_label'))}</div>
+                  <button class="switch ${settings.subSidecar !== false ? 'is-on' : ''}" type="button" role="switch" aria-checked="${settings.subSidecar !== false ? 'true' : 'false'}" data-sact="toggle-subsidecar" aria-label="${escAttr(t('subs_sidecar_label'))}"></button>
+                </div>
+                <p class="helper">${esc(t('subs_sidecar_desc'))}</p>
               </div>
-              <p class="helper">${esc(t('subs_series_desc'))}</p>
-            </div>
-            <div class="pb-subrow">
-              <div class="pb-subtop">
-                <div class="row-title">${esc(t('subs_style_label'))}</div>
-                <button class="btn-soft pb-customize" type="button" data-sact="sub-customize">${esc(t('subs_customize'))}</button>
+              <div class="pb-subrow">
+                <div class="pb-subtop">
+                  <div class="row-title">${esc(t('subs_style_label'))}</div>
+                  <button class="btn-soft pb-customize" type="button" data-sact="sub-customize">${esc(t('subs_customize'))}</button>
+                </div>
+                <p class="helper pb-style-sum">${esc(styleSummary)}</p>
               </div>
-              <p class="helper pb-style-sum">${esc(styleSummary)}</p>
-            </div>
-          </section>
+            </section>
+          </div>
         </div>`;
     } else if (page === 'controls') {
       const styles = [['clean', 'style_clean', 'style_clean_d2'], ['bubbly', 'style_bubbly', 'style_bubbly_d2']];
-      if (extra) extra.innerHTML = `<button class="hrow-btn" data-sact="shortcuts"><svg class="ic"><use href="#i-kbd"/></svg><span>${esc(t('shortcuts_open'))}</span></button>`;
+      if (extra) extra.innerHTML = `<button class="hrow-btn" type="button" data-sact="shortcuts"><svg class="ic"><use href="#i-kbd"/></svg><span>${esc(t('shortcuts_open'))}</span></button>`;
       html = `
         <div class="cstack">
           <section class="card ccard">
@@ -3552,7 +4622,7 @@
             <div class="stage">${tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'))}</div>
             <div class="preset-row">
               <span class="preset-label">${esc(t('preset_label'))}</span>
-              <div class="sseg c4">${['default', 'minimal', 'compact', 'custom'].map((v) => `<button class="sseg-btn ${settings.toolbarPreset === v ? 'is-on' : ''}" data-sact="preset" data-val="${v}">${esc(t('preset_' + v))}</button>`).join('')}</div>
+              <div class="sseg c4">${['default', 'minimal', 'compact', 'custom'].map((v) => `<button class="sseg-btn ${settings.toolbarPreset === v ? 'is-on' : ''}" data-sact="preset" data-val="${v}">${esc(t('preset_' + v))}</button>`).join('')}<span class="seg-ind" aria-hidden="true"></span></div>
             </div>
             <button class="btn-sec" data-sact="customize-toolbar"><svg class="ic"><use href="#i-sliders"/></svg><span>${esc(t('customize_toolbar'))}</span></button>
           </section>
@@ -3569,9 +4639,9 @@
     } else if (page === 'appearance') {
       const themes = [
         ['arc', 'theme_arc', 'theme_arc_d', '#0A0614', '#130D22', '#1D1533', '#F7F3FF', '#B9AFD0', '#7F9BFF', '#B882FF', '#FF72C2'],
+        ['ion', 'theme_ion', 'theme_ion_d', '#070613', '#111026', '#1B193C', '#F5F5F7', '#A9A9B4', '#5DCCFF', '#9390FF', '#FF7BCB'],
         ['orchid', 'theme_orchid', 'theme_orchid_d', '#120713', '#1D0D20', '#2A1430', '#FFF4FB', '#CDB0C6', '#FF7BC0', '#E56BFF', '#A28BFF'],
         ['cobalt', 'theme_cobalt', 'theme_cobalt_d', '#050B1A', '#0B152A', '#12213F', '#F2F7FF', '#A9BAD9', '#56C8FF', '#8A96FF', '#E77FD8'],
-        ['ion', 'theme_ion', 'theme_ion_d', '#070613', '#111026', '#1B193C', '#F5F5F7', '#A9A9B4', '#5DCCFF', '#9390FF', '#FF7BCB'],
       ];
       const opRow = (key, act, titleKey, descKey, min) => {
         const val = settings[key];
@@ -3587,6 +4657,8 @@
           </div>
         </div>`;
       };
+      const scaleIdx = Math.max(0, UI_SCALES.indexOf(uiScale()));
+      const scalePct = (scaleIdx / (UI_SCALES.length - 1) * 100).toFixed(1);
       html = `
         <section class="card acard">
           <h2 class="acard-head">${esc(t('theme_heading'))}</h2>
@@ -3602,10 +4674,18 @@
             </button>`).join('')}
           </div>
         </section>
+        <section class="card acard scale-card">
+          <div class="acard-head-row"><h2 class="acard-head">${esc(t('ui_scale_heading'))}</h2><span class="op-val" id="uiScaleVal">${uiScale()}%</span></div>
+          <div class="scale-ctl">
+            <input class="scale-range" id="uiScaleRange" type="range" min="0" max="${UI_SCALES.length - 1}" step="1" value="${scaleIdx}" style="--pct:${scalePct}%" aria-label="${escAttr(t('ui_scale_heading'))}">
+            <div class="scale-steps">${UI_SCALES.map((v, i) => `<button type="button" class="scale-step ${i === scaleIdx ? 'is-on' : ''}" data-sact="uiscale" data-val="${v}"><i></i><span>${v}%</span></button>`).join('')}</div>
+          </div>
+          <p class="op-helper">${esc(t('ui_scale_desc'))}</p>
+        </section>
         <section class="card acard">
           <h2 class="acard-head">${esc(t('opacity_heading'))}</h2>
-          ${opRow('controlsOpacity', 'controls', 'op_controls', 'op_controls_d', 80)}
-          ${opRow('miniOpacity', 'mini', 'op_mini', 'op_mini_d', 70)}
+          ${opRow('controlsOpacity', 'controls', 'op_controls', 'op_controls_d', 40)}
+          ${opRow('miniOpacity', 'mini', 'op_mini', 'op_mini_d', 30)}
         </section>`;
     } else if (page === 'about') {
       html = `
@@ -3617,8 +4697,8 @@
             </section>
             <section class="card upcard">
               <h2 class="row-title">${esc(t('about_updates'))}</h2>
-              <div class="up-status"><svg class="ic"><use href="#i-checkcircle"/></svg><div><div class="up-state">${esc(t('about_uptodate'))}</div><div class="up-check">${esc(t('about_checked'))}</div></div></div>
-              <button class="btn-primary" data-sact="check-updates"><svg class="ic"><use href="#i-refresh"/></svg><span>${esc(t('about_check'))}</span></button>
+              <div class="up-status" id="upStatus"><svg class="ic"><use id="upIcon" href="#i-checkcircle"/></svg><div><div class="up-state" id="upState">${esc(t('about_uptodate'))}</div><div class="up-check" id="upCheck">${esc(t('about_checked'))}</div></div></div>
+              <button class="btn-primary" id="upActionBtn" data-sact="check-updates"><svg class="ic"><use href="#i-refresh"/></svg><span>${esc(t('about_check'))}</span></button>
               <p class="helper up-helper">${esc(t('about_check_desc'))}</p>
             </section>
           </div>
@@ -3633,7 +4713,30 @@
         </div>`;
     }
     body.innerHTML = html;
+    initSegIndicators(body);
+    if (page === 'about') updateAboutUi();
     applySettingsWindowSize(page);
+  }
+  function initSegIndicators(root) {
+    $$('.sseg, .sp-seg, .seg', root || document).forEach((seg) => {
+      let ind = seg.querySelector(':scope > .seg-ind');
+      if (!ind) { ind = document.createElement('span'); ind.className = 'seg-ind'; ind.setAttribute('aria-hidden', 'true'); seg.insertBefore(ind, seg.firstChild); }
+      updateSegIndicator(seg);
+    });
+  }
+  function updateSegIndicator(seg) {
+    if (!seg) return;
+    const ind = seg.querySelector(':scope > .seg-ind');
+    if (!ind) return;
+    const btns = $$('button', seg).filter((b) => !b.classList.contains('seg-ind'));
+    const active = btns.find((b) => b.classList.contains('is-on') || b.classList.contains('is-sel'));
+    if (!active || seg.hidden) { ind.style.opacity = '0'; return; }
+    const n = btns.length || 1;
+    const idx = btns.indexOf(active);
+    const gap = parseFloat(getComputedStyle(seg).columnGap || getComputedStyle(seg).gap || 2) || 2;
+    ind.style.opacity = '1';
+    ind.style.width = `calc((100% - ${gap * (n - 1)}px) / ${n})`;
+    ind.style.transform = `translateX(calc(${idx} * (100% + ${gap}px)))`;
   }  function closeLangMenu() { const m = $('#langMenu'); if (m) { m.hidden = true; m.innerHTML = ''; } }
   function renderLangList(query) {
     const list = $('#langList');
@@ -3655,10 +4758,11 @@
     menu.innerHTML = `<div class="lang-list" id="langList"></div><div class="lang-search"><svg class="ic"><use href="#i-search"/></svg><input id="langSearch" placeholder="${escAttr(t('search'))}" autocomplete="off" spellcheck="false"></div>`;
     menu.hidden = false;
     renderLangList('');
+    const k = uiK(); const view = layoutView();
     const r = anchor.getBoundingClientRect();
     const w = menu.offsetWidth, h = menu.offsetHeight;
-    menu.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w)) + 'px';
-    menu.style.top = Math.max(8, Math.min(window.innerHeight - h - 8, r.bottom + 6)) + 'px';
+    menu.style.left = Math.max(8, Math.min(view.w - w - 8, r.right / k - w)) + 'px';
+    menu.style.top = Math.max(8, Math.min(view.h - h - 8, r.bottom / k + 6)) + 'px';
     const input = $('#langSearch');
     if (input) setTimeout(() => input.focus(), 0);
   }
@@ -3666,9 +4770,10 @@
     $('#sBack').addEventListener('click', closeSettings);
     $('#sNav').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-page]');
-      if (b) { renderSettings(b.dataset.page); }
+      if (b) renderSettings(b.dataset.page);
     });
-    $('#sBody').addEventListener('click', async (e) => {
+    const host = $('#settingsView');
+    host.addEventListener('click', async (e) => {
       if (e.target.closest('#langBtn')) { openLangMenu(e.target.closest('#langBtn')); return; }
       const b = e.target.closest('[data-sact]');
       if (!b) return;
@@ -3677,16 +4782,8 @@
       else if (a === 'skip') { settings.skipStep = parseInt(b.dataset.val, 10); saveSettings(); updateSkipLabels(); renderSettings('playback'); showSaved(); }
       else if (a === 'toggle-quit') { settings.quitWhenQueueEnds = !settings.quitWhenQueueEnds; saveSettings(); renderSettings('playback'); showSaved(); }
       else if (a === 'subauto') { settings.subAuto = b.dataset.val; saveSettings(); renderSettings('playback'); showSaved(); }
-      else if (a === 'subsdh') { settings.subSdh = b.dataset.val; saveSettings(); renderSettings('playback'); showSaved(); }
       else if (a === 'toggle-subsidecar') { settings.subSidecar = !settings.subSidecar; saveSettings(); renderSettings('playback'); showSaved(); }
-      else if (a === 'toggle-subseries') { settings.subSeries = !settings.subSeries; saveSettings(); renderSettings('playback'); showSaved(); }
-      else if (a === 'sub-customize') {
-        if (!P.active || !P.file) { toast(esc(t('subs_no_file'))); return; }
-        setMode('player');
-        wakeUi();
-        const ccBtn = $('#ccBtn');
-        if (ccBtn) { closePopovers('ccMenu'); renderCCMenu(); const node = $('#ccMenu'); node.hidden = false; placePop(node, ccBtn); wakeUi(); }
-      }
+      else if (a === 'sub-customize') { showSubStyleDialog(); }
       else if (a === 'openfiles') { settings.openFiles = b.dataset.val; saveSettings(); renderSettings('general'); showSaved(); }
       else if (a === 'toggle-tray') { settings.closeToTray = !settings.closeToTray; saveSettings(); invoke('set_close_to_tray', { enabled: !!settings.closeToTray }).catch(() => {}); renderSettings('general'); showSaved(); }
       else if (a === 'toggle-remember') { settings.rememberWindow = !settings.rememberWindow; saveSettings(); renderSettings('general'); showSaved(); }
@@ -3695,10 +4792,12 @@
       else if (a === 'customize-toolbar') { showCustomizeToolbar(); }
       else if (a === 'style') { settings.controlStyle = b.dataset.val; saveSettings(); applyControlStyle(); renderSettings('controls'); showSaved(); }
       else if (a === 'theme') { settings.theme = b.dataset.val; saveSettings(); applyTheme(); renderSettings('appearance'); showSaved(); }
+      else if (a === 'uiscale') { settings.uiScale = parseInt(b.dataset.val, 10) || 100; saveSettings(); applyUiScale(); renderSettings('appearance'); showSaved(); }
       else if (a === 'shortcuts') showShortcuts();
       else if (a === 'licences') showLicences();
       else if (a === 'whatsnew') showWhatsNew();
-      else if (a === 'check-updates') { toast(esc(t('latest_build'))); }
+      else if (a === 'check-updates') checkForUpdates(true);
+      else if (a === 'update-install') installAvailableUpdate();
       else if (a === 'change-snapshot') {
         try {
           const dir = await invoke('dialog_open_folder');
@@ -3718,14 +4817,29 @@
     $('#langMenu').addEventListener('input', (e) => {
       if (e.target.id === 'langSearch') renderLangList(e.target.value);
     });
-    $('#sBody').addEventListener('change', (e) => {
+    host.addEventListener('change', (e) => {
       const sel = e.target.closest('select[data-ssub]');
       if (!sel) return;
       settings[sel.dataset.ssub] = sel.value;
       saveSettings();
       showSaved();
     });
-    $('#sBody').addEventListener('input', (e) => {
+    host.addEventListener('input', (e) => {
+      const sr = e.target.closest('#uiScaleRange');
+      if (sr) {
+        const idx = Math.max(0, Math.min(UI_SCALES.length - 1, parseInt(sr.value, 10) || 0));
+        const v = UI_SCALES[idx];
+        settings.uiScale = v;
+        const pct = (idx / (UI_SCALES.length - 1) * 100).toFixed(1);
+        sr.style.setProperty('--pct', pct + '%');
+        const valNode = $('#uiScaleVal');
+        if (valNode) valNode.textContent = v + '%';
+        $$('.scale-step').forEach((n) => n.classList.toggle('is-on', parseInt(n.dataset.val, 10) === v));
+        applyUiScale();
+        saveSettings();
+        showSaved();
+        return;
+      }
       const r = e.target.closest('input.op-range');
       if (!r) return;
       const v = parseInt(r.value, 10);
@@ -3740,8 +4854,7 @@
       saveSettings();
       showSaved();
     });
-  }
-  // ---------------------------------------------------------------- home + window + keys
+  }  // ---------------------------------------------------------------- home + window + keys
   function bindHome() {
     $('#tabs').addEventListener('click', (e) => {
       const b = e.target.closest('.tab');
@@ -3754,6 +4867,8 @@
     $('#emptyOpenFile').addEventListener('click', openFileDialog);
     $('#emptyOpenFolder').addEventListener('click', openFolderDialog);
     $('#settingsBtn').addEventListener('click', () => openSettings('general'));
+    const toolsBtn = $('#toolsBtn');
+    if (toolsBtn) toolsBtn.addEventListener('click', showToolsDialog);
     $('#updateBtn').addEventListener('click', showWhatsNew);
     $('#clearContinue').addEventListener('click', () => { resumeMap = {}; saveResume(); renderHome(); });
     const clearRecentBtn = $('#clearRecent');
@@ -3841,9 +4956,20 @@
         try {
           if (a === 'min') await appWindow.minimize();
           else if (a === 'max') await appWindow.toggleMaximize();
-          else if (a === 'close') { saveProgress(true); saveAll(); await appWindow.close(); }
+          else if (a === 'close') {
+            if (IS_SETTINGS_WINDOW) { await appWindow.close(); return; }
+            saveProgress(true); saveAll(); await appWindow.close();
+          }
         } catch {}
       });
+    });
+    document.addEventListener('mousedown', async (e) => {
+      if (e.button !== 0 || !appWindow) return;
+      if (e.target.closest('button, input, select, textarea, a, [data-no-drag]')) return;
+      if (e.target.hasAttribute && e.target.hasAttribute('data-tauri-drag-region')) return;
+      const region = e.target.closest && e.target.closest('[data-tauri-drag-region]');
+      if (!region) return;
+      try { await appWindow.startDragging(); } catch {}
     });
   }
   function bindDragDrop() {
@@ -3874,10 +5000,11 @@
       if (e.key === 'Escape') {
         if (!$('#langMenu').hidden) { closeLangMenu(); return; }
         if ($('#modalRoot').children.length) { closeModal(); return; }
+        if (IS_SETTINGS_WINDOW || currentMode === 'settings') { closeSettings(); return; }
+        if (currentMode === 'player' && P.active && P.isFs) { e.preventDefault(); toggleFullscreen(false); return; }
         if (anyOverlayOpen()) { closePopovers(); const qp = $('#queuePanel'); if (!qp.hidden) toggleQueue(false); wakeUi(); return; }
         if (currentMode === 'player' && P.active && settings.spotlightPreferred && $('#playerView').classList.contains('audio-mode') && canSpotlight()) { toggleSpotlight(false); return; }
-        if (currentMode === 'settings') { closeSettings(); return; }
-        if (currentMode === 'player') { if (P.isFs) toggleFullscreen(false); else leavePlayer(); }
+        if (currentMode === 'player') leavePlayer();
         return;
       }
       if (currentMode !== 'player' || !P.active) return;
@@ -3980,16 +5107,62 @@
       if (typeof b.x === 'number' && typeof b.y === 'number' && tauri.window.PhysicalPosition) await appWindow.setPosition(new tauri.window.PhysicalPosition(b.x, b.y));
     } catch {}
   }
+  async function initSettingsWindow() {
+    document.documentElement.classList.add('settings-window');
+    document.body.classList.add('settings-window');
+    applyTheme();
+    applyControlsOpacity();
+    applyUiScale();
+    applyStaticI18n();
+    setMode('settings');
+    bindSettings();
+    bindModalRoot();
+    bindWindowControls();
+    bindKeyboard();
+    bindDocument();
+    setupUpdaterEvents();
+    renderSettings(QUERY.get('page') || 'general');
+    window.addEventListener('resize', () => { closeLangMenu(); repositionSettingsMenus(); });
+    try {
+      await listen('settings-page', (evt) => {
+        closeModal(); closeLangMenu();
+        renderSettings((evt && evt.payload) || 'general');
+      });
+      await listen('settings-changed', (evt) => {
+        const raw = evt && evt.payload;
+        if (!raw || typeof raw !== 'object') return;
+        settings = Object.assign({}, DEFAULT_SETTINGS, settings, raw);
+        normalizeSettings();
+        applyTheme(); applyControlsOpacity(); applyUiScale();
+      });
+    } catch {}
+  }
+  function repositionSettingsMenus() {
+    const menu = $('#langMenu');
+    if (menu && !menu.hidden) {
+      const btn = $('#langBtn');
+      if (btn) {
+        const k = uiK(); const view = layoutView(); const r = btn.getBoundingClientRect();
+        const w = menu.offsetWidth, h = menu.offsetHeight;
+        menu.style.left = Math.max(8, Math.min(view.w - w - 8, r.right / k - w)) + 'px';
+        menu.style.top = Math.max(8, Math.min(view.h - h - 8, r.bottom / k + 6)) + 'px';
+      }
+    }
+  }
   async function init() {
+    await loadSettingsFile();
+    applyTheme();
+    applyControlsOpacity();
+    applyUiScale();
+    if (IS_SETTINGS_WINDOW) { await initSettingsWindow(); return; }
     try {
       listen('single-instance-open', (evt) => {
         const files = (evt && Array.isArray(evt.payload) ? evt.payload : []).filter((p) => typeof p === 'string' && p);
         if (files.length) handleForwardedFiles(files);
       }).catch(() => {});
+      listen('settings-changed', (evt) => applyExternalSettings(evt && evt.payload)).catch(() => {});
+      listen('pip-closed', () => { if (winMode === 'pip') restoreWindowMode(true); }).catch(() => {});
     } catch {}
-    await loadSettingsFile();
-    applyTheme();
-    applyControlsOpacity();
     applyToolbarCustomization();
     try { if (!PREVIEW) await invoke('set_close_to_tray', { enabled: !!settings.closeToTray }); } catch {}
     try {
@@ -4002,15 +5175,17 @@
     bindHome(); bindPlayer(); bindSettings(); bindModalRoot(); bindWindowControls(); bindKeyboard(); bindDocument();
     restoreWindowBounds();
     if (appWindow) {
-      try { if (appWindow.onResized) appWindow.onResized(() => { saveWindowBounds(); }); } catch {}
-      try { if (appWindow.onMoved) appWindow.onMoved(() => { saveWindowBounds(); }); } catch {}
+      try { if (appWindow.onResized) appWindow.onResized(() => { saveWindowBounds(); syncFullscreenState(); repositionOpenPopovers(); applyAudioLayout(); repositionQueueItemMenu(); }); } catch {}
+      try { if (appWindow.onMoved) appWindow.onMoved(() => { saveWindowBounds(); repositionOpenPopovers(); repositionQueueItemMenu(); }); } catch {}
     }
     setupMpvEvents();
+    setupUpdaterEvents();
+    setupToolEvents();
     bindDragDrop();
     updateSkipLabels();
     if (PREVIEW && !recentList.length) recentList = library.map((i) => i.path).slice(0, 6);
     renderHome();
-    window.addEventListener('resize', applyAudioLayout);
+    window.addEventListener('resize', () => { applyAudioLayout(); repositionOpenPopovers(); repositionQueueItemMenu(); });
     try {
       const files = await invoke('startup_files');
       if (files && files.length) await handleFiles(files, { play: true });
@@ -4021,8 +5196,9 @@
       else if (qs.includes('demo=audio')) demoAudio(qs.includes('spotlight=1') || qs.includes('spotlight'));
       else if (qs.includes('demo=settings')) openSettings((qs.match(/page=(\w+)/) || [])[1] || 'general');
     }
-  }
-  function demoPlayer(withQueue) {
+    setTimeout(() => checkForUpdates(false), 2500);
+    setInterval(() => checkForUpdates(false), 60 * 60 * 1000);
+  }  function demoPlayer(withQueue) {
     if (!library.length) return;
     P.file = library[0]; P.duration = 6720; P.time = 1608; P.paused = false; P.volume = 128; P.speed = 1;
     P.tracks = [

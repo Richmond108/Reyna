@@ -1,0 +1,486 @@
+//! Extra tools: lossless trim, compress, MP3 extraction, transcription and the
+//! shared FFmpeg / yt-dlp / whisper helpers. Long jobs emit `tool-progress`
+//! events with a job id and can be cancelled from the UI.
+
+use std::collections::HashMap;
+use std::io::{BufRead, BufReader};
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::sync::{Mutex, OnceLock};
+
+use serde_json::json;
+use tauri::{AppHandle, Emitter, Manager};
+
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
+
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+static JOBS: OnceLock<Mutex<HashMap<String, u32>>> = OnceLock::new();
+fn jobs() -> &'static Mutex<HashMap<String, u32>> {
+    JOBS.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn emit_progress(app: &AppHandle, job_id: &str, percent: f64, text: &str) {
+    let _ = app.emit(
+        "tool-progress",
+        json!({ "jobId": job_id, "percent": percent.round() as i64, "text": text }),
+    );
+}
+
+fn hide_window(cmd: &mut Command) {
+    #[cfg(windows)]
+    {
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+}
+
+/// Locate a bundled helper: resource dir, executable dir, dev manifest dir.
+fn find_bundled(app: &AppHandle, rel: &str) -> Option<PathBuf> {
+    let mut candidates: Vec<PathBuf> = Vec::new();
+    if let Ok(dir) = app.path().resource_dir() {
+        candidates.push(dir.join("resources").join(rel));
+        candidates.push(dir.join(rel));
+    }
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            candidates.push(dir.join("resources").join(rel));
+            candidates.push(dir.join(rel));
+        }
+    }
+    candidates.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("resources").join(rel));
+    candidates.into_iter().find(|p| p.is_file())
+}
+
+pub fn resolve_ffmpeg(app: &AppHandle) -> Result<PathBuf, String> {
+    if let Some(p) = find_bundled(app, "ffmpeg/ffmpeg.exe") {
+        return Ok(p);
+    }
+    Ok(PathBuf::from("ffmpeg.exe"))
+}
+
+pub fn resolve_ytdlp(app: &AppHandle) -> Option<PathBuf> {
+    find_bundled(app, "ytdlp/yt-dlp.exe")
+}
+
+fn stem_and_parent(path: &Path) -> (PathBuf, String) {
+    let parent = path.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| PathBuf::from("."));
+    let stem = path
+        .file_stem()
+        .map(|s| s.to_string_lossy().to_string())
+        .unwrap_or_else(|| "media".to_string());
+    (parent, stem)
+}
+
+fn unique_file(dir: &Path, stem: &str, suffix: &str, ext: &str) -> PathBuf {
+    let mut n = 1;
+    loop {
+        let name = if n == 1 {
+            format!("{stem}{suffix}{ext}")
+        } else {
+            format!("{stem}{suffix}_{n}{ext}")
+        };
+        let candidate = dir.join(name);
+        if !candidate.exists() {
+            return candidate;
+        }
+        n += 1;
+    }
+}
+
+fn run_ffmpeg(
+    app: &AppHandle,
+    job_id: &str,
+    ffmpeg: &Path,
+    args: &[String],
+    total_secs: f64,
+    out: &Path,
+) -> Result<String, String> {
+    emit_progress(app, job_id, 0.0, "0%");
+    let mut cmd = Command::new(ffmpeg);
+    cmd.args(args)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    hide_window(&mut cmd);
+    let mut child = cmd
+        .spawn()
+        .map_err(|e| format!("cannot start ffmpeg: {e}"))?;
+    let pid = child.id();
+    if let Ok(mut map) = jobs().lock() {
+        map.insert(job_id.to_string(), pid);
+    }
+    let stdout = child.stdout.take();
+    let stderr = child.stderr.take();
+    let app_out = app.clone();
+    let job_out = job_id.to_string();
+    let out_thread = std::thread::spawn(move || {
+        if let Some(out) = stdout {
+            for line in BufReader::new(out).lines().flatten() {
+                if let Some(v) = line.strip_prefix("out_time_us=").or_else(|| line.strip_prefix("out_time_ms=")) {
+                    if let Ok(us) = v.trim().parse::<f64>() {
+                        let secs = us / 1_000_000.0;
+                        let pct = if total_secs > 0.0 { (secs / total_secs * 100.0).min(99.0) } else { 0.0 };
+                        emit_progress(&app_out, &job_out, pct, &format!("{pct:.0}%"));
+                    }
+                }
+            }
+        }
+    });
+    let err_thread = std::thread::spawn(move || {
+        let mut lines: Vec<String> = Vec::new();
+        if let Some(err) = stderr {
+            for line in BufReader::new(err).lines().flatten() {
+                if line.trim().is_empty() {
+                    continue;
+                }
+                lines.push(line);
+                if lines.len() > 40 {
+                    lines.remove(0);
+                }
+            }
+        }
+        lines
+    });
+    let status = child.wait().map_err(|e| format!("ffmpeg wait failed: {e}"))?;
+    let _ = out_thread.join();
+    let err_lines = err_thread.join().unwrap_or_default();
+    if let Ok(mut map) = jobs().lock() {
+        map.remove(job_id);
+    }
+    if !status.success() {
+        let detail = err_lines.join("\n");
+        if detail.trim().is_empty() {
+            return Err("ffmpeg failed".to_string());
+        }
+        return Err(detail);
+    }
+    emit_progress(app, job_id, 100.0, "100%");
+    Ok(out.to_string_lossy().to_string())
+}
+
+fn run_whisper(
+    app: &AppHandle,
+    job_id: &str,
+    exe: &Path,
+    args: &[String],
+) -> Result<(), String> {
+    let mut cmd = Command::new(exe);
+    cmd.args(args)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    hide_window(&mut cmd);
+    let mut child = cmd.spawn().map_err(|e| format!("cannot start whisper: {e}"))?;
+    let pid = child.id();
+    if let Ok(mut map) = jobs().lock() {
+        map.insert(job_id.to_string(), pid);
+    }
+    let stdout = child.stdout.take();
+    let stderr = child.stderr.take();
+    let app_p = app.clone();
+    let job_p = job_id.to_string();
+    let out_thread = std::thread::spawn(move || {
+        if let Some(out) = stdout {
+            for _ in BufReader::new(out).lines().flatten() {}
+        }
+    });
+    let err_thread = std::thread::spawn(move || {
+        let mut lines: Vec<String> = Vec::new();
+        if let Some(err) = stderr {
+            for line in BufReader::new(err).lines().flatten() {
+                if line.trim().is_empty() {
+                    continue;
+                }
+                if let Some(idx) = line.find("progress =") {
+                    let rest = line[idx + "progress =".len()..].trim();
+                    let token: String = rest.chars().take_while(|c| c.is_ascii_digit() || *c == '.' || *c == '%').collect();
+                    if let Ok(v) = token.trim_end_matches('%').parse::<f64>() {
+                        emit_progress(&app_p, &job_p, v, &format!("{v:.0}%"));
+                    }
+                }
+                lines.push(line);
+                if lines.len() > 30 {
+                    lines.remove(0);
+                }
+            }
+        }
+        lines
+    });
+    let status = child.wait().map_err(|e| format!("whisper wait failed: {e}"))?;
+    let _ = out_thread.join();
+    let err_lines = err_thread.join().unwrap_or_default();
+    if let Ok(mut map) = jobs().lock() {
+        map.remove(job_id);
+    }
+    if !status.success() {
+        let detail = err_lines.join("\n");
+        return Err(if detail.trim().is_empty() { "whisper failed".to_string() } else { detail });
+    }
+    Ok(())
+}
+
+fn check_source(path: &str) -> Result<PathBuf, String> {
+    let p = PathBuf::from(path);
+    if !p.is_file() {
+        return Err(format!("file does not exist: {path}"));
+    }
+    Ok(p)
+}
+
+/// Lossless stream copy cut, or a precise re-encode when lossless is false.
+#[tauri::command(async)]
+pub fn tool_trim(
+    app: AppHandle,
+    path: String,
+    start: f64,
+    end: f64,
+    lossless: bool,
+    job_id: String,
+) -> Result<String, String> {
+    let src = check_source(&path)?;
+    let ffmpeg = resolve_ffmpeg(&app)?;
+    let start = start.max(0.0);
+    if !(end > start) {
+        return Err("the end time must be after the start time".into());
+    }
+    let (dir, stem) = stem_and_parent(&src);
+    let out = if lossless {
+        unique_file(&dir, &stem, "_cut", ".mkv")
+    } else {
+        unique_file(&dir, &stem, "_cut", ".mp4")
+    };
+    let mut args: Vec<String> = vec![
+        "-hide_banner".into(), "-y".into(), "-loglevel".into(), "error".into(),
+        "-progress".into(), "pipe:1".into(), "-nostats".into(),
+        "-ss".into(), format!("{start:.3}"),
+        "-i".into(), path.clone(),
+        "-t".into(), format!("{:.3}", end - start),
+    ];
+    if lossless {
+        args.extend(["-map".into(), "0".into(), "-c".into(), "copy".into(), "-avoid_negative_ts".into(), "make_zero".into()]);
+    } else {
+        args.extend(["-c:v".into(), "libx264".into(), "-preset".into(), "medium".into(), "-crf".into(), "20".into(), "-c:a".into(), "aac".into(), "-b:a".into(), "192k".into(), "-movflags".into(), "+faststart".into()]);
+    }
+    args.push(out.to_string_lossy().to_string());
+    run_ffmpeg(&app, &job_id, &ffmpeg, &args, end - start, &out)
+}
+
+#[tauri::command(async)]
+pub fn tool_compress(
+    app: AppHandle,
+    path: String,
+    quality: String,
+    fps: Option<u32>,
+    duration: Option<f64>,
+    job_id: String,
+) -> Result<String, String> {
+    let src = check_source(&path)?;
+    let ffmpeg = resolve_ffmpeg(&app)?;
+    let (dir, stem) = stem_and_parent(&src);
+    let out = unique_file(&dir, &stem, "_compressed", ".mp4");
+    let crf = match quality.as_str() {
+        "high" => "18",
+        "small" => "28",
+        _ => "23",
+    };
+    let mut args: Vec<String> = vec![
+        "-hide_banner".into(), "-y".into(), "-loglevel".into(), "error".into(),
+        "-progress".into(), "pipe:1".into(), "-nostats".into(),
+        "-i".into(), path.clone(),
+        "-c:v".into(), "libx264".into(), "-preset".into(), "medium".into(),
+        "-crf".into(), crf.into(),
+    ];
+    if let Some(rate) = fps.filter(|v| *v > 0) {
+        args.extend(["-vf".into(), format!("fps={rate}")]);
+    }
+    args.extend([
+        "-c:a".into(), "aac".into(), "-b:a".into(), "160k".into(),
+        "-movflags".into(), "+faststart".into(),
+        out.to_string_lossy().to_string(),
+    ]);
+    run_ffmpeg(&app, &job_id, &ffmpeg, &args, duration.unwrap_or(0.0), &out)
+}
+
+#[tauri::command(async)]
+pub fn tool_mp3(
+    app: AppHandle,
+    path: String,
+    quality: String,
+    duration: Option<f64>,
+    job_id: String,
+) -> Result<String, String> {
+    let src = check_source(&path)?;
+    let ffmpeg = resolve_ffmpeg(&app)?;
+    let (dir, stem) = stem_and_parent(&src);
+    let out = unique_file(&dir, &stem, "", ".mp3");
+    let mut args: Vec<String> = vec![
+        "-hide_banner".into(), "-y".into(), "-loglevel".into(), "error".into(),
+        "-progress".into(), "pipe:1".into(), "-nostats".into(),
+        "-i".into(), path.clone(),
+        "-vn".into(), "-c:a".into(), "libmp3lame".into(),
+    ];
+    match quality.as_str() {
+        "v0" => args.extend(["-q:a".into(), "0".into()]),
+        "128" => args.extend(["-b:a".into(), "128k".into()]),
+        _ => args.extend(["-b:a".into(), "192k".into()]),
+    }
+    args.push(out.to_string_lossy().to_string());
+    run_ffmpeg(&app, &job_id, &ffmpeg, &args, duration.unwrap_or(0.0), &out)
+}
+
+fn find_file_recursive(dir: &Path, name: &str, depth: u32) -> Option<PathBuf> {
+    if depth > 3 || !dir.is_dir() {
+        return None;
+    }
+    if let Ok(entries) = std::fs::read_dir(dir) {
+        for entry in entries.flatten() {
+            let p = entry.path();
+            if p.is_file() && p.file_name().and_then(|n| n.to_str()) == Some(name) {
+                return Some(p);
+            }
+            if p.is_dir() {
+                if let Some(found) = find_file_recursive(&p, name, depth + 1) {
+                    return Some(found);
+                }
+            }
+        }
+    }
+    None
+}
+
+fn tools_base() -> PathBuf {
+    let local = std::env::var("LOCALAPPDATA").unwrap_or_else(|_| std::env::temp_dir().to_string_lossy().to_string());
+    PathBuf::from(local).join("Reyna").join("tools").join("whisper")
+}
+
+fn run_curl_download(app: &AppHandle, job_id: &str, url: &str, dest: &Path, label: &str) -> Result<(), String> {
+    emit_progress(app, job_id, 0.0, label);
+    let mut cmd = Command::new("curl.exe");
+    cmd.args(["-sL", "--fail", "--retry", "2", "--max-time", "3600", "-o"])
+        .arg(dest)
+        .arg(url)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null());
+    hide_window(&mut cmd);
+    let status = cmd.status().map_err(|e| format!("cannot run curl: {e}"))?;
+    if !status.success() {
+        let _ = std::fs::remove_file(dest);
+        return Err(format!("download failed: {url}"));
+    }
+    Ok(())
+}
+
+fn ensure_whisper(app: &AppHandle, job_id: &str) -> Result<PathBuf, String> {
+    let base = tools_base();
+    if let Some(found) = find_file_recursive(&base, "whisper-cli.exe", 0) {
+        return Ok(found);
+    }
+    std::fs::create_dir_all(&base).map_err(|e| format!("cannot create tools folder: {e}"))?;
+    let zip = base.join("whisper-bin-x64.zip");
+    run_curl_download(
+        app,
+        job_id,
+        "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+        &zip,
+        "whisper engine",
+    )?;
+    let mut tar = Command::new("tar.exe");
+    tar.arg("-xf").arg(&zip).arg("-C").arg(&base);
+    hide_window(&mut tar);
+    let status = tar.status().map_err(|e| format!("cannot extract whisper engine: {e}"))?;
+    let _ = std::fs::remove_file(&zip);
+    if !status.success() {
+        return Err("cannot extract whisper engine".into());
+    }
+    find_file_recursive(&base, "whisper-cli.exe", 0).ok_or_else(|| "whisper-cli.exe was not found after extraction".to_string())
+}
+
+fn ensure_model(app: &AppHandle, job_id: &str, model: &str) -> Result<PathBuf, String> {
+    let base = tools_base().join("models");
+    std::fs::create_dir_all(&base).map_err(|e| format!("cannot create model folder: {e}"))?;
+    let name = format!("ggml-{model}.bin");
+    let dest = base.join(&name);
+    if dest.is_file() && std::fs::metadata(&dest).map(|m| m.len() > 1_000_000).unwrap_or(false) {
+        return Ok(dest);
+    }
+    let tmp = base.join(format!("{name}.part"));
+    let url = format!("https://huggingface.co/ggerganov/whisper.cpp/resolve/main/{name}");
+    run_curl_download(app, job_id, &url, &tmp, &format!("model {model}"))?;
+    std::fs::rename(&tmp, &dest).map_err(|e| format!("cannot save model: {e}"))?;
+    Ok(dest)
+}
+
+#[tauri::command(async)]
+pub fn tool_transcribe(
+    app: AppHandle,
+    path: String,
+    language: String,
+    model: String,
+    job_id: String,
+) -> Result<String, String> {
+    let src = check_source(&path)?;
+    let ffmpeg = resolve_ffmpeg(&app)?;
+    let whisper = ensure_whisper(&app, &job_id)?;
+    let model = if model == "small" { "small" } else { "base" };
+    let model_path = ensure_model(&app, &job_id, model)?;
+    let wav = std::env::temp_dir().join(format!("reyna-whisper-{}-{}.wav", std::process::id(), job_id.replace(|c: char| !c.is_ascii_alphanumeric(), "_")));
+    let args: Vec<String> = vec![
+        "-hide_banner".into(), "-y".into(), "-loglevel".into(), "error".into(),
+        "-i".into(), path.clone(), "-vn".into(), "-ac".into(), "1".into(), "-ar".into(), "16000".into(),
+        "-c:a".into(), "pcm_s16le".into(), wav.to_string_lossy().to_string(),
+    ];
+    run_ffmpeg(&app, &job_id, &ffmpeg, &args, 0.0, &wav)?;
+    let (dir, stem) = stem_and_parent(&src);
+    let suffix = match language.as_str() { "uk" => "_uk", "en" => "_en", _ => "_transcript" };
+    let base_out = unique_file(&dir, &stem, suffix, "");
+    let out_base = base_out.to_string_lossy().to_string();
+    let lang = match language.as_str() { "uk" => "uk", "en" => "en", _ => "auto" };
+    let wargs: Vec<String> = vec![
+        "-m".into(), model_path.to_string_lossy().to_string(),
+        "-f".into(), wav.to_string_lossy().to_string(),
+        "-l".into(), lang.into(),
+        "-otxt".into(), "-osrt".into(),
+        "-of".into(), out_base.clone(),
+        "-pp".into(),
+    ];
+    let res = run_whisper(&app, &job_id, &whisper, &wargs);
+    let _ = std::fs::remove_file(&wav);
+    res?;
+    let srt = PathBuf::from(format!("{out_base}.srt"));
+    if !srt.is_file() {
+        return Err("whisper finished without an SRT file".into());
+    }
+    emit_progress(&app, &job_id, 100.0, "100%");
+    Ok(srt.to_string_lossy().to_string())
+}
+
+/// Output path inside Videos\Reyna Recordings for mpv stream-record.
+#[tauri::command(async)]
+pub fn recording_path(stem: String) -> Result<String, String> {
+    let home = std::env::var("USERPROFILE").map_err(|_| "USERPROFILE is not set".to_string())?;
+    let dir = Path::new(&home).join("Videos").join("Reyna Recordings");
+    std::fs::create_dir_all(&dir).map_err(|e| format!("cannot create recordings folder: {e}"))?;
+    let clean: String = stem
+        .chars()
+        .map(|c| if c.is_control() || "<>:\"/\\|?*".contains(c) { '_' } else { c })
+        .collect();
+    let clean = clean.trim().trim_matches('.').to_string();
+    let clean = if clean.is_empty() { "stream".to_string() } else { clean.chars().take(80).collect() };
+    let out = unique_file(&dir, &clean, "_record", ".mkv");
+    Ok(out.to_string_lossy().to_string())
+}
+
+#[tauri::command(async)]
+pub fn tool_cancel(job_id: String) -> Result<(), String> {
+    let pid = jobs().lock().ok().and_then(|mut map| map.remove(&job_id));
+    if let Some(pid) = pid {
+        let mut cmd = Command::new("taskkill.exe");
+        cmd.args(["/PID", &pid.to_string(), "/T", "/F"]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+        hide_window(&mut cmd);
+        let _ = cmd.status();
+    }
+    Ok(())
+}

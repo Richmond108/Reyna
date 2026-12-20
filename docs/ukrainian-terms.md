@@ -1,62 +1,48 @@
 # Ukrainian UI terms for the player (Slavic first)
 
-Rule from Richard: prefer native Slavic words over loanwords where they stay natural.
+Rule from Richard: prefer native Slavic words over loanwords where they stay natural and understandable.
 
 | English | Ukrainian |
 | --- | --- |
 | Player | програвач |
 | Mini player | малий програвач |
-| Mini window | мале вікно |
-| Play in mini window | Відтворити в малому вікні |
-| Close mini window | Закрити мале вікно |
-| Return to big window | Розгорнути |
-| Picture in picture | Зображення в зображенні |
-| Settings | Настройки |
-| Snapshot | Знімок |
-| Save frame | Зберегти знімок |
-| Copy frame | Копіювати знімок |
-| Screenshot | Знімок екрана |
-| Playlist | Список |
-| Queue | Черед |
-| Enqueue | Додати в черед |
-| Tracks | Доріжки |
-| Audio track | Звукова доріжка |
-| Subtitles | Підписи |
-| Chapters | Розділи |
-| Loop | Повтор |
-| Shuffle | Перемішати |
-| Sort | Упорядкувати |
-| Bookmarks | Закладки |
-| Favorites | Обране |
-| Library | Збірка |
-| Folder | Тека |
-| Theme | Вигляд |
-| Colors | Краски |
-| Opacity | Прозорість |
-| Always on top | Поверх вікон |
-| Media information | Відомості про файл |
-| Update | Оновити |
-| About | Про додаток |
-| Play | Відтворити |
-| Pause | Призупинити |
-| Stop | Зупинити |
-| Fullscreen | На весь екран |
-| Volume | Гучність |
-| Mute | Вимкнути звук |
-| Speed | Бистрота |
-| Search | Пошук |
-| Clear | Очистити |
-| Delete | Вилучити |
-| Delete file from PC | Вилучити файл із комп'ютера |
-| Open file | Відкрити файл |
-| Open folder | Відкрити теку |
-| Remaining | Залишилось |
-| Duration | Тривалість |
-| Resolution | Роздільність |
-| Frame rate | Частота кадрів |
-| Trim | Обрізати |
-| Compress | Стиснути |
-| Extract audio | Витягти звук |
-| Transcribe | Розшифрувати |
-
-Verify in goroh.pp.ua before build: настройки, підписи, вигляд, збірка.
+| Application | додаток |
+| Applies immediately | діє одразу |
+| Settings | настройки |
+| Customize | настроїти |
+| Picture in picture | зображення в зображенні |
+| System tray | таця |
+| Controls | управління |
+| Position | місце |
+| Queue | череда |
+| Skip step | стрибок |
+| Library | збірка |
+| Recent media | нещодавні файли |
+| Clipboard | кишенька |
+| Load, download | загружати, загрузити, загрузка |
+| Automatically | самочинно |
+| Default | звичайний |
+| Standard style preset | звичайний |
+| Minimal preset | найменший |
+| Compact preset | стиснений |
+| Custom preset | свій |
+| Toolbar | дошка знарядь |
+| Cluster | бік |
+| Center | середина |
+| Cancel | відмінити |
+| Delete | видалити |
+| Subtitles | підписи |
+| Snapshot | знімок |
+| Tracks | доріжки |
+| Timeline ticks | прибрано |
+| Speed | бистрота |
+| Colors | краски |
+| Trim or cut | обрізати |
+| Compress | стиснути |
+| Extract audio | витягти звук |
+| Transcribe | розшифрувати |
+| Background playback | тлове відтворення |
+| Colour names | Білий, Вершковий, Ніжно жовтий, Небесний, М'яко зелений |
+| Subtitle style presets | Врівноважений, Надійний, Чистий |
+| Theme names | Сливова дуга, Бузковий спокій, Синявець, Райдужне сяйво |
+| Subtitle language | Первісна мова (not мова оригіналу) |

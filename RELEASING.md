@@ -1,23 +1,41 @@
 # Reyna GitHub and release flow
 
-Repo: Richmond108/Reyna (private for now)
+Repo: Richmond108/Reyna (private)
+Local repo: E:\MediaPlayer, app sources in E:\MediaPlayer\app
 
 Branches:
-1. development: daily work and dev builds. All agents push here.
+1. development: daily work and dev builds. All changes go here.
 2. main: release branch. Only release commits and latest.json live here. Installed copies read latest.json from main.
 
-Release steps:
-1. Finish and verify on development.
-2. Commit and push development.
-3. Switch to main, merge development, bump version in package.json, src-tauri\tauri.conf.json and src-tauri\Cargo.toml.
-4. Build with signing env set, produce Reyna_<version>_x64-setup.exe and .sig.
-5. Create GitHub release on main, upload installer and .sig.
-6. Write latest.json with version, notes, pub_date and platform url and signature, commit and push main.
-7. Switch back to development.
+## Build a signed release
 
-Updater endpoint later: https://api.github.com/repos/Richmond108/Reyna/contents/latest.json?ref=main
+Run from the repo root after bumping the version in app\package.json, app\src-tauri\Cargo.toml and app\src-tauri\tauri.conf.json:
 
-Rules:
-1. Never commit signing keys or passwords.
-2. Never commit mpv.exe, node_modules or target folders.
-3. main always holds the manifest installed apps read.
+    powershell -ExecutionPolicy Bypass -File scripts\release-check.ps1
+    powershell -ExecutionPolicy Bypass -File scripts\build-release.ps1
+
+build-release.ps1 loads reyna-updater.key and .updater-key-password (both gitignored) and runs `tauri build`. It writes:
+
+    app\src-tauri\target\release\bundle\nsis\Reyna_<version>_x64-setup.exe
+    app\src-tauri\target\release\bundle\nsis\Reyna_<version>_x64-setup.exe.sig
+
+## Publish the update
+
+Commit and push development first so the tree is clean, then run:
+
+    powershell -ExecutionPolicy Bypass -File scripts\release.ps1 -Notes "what changed"
+
+The script refuses a dirty tree, creates or updates the GitHub release v<version>, uploads the signed installer and its .sig, writes latest.json, commits it to main, pushes main, reads latest.json back and returns to development. Dry run: add -DryRun.
+
+## Update flow in the app
+
+- Tauri plugin updater checks https://api.github.com/repos/Richmond108/Reyna/contents/latest.json?ref=main with the read-only token baked into src-tauri\src\lib.rs (GitHub Contents API requires auth on a private repo).
+- The app checks silently about 3 seconds after start and then every hour, shows a toast with Install when a newer version exists, and the About page has Check for updates plus download and install.
+- Installer download goes through the release asset api.github.com URL with the same token, the signature is verified with the pubkey in app\src-tauri\tauri.conf.json.
+
+## Rules
+
+1. Never commit reyna-updater.key, .updater-key-password, mpv.exe, ffmpeg.exe, yt-dlp.exe, node_modules or target folders.
+2. main always holds the manifest installed apps read.
+3. Never release the same version twice with different bytes without updating latest.json through the script.
+4. The build machine needs app\src-tauri\resources\ffmpeg\ffmpeg.exe and app\src-tauri\resources\ytdlp\yt-dlp.exe present (gitignored) and app\src-tauri\resources\mpv\mpv.exe.

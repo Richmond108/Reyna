@@ -1,3 +1,94 @@
+# CURRENT WORK 20.12.2026 (Richard's feedback and bug report)
+
+Rule: work top down, one by one. Status: [ ] NOT DONE / [x] DONE. After every batch run the full second check against this list and the audit files.
+
+## Critical bugs
+- [ ] Fix mpv IPC freeze at end of file (keep-open=always broke the named pipe); switch to keep-open=no, verify commands work after end, next queue item plays
+- [ ] Escape exits fullscreen first (before closing overlays or leaving player); fullscreen state stays in sync
+- [ ] Delete file to Recycle Bin works (replace failing PowerShell call with Win32 SHFileOperationW) and dialog button is red, text does not start with "Його"
+- [ ] Loading a subtitle file works and does not freeze or break the player
+- [ ] Snapshot save and Copy frame work every time, real toast and clipboard check
+- [ ] Media information opens fast with real data, no hang
+- [ ] Mini player plays, pauses, seeks, skips, takes snapshot, pin toggles on top, close works
+- [ ] PiP becomes a real separate always on top OS window instead of shrinking the main window, return restores it
+- [ ] Queue repeat button changes icon and highlight on every state (off, one, all); repeat one icon differs; next item plays after end
+- [ ] Volume mute: slider visually goes to zero and icon turns red, M key works, unmute restores; no player freeze
+- [ ] Speed control with left and right arrows around speed value; steps one preset; center opens menu; speed really applies
+- [ ] Remove unexplained seek tick marks on progress bars (main, audio, mini)
+- [ ] Clicking time to toggle remaining time never breaks player
+- [ ] Window drag works from top bars in player, home, settings, mini and PiP
+- [ ] Clicking a Home item plays in current window and never spawns a surprise window
+- [ ] Player stays responsive after every action (pause, seek, speed, mute, volume, snapshot, copy, info, tracks, subtitles, queue, mini, PiP)
+
+## Settings window and layout
+- [ ] Settings opens as a separate movable resizable window on top; main window never resizes or shrinks
+- [ ] Settings window back and close close only the settings window; changes apply live to main window
+- [ ] Made in Ukraine sits at the bottom left of Settings sidebar
+- [ ] Settings pages use the extra window width, bigger text and controls, no dead space on 2K screens
+- [ ] Settings window default size is comfortable and user can enlarge it; per page auto resize removed
+- [ ] Playback page compact: remove SDH, series memory, remove "any" language option, shorter copy, no extra window growth
+- [ ] Subtitles Customize opens a working style editor inside Settings with live preview, no file needed, saves default style
+- [ ] Controls page bigger and fills width; shortcuts button opens shortcuts sheet (fix header button handler)
+- [ ] About licences panel wide enough to read; update controls real
+
+## Animations and controls
+- [ ] All segmented controls animate the active pill sliding left to right (settings, playback skip step, subtitles, toolbar presets, queue etc)
+- [ ] Switches animate smoothly; popovers and panels animate open and close instead of vanishing
+- [ ] Customize toolbar dialog redesigned like VLC toolbar editor: icon tiles with captions under icons, profile selector, drag add, reorder, remove, live preview, reset, cancel, done
+- [ ] Nicer opening animation when a file opens or settings window opens
+- [ ] GPU and WebView2 friendly animations (transform and opacity)
+
+## Appearance
+- [ ] Changing theme visibly changes the whole app (background glow, accents, gradients, buttons, controls)
+- [ ] Ukrainian theme names: Сливова дуга, Бузковий спокій, Синявець, Райдужне сяйво
+- [ ] UI scale setting (50, 75, 90, 100, 110, 125, 150, 175, 200 percent) like MarkIt, applied to all windows, saved in settings.json
+- [ ] Controls over video opacity really applies to real player chrome
+- [ ] Mini player opacity really applies to real mini player
+
+## Subtitles panel
+- [ ] Subtitle panel stays open when changing colour, size, font, edge, anchor, backplate, preset, track
+- [ ] Mouse wheel over subtitle panel scrolls the panel, does not change volume
+- [ ] Subtitle panel repositions and clamps when window resizes, fullscreen toggles, mini or PiP; never breaks on short windows
+- [ ] Remove Delay section from subtitle panel and tracks popover; remove broken "Subtitle settings" footer button or make it work
+- [ ] Colour names Slavic: Білий, Вершковий, Ніжно жовтий, Небесний, М'яко зелений; presets Врівноважений, Надійний, Чистий
+- [ ] Remove confusing labels and untranslated copy; "Вимкнено" state style consistent
+- [ ] Tracks popover scrolls by wheel, Load subtitle works
+
+## Ukrainian language revision (all strings, EN and UK parity)
+- [ ] Replace застосовується with діє одразу; застосунок with додаток everywhere
+- [ ] Player = програвач, Mini player = малий програвач; remove плеєр and міні-плеєр
+- [ ] System tray wording checked and changed from трей to таця or піднос
+- [ ] Керування = Управління; позиція = місце; пропонує = питає; крок = стрибок; черга = череда; налаштування = настройки; налаштувати = настроїти; стандартний = звичайний; власний = свій; панель інструментів = дошка знарядь; компактний = стиснений; мінімальний = найменший; картинка в картинці = зображення в зображенні; інформація про медіа = відомості про медіа; центр = середина; шлях = перевірити; бібліотека = збірка; нещодавні медіа = нещодавні файли; буфер обміну = кишенька; скасувати = відмінити
+- [ ] Завантажувати = загружати everywhere; автоматично = самочинно
+- [ ] Remove SDH row, delayed sync copy, series memory; "Первісна мова" instead of original; helper "Коли показано підписи та є доріжка цією мовою."
+- [ ] "Лише чужомовні" instead of foreign audio only; forced track as примусова доріжка; репліка = рядок
+- [ ] Блакитний = Небесний; кремовий = Вершковий; матовий = Тьмяний; збалансований = Врівноважений; типово = звичайно; фонове = тлове
+- [ ] Music tab empty copy says music, not video; clear library copy uses збірка; delete confirm copy fixed
+- [ ] Verify all words in goroh or r2u; update docs/ukrainian-terms.md
+
+## Updater and releases
+- [ ] Wire tauri-plugin-updater v2, signing keys, createUpdaterArtifacts and GitHub main latest.json endpoint like MarkIt
+- [ ] Rust commands and frontend About flow: check updates, show version and notes, download and install, restart
+- [ ] Push update notifications: silent startup and periodic check showing update toast
+- [ ] Add MarkIt style release scripts release.ps1 and release-check.ps1 adapted to Reyna and document in RELEASING.md
+- [ ] Verify updater flow with real signed build
+
+## Extras that must be built
+- [ ] YouTube and direct URL: open URL dialog, play through mpv with yt-dlp support, best effort no ads, clear failure message
+- [ ] Trim or cut dialog using ffmpeg stream copy when available or mpv encode fallback; output to file, progress, cancel
+- [ ] Compress dialog with quality presets and FPS presets via mpv libx264 encode or ffmpeg; output to file, progress, cancel
+- [ ] Extract audio to MP3 via mpv libmp3lame encode; quality presets, output file
+- [ ] Transcribe dialog with on demand whisper-cli and model download, language choice, SRT and TXT output, progress, cancel
+- [ ] Video display extras: zoom in and out, aspect ratio, crop, fit to window, deinterlace, 3D mode, set as wallpaper
+- [ ] Record option: research and implement if meaningful (stream record or screen record) with honest limits
+- [ ] Update Licences and What's new for new bundled tools
+
+## Final gate
+- [ ] Rebuild NSIS setup, silent install to E:\Reyna Media Player\Reyna, live CDP verification of every item above
+- [ ] Second full pass against this list and audit files
+- [ ] Commit and push development branch
+
+# OLD TODO HISTORY (from 19.12.2026, kept for reference)
 - [x] Frontend UX fix: settings button now uses a proper gear icon (was sun like); topbar Update button replaced with sparkle What's new button, labels EN/UK fixed, dead styles removed | ЗРОБЛЕНО
 # Media Player: to-do list (from Richard's dictation, 19.12.2026)
 
