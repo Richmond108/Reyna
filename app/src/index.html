@@ -266,11 +266,11 @@
         </footer>
       </section>
 
-      <div class="mini-ui" id="miniUi" hidden data-tauri-drag-region>
+      <div class="mini-ui" id="miniUi" hidden>
         <div class="mini-scrim-top"></div>
         <div class="mini-scrim-bottom"></div>
-        <div class="mini-top" data-tauri-drag-region>
-          <div class="mini-title-wrap" data-tauri-drag-region>
+        <div class="mini-top">
+          <div class="mini-title-wrap">
             <button class="mini-pin" id="miniPin" type="button" data-i18n-title="keep_on_top" title="Keep on top" data-i18n-aria="keep_on_top" aria-label="Keep on top" aria-pressed="false"><svg class="ic"><use href="#i-pin"/></svg></button>
             <span class="mini-title" id="miniTitle"></span>
           </div>
@@ -289,7 +289,7 @@
             </div>
             <div class="mini-cluster mini-right">
               <div class="mini-vol">
-                <svg class="ic" id="miniVolIcon"><use href="#i-volume"/></svg>
+                <button class="mini-vbtn" id="miniMute" type="button" data-i18n-title="mute" title="Mute" data-i18n-aria="mute" aria-label="Mute"><svg class="ic" id="miniVolIcon"><use href="#i-volume"/></svg></button>
                 <div class="mini-vtrk" id="miniVolTrack" role="slider" data-i18n-aria="tb_volume" aria-label="Volume" tabindex="0"><div class="mini-vfill" id="miniVolFill"></div><div class="mini-vknob" id="miniVolKnob"></div></div>
               </div>
               <button class="mini-btn sm" id="miniSnap" type="button" data-i18n-title="snapshot" title="Snapshot" data-i18n-aria="snapshot" aria-label="Snapshot"><svg class="ic"><use href="#i-camera"/></svg></button>
@@ -303,7 +303,7 @@
         <button class="pip-return" id="pipReturn" type="button" data-i18n-title="restore_window" title="Restore window"><svg class="ic"><use href="#i-restore"/></svg></button>
         <div class="pip-progress"><i id="pipFill"></i></div>
       </div>
-      <header class="p-top" id="pTop" data-tauri-drag-region>
+      <header class="p-top" id="pTop">
         <button class="bare-btn" id="pBack" type="button" data-i18n-title="back" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
         <div class="p-logo"><svg class="ic"><use href="#i-logo"/></svg></div>
         <div class="p-titles">

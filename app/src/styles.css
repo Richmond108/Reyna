@@ -1869,3 +1869,182 @@ select:focus-visible, input:focus-visible, .sp-select:focus, .sp-select:focus-vi
 .confirm-box { min-width: 360px; }
 .confirm-box h3 { white-space: nowrap; font-size: 15px; }
 
+
+/* ============ 20.12.2026 batch 3 overrides ============ */
+/* Settings shell: single rounded frame, no double outline */
+.settings-window #settingsView { border-radius: 12px !important; border: 1px solid rgb(255 255 255 / .10) !important; box-shadow: 0 20px 60px rgb(0 0 0 / .50) !important; outline: none !important; overflow: hidden !important; }
+.settings .s-body.page-in { animation: settingsPageIn .18s ease-out; }
+@keyframes settingsPageIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+/* Settings transitions for cards and tiles */
+.th, .ctl-tile, .sp-track, .chrome, .grow { transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease; }
+.pb-radio, .pb-rdot { transition: background-color .18s ease, box-shadow .18s ease; }
+.th .chk, .ctl-tile .radio { transition: background-color .18s ease, box-shadow .18s ease; }
+
+/* Compact context menu without scrolling */
+.ctx-menu { width: 248px; min-width: 248px; padding: 4px; border-radius: 12px; max-height: calc(100vh - 12px); overflow-y: auto; }
+.ctx-menu .menu-item { height: 30px; padding: 0 9px; gap: 9px; font-size: 12.5px; line-height: 16px; border-radius: 7px; }
+.ctx-menu .menu-item .mi-ic { width: 15px; height: 15px; }
+.ctx-menu .menu-item .mi-check { width: 14px; height: 14px; }
+.ctx-menu .menu-sep { margin: 3px 6px; height: 1px; }
+
+/* Speed control: arrows and value in one capsule */
+.speed-ctl { gap: 1px; padding: 0 4px; border-radius: 999px; }
+.speed-ctl .speed-btn { height: 32px; min-width: 38px; padding: 0 4px; border-radius: 999px; background: transparent; }
+.speed-ctl .speed-arrow { width: 24px; height: 32px; border-radius: 50%; }
+.player.style-bubbly .speed-ctl .speed-arrow { border-radius: 50%; }
+
+/* Resize performance */
+html.is-resizing .speed-ctl, html.is-resizing .p-osd, html.is-resizing .mini-dock, html.is-resizing .mini-glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.is-resizing .player *, html.is-resizing .p-top, html.is-resizing .p-bottom { transition: none !important; animation: none !important; }
+.player .video-surface { contain: paint; }
+
+/* Subtitle style dialog compact and draggable */
+.ssd { width: min(540px, calc(100vw - 32px)) !important; max-height: calc(100vh - 32px) !important; border-radius: 14px !important; }
+.ssd-head { padding: 13px 16px 10px !important; cursor: grab; touch-action: none; user-select: none; align-items: center !important; }
+.ssd-head:active { cursor: grabbing; }
+.ssd-head h2 { font-size: 18px !important; line-height: 24px !important; }
+.ssd-body { padding: 10px 16px 8px !important; gap: 8px !important; }
+.ssd-preview { height: 86px !important; min-height: 86px !important; flex: 0 0 86px !important; }
+.ssd-preview .sp-pv-cue { bottom: 4px !important; }
+.ssd .sp-row { min-height: 31px !important; }
+.ssd .sp-sec { padding-top: 8px !important; }
+.ssd .sp-sec h3 { margin-bottom: 5px !important; }
+.ssd .sp-lab { width: 96px !important; font-size: 12px !important; }
+.ssd-foot { padding: 9px 16px !important; }
+.ssd-foot .btn { height: 34px !important; padding: 0 14px !important; }
+.sp-pv-tag { top: 6px !important; left: 6px !important; }
+
+/* CC popover narrower and tighter */
+.popover.sub-panel { width: min(312px, calc(100vw - 24px)) !important; }
+.popover.sub-panel .sp-wrap { max-height: min(460px, calc(100vh - 24px)) !important; }
+.sp-head { padding: 10px 10px 8px !important; gap: 6px !important; }
+.sp-scroll { padding: 10px 10px 6px !important; gap: 8px !important; }
+.sp-foot { padding: 8px 10px !important; }
+.sp-foot .sp-fbtn { flex: 1; text-align: center; padding: 7px 6px !important; }
+.sp-track { min-height: 32px !important; padding: 4px 7px !important; }
+
+/* Tracks popover compact bottom right */
+.tracks-pop { top: auto !important; bottom: 148px !important; right: 14px !important; left: auto !important; width: min(520px, calc(100vw - 28px)) !important; max-height: min(58vh, 420px) !important; border-radius: 14px !important; }
+.tracks-pop .tracks-head { height: 46px !important; padding: 0 8px 0 14px !important; }
+.tracks-pop .tracks-head h2 { font-size: 16px !important; line-height: 22px !important; }
+.tracks-pop .cols { flex: 0 1 auto !important; max-height: calc(min(58vh, 420px) - 46px); overflow: hidden; }
+.tracks-pop .col { padding: 10px 10px 10px !important; overflow-y: auto; }
+.tracks-pop .col-head { height: 22px !important; margin-bottom: 5px !important; }
+.tracks-pop .trow { min-height: 40px !important; padding: 4px 8px 4px 9px !important; border-radius: 8px !important; }
+.tracks-pop .trow .p { font-size: 12.5px !important; line-height: 17px !important; }
+.tracks-pop .trow .s { font-size: 11px !important; line-height: 14px !important; margin-top: 0 !important; }
+.tracks-pop .loadbtn { height: 34px !important; margin-top: 6px !important; font-size: 12px !important; border-radius: 9px !important; }
+.tracks-pop .loadbtn + .loadbtn { margin-top: 6px !important; }
+.tracks-pop .sub-style-btn .ic { color: var(--accent) !important; }
+
+/* Mini player fixes */
+.player.mini-mode .mini-ui { background: transparent !important; }
+.mini-ui { pointer-events: auto; }
+.mini-vbtn { width: 26px; height: 26px; display: grid; place-items: center; flex: none; color: #fff; border-radius: 50%; padding: 0; }
+.mini-vbtn:hover { background: rgb(255 255 255 / .14); }
+.mini-vbtn .ic { width: 20px; height: 20px; }
+.mini-vbtn.is-muted, .mini-vol.is-muted .mini-vbtn { color: #FF587A !important; }
+.mini-vol { gap: 5px; }
+.mini-seek { padding: 7px 8px !important; margin-bottom: 7px !important; }
+.mini-rail { height: 5px !important; }
+.mini-thumb { width: 12px !important; height: 12px !important; }
+.mini-dock { background: rgb(6 6 7 / .86); }
+.player.mini-mode .mini-dock, .player.mini-mode .mini-top { pointer-events: auto; }
+
+/* Fullscreen window controls remain reachable */
+.player.fs .p-top-right { display: flex !important; }
+.player.fs .p-top { height: 58px; padding: 10px 14px 0 18px; }
+.player.fs .p-top-right .win-btn { width: 32px; height: 30px; }
+.player.fs .p-top-right .win-btn:hover { background: rgb(255 255 255 / .18); }
+
+/* Resume notice bottom right */
+.resume-note { position: absolute; right: 22px; bottom: 108px; z-index: 45; display: flex; align-items: center; gap: 9px; min-height: 38px; padding: 6px 7px 6px 12px; border-radius: 12px; background: rgb(14 13 21 / .86); border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 12px 30px rgb(0 0 0 / .42); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; font-size: 12.5px; font-weight: 600; animation: resumeNoteIn .18s ease-out; }
+@keyframes resumeNoteIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.resume-note .rn-tx { white-space: nowrap; }
+.resume-note .rn-btn { height: 26px; padding: 0 9px; border-radius: 8px; background: rgb(255 255 255 / .12); color: #fff; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.resume-note .rn-btn:hover { background: rgb(255 255 255 / .2); }
+.resume-note .rn-x { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; color: rgb(255 255 255 / .7); }
+.resume-note .rn-x:hover { background: rgb(255 255 255 / .12); color: #fff; }
+.resume-note .rn-x .ic { width: 13px; height: 13px; }
+.player.mini-mode .resume-note, .player.pip-mode .resume-note { display: none !important; }
+@media (max-width: 720px) { .resume-note { bottom: 150px; right: 12px; } }
+
+/* Controls preview and editor compact */
+.settings .ccard .stage { height: 88px !important; }
+.settings .ccard-head { margin-bottom: 6px !important; }
+.settings .ccard .stage .pbar { transform: scale(.84); }
+.settings .preset-row { height: 34px !important; margin-top: 7px !important; gap: 8px !important; }
+.settings .preset-row .sseg { height: 34px !important; padding: 2px !important; }
+.settings .preset-edit { width: 34px; height: 34px; padding: 0; justify-content: center; flex: none; }
+.settings .preset-edit .ic { width: 16px; height: 16px; }
+.settings .ctl-tiles .tpv { height: 68px !important; }
+.settings .ctl-tile .tctrl { top: 50%; bottom: auto !important; transform: translateY(-50%); }
+.settings .tfoot { height: 40px !important; padding: 0 10px !important; gap: 8px !important; }
+.settings .tname { font-size: 13.5px !important; }
+.settings .tdesc { font-size: 11.5px !important; }
+.settings .ccard .btn-sec { display: none !important; }
+
+/* Preview speed capsule */
+.pspeed.spd-ctl, .ct-pspeed.spd-ctl { display: inline-flex; align-items: center; justify-content: center; gap: 2px; padding: 0 6px; }
+.spd-ic { width: 10px; height: 10px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(180deg); }
+.spd-ic.up { transform: none; }
+.pspeed.spd-ctl span, .ct-pspeed.spd-ctl span { font-size: 11px; font-weight: 600; line-height: 1; }
+.pspeed.spd-ctl { height: 26px; }
+
+/* Subtitle cue preview radius */
+#ssdCue { border-radius: 4px; line-height: 1.35; }
+
+/* Toolbar editor preview matches rounded style */
+.ct-pstage.ct-pstage-bubbly .ct-pbtn { border-radius: 50%; background: rgb(255 255 255 / .16); border-color: rgb(255 255 255 / .16); }
+.ct-pstage.ct-pstage-bubbly .ct-pvol { border-radius: 999px; background: rgb(255 255 255 / .12); padding: 3px 7px; }
+
+/* Preset toolbar sizing */
+.player.tb-compact .cluster { gap: 1px; }
+.player.tb-compact .bare-btn, .player.tb-compact .vol-btn { width: 34px; height: 34px; }
+.player.tb-compact .play-btn { width: 56px; height: 56px; }
+.player.tb-compact .speed-ctl { height: 36px; }
+.player.tb-compact .p-bottom { padding-bottom: 16px; }
+
+/* Opacity previews react to sliders */
+.op-row .pv-band { opacity: var(--ctrl-op, 1); transition: opacity .16s ease; }
+.op-row .pv-mini { opacity: var(--mini-op, 1); transition: opacity .16s ease; }
+.op-slider { padding: 0 10px; }
+.op-range::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(90deg, var(--accent) 0 var(--pct, 100%), #4d4a62 var(--pct, 100%) 100%); }
+.op-range::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -5.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgb(167 139 255 / .25), 0 2px 6px rgb(0 0 0 / .45); }
+
+/* UI scale slider ticks aligned with thumb */
+.scale-ctl { padding: 4px 30px 0 !important; }
+.scale-steps { position: relative !important; display: block !important; height: 38px !important; margin-top: 2px !important; }
+.scale-step { position: absolute !important; top: 4px !important; left: calc(9px + (100% - 18px) * var(--i, 0) / 6) !important; transform: translateX(-50%) !important; width: 56px !important; padding: 2px 0 4px !important; background: transparent !important; gap: 3px !important; }
+.scale-step i { height: 9px !important; }
+.scale-step span { font-size: 11px !important; line-height: 14px !important; }
+.scale-step.is-on { background: transparent !important; }
+
+/* Theme cards without descriptions */
+.th-foot { height: 34px !important; padding: 4px 8px !important; }
+.th-name { font-size: 13px !important; line-height: 18px !important; }
+.th-sub { display: none !important; }
+.themes { gap: 10px !important; }
+
+/* Subtitle panel header chip limit */
+.sp-chip { max-width: 150px !important; }
+
+/* Tool dialog select chevrons with breathing room */
+.tool-lab .fld-input, .tool-body select.fld-input { padding-right: 30px !important; }
+.tool-body select.fld-input { background-position: right 10px center; }
+
+/* Window controls polish */
+.win-btn { transition: background .14s ease, color .14s ease, transform .1s ease; }
+.win-btn:active { transform: scale(.94); }/* Context menu shortcut hints */
+.ctx-menu .mi-key { margin-left: auto; padding-left: 10px; font-family: var(--font-mono); font-size: 10.5px; line-height: 16px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.ctx-menu .menu-item:hover .mi-key { color: #C9C5DE; }/* Prev / Next inactive state */
+.bare-btn:disabled, .ao-tbtn:disabled, .mini-btn:disabled, .menu-item:disabled { opacity: .34; cursor: default; }
+.bare-btn:disabled:hover, .ao-tbtn:disabled:hover, .mini-btn:disabled:hover, .menu-item:disabled:hover { background: transparent; }
+.player.style-bubbly .bare-btn:disabled { background: transparent !important; box-shadow: none !important; }
+.ctx-menu .menu-item.is-disabled .mi-ic, .ctx-menu .menu-item.is-disabled .mi-key { color: var(--muted); opacity: .55; }/* Small button press feedback */
+.hrow-btn, .preset-edit, .btn-soft, .folder-btn { transition: transform .1s ease, background-color .14s ease, border-color .14s ease; }
+.hrow-btn:active, .preset-edit:active, .btn-soft:active, .folder-btn:active { transform: scale(.96); }/* Playback subtitle card breathing room */
+.settings .pb-subtop { margin-bottom: 2px; }
+.settings .pb-subrow .sseg { margin-top: 10px; }
+.settings .pb-subs .helper { margin-top: 7px; line-height: 17px; }

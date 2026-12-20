@@ -408,7 +408,8 @@ impl MpvController {
         let wid_arg = format!("--wid={hwnd}");
         let ipc_arg = format!("--input-ipc-server={pipe_name}");
 
-        let args: Vec<String> = vec![
+        let ytdlp = crate::tools::resolve_ytdlp(app);
+        let mut args: Vec<String> = vec![
             "--no-config".into(),
             "--idle=yes".into(),
             "--force-window=yes".into(),
@@ -434,6 +435,9 @@ impl MpvController {
             wid_arg,
             ipc_arg,
         ];
+        if let Some(ref ytdlp_path) = ytdlp {
+            args.push(format!("--script-opts=ytdl_hook-ytdl_path={}", ytdlp_path.display()));
+        }
 
         let mut cmd = Command::new(mpv_path);
         cmd.args(&args)
@@ -441,8 +445,8 @@ impl MpvController {
             .stdout(Stdio::null())
             .stderr(stderr);
         // Make the bundled yt-dlp visible to mpv's ytdl_hook.
-        if let Some(ytdlp) = crate::tools::resolve_ytdlp(app) {
-            if let Some(dir) = ytdlp.parent() {
+        if let Some(ytdlp_path) = ytdlp {
+            if let Some(dir) = ytdlp_path.parent() {
                 let old = std::env::var("PATH").unwrap_or_default();
                 cmd.env("PATH", format!("{};{}", dir.display(), old));
             }

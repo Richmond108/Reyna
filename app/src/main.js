@@ -46,12 +46,12 @@
       loop: 'Loop', add_subtitle: 'Add subtitle file...', off: 'Off', unknown: 'Unknown',
       resume_from: 'Continue from {t}', start_beginning: 'Start from beginning', resume_title: 'Continue watching?',
       lang_label: 'Language', lang_desc: 'Interface language', snap_label: 'Snapshot folder', change: 'Change...',
-      resume_label: 'Continue playback', resume_desc: 'When you reopen a video you did not finish',
-      resume_always: 'Always resume', resume_always_d: 'Starts from the saved position without asking.',
+      resume_label: 'Saved time', resume_desc: 'When you reopen a video you did not finish',
+      resume_always: 'Always resume', resume_always_d: 'Starts from the saved time without asking.',
       resume_ask: 'Ask every time', resume_ask_d: 'Offers to resume when a saved file reopens.',
-      resume_never: 'Never', resume_never_d: 'Starts every file from 00:00.',
+      resume_never: 'Never', resume_never_d: 'Starts every file from 00:00.', resume_notice: 'Resumed at {t}', resume_from_start: 'From start',
       skip_label: 'Skip step', skip_desc: 'Used by the skip buttons and J / L keys',
-      quit_label: 'Quit when the queue ends', quit_desc: 'Closes the player after the last item.',
+      quit_label: 'Close player', quit_desc: 'After the last item in the queue.',
       style_label: 'Control style', style_desc: 'How buttons on the player bar look',
       style_clean: 'Clean', style_clean_d: 'Bare icons over the video',
       style_bubbly: 'Bubbly', style_bubbly_d: 'Soft round buttons', shortcuts_btn: 'Keyboard shortcuts',
@@ -61,11 +61,11 @@
       theme_cobalt: 'Cobalt', theme_cobalt_d: 'Cool blue cyan',
       version_label: 'Version', version_desc: 'Early alpha build', engine_label: 'Built on mpv and FFmpeg',
       engine_desc: 'Playback engine and probes bundled with Reyna', licences_btn: 'Licences', whats_new_btn2: "What's new",
-      latest_build: 'You are on the latest alpha build.',
+      latest_build: 'You have the latest alpha build.',
       key_play: 'Play / Pause', key_seek_back: 'Skip back', key_seek_fwd: 'Skip forward',
       key_volume: 'Volume up / down', key_mute: 'Mute', key_fs: 'Fullscreen', key_cc: 'Subtitles on / off',
       key_snap: 'Save snapshot', key_back: 'Back / exit fullscreen',
-      whats_title: "What's new", whats_sub: 'Reyna Alpha 1', got_it: 'Got it', close: 'Close',
+      whats_title: "What's new", whats_sub: 'Reyna Alpha 1.7', got_it: 'Got it', close: 'Close',
       whats1: 'Real video thumbnails and a two column library with A to Z index',
       whats2: 'Continue Watching remembers your place in every file',
       whats3: 'mpv engine with subtitle tracks, audio tracks, speed and snapshots',
@@ -78,21 +78,21 @@
       on_video_lang: 'Language', track: 'Track',
       match_folder: 'Folder', empty_video: 'No videos yet', empty_music: 'No music yet',
       lang_files: 'Language and files', lang_applies: 'Applies immediately.', open_files_label: 'Open files',
-      open_files_desc: 'Where new files start playing.', same_window: 'Same window', new_window: 'New window',
-      snap_desc: 'Where saved frames go.', window_tray: 'Window and tray', tray_label: 'Close to system tray',
+      open_files_desc: 'How does a new file open?', same_window: 'Same window', new_window: 'New window',
+      snap_desc: 'Where will snapshots be saved?', window_tray: 'Window and tray', tray_label: 'Close to system tray',
       tray_desc: 'Keeps playback running in the tray; quit from the tray icon.',
       remember_label: 'Remember window size and position', remember_desc: 'Reopens at the same size and in the same place.',
       minitop_label: 'Keep mini player on top', minitop_desc: 'The mini player stays above other windows, even when you switch apps.',
-      saved_auto: 'Saved', theme_heading: 'Theme',
-      theme_arc: 'Violet Arc', theme_arc_d: 'Lavender + pink',
-      theme_orchid: 'Orchid Static', theme_orchid_d: 'Orchid pink + violet',
-      theme_cobalt: 'Cobalt Horizon', theme_cobalt_d: 'Azure + violet',
-      theme_ion: 'Ion Prism', theme_ion_d: 'Violet + azure', opacity_heading: 'Opacity',
-      op_controls: 'Controls over video', op_controls_d: 'How see-through the control band is. Stops at 80% so text stays readable.',
-      op_mini: 'Mini player', op_mini_d: 'How see-through the whole mini player is. Stops at 70% so text stays readable.',
-      toolbar_label: 'Toolbar', live_preview: 'Live preview at 1280 px.', preset_label: 'Preset',
+      saved_auto: 'Saved', theme_heading: 'Backdrop',
+      theme_arc: 'Lilac', theme_arc_d: '',
+      theme_orchid: 'Orchid', theme_orchid_d: '',
+      theme_cobalt: 'Cobalt', theme_cobalt_d: '',
+      theme_ion: 'Cornflower', theme_ion_d: '', opacity_heading: 'Opacity',
+      op_controls: 'Control board', op_controls_d: 'How transparent the control board is.',
+      op_mini: 'Mini player', op_mini_d: 'How transparent the mini player is.',
+      toolbar_label: 'Control board', live_preview: 'Live preview', preset_label: 'Preset',
       preset_default: 'Default', preset_minimal: 'Minimal', preset_compact: 'Compact', preset_custom: 'Custom',
-      customize_toolbar: 'Customize toolbar...', control_style_label: 'Control style',
+      customize_toolbar: 'Customize board', control_style_label: 'Control style',
       ct_title: 'Customize toolbar', ct_saves_cap: 'Saves as your Custom preset. Default stays unchanged.',
       ct_live_preview: 'Live preview', ct_ref_width: 'Reference width 1280 px',
       ct_left_cluster: 'Left cluster', ct_right_cluster: 'Right cluster', ct_drag_reorder: 'Drag to reorder',
@@ -104,9 +104,9 @@
       tb_bookmark: 'Bookmark', tb_mini_player: 'Mini player', tb_pip: 'Picture in picture',
       tb_loop: 'Loop', tb_media_info: 'Media information', tb_volume: 'Volume', tb_more: 'More', tb_fullscreen: 'Fullscreen',
       control_style_desc: 'Bare icons or frosted plates.', style_clean_d2: 'Bare white glyphs',
-      style_bubbly_d2: 'Frosted circle plates', shortcuts_open: 'Keyboard shortcuts...',
+      style_bubbly_d2: 'Frosted circle plates', shortcuts_open: 'Keyboard shortcuts',
       about_updates: 'Updates', about_uptodate: 'Up to date', about_checked: 'Checked just now',
-      about_check: 'Check for updates', about_check_desc: 'Downloads from GitHub Releases.',
+      about_check: 'Check for updates', about_check_desc: 'Downloads and installs from GitHub Releases.',
       about_licences: 'Licences', about_view: 'View licence', about_third: 'Third-party licences',
       about_third_desc: 'Open-source components included with Reyna.', about_view_licences: 'View licences', about_nw: 'GPL-3.0-or-later · No warranty.',
       mini_player: 'Mini player', pip: 'Picture in picture', restore_window: 'Restore window',
@@ -115,9 +115,9 @@
       sub_size: 'Size', sub_font: 'Font', sub_colour: 'Colour', sub_opacity: 'Opacity', sub_edge: 'Edge',
       sub_edge_shadow: 'Shadow', sub_edge_outline: 'Outline', sub_edge_off: 'Off', sub_strength: 'Strength',
       sub_strength_thin: 'Thin', sub_strength_normal: 'Normal', sub_strength_thick: 'Thick', sub_backplate: 'Backplate',
-      sub_override: 'Use my style for styled subtitles', sub_position: 'Position', sub_anchor: 'Anchor',
+      sub_override: 'My style over the track style', sub_position: 'Position', sub_anchor: 'Anchor',
       sub_anchor_lower: 'Lower', sub_anchor_middle: 'Middle', sub_anchor_upper: 'Upper', sub_height: 'Height',
-      sub_sync: 'Sync', sub_delay: 'Delay', sub_reset: 'Reset style', sub_settings: 'Subtitle settings...',
+      sub_sync: 'Sync', sub_delay: 'Delay', sub_reset: 'Reset style', sub_settings: 'Subtitle settings',
       sub_external: 'External', sub_locked_image: 'This track is image based. It keeps its own look and position; timing still works.',
       sub_locked_ass: 'This track has its own styling. Turn on Use my style to override it.', on: 'On',
       key_frame: 'Frame back / forward', key_position: 'Subtitle position', key_percent: 'Jump to percent', key_shortcuts: 'Shortcut sheet',
@@ -177,7 +177,7 @@
       subs_sidecar_desc: "Automatically loads Movie.uk.srt-style files from the video's folder.",
       subs_series_label: 'Remember choice for each series',
       subs_series_desc: 'Reuses the subtitle track you chose on the previous episode.',
-      subs_style_label: 'Default subtitle style', subs_customize: 'Customize...',
+      subs_style_label: 'Subtitle style', subs_customize: 'Customize',
       subs_no_file: 'No file open. Open a video to customize subtitles.',
       recent_media: 'Recent Media', clear_all: 'Clear all', clear_continue_confirm: 'Clear Continue Watching?', clear_recent_confirm: 'Clear recent files?',
       spotlight: 'Spotlight', leave_spotlight: 'Leave Spotlight', spotlight_hint: 'Spotlight needs a wider window',
@@ -216,24 +216,24 @@
       list: 'Список', grid: 'Сітка',
       empty_title: 'Бібліотека порожня', empty_text: 'Перетягніть відео сюди або відкрийте файл, аби почати перегляд.',
       drop_play: 'Відпустіть, аби почати перегляд', settings: 'Налаштування', back: 'Назад', no_file: 'Файл не відкрито',
-      playqueue: 'Черга', tracks: 'Доріжки', mute: 'Тихо', previous: 'Попередній', next: 'Наступний',
+      playqueue: 'Черед', tracks: 'Доріжки', mute: 'Тихо', previous: 'Попередній', next: 'Наступний',
       subtitles: 'Субтитри', snapshot: 'Знімок', more: 'Більше', fullscreen: 'Повний екран',
       shuffle: 'Перемішати', loop_off: 'Повтор вимкнено', loop_one: 'Повтор одного', loop_all: 'Повтор усіх',
       saved: 'Збережено', s_general: 'Загальні', s_playback: 'Відтворення', s_controls: 'Керування',
       s_appearance: 'Вигляд', s_about: 'Про застосунок', made_in_ukraine: 'Зроблено в Україні',
       search: 'Пошук', snapshot_saved: 'Знімок збережено', open_folder_small: 'Відкрити теку',
-      min_left: 'залишилось {n} хв', items: '{n} об\'єктів', item: '{n} об\'єкт', queue_empty: 'Черга порожня',
+      min_left: 'залишилось {n} хв', items: '{n} об\'єктів', item: '{n} об\'єкт', queue_empty: 'Черед порожній',
       media_info: 'Медіадані', save_snapshot: 'Зберегти знімок', open_containing: 'Відкрити теку з файлом',
       loop: 'Повтор', add_subtitle: 'Додати файл субтитрів...', off: 'Вимкнено', unknown: 'Невідомо',
       resume_from: 'Продовжити з {t}', start_beginning: 'Почати спочатку', resume_title: 'Продовжити перегляд?',
       lang_label: 'Мова', lang_desc: 'Мова інтерфейсу', snap_label: 'Тека знімків', change: 'Змінити...',
-      resume_label: 'Збережена позиція', resume_desc: 'Коли ви знову відкриваєте недодивлений файл',
-      resume_always: 'Завжди продовжувати', resume_always_d: 'Починає зі збереженої позиції без запитання.',
+      resume_label: 'Збережений час', resume_desc: 'Коли знову відкриваєте недодивлений файл',
+      resume_always: 'Завжди продовжувати', resume_always_d: 'Починає зі збереженого часу без запитання.',
       resume_ask: 'Питати щоразу', resume_ask_d: 'Пропонує продовжити, коли збережений файл відкривається знову.',
-      resume_never: 'Ніколи', resume_never_d: 'Починає кожен файл з 00:00.',
+      resume_never: 'Ніколи', resume_never_d: 'Починає кожен файл з 00:00.', resume_notice: 'Продовжено з {t}', resume_from_start: 'Спочатку',
       skip_label: 'Крок переходу', skip_desc: 'Для кнопок переходу та клавіш J / L',
-      quit_label: 'Виходити після завершення черги', quit_desc: 'Закриває плеєр після останнього елемента.',
-      style_label: 'Стиль керування', style_desc: 'Як виглядають кнопки на панелі',
+      quit_label: 'Закривати програвач', quit_desc: 'Після останнього елемента череду.',
+      style_label: 'Стиль керування', style_desc: 'Як виглядають кнопки на дошці управління',
       style_clean: 'Чистий', style_clean_d: 'Прості значки поверх відео',
       style_bubbly: 'Округлий', style_bubbly_d: 'М\'які круглі кнопки', shortcuts_btn: 'Клавіатурні скорочення',
       shortcuts_label: 'Скорочення', shortcuts_desc: 'Клавіші, що працюють під час перегляду',
@@ -242,15 +242,15 @@
       theme_cobalt: 'Кобальт', theme_cobalt_d: 'Холодний синій ціан',
       version_label: 'Відміна', version_desc: 'Рання альфа збірка', engine_label: 'Працює на mpv та FFmpeg',
       engine_desc: 'Рушій відтворення й аналіз файлів у комплекті Reyna', licences_btn: 'Ліцензії', whats_new_btn2: 'Що нового',
-      latest_build: 'У вас остання альфа збірка.',
-      key_play: 'Відтворити / зупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
+      latest_build: 'Ви маєте останню альфа збірку.',
+      key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
       key_volume: 'Гучніше / тихіше', key_mute: 'Без звуку', key_fs: 'Повний екран', key_cc: 'Субтитри увімк / вимк',
       key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-      whats_title: 'Що нового', whats_sub: 'Reyna Alpha 1', got_it: 'Зрозуміло', close: 'Закрити',
+      whats_title: 'Що нового', whats_sub: 'Reyna Alpha 1.7', got_it: 'Зрозуміло', close: 'Закрити',
       whats1: 'Справжні мініатюри відео та бібліотека у дві колонки з покажчиком А до Я',
       whats2: 'Продовжити перегляд пам\'ятає позицію в кожному файлі',
       whats3: 'Рушій mpv: доріжки субтитрів, звуку, бистрота відтворення і знімки',
-      whats4: 'Черга з перетягуванням, перемішуванням і повтором',
+      whats4: 'Черед з перетягуванням, перемішуванням і повтором',
       whats5: 'Англійський та український інтерфейс',
       snap_failed: 'Не вдалося зробити знімок', play_failed: 'Не вдалося відтворити файл', no_media: 'У цій теці немає відео чи аудіофайлів',
       lib_clear_confirm: 'Очистити бібліотеку? Файли на диску не зміняться.', cancel: 'Скасувати',
@@ -259,50 +259,50 @@
       on_video_lang: 'Мова', track: 'Доріжка',
       match_folder: 'Тека', empty_video: 'Відео ще немає', empty_music: 'Музики ще немає',
       lang_files: 'Мова та файли', lang_applies: 'Змінюється відразу.', open_files_label: 'Відкриття файлів',
-      open_files_desc: 'Куди відкривати новий файл: у це вікно чи в окреме.', same_window: 'Те саме вікно', new_window: 'Нове вікно',
-      snap_desc: 'Куди зберігатимуться знімки.', window_tray: 'Вікно і трей', tray_label: 'Закривати в лоток',
-      tray_desc: 'Відтворення триває в лотку; вихід через значок у лотку.',
-      remember_label: 'Пам’ятати розмір і позицію вікна', remember_desc: 'Відкривається того самого розміру й у тій самій позиції.',
-      minitop_label: 'Тримати мініплеєр поверх інших вікон', minitop_desc: 'Мініплеєр лишається поверх інших вікон і тоді, коли ви перемикаєте застосунки.',
-      saved_auto: 'Збережено', theme_heading: 'Тема',
-      theme_arc: 'Фіолетова дуга', theme_arc_d: 'Бузок і рожевий',
-      theme_orchid: 'Орхідея статична', theme_orchid_d: 'Орхідовий рожевий + фіолет',
-      theme_cobalt: 'Кобальтовий горизонт', theme_cobalt_d: 'Синь і фіолет',
-      theme_ion: 'Іонна призма', theme_ion_d: 'Фіолет і синь', opacity_heading: 'Прозорість',
-      op_controls: 'Керування поверх відео', op_controls_d: 'Наскільки прозора панель керування. Зупиняється на 80%, щоб текст лишався читабельним.',
-      op_mini: 'Мініплеєр', op_mini_d: 'Наскільки прозорий весь мініплеєр. Зупиняється на 70%, щоб текст лишався читабельним.',
-      toolbar_label: 'Панель інструментів', live_preview: 'Живий перегляд на 1280 px.', preset_label: 'Набір',
+      open_files_desc: 'Як саме відкривається новий файл?', same_window: 'Те саме вікно', new_window: 'Нове вікно',
+      snap_desc: 'Де зберігатимуться знімки?', window_tray: 'Вікно і трей', tray_label: 'Закривати в лоток',
+      tray_desc: 'Відтворення триває, коли вікно закрите; вихід через значок унизу праворуч.',
+      remember_label: 'Пам’ятати розмір і розташування вікна', remember_desc: 'Відкривається того самого розміру й у тому самому розташуванні.',
+      minitop_label: 'Тримати малий програвач поверх інших вікон', minitop_desc: 'Малий програвач лишається поверх інших вікон і тоді, коли ви перемикаєте застосунки.',
+      saved_auto: 'Збережено', theme_heading: 'Тло',
+      theme_arc: 'Бузок', theme_arc_d: '',
+      theme_orchid: 'Орхідея', theme_orchid_d: '',
+      theme_cobalt: 'Кобальт', theme_cobalt_d: '',
+      theme_ion: 'Синявець', theme_ion_d: '', opacity_heading: 'Прозорість',
+      op_controls: 'Дошка управління', op_controls_d: 'Наскільки прозора дошка управління.',
+      op_mini: 'Малий програвач', op_mini_d: 'Наскільки прозорий весь малий програвач. Зупиняється на 70%, щоб текст лишався читабельним.',
+      toolbar_label: 'Дошка управління', live_preview: 'Живий перегляд', preset_label: 'Набір',
       preset_default: 'Стандартний', preset_minimal: 'Мінімальний', preset_compact: 'Компактний', preset_custom: 'Власний',
-      customize_toolbar: 'Налаштувати панель...', control_style_label: 'Стиль керування',
-      ct_title: 'Налаштувати панель', ct_saves_cap: 'Зберігається як ваш власний набір. Стандартний не змінюється.',
+      customize_toolbar: 'Настроїти дошку', control_style_label: 'Стиль керування',
+      ct_title: 'Настроїти дошку', ct_saves_cap: 'Зберігається як ваш власний набір. Стандартний не змінюється.',
       ct_live_preview: 'Живий перегляд', ct_ref_width: 'Еталонна ширина 1280 px',
       ct_left_cluster: 'Лівий кластер', ct_right_cluster: 'Правий кластер', ct_drag_reorder: 'Перетягніть для порядку',
       ct_center_locked: 'Центр, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
       ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у кластер, щоб додати',
       ct_reset_default: 'Скинути до стандарту', ct_cancel: 'Скасувати', ct_done: 'Готово',
       ct_cluster_full: '{side} кластер заповнено (6 додаткових кнопок). Спершу приберіть одну.',
-      tb_queue: 'Черга', tb_tracks: 'Доріжки', tb_speed: 'Бистрота', tb_snapshot: 'Знімок',
-      tb_bookmark: 'Закладка', tb_mini_player: 'Мініплеєр', tb_pip: 'Картинка в картинці',
+      tb_queue: 'Черед', tb_tracks: 'Доріжки', tb_speed: 'Бистрота', tb_snapshot: 'Знімок',
+      tb_bookmark: 'Закладка', tb_mini_player: 'Малий програвач', tb_pip: 'Картинка в картинці',
       tb_loop: 'Повтор', tb_media_info: 'Інформація про медіа', tb_volume: 'Гучність', tb_more: 'Ще', tb_fullscreen: 'На весь екран',
       control_style_desc: 'Прості значки або матові плашки.', style_clean_d2: 'Прості білі значки',
-      style_bubbly_d2: 'Матові круглі плашки', shortcuts_open: 'Клавіатурні скорочення...',
-      about_updates: 'Оновлення', about_uptodate: 'Остання відміна', about_checked: 'Щойно перевірено',
+      style_bubbly_d2: 'Матові круглі плашки', shortcuts_open: 'Скорочення клавіш',
+      about_updates: 'Оновлення', about_uptodate: 'Ви маєте останню відміну', about_checked: 'Щойно перевірено',
       about_check: 'Перевірити оновлення', about_check_desc: 'Завантаження з GitHub Releases.',
       about_licences: 'Ліцензії', about_view: 'Переглянути ліцензію', about_third: 'Ліцензії третіх сторін',
       about_third_desc: 'Відкриті компоненти, включені до Reyna.', about_view_licences: 'Переглянути ліцензії', about_nw: 'GPL 3.0 · без гарантій',
-      mini_player: 'Мініплеєр', pip: 'Картинка в картинці', restore_window: 'Відновити вікно',
+      mini_player: 'Малий програвач', pip: 'Картинка в картинці', restore_window: 'Відновити вікно',
       sub_preview_1: 'Ліс прокидається ще до сходу сонця.', sub_preview_2: 'Тиша говорить гучніше, ніж здається.',
       sub_track: 'Доріжка', sub_style: 'Стиль', sub_preset: 'Набір', sub_preset_balanced: 'Помірний', sub_preset_safe: 'Безпечний', sub_preset_clean: 'Чистий',
-      sub_size: 'Розмір', sub_font: 'Черенки', sub_colour: 'Краска', sub_opacity: 'Прозорість тексту', sub_edge: 'Край',
+      sub_size: 'Розмір', sub_font: 'Черенки', sub_colour: 'Краска', sub_opacity: 'Прозорість', sub_edge: 'Край',
       sub_edge_shadow: 'Тінь', sub_edge_outline: 'Обведення', sub_edge_off: 'Вимкнено', sub_strength: 'Сила',
       sub_strength_thin: 'Тонке', sub_strength_normal: 'Звичайне', sub_strength_thick: 'Товсте', sub_backplate: 'Підкладка',
-      sub_override: 'Використовувати свій стиль для субтитрів', sub_position: 'Позиція', sub_anchor: 'Положення',
+      sub_override: 'Мій стиль замість стилю доріжки', sub_position: 'Розташування', sub_anchor: 'Положення',
       sub_anchor_lower: 'Нижче', sub_anchor_middle: 'Посередині', sub_anchor_upper: 'Вище', sub_height: 'Висота',
-      sub_sync: 'Синхронізація', sub_delay: 'Затримка', sub_reset: 'Скинути стиль', sub_settings: 'Налаштування субтитрів...',
-      sub_external: 'Зовнішні', sub_locked_image: 'Ця доріжка растрова. Вона зберігає власний вигляд і позицію; час змінювати можна.',
-      sub_locked_ass: 'Ця доріжка має власний вигляд. Увімкніть «Свій стиль», щоб його перекрити.', on: 'Увімк',
-      key_frame: 'Кліпанок назад / уперед', key_position: 'Позиція субтитрів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
-      play_as_audio: 'Відтворити як аудіо', enqueue: 'Додати в чергу', queued: 'Додано в чергу', add_favorite: 'Додати в улюблені',
+      sub_sync: 'Синхронізація', sub_delay: 'Затримка', sub_reset: 'Скинути стиль', sub_settings: 'Настроїти',
+      sub_external: 'Зовнішні', sub_locked_image: 'Ця доріжка растрова. Вона зберігає власний вигляд і розташування; час змінювати можна.',
+      sub_locked_ass: 'Ця доріжка має власний вигляд. Увімкніть «Мій стиль замість стилю доріжки», щоб його перекрити.', on: 'Увімк',
+      key_frame: 'Кліпанок назад / уперед', key_position: 'Розташування субтитрів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
+      play_as_audio: 'Відтворити як аудіо', enqueue: 'Додати в черед', queued: 'Додано в черед', add_favorite: 'Додати в улюблені',
       add_playlist: 'Додати в плейліст', add_video_playlist: 'Додати у відеоплейліст', mark_unseen: 'Позначити як небачений',
       delete_file: 'Видалити файл', delete_btn: 'Видалити', delete_confirm: 'Видалити файл? Він переміститься в кошик.',
       delete_needs_backend: 'Для видалення файлів потрібна команда бекенду. Нічого не видалено.',
@@ -310,13 +310,13 @@
       playlist_added: 'Додано в плейліст', video_playlist_added: 'Додано у відеоплейліст', unseen_done: 'Позначено як небачений',
       resume_continue: 'Продовжити', esc_dismiss: 'щоб закрити', esc_close: 'щоб закрити',
       whats_date: 'v1.0.0-alpha.1.1 · 19 грудня 2026',
-      wn_player: 'Плеєр', wn_subtitles: 'Субтитри', wn_settings: 'Налаштування і файли',
+      wn_player: 'Програвач', wn_subtitles: 'Субтитри', wn_settings: 'Налаштування і файли',
       wn_p1: 'Нова майже чорна фіолетова оболонка з м’яким рожевим сяйвом угорі.',
       wn_p2: 'Клік лівою кнопкою по відео зупиняє або продовжує. Елементи керування та меню не реагують на нього.',
-      wn_p3: 'Кнопка CC на панелі плеєра з простим меню «Вимкнено» і повною панеллю субтитрів.',
+      wn_p3: 'Кнопка CC на дошці програвача з простим меню «Вимкнено» і повною дошкою підписів.',
       wn_s1: 'Набори стилю «Помірний», «Безпечний» і «Чистий», а також точне налаштування розміру, краски, прозорості, краю, підкладки, позиції та синхронізації.',
       wn_s2: 'Живий перегляд зі світлою і темною половинами та справжнім текстом репліки, коли він доступний.',
-      wn_s3: 'Субтитри піднімаються над керуванням і центруються поруч із панеллю черги.',
+      wn_s3: 'Субтитри піднімаються над керуванням і стають посередині поруч із чередом.',
       wn_f1: 'Вибір теки знімків у розділі «Загальні».',
       wn_f2: 'Вибір мови тепер відповідає MarkIt: повний список, активні англійська та українська.',
       wn_f3: 'Теми отримали власне легке верхнє світло, налаштоване так, щоб фон лишався майже чорним.',
@@ -325,12 +325,12 @@
       mi_video: 'Відео', mi_audio: 'Звук', mi_subtitles: 'Субтитри', mi_bitrate: 'Бітрейт', mi_fps: 'FPS',
       mi_dropped: 'Пропущені кліпанки', mi_hwdec: 'Апаратне декодування', mi_container: 'Контейнер',
       mi_no_metadata: 'Вбудованих метаданих не знайдено', copy_details: 'Копіювати дані', details_copied: 'Дані скопійовано в буфер обміну',
-      kbd_title: 'Клавіатурні скорочення', kbd_sub: 'Скорочення плеєра. Рядок J / L відповідає налаштуванню кроку переходу.',
+      kbd_title: 'Клавіатурні скорочення', kbd_sub: 'Скорочення програвача. Рядок J / L відповідає налаштуванню кроку переходу.',
       kbd_left_label: 'Відтворення і гучність', kbd_right_label: 'Інтерфейс і навігація',
-      kbd_play_pause: 'Відтворити або зупинити', kbd_frame: 'Кліпанок назад або уперед',
+      kbd_play_pause: 'Відтворити або призупинити', kbd_frame: 'Кліпанок назад або уперед',
       kbd_jl: 'Стрибок назад або уперед на {n} с', kbd_seek: 'Назад або уперед на 5 с',
       kbd_volume: 'Гучніше або тихіше на 5%', kbd_mute: 'Без звуку або увімкнути звук', kbd_snapshot: 'Зберегти знімок',
-      kbd_cc: 'Увімкнути або вимкнути субтитри', kbd_fs: 'Повний екран: увімк / вимк', kbd_esc: 'Вийти з повного екрана / закрити панель',
+      kbd_cc: 'Увімкнути або вимкнути субтитри', kbd_fs: 'Повний екран: увімк / вимк', kbd_esc: 'Вийти з повного екрана / закрити дошку',
       kbd_tracks: 'Доріжки: показати / сховати', kbd_queue: 'Попередній / наступний елемент',
       kbd_speed: 'Бистрота: менше / більше', kbd_percent: 'Перехід до 0 - 90% відео',
       kbd_open: 'Відкрити файл', kbd_shortcuts: 'Показати клавіатурні скорочення',
@@ -345,11 +345,11 @@
       lic_source_mpv: 'Вихідний код і скрипти збірки для Windows:',
       lic_source_ffmpeg: 'Вихідний код і скрипти збірки для Windows:',
       lic_copy_link: 'Копіювати посилання', lic_link_copied: 'Посилання скопійовано в буфер обміну',      copy_frame: 'Копіювати знімок', save_frame: 'Зберегти знімок', frame_copied: 'Знімок скопійовано в буфер обміну',
-      search_queue: 'Пошук у черзі', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з черги',
+      search_queue: 'Пошук у череді', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череду',
       subtitles_hidden: 'Субтитри приховано', load_subtitle: 'Завантажити субтитри', delay: 'Затримка',
       off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Фонове відтворення', default_label: 'Типово',
-      sort_queue: 'Сортувати чергу', repeat: 'Повтор', clear_queue: 'Очистити чергу', sort_az: 'Сортовано від А до Я', sort_za: 'Сортовано від Я до А',
-      sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Скасувати',
+      sort_queue: 'Сортувати черед', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Сортовано від А до Я', sort_za: 'Сортовано від Я до А',
+      sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Повернути',
       subs_card: 'Субтитри й підписи', subs_lang_label: 'Бажана мова субтитрів',
       subs_lang_desc: 'Використовується, коли показано субтитри і є доріжка цією мовою.',
       subs_lang_original: 'Мова оригіналу', subs_lang_any: 'Будь-яка',
@@ -362,7 +362,7 @@
       subs_sidecar_desc: 'Автоматично завантажує файли на зразок Movie.uk.srt із теки відео.',
       subs_series_label: "Запам'ятовувати вибір для кожного серіалу",
       subs_series_desc: 'Повторно використовує вибрану доріжку субтитрів із попереднього епізоду.',
-      subs_style_label: 'Стандартний стиль субтитрів', subs_customize: 'Налаштувати...',
+      subs_style_label: 'Стиль підписів', subs_customize: 'Настроїти',
       subs_no_file: 'Файл не відкрито. Відкрийте відео, щоб налаштувати субтитри.',
       recent_media: 'Нещодавні медіа', clear_all: 'Очистити все', clear_continue_confirm: 'Очистити «Продовжити перегляд»?', clear_recent_confirm: 'Очистити нещодавні файли?',
       spotlight: 'Зосередження', leave_spotlight: 'Вийти із зосередження', spotlight_hint: 'Для зосередження потрібне ширше вікно',
@@ -383,8 +383,8 @@
       aria_audio_tracks: 'Звукові доріжки', aria_video_tracks: 'Відеодоріжки',
       aria_library_sections: 'Розділи збірки', aria_az: 'Від А до Я', aria_audio_player: 'Звуковий програвач',
       aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Керування відтворенням',
-      aria_up_next_queue: 'Черга «Далі»', aria_supporting_pane: 'Додаткова панель',
-      aria_close_queue: 'Закрити чергу відтворення', aria_queue_items: 'Елементи черги', aria_queue_controls: 'Керування чергою відтворення',
+      aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
+      aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Керування чередом відтворення',
       kbd_to: 'до', about_version: 'Альфа 1', about_build: 'збірка 2026.12.19',
       lic_app_title: 'Медіапрогравач', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
       lic_copyright_app: 'Авторське право © 2026 учасники проєкту «Медіапрогравач»',
@@ -405,15 +405,15 @@
     ui_scale_desc: 'Size of the whole interface. Applies at once in every window.',
     about_checking: 'Checking for updates...',
     about_found: 'New version {v} is available',
-    about_install: 'Download and install',
-    about_downloading: 'Downloading the update...',
+    about_install: 'Update',
+    about_downloading: 'Downloading...',
     about_error: 'Could not check for updates',
     about_uptodate_title: 'You are up to date',
     about_checked_now: 'Checked just now',
     about_release_notes: 'What is new',
     update_restart: 'Reyna will restart after installing the update.',
     update_toast_title: 'Update available',
-    update_toast_action: 'Install',
+    update_toast_action: 'Update',
       stop: 'Stop', stopped: 'Stopped', original_size: 'Original video size', close_player: 'Close player',
     ct_profile: 'Profile',
     ct_profile_default: 'Default',
@@ -431,7 +431,7 @@
     url_desc: 'Paste a video or stream link. YouTube links play through yt-dlp when it is available.',
     url_placeholder: 'https://...',
     url_open: 'Open',
-    url_failed: 'Could not open this link',
+    url_failed: 'Could not open this link', url_opening: 'Opening link...',
     trim_title: 'Trim or cut',
     trim_start: 'Start',
     trim_end: 'End',
@@ -452,9 +452,9 @@
     compress_done: 'Compressed file saved',
     mp3_title: 'Extract audio to MP3',
     mp3_quality: 'MP3 quality',
-    mp3_v0: 'Best (V0)',
-    mp3_192: 'Good (192 kbps)',
-    mp3_128: 'Small (128 kbps)',
+    mp3_v0: 'Highest (V0)',
+    mp3_192: '192 kbps',
+    mp3_128: '128 kbps',
     mp3_start: 'Extract MP3',
     mp3_running: 'Extracting...',
     mp3_done: 'MP3 saved',
@@ -493,7 +493,7 @@
     close_panel: 'Close',
     subs_auto_foreign: 'Foreign only',
     tool_no_file: 'Open a file first',
-    about_version: 'Alpha 1.6',
+    about_version: 'Alpha 1.7',
     wallpaper_set: 'Wallpaper set',
     record_started: 'Recording started',
     canceling: 'Cancelling...',
@@ -505,17 +505,17 @@
     lic_copyright_ytdlp: 'Copyright © yt-dlp contributors',
     lic_copyright_whisper: 'Copyright © ggml-org and whisper.cpp contributors',
     lic_text_ytdlp: 'yt-dlp is free software. Its source code is released under the Unlicense; the prebuilt Windows executable bundles GPLv3+ components and is distributed under GPLv3+. This software is provided without warranty; see the project repository for the full licence text.',
-    whats_date: 'v0.1.6 · 20 December 2026',
+    whats_date: 'v0.1.7 · 20 December 2026',
     wn_player: 'Player', wn_subtitles: 'Subtitles', wn_settings: 'Settings and tools',
-    wn_p1: 'Playback stays responsive after the end of a file, during seeks and after every player action.',
-    wn_p2: 'Speed arrows around the speed value, red mute state, clean seek rail, working snapshots and media information.',
-    wn_p3: 'Picture in picture is a real separate always on top window; the mini player pin and controls work.',
-    wn_s1: 'The subtitle panel stays open while you change colours, size or style, scrolls with the mouse wheel and fits short windows.',
-    wn_s2: 'Delay controls were removed; subtitle style is edited in Settings with a live preview and needs no open video.',
-    wn_s3: 'Tracks popover loads subtitle files and scrolls properly.',
-    wn_f1: 'Settings opens as its own movable resizable window and never shrinks the main window.',
-    wn_f2: 'Themes repaint the whole app, interface scale from 50 to 200 percent works in every window, and opacity sliders really change the player and mini player.',
-    wn_f3: 'Real GitHub updates with install and restart, plus tools for URLs, trim, compress, MP3, transcription, recording and video view.',
+    wn_p1: 'The seek bar previews the time and thumb live while dragging, without jumping back.',
+    wn_p2: 'The player context menu is compact, scroll free and shows shortcuts on the right.',
+    wn_p3: 'Previous and Next are grey when there is nowhere to go; the mini player controls and pin work again.',
+    wn_s1: 'The subtitle style window is compact and can be dragged by its header.',
+    wn_s2: 'Backplate now works, the label is simply Opacity, and your style overrides the track by default.',
+    wn_s3: 'Resetting the style offers Undo for five seconds; the subtitle panel is compact.',
+    wn_f1: 'Backdrop uses single word theme names, the scale ticks line up and the scale helper text is gone.',
+    wn_f2: 'The control board preview matches the real board with subtitles and speed, and the editor has no locked center.',
+    wn_f3: 'Wording is cleaner: queue, player, control board; updates read Update; the tray menu follows the app language.',
   });
   Object.assign(I18N.uk, {
     tab_home: 'Головна', tab_video: 'Відео', tab_music: 'Музика',
@@ -526,24 +526,24 @@
     empty_text_video: 'Перетягніть відео сюди або відкрийте файл, аби почати перегляд.',
     empty_text_music: 'Перетягніть музику сюди або відкрийте файл, аби почати слухати.',
     drop_play: 'Відпустіть, аби почати перегляд', settings: 'Настройки', back: 'Назад', no_file: 'Файл не відкрито',
-    playqueue: 'Черга', tracks: 'Доріжки', mute: 'Вимкнути звук', previous: 'Попередній', next: 'Наступний',
+    playqueue: 'Черед', tracks: 'Доріжки', mute: 'Вимкнути звук', previous: 'Попередній', next: 'Наступний',
     subtitles: 'Підписи', snapshot: 'Знімок', more: 'Більше', fullscreen: 'На весь екран', exit_fullscreen: 'Вийти з повного екрана',
     shuffle: 'Перемішати', loop_off: 'Повтор вимкнено', loop_one: 'Повтор одного', loop_all: 'Повтор усіх',
     saved: 'Збережено', s_general: 'Загальні', s_playback: 'Відтворення', s_controls: 'Управління',
     s_appearance: 'Вигляд', s_about: 'Про додаток', made_in_ukraine: 'Зроблено в Україні',
     search: 'Пошук', snapshot_saved: 'Знімок збережено', open_folder_small: 'Відкрити теку',
-    min_left: 'залишилось {n} хв', items: '{n} елементів', item: '{n} елемент', queue_empty: 'Черга порожня',
+    min_left: 'залишилось {n} хв', items: '{n} елементів', item: '{n} елемент', queue_empty: 'Черед порожній',
     media_info: 'Відомості про медіа', save_snapshot: 'Зберегти знімок', open_containing: 'Відкрити теку з файлом',
     loop: 'Повтор', add_subtitle: 'Додати файл підписів...', off: 'Вимкнено', unknown: 'Невідомо',
     resume_from: 'Продовжити з {t}', start_beginning: 'Почати спочатку', resume_title: 'Продовжити перегляд?',
     lang_label: 'Мова', lang_desc: 'Мова інтерфейсу', snap_label: 'Тека знімків', change: 'Змінити...',
-    resume_label: 'Збережена позиція', resume_desc: 'Коли ви знову відкриваєте недодивлений файл',
-    resume_always: 'Завжди продовжувати', resume_always_d: 'Починає зі збереженої позиції без запитання.',
+    resume_label: 'Збережений час', resume_desc: 'Коли знову відкриваєте недодивлений файл',
+    resume_always: 'Завжди продовжувати', resume_always_d: 'Починає зі збереженого часу без запитання.',
     resume_ask: 'Питати щоразу', resume_ask_d: 'Питає, чи продовжити, коли файл відкривається знову.',
-    resume_never: 'Ніколи', resume_never_d: 'Починає кожен файл з 00:00.',
+    resume_never: 'Ніколи', resume_never_d: 'Починає кожен файл з 00:00.', resume_notice: 'Продовжено з {t}', resume_from_start: 'Спочатку',
     skip_label: 'Стрибок', skip_desc: 'Для кнопок стрибка та клавіш J / L',
-    quit_label: 'Виходити після кінця черги', quit_desc: 'Закриває програвач після останнього елемента.',
-    style_label: 'Стиль управління', style_desc: 'Як виглядають кнопки на панелі',
+    quit_label: 'Закривати програвач', quit_desc: 'Після останнього елемента череду.',
+    style_label: 'Стиль управління', style_desc: 'Як виглядають кнопки на дошці управління',
     style_clean: 'Чистий', style_clean_d: 'Прості значки поверх відео',
     style_bubbly: 'Округлий', style_bubbly_d: 'М’які круглі кнопки', shortcuts_btn: 'Скорочення',
     shortcuts_label: 'Скорочення', shortcuts_desc: 'Клавіші, що працюють під час перегляду',
@@ -552,15 +552,15 @@
     theme_cobalt: 'Синявець', theme_cobalt_d: 'Холодний синій і блакить',
     version_label: 'Відміна', version_desc: 'Рання альфа збірка', engine_label: 'Працює на mpv',
     engine_desc: 'Рушій відтворення й аналіз файлів у комплекті Reyna', licences_btn: 'Ліцензії', whats_new_btn2: 'Що нового',
-    latest_build: 'У вас остання збірка.',
-    key_play: 'Відтворити / зупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
+    latest_build: 'Ви маєте останню збірку.',
+    key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
     key_volume: 'Гучніше / тихіше', key_mute: 'Вимкнути звук', key_fs: 'На весь екран', key_cc: 'Підписи увімк / вимк',
     key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-    whats_title: 'Що нового', whats_sub: 'Reyna Альфа 1', got_it: 'Зрозуміло', close: 'Закрити',
+    whats_title: 'Що нового', whats_sub: 'Reyna Альфа 1.7', got_it: 'Зрозуміло', close: 'Закрити',
     whats1: 'Справжні мініатюри відео та збірка у дві колонки з покажчиком від А до Я',
-    whats2: 'Продовжити перегляд пам’ятає позицію в кожному файлі',
+    whats2: 'Продовжити перегляд пам’ятає час у кожному файлі',
     whats3: 'Рушій mpv: доріжки підписів і звуку, бистрота відтворення та знімки',
-    whats4: 'Черга з перетягуванням, перемішуванням і повтором',
+    whats4: 'Черед з перетягуванням, перемішуванням і повтором',
     whats5: 'Англійський та український інтерфейс',
     snap_failed: 'Не вдалося зробити знімок', play_failed: 'Не вдалося відтворити файл', no_media: 'У цій теці немає відео чи звукових файлів',
     lib_clear_confirm: 'Очистити збірку? Файли на диску не зміняться.', cancel: 'Відмінити',
@@ -569,21 +569,21 @@
     on_video_lang: 'Мова', track: 'Доріжка',
     match_folder: 'Тека', empty_video: 'Відео ще немає', empty_music: 'Музики ще немає',
     lang_files: 'Мова та файли', lang_applies: 'Змінюється відразу.', open_files_label: 'Відкриття файлів',
-    open_files_desc: 'Куди відкривати новий файл: у це вікно чи в окреме.', same_window: 'Те саме вікно', new_window: 'Нове вікно',
-    snap_desc: 'Куди зберігатимуться знімки.', window_tray: 'Вікно й лоток', tray_label: 'Закривати в лоток',
-    tray_desc: 'Відтворення триває в лотку; вихід через значок у лотку.',
-    remember_label: 'Пам’ятати розмір і позицію вікна', remember_desc: 'Відкривається того самого розміру й у тій самій позиції.',
+    open_files_desc: 'Як саме відкривається новий файл?', same_window: 'Те саме вікно', new_window: 'Нове вікно',
+    snap_desc: 'Де зберігатимуться знімки?', window_tray: 'Вікно й лоток', tray_label: 'Закривати в лоток',
+    tray_desc: 'Відтворення триває, коли вікно закрите; вихід через значок унизу праворуч.',
+    remember_label: 'Пам’ятати розмір і розташування вікна', remember_desc: 'Відкривається того самого розміру й у тому самому розташуванні.',
     minitop_label: 'Тримати малий програвач поверх інших вікон', minitop_desc: 'Малий програвач лишається поверх інших вікон і тоді, коли ви перемикаєте додатки.',
-    saved_auto: 'Збережено', theme_heading: 'Тема',
-    theme_arc: 'Сливова дуга', theme_arc_d: 'Бузок і рожевий',
-    theme_orchid: 'Бузковий спокій', theme_orchid_d: 'Бузок і слива',
-    theme_cobalt: 'Синявець', theme_cobalt_d: 'Синь і слива',
-    theme_ion: 'Райдужне сяйво', theme_ion_d: 'Слива й синь', opacity_heading: 'Прозорість',
-    op_controls: 'Управління поверх відео', op_controls_d: 'Наскільки прозора панель керування.',
+    saved_auto: 'Збережено', theme_heading: 'Тло',
+    theme_arc: 'Бузок', theme_arc_d: '',
+    theme_orchid: 'Орхідея', theme_orchid_d: '',
+    theme_cobalt: 'Кобальт', theme_cobalt_d: '',
+    theme_ion: 'Синявець', theme_ion_d: '', opacity_heading: 'Прозорість',
+    op_controls: 'Дошка управління', op_controls_d: 'Наскільки прозора дошка управління.',
     op_mini: 'Малий програвач', op_mini_d: 'Наскільки прозорий малий програвач.',
-    toolbar_label: 'Дошка знарядь', live_preview: 'Живий перегляд на 1280 px.', preset_label: 'Набір',
+    toolbar_label: 'Дошка управління', live_preview: 'Живий перегляд', preset_label: 'Набір',
     preset_default: 'Звичайний', preset_minimal: 'Найменший', preset_compact: 'Стиснений', preset_custom: 'Свій',
-    customize_toolbar: 'Настроїти дошку...', control_style_label: 'Стиль управління',
+    customize_toolbar: 'Настроїти дошку', control_style_label: 'Стиль управління',
     ct_title: 'Настроїти дошку', ct_saves_cap: 'Зберігається як ваш свій набір. Звичайний не змінюється.',
     ct_live_preview: 'Живий перегляд', ct_ref_width: 'Еталонна ширина 1280 px',
     ct_left_cluster: 'Лівий бік', ct_right_cluster: 'Правий бік', ct_drag_reorder: 'Перетягніть, щоб змінити порядок',
@@ -591,29 +591,29 @@
     ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у бік, щоб додати',
     ct_reset_default: 'Скинути до звичайного', ct_cancel: 'Відмінити', ct_done: 'Готово',
     ct_cluster_full: '{side} бік заповнено (6 додаткових кнопок). Спершу приберіть одну.',
-    tb_queue: 'Черга', tb_tracks: 'Доріжки', tb_speed: 'Бистрота', tb_snapshot: 'Знімок',
+    tb_queue: 'Черед', tb_tracks: 'Доріжки', tb_speed: 'Бистрота', tb_snapshot: 'Знімок',
     tb_bookmark: 'Закладка', tb_mini_player: 'Малий програвач', tb_pip: 'Зображення в зображенні',
     tb_loop: 'Повтор', tb_media_info: 'Відомості про медіа', tb_volume: 'Гучність', tb_more: 'Ще', tb_fullscreen: 'На весь екран',
     control_style_desc: 'Прості значки або тьмяні плашки.', style_clean_d2: 'Прості білі значки',
-    style_bubbly_d2: 'Тьмяні круглі плашки', shortcuts_open: 'Скорочення клавіш...',
-    about_updates: 'Оновлення', about_uptodate: 'Остання відміна', about_checked: 'Щойно перевірено',
-    about_check: 'Перевірити оновлення', about_check_desc: 'Загрузка з GitHub.',
+    style_bubbly_d2: 'Тьмяні круглі плашки', shortcuts_open: 'Скорочення клавіш',
+    about_updates: 'Оновлення', about_uptodate: 'Ви маєте останню відміну', about_checked: 'Щойно перевірено',
+    about_check: 'Перевірити оновлення', about_check_desc: 'Завантажує й встановлює з GitHub Releases.',
     about_licences: 'Ліцензії', about_view: 'Переглянути ліцензію', about_third: 'Інші складники',
     about_third_desc: 'Відкриті складники Reyna.', about_view_licences: 'Переглянути ліцензії', about_nw: 'GPL 3.0 · без гарантій',
     mini_player: 'Малий програвач', pip: 'Зображення в зображенні', restore_window: 'Відновити вікно',
     sub_preview_1: 'Ліс прокидається ще до сходу сонця.', sub_preview_2: 'Тиша говорить гучніше, ніж здається.',
     sub_track: 'Доріжка', sub_style: 'Стиль', sub_preset: 'Набір', sub_preset_balanced: 'Помірний', sub_preset_safe: 'Надійний', sub_preset_clean: 'Чистий',
-    sub_size: 'Розмір', sub_font: 'Черенки', sub_colour: 'Краска', sub_opacity: 'Прозорість тексту', sub_edge: 'Край',
+    sub_size: 'Розмір', sub_font: 'Черенки', sub_colour: 'Краска', sub_opacity: 'Прозорість', sub_edge: 'Край',
     sub_edge_shadow: 'Тінь', sub_edge_outline: 'Обведення', sub_edge_off: 'Вимкнено', sub_strength: 'Сила',
     sub_strength_thin: 'Тонке', sub_strength_normal: 'Звичайне', sub_strength_thick: 'Товсте', sub_backplate: 'Підкладка',
-    sub_override: 'Свій стиль для підписів', sub_position: 'Позиція', sub_anchor: 'Положення',
+    sub_override: 'Мій стиль замість стилю доріжки', sub_position: 'Розташування', sub_anchor: 'Положення',
     sub_anchor_lower: 'Нижче', sub_anchor_middle: 'Посередині', sub_anchor_upper: 'Вище', sub_height: 'Висота',
-    sub_sync: 'Синхронізація', sub_delay: 'Затримка', sub_reset: 'Скинути стиль', sub_settings: 'Настроїти...',
-    sub_style_desc: 'Звичайний вигляд підписів для всіх файлів.',
-    sub_external: 'Зовнішня', sub_locked_image: 'Ця доріжка растрова. Вона зберігає власний вигляд і позицію; час змінювати можна.',
-    sub_locked_ass: 'Ця доріжка має власний вигляд. Увімкніть «Свій стиль», щоб його перекрити.', on: 'Увімк',
-    key_frame: 'Кліпанок назад / уперед', key_position: 'Позиція підписів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
-    play_as_audio: 'Відтворити як звук', enqueue: 'Додати в чергу', queued: 'Додано в чергу', add_favorite: 'Додати в обрані',
+    sub_sync: 'Синхронізація', sub_delay: 'Затримка', sub_reset: 'Скинути стиль', sub_settings: 'Настроїти',
+    sub_style_desc: 'Стиль підписів для всіх файлів.',
+    sub_external: 'Зовнішня', sub_locked_image: 'Ця доріжка растрова. Вона зберігає власний вигляд і розташування; час змінювати можна.',
+    sub_locked_ass: 'Ця доріжка має власний вигляд. Увімкніть «Мій стиль замість стилю доріжки», щоб його перекрити.', on: 'Увімк',
+    key_frame: 'Кліпанок назад / уперед', key_position: 'Розташування підписів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
+    play_as_audio: 'Відтворити як звук', enqueue: 'Додати в черед', queued: 'Додано в черед', add_favorite: 'Додати в обрані',
     add_playlist: 'Додати в список', add_video_playlist: 'Додати у відеосписок', mark_unseen: 'Позначити як небачений',
     delete_file: 'Видалити файл', delete_btn: 'Видалити', delete_confirm: 'Видалити файл? Він переміститься в кошик.',
     delete_needs_backend: 'Для видалення файлів потрібна команда бекенду. Нічого не видалено.',
@@ -624,10 +624,10 @@
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і файли',
     wn_p1: 'Нова майже чорна оболонка з м’яким сяйвом угорі, тепер у чотирьох темах.',
     wn_p2: 'Клік лівою кнопкою по відео зупиняє або продовжує. Елементи управління та меню не реагують на нього.',
-    wn_p3: 'Кнопка CC на панелі програвача з простим меню «Вимкнено» і повною панеллю підписів.',
+    wn_p3: 'Кнопка CC на дошці програвача з простим меню «Вимкнено» і повною дошкою підписів.',
     wn_s1: 'Набори стилю «Помірний», «Надійний» і «Чистий», а також точне настроювання розміру, краски, прозорості, краю, підкладки й позиції.',
     wn_s2: 'Живий перегляд зі світлою і темною половинами та справжнім текстом рядка, коли він доступний.',
-    wn_s3: 'Підписи піднімаються над управлінням і стають посередині поруч із чергою.',
+    wn_s3: 'Підписи піднімаються над управлінням і стають посередині поруч із чередом.',
     wn_f1: 'Вибір теки знімків у розділі «Загальні».',
     wn_f2: 'Вибір мови тепер відповідає MarkIt: повний список, активні англійська та українська.',
     wn_f3: 'Теми отримали власне верхнє світло, зроблене так, щоб фон лишався майже чорним.',
@@ -638,10 +638,10 @@
     mi_no_metadata: 'Доданих метаданих не знайдено', copy_details: 'Копіювати відомості', details_copied: 'Відомості скопійовано в кишеньку',
     kbd_title: 'Скорочення клавіш', kbd_sub: 'Скорочення програвача. J / L дорівнює вибраному стрибку.',
     kbd_left_label: 'Відтворення і гучність', kbd_right_label: 'Інтерфейс і навігація',
-    kbd_play_pause: 'Відтворити або зупинити', kbd_frame: 'Кліпанок назад або уперед',
+    kbd_play_pause: 'Відтворити або призупинити', kbd_frame: 'Кліпанок назад або уперед',
     kbd_jl: 'Стрибок назад або уперед на {n} с', kbd_seek: 'Назад або уперед на 5 с',
     kbd_volume: 'Гучніше або тихіше на 5%', kbd_mute: 'Звук: увімк / вимк', kbd_snapshot: 'Зберегти знімок',
-    kbd_cc: 'Підписи: увімк / вимк', kbd_fs: 'Повний екран: увімк / вимк', kbd_esc: 'Вийти з повного екрана / закрити панель',
+    kbd_cc: 'Підписи: увімк / вимк', kbd_fs: 'Повний екран: увімк / вимк', kbd_esc: 'Вийти з повного екрана / закрити дошку',
     kbd_tracks: 'Доріжки: показати / сховати', kbd_queue: 'Попередній / наступний елемент',
     kbd_speed: 'Бистрота: менше / більше', kbd_percent: 'Перехід до 0 - 90% відео',
     kbd_open: 'Відкрити файл', kbd_shortcuts: 'Ці скорочення',
@@ -657,11 +657,11 @@
     lic_source_ffmpeg: 'Вихідний код і скрипти збірки для Windows:',
     lic_copy_link: 'Копіювати посилання', lic_link_copied: 'Посилання скопійовано в кишеньку',
     copy_frame: 'Копіювати знімок', save_frame: 'Зберегти знімок', frame_copied: 'Знімок скопійовано в кишеньку',
-    search_queue: 'Пошук', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з черги',
-    subtitles_hidden: 'Підписи приховано', load_subtitle: 'Загрузити підписи', delay: 'Затримка',
+    search_queue: 'Пошук', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череду',
+    subtitles_hidden: 'Підписи приховано', load_subtitle: 'Завантажити підписи', delay: 'Затримка',
     off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Тлове відтворення', default_label: 'Звичайно',
-    sort_queue: 'Упорядкувати чергу', repeat: 'Повтор', clear_queue: 'Очистити чергу', sort_az: 'Упорядковано від А до Я', sort_za: 'Упорядковано від Я до А',
-    sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Відмінити',
+    sort_queue: 'Упорядкувати черед', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Упорядковано від А до Я', sort_za: 'Упорядковано від Я до А',
+    sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Повернути',
     subs_card: 'Підписи', subs_lang_label: 'Бажана мова',
     subs_lang_desc: 'Яку мову підписів вибирати першою.',
     subs_lang_original: 'Первісна мова', subs_lang_any: 'Первісна мова',
@@ -674,7 +674,7 @@
     subs_sidecar_desc: 'Файли .srt поруч із відео підхоплюються самі.',
     subs_series_label: 'Пам’ятати вибір для кожного серіалу',
     subs_series_desc: 'Повторно використовує вибрану доріжку підписів із попереднього епізоду.',
-    subs_style_label: 'Звичайний стиль підписів', subs_customize: 'Настроїти...',
+    subs_style_label: 'Стиль підписів', subs_customize: 'Настроїти',
     subs_no_file: 'Файл не відкрито. Відкрийте відео, щоб настроїти підписи.',
     recent_media: 'Нещодавні файли', clear_all: 'Очистити все', clear_continue_confirm: 'Очистити «Продовжити перегляд»?', clear_recent_confirm: 'Очистити нещодавні файли?',
     spotlight: 'Зосередження', leave_spotlight: 'Вийти із зосередження', spotlight_hint: 'Для зосередження потрібне ширше вікно',
@@ -695,9 +695,9 @@
     aria_audio_tracks: 'Звукові доріжки', aria_video_tracks: 'Відеодоріжки',
     aria_library_sections: 'Розділи збірки', aria_az: 'Від А до Я', aria_audio_player: 'Звуковий програвач',
     aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
-    aria_up_next_queue: 'Черга «Далі»', aria_supporting_pane: 'Додаткова панель',
-    aria_close_queue: 'Закрити чергу відтворення', aria_queue_items: 'Елементи черги', aria_queue_controls: 'Управління чергою відтворення',
-    kbd_to: 'до', about_version: 'Альфа 1.6', about_build: 'збірка 2026.12.20',
+    aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
+    aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Управління чередом відтворення',
+    kbd_to: 'до', about_version: 'Альфа 1.7', about_build: 'збірка 2026.12.20',
     lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
     lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
     lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
@@ -706,16 +706,16 @@
     ui_scale_desc: 'Рівень збільшення всього інтерфейсу.',
     about_checking: 'Перевірка оновлень...',
     about_found: 'Є нова відміна {v}',
-    about_install: 'Загрузити й установити',
-    about_downloading: 'Загружаю оновлення...',
+    about_install: 'Оновити',
+    about_downloading: 'Завантаження...',
     about_error: 'Не вдалося перевірити оновлення',
-    about_uptodate_title: 'У вас остання відміна',
+    about_uptodate_title: 'Ви маєте останню відміну',
     about_checked_now: 'Щойно перевірено',
     about_release_notes: 'Що нового',
     update_restart: 'Reyna перезапуститься після встановлення оновлення.',
     update_toast_title: 'Є оновлення',
-    update_toast_action: 'Установити',
-    stop: 'Зупинити', stopped: 'Зупинено', original_size: 'Первісний розмір відео', close_player: 'Закрити плеєр',
+    update_toast_action: 'Оновити',
+    stop: 'Зупинити', stopped: 'Зупинено', original_size: 'Первісний розмір відео', close_player: 'Закрити програвач',
     ct_profile: 'Набір',
     ct_profile_default: 'Звичайна',
     ct_profile_custom: 'Своя',
@@ -727,12 +727,12 @@
     extra_mp3: 'Витягти звук у MP3',
     extra_transcribe: 'Розшифрувати',
     extra_display: 'Вигляд відео',
-    extra_record: 'Запис', extra_compress_desc: 'Зменшує розмір файлу.', extra_mp3_desc: 'Звук окремо, якість V0, 192 або 128.', extra_transcribe_desc: 'Модель загружається сама.', extra_display_desc: 'Збільшення, краї, 3D, шпалери.',
+    extra_record: 'Запис', extra_compress_desc: 'Зменшує розмір файлу.', extra_mp3_desc: 'Звук окремо, якість V0, 192 або 128.', extra_transcribe_desc: 'Модель завантажується сама.', extra_display_desc: 'Збільшення, співвідношення, обрізання.',
     url_title: 'Додати посилання',
     url_desc: 'Посилання на відео, YouTube або потік.',
     url_placeholder: 'https://...',
     url_open: 'Додати',
-    url_failed: 'Не вдалося відкрити це посилання',
+    url_failed: 'Не вдалося відкрити це посилання', url_opening: 'Відкриваю посилання...', url_opening: 'Відкриваю посилання...',
     trim_title: 'Обрізати',
     trim_start: 'Початок',
     trim_end: 'Кінець',
@@ -753,9 +753,9 @@
     compress_done: 'Стиснений файл збережено',
     mp3_title: 'Витягти звук у MP3',
     mp3_quality: 'Якість MP3',
-    mp3_v0: 'Найкраща (V0)',
-    mp3_192: 'Добра (192 кбіт/с)',
-    mp3_128: 'Мала (128 кбіт/с)',
+    mp3_v0: 'Найвища (V0)',
+    mp3_192: '192 кбіт/с',
+    mp3_128: '128 кбіт/с',
     mp3_start: 'Витягти MP3',
     mp3_running: 'Витягання...',
     mp3_done: 'MP3 збережено',
@@ -763,13 +763,13 @@
     transcribe_language: 'Мова',
     transcribe_auto: 'Визначити самочинно',
     transcribe_model: 'Модель',
-    transcribe_model_base: 'Базова (швидка, загрузка 141 МБ)',
-    transcribe_model_small: 'Мала (краща, загрузка 465 МБ)',
-    transcribe_model_state: 'Модель загружається під час першого використання.',
+    transcribe_model_base: 'Базова (швидка, завантаження 141 МБ)',
+    transcribe_model_small: 'Мала (краща, завантаження 465 МБ)',
+    transcribe_model_state: 'Модель завантажується під час першого використання.',
     transcribe_start: 'Почати розшифрування',
     transcribe_running: 'Розшифрування...',
     transcribe_done: 'Розшифровку збережено',
-    transcribe_no_engine: 'Немає рушія мовлення. Він загрузиться під час першого використання.',
+    transcribe_no_engine: 'Немає рушія мовлення. Він завантажиться під час першого використання.',
     display_title: 'Вигляд відео',
     display_zoom: 'Збільшення',
     display_aspect: 'Співвідношення сторін',
@@ -793,11 +793,11 @@
     job_cancel: 'Відмінити завдання',
     close_panel: 'Закрити',
     tool_no_file: 'Спершу відкрийте файл',
-    about_version: 'Альфа 1.6',
+    about_version: 'Альфа 1.7',
     wallpaper_set: 'Шпалери змінено',
     record_started: 'Запис почато',
     canceling: 'Відміняю...',
-    lic_ytdlp_desc: 'Загружає відео з YouTube та інших сайтів.',
+    lic_ytdlp_desc: 'Завантажує відео з YouTube та інших сайтів.',
     lic_whisper_desc: 'Розпізнає мовлення локально.',
     lic_source_ytdlp: 'Вихідний код і готові збірки:',
     lic_source_whisper: 'Вихідний код і готові збірки:',
@@ -805,17 +805,17 @@
     lic_copyright_ytdlp: 'Авторське право © учасники yt-dlp',
     lic_copyright_whisper: 'Авторське право © ggml-org і учасники whisper.cpp',
     lic_text_ytdlp: 'yt-dlp є вільним програмним забезпеченням. Вихідний код випущено під Unlicense; готова збірка для Windows містить складники GPLv3+ і поширюється під GPLv3+. Програмне забезпечення надається без гарантій; повний текст ліцензії дивіться в репозиторії проєкту.',
-    whats_date: 'v0.1.6 · 20 грудня 2026',
+    whats_date: 'v0.1.7 · 20 грудня 2026',
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і знаряддя',
-    wn_p1: 'Відтворення лишається чутливим після кінця файлу, під час перемотування й після кожної дії.',
-    wn_p2: 'Стрілки бистроти біля значення, червоний стан вимкненого звуку, чиста доріжка часу, робочі знімки й відомості про медіа.',
-    wn_p3: 'Зображення в зображенні тепер справжнє окреме вікно поверх усіх вікон; закріплення й кнопки малого програвача працюють.',
-    wn_s1: 'Панель підписів лишається відкритою, коли ви міняєте краски, розмір чи стиль, прокручується колесом і вміщується в низькому вікні.',
-    wn_s2: 'Затримку прибрано; стиль підписів настроюється в Настройках із живим переглядом і не потребує відкритого відео.',
-    wn_s3: 'Панель доріжок загружає файли підписів і нормально прокручується.',
-    wn_f1: 'Настройки відкриваються окремим рухомим вікном зі зміною розміру й більше не зменшують головне вікно.',
-    wn_f2: 'Теми перефарбовують увесь додаток, масштаб інтерфейсу від 50 до 200 відсотків діє в усіх вікнах, а повзунки прозорості справді змінюють програвач і малий програвач.',
-    wn_f3: 'Справжні оновлення з GitHub зі встановленням і перезапуском, а також знаряддя для посилань, обрізання, стиснення, MP3, розшифрування, запису й вигляду відео.',
+    wn_p1: 'Смуга перемотування показує час і повзунок наживо під час перетягування, без стрибка назад.',
+    wn_p2: 'Контекстне меню програвача компактне, без прокрутки, зі скороченнями клавіш праворуч.',
+    wn_p3: '«Попередній» і «Наступний» сірі, коли переходу немає; малий програвач знову слухається кнопок і закріплення.',
+    wn_s1: 'Вікно стилю підписів компактне й перетягується за заголовок.',
+    wn_s2: 'Підкладка працює, напис тепер «Прозорість», а ваш стиль типово перекриває стиль доріжки.',
+    wn_s3: 'Після скидання стилю п’ять секунд є кнопка «Повернути»; дошка підписів компактна.',
+    wn_f1: 'Тло має однослівні назви, поділки масштабу збігаються з повзунком, зайвий підпис прибрано.',
+    wn_f2: 'Живий перегляд дошки управління збігається зі справжньою дошкою, з підписами й бистротою; в редакторі немає замків.',
+    wn_f3: 'Тексти чистіші: черед, програвач, дошка управління; оновлення підписане «Оновити»; меню лотка йде за мовою застосунку.',
   });  function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
     let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
@@ -853,6 +853,7 @@
     if (settings.subLang == null || settings.subLang === '' || settings.subLang === 'any') settings.subLang = 'original';
     if (!settings.subAuto) settings.subAuto = 'foreign';
     if (typeof settings.subSidecar !== 'boolean') settings.subSidecar = true;
+    if (settings.resume !== 'always' && settings.resume !== 'never') settings.resume = 'always';
     if (Number(settings.uiScale) !== 50 && ![75, 90, 100, 110, 125, 150].includes(Number(settings.uiScale))) settings.uiScale = 100;
     settings.uiScale = Number(settings.uiScale) || 100;
     if (settings.theme === 'violet') settings.theme = 'ion';
@@ -863,7 +864,14 @@
     if (!Array.isArray(settings.playlists.video)) settings.playlists.video = [];
   }
   normalizeSettings();
-  let subStyle = Object.assign({ preset: 'balanced', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'shadow', strength: 'normal', backplate: false, bpOpacity: 65, size: 100, font: 'Segoe UI Semibold', anchor: 'lower', lift: 0, delay: 0, assOverride: false }, store.get('reyna.substyle', {}));
+  let subStyle = Object.assign({ preset: 'balanced', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'shadow', strength: 'normal', backplate: false, bpOpacity: 65, size: 100, font: 'Segoe UI Semibold', anchor: 'lower', lift: 0, delay: 0, assOverride: true, v: 2 }, store.get('reyna.substyle', {}));
+  if (subStyle.v !== 2) {
+    subStyle.assOverride = true;
+    subStyle.v = 2;
+    const migrated = Object.assign({}, subStyle);
+    delete migrated.delay;
+    store.set('reyna.substyle', migrated);
+  }
   subStyle.delay = 0;
   const saveSubStyle = () => {
     const copy = Object.assign({}, subStyle);
@@ -1126,7 +1134,7 @@
     root.appendChild(node);
     while (root.children.length > 3) root.removeChild(root.firstChild);
     undoToastNode = node;
-    undoTimer = setTimeout(() => { node.remove(); if (undoToastNode === node) undoToastNode = null; }, 6000);
+    undoTimer = setTimeout(() => { node.remove(); if (undoToastNode === node) undoToastNode = null; }, 5000);
     return node;
   }
   // ---------------------------------------------------------------- views and language
@@ -1167,7 +1175,7 @@
     let shadow = s.edge === 'shadow' ? 3.4 * strengthScale : 0;
     if (s.edge === 'off') { outline = 0; shadow = 0; }
     let borderStyle = 'outline-and-shadow';
-    if (s.backplate) borderStyle = 'opaque-box';
+    if (s.backplate) { borderStyle = 'opaque-box'; outline = Math.max(1.5, outline); shadow = 0; }
     else if (s.edge === 'outline') borderStyle = 'outline-and-shadow';
     const props = {
       'sub-font-size': size,
@@ -1362,7 +1370,9 @@
         ${groups.get(letter).map(rowHtml).join('')}
       </div>`).join('');
     const idx = $('#azIndex');
-    idx.innerHTML = letters.map((letter) => `<button data-letter="${escAttr(letter)}">${esc(letter)}</button>`).join('');
+    idx.innerHTML = letters.map((letter) => `<button type="button" data-letter="${escAttr(letter)}" title="${escAttr(letter)}">${esc(letter)}</button>`).join('');
+    const first = idx.querySelector('button');
+    if (first) first.classList.add('is-on');
   }
   function showHomeMenu(path, x, y) {
     closeHomeMenu();
@@ -1542,7 +1552,7 @@
     speed: 1, tracks: [], sid: null, aid: null, vid: null,
     queue: [], qIndex: -1, loop: 'off', shuffle: false, loading: false, ended: false, qSearch: '', qSortDir: 'asc', dropAfter: false,
     idleTimer: null, lastSave: 0, saveTimer: null, dragSrc: -1, dropTarget: -1, isFs: false,
-    view: null, videoW: 0, videoH: 0, recording: null,
+    view: null, videoW: 0, videoH: 0, recording: null, seeking: false, seekHoldUntil: 0,
   };
   let audioOnlyPath = null;
   function queueEntry(item) {
@@ -1634,14 +1644,12 @@
   }
   async function playItem(item, explicitStart) {
     if (!item) return;
+    if (item.isUrl || /^https?:/i.test(item.path || '')) { await doPlay(item, 0); return; }
     const saved = resumeSavedFor(item);
     if (explicitStart !== undefined) { await doPlay(item, explicitStart); return; }
     if (settings.resume === 'never' || !saved) { await doPlay(item, 0); return; }
-    if (settings.resume === 'ask') {
-      showResumeDialog(item, saved.position, (choice) => { doPlay(item, choice); });
-      return;
-    }
     await doPlay(item, saved.position);
+    showResumeNotice(saved.position);
   }
   async function doPlay(item, startAt) {
     if (currentMode !== 'player') enterPlayer();
@@ -1649,6 +1657,7 @@
     pushRecent(item.path);
     P.ended = false;
     P.loading = true;
+    const isRemote = /^https?:/i.test(item.path || '');
     P.time = startAt || 0;
     P.duration = item.duration || 0;
     P.tracks = [];
@@ -1656,7 +1665,7 @@
     P.speed = 1;
     P.view = null; P.videoW = 0; P.videoH = 0;
     subStyle.delay = 0;
-    $('#pSpinner').hidden = true;
+    const spinner = $('#pSpinner'); if (spinner) spinner.hidden = !isRemote;
     $('#pEmpty').hidden = true;
     updatePlayerChrome();
     updatePlayIcon();
@@ -1673,6 +1682,7 @@
       applyDisplayView();
     } catch (e) {
       P.loading = false;
+      const spinner = $('#pSpinner'); if (spinner) spinner.hidden = true;
       toast(esc(t('play_failed') + ': ' + String(e)));
     }
   }
@@ -1680,6 +1690,7 @@
     if (idx < 0 || idx >= P.queue.length) return;
     audioOnlyPath = null;
     P.qIndex = idx;
+    updatePrevNextState();
     const entry = P.queue[idx];
     let item = library.find((i) => i.path === entry.path);
     if (!item) { item = libItem(entry.path, entry.name); saveLibrary(); }
@@ -1796,7 +1807,9 @@
     applyAudioLayout();
   }
   function leavePlayer() {
+    dismissResumeNotice();
     saveProgress(true);
+    if (winMode === 'normal') setWindowMinSize(960, 600);
     if (P.active) invoke('mpv_stop').catch(() => {});
     clearTimeout(P.idleTimer);
     if (winMode !== 'normal') restoreWindowMode();
@@ -1887,6 +1900,8 @@
     if (mvu) mvu.setAttribute('href', href);
     const miniVol = document.querySelector('.mini-vol');
     if (miniVol) miniVol.classList.toggle('is-muted', mutedVisual);
+    const miniMuteBtn = document.querySelector('#miniMute');
+    if (miniMuteBtn) miniMuteBtn.classList.toggle('is-muted', mutedVisual);
   }
   function updateSpeedUI() {
     const node = $('#speedBtn');
@@ -1900,6 +1915,22 @@
     else if (delta > 0) target = SPEEDS.find((s) => s > cur) || SPEEDS[SPEEDS.length - 1];
     else target = SPEEDS.slice().reverse().find((s) => s < cur) || SPEEDS[0];
     if (target !== cur) { setSpeed(target); osd(t('osd_speed', { v: fmtSpeed(target) })); wakeUi(); }
+  }
+  function canStepQueue(dir) {
+    const len = P.queue.length;
+    if (len < 2) return false;
+    if (dir < 0) return P.qIndex > 0 || P.loop === 'all';
+    return P.qIndex < len - 1 || P.loop === 'all';
+  }
+  function updatePrevNextState() {
+    const prevOn = canStepQueue(-1), nextOn = canStepQueue(1);
+    const mark = (sel, on) => $$(sel).forEach((b) => {
+      b.disabled = !on;
+      b.classList.toggle('is-disabled', !on);
+      b.setAttribute('aria-disabled', on ? 'false' : 'true');
+    });
+    mark('#prevBtn, [data-aact="prev"]', prevOn);
+    mark('#nextBtn, [data-aact="next"]', nextOn);
   }
   function updateCC() {
     const btn = $('#ccBtn');
@@ -1932,6 +1963,12 @@
       if (p.event === 'property-change') handleProp(p.name, p.data);
       else if (p.event === 'file-loaded') onFileLoaded();
       else if (p.event === 'end-file' && p.reason === 'eof') onEndFile();
+      else if (p.event === 'end-file' && p.reason === 'error') {
+        P.loading = false;
+        const spinner = document.getElementById('pSpinner');
+        if (spinner) spinner.hidden = true;
+        toast(esc(t('play_failed')));
+      }
     }).catch(() => {});
     listen('mpv-disconnected', () => { toast(esc(t('mpv_disconnected'))); }).catch(() => {});
   }
@@ -1945,6 +1982,7 @@
         break;
       case 'time-pos':
         if (typeof data === 'number' && isFinite(data)) {
+          if (P.seeking || Date.now() < (P.seekHoldUntil || 0)) break;
           P.time = data; P.ended = false;
           updateTimes(); updateSeek(); maybeSaveProgress();
         }
@@ -2269,6 +2307,7 @@
           <div class="col-head"><span class="lbl">${esc(t('tracks_sub'))}</span><span class="tcount">${subRows.length}</span></div>
           <div class="rows">${subRows.join('')}</div>
           <button class="loadbtn" type="button" data-act="cc-add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>${esc(t('load_subtitle'))}</span></button>
+          <button class="loadbtn sub-style-btn" type="button" data-act="tracks-style"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>${esc(t('subs_customize'))}</span></button>
         </section>
         <section class="col" role="radiogroup" aria-label="${escAttr(t('aria_audio_tracks'))}">
           <div class="col-head"><span class="lbl">${esc(t('tracks_audio'))}</span><span class="tcount">${audioList.length}</span></div>
@@ -2298,32 +2337,31 @@
     const view = layoutView();
     const loopOn = P.loop !== 'off';
     const pausedNow = P.paused || P.ended;
-    const mi = (icon, label, act, cls = '') => `<button class="menu-item" data-act="${act}"><svg class="mi-ic${cls ? ' ' + cls : ''}"><use href="#${icon}"/></svg><span>${esc(label)}</span></button>`;
+    const mi = (icon, label, act, cls = '', key = '', disabled = false) => `<button class="menu-item${disabled ? ' is-disabled' : ''}" data-act="${act}" ${disabled ? 'disabled' : ''}><svg class="mi-ic${cls ? ' ' + cls : ''}"><use href="#${icon}"/></svg><span>${esc(label)}</span>${key ? `<span class="mi-key">${esc(key)}</span>` : ''}</button>`;
     node.innerHTML = `
-      ${mi(pausedNow ? 'i-play' : 'i-pause', pausedNow ? t('play') : t('pause'), 'ctx-play')}
-      ${mi('i-stop', t('stop'), 'ctx-stop')}
-      ${mi('i-prev', t('previous'), 'ctx-prev')}
-      ${mi('i-next', t('next'), 'ctx-next')}
+      ${mi(pausedNow ? 'i-play' : 'i-pause', pausedNow ? t('play') : t('pause'), 'ctx-play', '', 'Space')}
+      ${mi('i-prev', t('previous'), 'ctx-prev', '', 'Shift + P', !canStepQueue(-1))}
+      ${mi('i-next', t('next'), 'ctx-next', '', 'Shift + N', !canStepQueue(1))}
       <div class="menu-sep"></div>
       ${mi('i-record', P.recording ? t('record_stop') : t('record_start'), 'ctx-record', 'rec')}
-      ${mi(P.isFs ? 'i-fs-exit' : 'i-fullscreen', P.isFs ? t('restore_window') : t('fullscreen'), 'ctx-fs')}
+      ${mi(P.isFs ? 'i-fs-exit' : 'i-fullscreen', P.isFs ? t('restore_window') : t('fullscreen'), 'ctx-fs', '', 'F')}
       <div class="menu-sep"></div>
-      ${mi('i-volume', t('tracks'), 'ctx-tracks')}
-      ${mi('i-cc', t('subtitles'), 'ctx-cc')}
+      ${mi('i-volume', t('tracks'), 'ctx-tracks', '', 'T')}
+      ${mi('i-cc', t('subtitles'), 'ctx-cc', '', 'C')}
       ${mi('i-spot-in', t('original_size'), 'ctx-orig')}
       ${mi('i-sliders', t('extras_menu'), 'ctx-tools')}
       ${mi('i-gear', t('settings'), 'ctx-settings')}
       <div class="menu-sep"></div>
       <button class="menu-item" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
       ${mi('i-copy', t('copy_frame'), 'ctx-copy')}
-      ${mi('i-camera', t('save_frame'), 'ctx-snap')}
+      ${mi('i-camera', t('save_frame'), 'ctx-snap', '', 'S')}
       <div class="menu-sep"></div>
       ${mi('i-mini', t('mini_player'), 'ctx-mini')}
       ${mi('i-pip', t('pip'), 'ctx-pip')}
       ${mi('i-info', t('media_info'), 'ctx-info')}
       <div class="menu-sep"></div>
-      ${mi('i-open-file', t('open_file'), 'ctx-open')}
-      ${mi('i-close', t('close_player'), 'ctx-leave')}`;
+      ${mi('i-open-file', t('open_file'), 'ctx-open', '', 'Ctrl + O')}
+      ${mi('i-close', t('close_player'), 'ctx-leave', '', 'Esc')}`;
     node.hidden = false;
     const w = node.offsetWidth, h = node.offsetHeight;
     node.style.left = Math.max(8, Math.min(x / k, view.w - w - 8)) + 'px';
@@ -2433,8 +2471,8 @@
       if (out) showSnapshotToast(out);
     } catch (e) { toast(esc(t('snap_failed') + ': ' + String(e))); }
   }
-  function showSnapshotToast(path) {
-    const node = el('div', 'toast', `<span class="t-label">${esc(t('snapshot_saved'))}</span><span class="t-path" title="${escAttr(path)}">${esc(path)}</span><button class="t-btn">${esc(t('open_folder_small'))}</button>`);
+  function showSavedFileToast(label, path) {
+    const node = el('div', 'toast', `<span class="t-label">${esc(label)}</span><span class="t-path" title="${escAttr(path)}">${esc(path)}</span><button class="t-btn">${esc(t('open_folder_small'))}</button>`);
     const btn = node.querySelector('.t-btn');
     btn.addEventListener('click', () => { invoke('open_in_explorer', { path }).then(() => node.remove()).catch(() => {}); });
     const root = $('#toastRoot');
@@ -2442,6 +2480,7 @@
     while (root.children.length > 3) root.removeChild(root.firstChild);
     setTimeout(() => node.remove(), 5600);
   }
+  function showSnapshotToast(path) { showSavedFileToast(t('snapshot_saved'), path); }
   async function showMediaInfo(sourceItem) {
     const target = sourceItem || P.file;
     let info = {}, probe = {};
@@ -2639,6 +2678,7 @@
       });
     });
     if (isAudioMode()) renderAudioOnly();
+    updatePrevNextState();
   }
   function openQueueItemMenu(idx, anchor) {
     const node = $('#qItemMenu');
@@ -2976,16 +3016,20 @@
     bar.addEventListener('pointerdown', (e) => {
       if (!P.duration || e.button !== 0) return;
       drag = true;
+      P.seeking = true; P.seekHoldUntil = 0;
       bar.classList.add('is-drag');
       try { bar.setPointerCapture(e.pointerId); } catch {}
       preview(ratio(e));
+      e.preventDefault();
       e.stopPropagation();
     });
-    bar.addEventListener('pointermove', (e) => { if (drag) preview(ratio(e)); });
+    bar.addEventListener('pointermove', (e) => { if (drag) { preview(ratio(e)); e.preventDefault(); } });
     const end = (e) => {
       if (!drag) return;
       drag = false;
       bar.classList.remove('is-drag');
+      P.seeking = false;
+      P.seekHoldUntil = Date.now() + 320;
       if (!P.duration) return;
       const target = preview(ratio(e));
       P.ended = false;
@@ -2994,7 +3038,7 @@
       wakeUi();
     };
     bar.addEventListener('pointerup', end);
-    bar.addEventListener('pointercancel', () => { drag = false; bar.classList.remove('is-drag'); updateTimes(); updateSeek(); });
+    bar.addEventListener('pointercancel', () => { drag = false; P.seeking = false; P.seekHoldUntil = Date.now() + 200; bar.classList.remove('is-drag'); updateTimes(); updateSeek(); });
     bar.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       if (!P.duration) return;
@@ -3012,9 +3056,10 @@
       try { track.setPointerCapture(e.pointerId); } catch {}
       setVolume(ratio(e) * 200);
       osd(t('osd_volume', { v: Math.round(P.volume) }));
+      e.preventDefault();
       e.stopPropagation();
     });
-    track.addEventListener('pointermove', (e) => { if (drag) { setVolume(ratio(e) * 200); osd(t('osd_volume', { v: Math.round(P.volume) })); } });
+    track.addEventListener('pointermove', (e) => { if (drag) { setVolume(ratio(e) * 200); osd(t('osd_volume', { v: Math.round(P.volume) })); e.preventDefault(); } });
     track.addEventListener('pointerup', () => { drag = false; });
     track.addEventListener('pointercancel', () => { drag = false; });
   }
@@ -3118,12 +3163,40 @@
       $('#miniExpand').addEventListener('click', () => restoreWindowMode());
       $('#miniClose').addEventListener('click', () => leavePlayer());
       $('#miniPin').addEventListener('click', toggleMiniPin);
+      const miniMute = $('#miniMute');
+      if (miniMute) miniMute.addEventListener('click', toggleMuted);
+      const miniRoot = $('#miniUi');
+      if (miniRoot) miniRoot.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        if (e.target.closest('button, .mini-dock, .mini-seek, .mini-vol')) return;
+        if (appWindow) appWindow.startDragging().catch(() => {});
+      });
       bindSeekSurface($('#miniSeek'));
       bindVolumeRail($('#miniVolTrack'));
     }
     const snapBtn = $('#snapshotBtn');
     if (snapBtn) snapBtn.addEventListener('contextmenu', (e) => { e.preventDefault(); e.stopPropagation(); toggleSnapMenu(snapBtn); });
 
+    const pTop = $('#pTop');
+    if (pTop) {
+      let topDown = null, topDragging = false;
+      pTop.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || e.target.closest('button, input, select, textarea, a')) return;
+        topDown = { x: e.clientX, y: e.clientY }; topDragging = false;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!topDown || topDragging) return;
+        if (Math.hypot(e.clientX - topDown.x, e.clientY - topDown.y) < 4) return;
+        topDragging = true;
+        if (appWindow) appWindow.startDragging().catch(() => {});
+      });
+      window.addEventListener('mouseup', () => { topDown = null; setTimeout(() => { topDragging = false; }, 40); });
+      pTop.addEventListener('dblclick', (e) => {
+        if (e.target.closest('button, input, select, textarea, a')) return;
+        e.preventDefault();
+        if (P.active) toggleFullscreen();
+      });
+    }
     const surface = $('#videoSurface');
     let clickTimer = null;
     surface.addEventListener('click', (e) => {
@@ -3151,6 +3224,7 @@
     const seekRatio = (e) => { const r = seekBar.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
     const seekPreview = (ratio) => {
       const tSec = ratio * (P.duration || 0);
+      P.time = tSec;
       $('#timePos').textContent = fmtTime(tSec);
       $('#seekPlayed').style.width = (ratio * 100) + '%';
       $('#seekThumb').style.left = (ratio * 100) + '%';
@@ -3159,9 +3233,12 @@
     seekBar.addEventListener('pointerdown', (e) => {
       if (!P.duration || e.button !== 0) return;
       seekDrag = true;
+      P.seeking = true; P.seekHoldUntil = 0;
       seekBar.classList.add('is-drag');
       try { seekBar.setPointerCapture(e.pointerId); } catch {}
       seekPreview(seekRatio(e));
+      showSeekTip(e);
+      e.preventDefault();
       e.stopPropagation();
     });
     seekBar.addEventListener('pointermove', (e) => { if (seekDrag) seekPreview(seekRatio(e)); showSeekTip(e); });
@@ -3171,6 +3248,7 @@
       if (!seekDrag) return;
       seekDrag = false;
       seekBar.classList.remove('is-drag');
+      P.seeking = false; P.seekHoldUntil = Date.now() + 320;
       const target = seekPreview(seekRatio(e));
       P.time = target; P.ended = false;
       updateTimes(); updateSeek();
@@ -3178,7 +3256,7 @@
       wakeUi();
     };
     seekBar.addEventListener('pointerup', endSeek);
-    seekBar.addEventListener('pointercancel', () => { seekDrag = false; seekBar.classList.remove('is-drag'); updateTimes(); updateSeek(); });
+    seekBar.addEventListener('pointercancel', () => { seekDrag = false; P.seeking = false; P.seekHoldUntil = Date.now() + 200; seekBar.classList.remove('is-drag'); updateTimes(); updateSeek(); });
 
     // volume slider
     bindVolumeRail($('#volTrack'));
@@ -3205,7 +3283,7 @@
         case 'cc-off': setTrack('sub', 'no'); renderCCMenu(); break;
         case 'cc-pick': setTrack('sub', parseInt(act.dataset.id, 10)); renderCCMenu(); break;
         case 'cc-add': pickSubtitle(); break;
-        case 'cc-style': closePopovers(); showSubStyleDialog(); break;
+        case 'cc-style': case 'tracks-style': closePopovers(); showSubStyleDialog(); break;
         case 'sp-preset': applySubPreset(act.dataset.val); renderCCMenu(); break;
         case 'sp-size': subStyleSubset({ size: parseInt(act.dataset.val, 10), preset: null }); renderCCMenu(); break;
         case 'sp-colour': subStyleSubset({ colour: act.dataset.name, hex: act.dataset.hex, preset: null }); renderCCMenu(); break;
@@ -3330,6 +3408,7 @@
     if (use) use.setAttribute('href', P.isFs ? '#i-fs-exit' : '#i-fullscreen');
     const btn = $('#fullscreenBtn');
     if (btn) btn.title = t(P.isFs ? 'exit_fullscreen' : 'fullscreen');
+    $$('#playerView [data-win="max"] use').forEach((u) => u.setAttribute('href', P.isFs ? '#i-restore' : '#i-max'));
   }
   async function syncFullscreenState() {
     if (!appWindow || typeof appWindow.isFullscreen !== 'function') return;
@@ -3343,7 +3422,37 @@
     const root = $('#modalRoot');
     root.innerHTML = `<div class="modal-back" data-modal-back><div class="modal">${html}</div></div>`;
     initSegIndicators(root);
+    enableDialogDrag(root.querySelector('.ssd'));
     wakeUi();
+  }
+  function enableDialogDrag(dlg) {
+    if (!dlg) return;
+    const head = dlg.querySelector('.ssd-head');
+    if (!head) return;
+    head.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('button, input, select')) return;
+      const r = dlg.getBoundingClientRect();
+      const startX = e.clientX, startY = e.clientY, left0 = r.left, top0 = r.top;
+      dlg.style.position = 'fixed'; dlg.style.margin = '0'; dlg.style.transform = 'none';
+      dlg.style.left = left0 + 'px'; dlg.style.top = top0 + 'px';
+      try { head.setPointerCapture(e.pointerId); } catch {}
+      const move = (ev) => {
+        ev.preventDefault();
+        const maxX = Math.max(8, window.innerWidth - dlg.offsetWidth - 8);
+        const maxY = Math.max(8, window.innerHeight - dlg.offsetHeight - 8);
+        dlg.style.left = Math.max(8, Math.min(maxX, left0 + ev.clientX - startX)) + 'px';
+        dlg.style.top = Math.max(8, Math.min(maxY, top0 + ev.clientY - startY)) + 'px';
+      };
+      const up = () => {
+        try { head.releasePointerCapture(e.pointerId); } catch {}
+        head.removeEventListener('pointermove', move);
+        head.removeEventListener('pointerup', up);
+        head.removeEventListener('pointercancel', up);
+      };
+      head.addEventListener('pointermove', move);
+      head.addEventListener('pointerup', up);
+      head.addEventListener('pointercancel', up);
+    });
   }
   function closeModal() {
     pendingResume = null;
@@ -3406,7 +3515,7 @@
     const colours = [['White', '#FFFFFF'], ['Cream', '#FFF1D6'], ['Soft Yellow', '#FFE27A'], ['Cyan', '#9EEBFF'], ['Soft Green', '#B8F5C8']];
     const presets = [['balanced', 'sub_preset_balanced'], ['safe', 'sub_preset_safe'], ['clean', 'sub_preset_clean']];
     const html = `<section class="ssd" role="dialog" aria-modal="true" aria-labelledby="ssdTitle">
-      <header class="ssd-head"><div><h2 id="ssdTitle">${esc(t('subs_style_label'))}</h2><p class="helper">${esc(t('sub_style_desc'))}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <header class="ssd-head"><h2 id="ssdTitle">${esc(t('subs_style_label'))}</h2><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
       <div class="ssd-body">
         <div class="sp-preview ssd-preview"><div class="sp-pv-half sp-pv-bright"></div><div class="sp-pv-half sp-pv-dark"></div><div class="sp-pv-cue"><span id="ssdCue">${esc(t('sub_preview_1'))}<br>${esc(t('sub_preview_2'))}</span></div><span class="sp-pv-tag"><i></i>${esc(t('sub_live_preview'))}</span></div>
         <section class="sp-sec"><h3>${esc(t('sub_style'))}</h3>
@@ -3445,13 +3554,12 @@
         const id = toolCard.dataset.tool;
         if (id === 'url') { closeModalImmediate(); showUrlDialog(); }
         else if (id === 'trim') { closeModalImmediate(); showTrimDialog(); }
-        else if (id === 'compress') { closeModalImmediate(); showCompressDialog(); }
         else if (id === 'mp3') { closeModalImmediate(); showMp3Dialog(); }
         else if (id === 'transcribe') { closeModalImmediate(); showTranscribeDialog(); }
         else if (id === 'display') { closeModalImmediate(); showDisplayDialog(); }
-        else if (id === 'record') { toggleRecording(); }
         return;
       }
+      if (e.target.closest('[data-tool-back]')) { closeModalImmediate(); showToolsDialog(); return; }
       if (e.target.closest('[data-url-open]')) { submitUrlDialog(); return; }
       if (e.target.closest('[data-run-trim]')) { submitTrimDialog(); return; }
       if (e.target.closest('[data-run-compress]')) { submitCompressDialog(); return; }
@@ -3463,7 +3571,7 @@
       if (dt) { const v = viewState(); const key = dt.dataset.dispToggle; v[key] = !v[key]; applyDisplayView(); showDisplayDialog(); return; }
       if (e.target.closest('[data-disp-orig]')) { originalVideoSize(); closeModal(); return; }
       if (e.target.closest('[data-disp-fit]')) { fitWindowToVideo(); closeModal(); return; }
-      if (e.target.closest('[data-disp-wallpaper]')) { setFrameAsWallpaper(); closeModal(); return; }
+
       if (e.target.closest('[data-disp-reset]')) { P.view = { zoom: 0, aspect: 'auto', crop: 'off', deinterlace: false, stereo: 'off' }; applyDisplayView(); showDisplayDialog(); return; }
       if (e.target.closest('[data-job-cancel]')) {
         if (activeToolJob && activeToolJob.running) {
@@ -3494,7 +3602,16 @@
         else if (a === 'back') { subStyle.backplate = !subStyle.backplate; subStyle.preset = null; }
         else if (a === 'anchor') { subStyle.anchor = sd.dataset.val; subStyle.preset = null; }
         else if (a === 'reset') {
-          Object.assign(subStyle, { preset: 'balanced', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'shadow', strength: 'normal', backplate: false, bpOpacity: 65, size: 100, font: 'Segoe UI Semibold', anchor: 'lower', lift: 0, assOverride: false });
+          const prev = Object.assign({}, subStyle);
+          Object.assign(subStyle, { preset: 'balanced', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'shadow', strength: 'normal', backplate: false, bpOpacity: 65, size: 100, font: 'Segoe UI Semibold', anchor: 'lower', lift: 0, assOverride: true });
+          saveSubStyle(); applySubStyle(); syncSubStyleUi($('#modalRoot'));
+          showUndoToast(t('sub_reset_done'), () => {
+            const keepDelay = subStyle.delay;
+            Object.assign(subStyle, prev);
+            subStyle.delay = keepDelay;
+            saveSubStyle(); applySubStyle(); syncSubStyleUi($('#modalRoot'));
+          });
+          return;
         } else if (a === 'close') { closeModal(); return; }
         saveSubStyle(); applySubStyle(); syncSubStyleUi($('#modalRoot'));
         return;
@@ -3581,6 +3698,29 @@
       ta.remove();
       return ok;
     } catch { return false; }
+  }
+  let resumeNoteNode = null, resumeNoteTimer = null;
+  function dismissResumeNotice() {
+    if (resumeNoteTimer) { clearTimeout(resumeNoteTimer); resumeNoteTimer = null; }
+    if (resumeNoteNode) { resumeNoteNode.remove(); resumeNoteNode = null; }
+  }
+  function showResumeNotice(pos) {
+    dismissResumeNotice();
+    const host = $('#playerView');
+    if (!host) return;
+    const node = el('div', 'resume-note', `<span class="rn-tx">${esc(t('resume_notice', { t: fmtTime(pos) }))}</span><button class="rn-btn" type="button">${esc(t('resume_from_start'))}</button><button class="rn-x" type="button" aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button>`);
+    node.addEventListener('click', (e) => e.stopPropagation());
+    node.querySelector('.rn-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      P.time = 0; P.ended = false; updateTimes(); updateSeek();
+      invoke('mpv_seek', { pos: 0 }).catch(() => {});
+      osd(t('start_beginning'));
+      dismissResumeNotice(); wakeUi();
+    });
+    node.querySelector('.rn-x').addEventListener('click', (e) => { e.stopPropagation(); dismissResumeNotice(); });
+    host.appendChild(node);
+    resumeNoteNode = node;
+    resumeNoteTimer = setTimeout(dismissResumeNotice, 6000);
   }
   let pendingResume = null, pendingResumePos = 0;
   function showResumeDialog(item, pos, cb) {
@@ -3670,7 +3810,7 @@
     $$('[data-tb-item]').forEach((n) => { const lbl = tbLabel(n.dataset.tbItem); n.title = lbl; n.setAttribute('aria-label', lbl); });
   }
   function tbBarEl(id) {
-    const map = { queue: '#queueBtn', tracks: '#tracksBtn', speed: '#speedBtn', snapshot: '#snapshotBtn' };
+    const map = { queue: '#queueBtn', tracks: '#tracksBtn', speed: '.speed-ctl', snapshot: '#snapshotBtn' };
     if (map[id]) return document.querySelector(map[id]);
     if (!['mini-player', 'pip', 'loop', 'media-info'].includes(id)) return null;
     let btn = document.querySelector(`#playerView .controls [data-tb-item="${id}"]`);
@@ -3719,9 +3859,18 @@
     place(rightCluster, [...layout.right, ...hiddenIds]);
     if (more) { more.hidden = false; rightCluster.appendChild(more); }
     if (fs) { fs.hidden = false; rightCluster.appendChild(fs); }
-  }  function tbCardPreviewHtml(layout) {
+    const pvRoot = $('#playerView');
+    if (pvRoot) {
+      pvRoot.classList.toggle('tb-compact', (settings.toolbarPreset || 'default') === 'compact');
+      pvRoot.classList.toggle('tb-minimal', (settings.toolbarPreset || 'default') === 'minimal');
+    }
+  }
+  function tbSpeedPreviewHtml(cls) {
+    return `<span class="${cls} spd-ctl"><svg class="spd-ic"><use href="#i-chev2"/></svg><span>1×</span><svg class="spd-ic up"><use href="#i-chev2"/></svg></span>`;
+  }
+  function tbCardPreviewHtml(layout) {
     const item = (id) => id === 'speed'
-      ? '<span class="pspeed">1×</span>'
+      ? tbSpeedPreviewHtml('pspeed')
       : `<span class="pbtn"><svg class="pic"><use href="#${TB_ICON[id] || 'i-more'}"/></svg></span>`;
     return `<div class="pbar">
       <div class="pcl l">${layout.left.map(item).join('')}<span class="pvol"><svg class="pic"><use href="#i-volume"/></svg><span class="vtrk-p"><i></i><b></b></span></span></div>
@@ -3732,12 +3881,12 @@
         <span class="pbtn"><svg class="pic"><use href="#i-next"/></svg></span>
         <span class="pbtn"><svg class="pic"><use href="#i-skipfwd"/></svg></span>
       </div>
-      <div class="pcl r">${layout.right.map(item).join('')}<span class="pbtn"><svg class="pic"><use href="#i-more"/></svg></span><span class="pbtn"><svg class="pic"><use href="#i-fullscreen"/></svg></span></div>
+      <div class="pcl r"><span class="pbtn pcc"><svg class="pic"><use href="#i-cc"/></svg></span>${layout.right.map(item).join('')}<span class="pbtn"><svg class="pic"><use href="#i-more"/></svg></span><span class="pbtn"><svg class="pic"><use href="#i-fullscreen"/></svg></span></div>
     </div>`;
   }
   function tbDialogPreviewHtml(layout) {
     const item = (id) => id === 'speed'
-      ? '<span class="ct-pspeed edit">1×</span>'
+      ? tbSpeedPreviewHtml('ct-pspeed edit')
       : `<span class="ct-pbtn edit"><svg class="ct-pic"><use href="#${TB_ICON[id] || 'i-more'}"/></svg></span>`;
     return `<div class="ct-pbar">
       <div class="ct-pcl l">${layout.left.map(item).join('')}<span class="ct-pvol"><svg class="ct-pic"><use href="#i-volume"/></svg><span class="ct-vtrk"><span class="ct-vfill"></span><span class="ct-vknob"></span></span></span></div>
@@ -3748,7 +3897,7 @@
         <span class="ct-pbtn"><svg class="ct-pic"><use href="#i-next"/></svg></span>
         <span class="ct-pbtn"><svg class="ct-pic"><use href="#i-skipfwd"/></svg></span>
       </div>
-      <div class="ct-pcl r">${layout.right.map(item).join('')}<span class="ct-pbtn"><svg class="ct-pic"><use href="#i-more"/></svg></span><span class="ct-pbtn"><svg class="ct-pic"><use href="#i-fullscreen"/></svg></span></div>
+      <div class="ct-pcl r"><span class="ct-pbtn edit"><svg class="ct-pic"><use href="#i-cc"/></svg></span>${layout.right.map(item).join('')}<span class="ct-pbtn"><svg class="ct-pic"><use href="#i-more"/></svg></span><span class="ct-pbtn"><svg class="ct-pic"><use href="#i-fullscreen"/></svg></span></div>
     </div>`;
   }
   function showCustomizeToolbar() {
@@ -3780,17 +3929,6 @@
           <div class="ct-lane-label"><span>${esc(t('ct_right_cluster'))}</span><span class="ct-hint" id="ctHintRight">${esc(t('ct_drag_reorder'))}</span></div>
           <div class="ct-lane" id="ctLaneRight" role="list" aria-label="${escAttr(t('ct_right_cluster'))}"></div>
         </div>
-      </div>
-      <div class="ct-cstrip" aria-label="${escAttr(t('ct_center_locked'))}">
-        <span class="ct-cs-label">${esc(t('ct_center_locked'))}</span>
-        <span class="ct-cs-icons" aria-hidden="true">
-          <span class="ct-cs-btn"><svg class="ct-pic"><use href="#i-skipback"/></svg></span>
-          <span class="ct-cs-btn"><svg class="ct-pic"><use href="#i-prev"/></svg></span>
-          <span class="ct-cs-play"><svg class="ct-pic"><use href="#i-play"/></svg></span>
-          <span class="ct-cs-btn"><svg class="ct-pic"><use href="#i-next"/></svg></span>
-          <span class="ct-cs-btn"><svg class="ct-pic"><use href="#i-skipfwd"/></svg></span>
-        </span>
-        <span class="ct-cs-lock"><svg class="ct-lk" aria-hidden="true"><use href="#i-lock"/></svg>${esc(t('ct_locked_every'))}</span>
       </div>
       <div class="ct-avail">
         <div class="ct-lane-label"><span>${esc(t('ct_available'))}</span><span class="ct-hint">${esc(t('ct_drag_add'))}</span></div>
@@ -3824,9 +3962,12 @@
       hintTimer = setTimeout(() => { if (hintRight) hintRight.textContent = t('ct_drag_reorder'); }, 2600);
     };
     const renderDraft = () => {
-      if (preview) preview.innerHTML = tbDialogPreviewHtml(draft);
-      if (laneLeft) laneLeft.innerHTML = draft.left.map((id) => chipHtml(id, 'left')).join('') + lockHtml('tb_volume', 'i-volume');
-      if (laneRight) laneRight.innerHTML = draft.right.map((id) => chipHtml(id, 'right')).join('') + lockHtml('tb_more', 'i-more') + lockHtml('tb_fullscreen', 'i-fullscreen');
+      if (preview) {
+        preview.innerHTML = tbDialogPreviewHtml(draft);
+        preview.classList.toggle('ct-pstage-bubbly', settings.controlStyle === 'bubbly');
+      }
+      if (laneLeft) laneLeft.innerHTML = draft.left.map((id) => chipHtml(id, 'left')).join('');
+      if (laneRight) laneRight.innerHTML = draft.right.map((id) => chipHtml(id, 'right')).join('');
       if (availBox) availBox.innerHTML = hiddenIds().map((id) => chipHtml(id, 'avail')).join('');
     };
     const moveItem = (id, from, toSide, index) => {
@@ -4118,11 +4259,9 @@
       <div class="tool-grid">
         ${item('url', 'i-link', 'extra_url', 'url_desc', false)}
         ${item('trim', 'i-open-file', 'extra_trim', 'trim_lossless_desc', !local)}
-        ${item('compress', 'i-doc', 'extra_compress', 'extra_compress_desc', !local || kind === 'audio')}
         ${item('mp3', 'i-volume', 'extra_mp3', 'extra_mp3_desc', !local)}
         ${item('transcribe', 'i-kbd', 'extra_transcribe', 'extra_transcribe_desc', !local)}
         ${item('display', 'i-sliders', 'extra_display', 'extra_display_desc', !P.active || !P.file || P.file.kind === 'audio')}
-        ${item('record', 'i-camera', 'extra_record', P.recording ? 'record_stop' : 'record_desc', !P.active || !P.file)}
       </div>
     </section>`;
     openModal(html);
@@ -4130,7 +4269,7 @@
   function showUrlDialog() {
     const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="urlTitle2">
       <header class="tools-head"><div><h2 id="urlTitle2">${esc(t('url_title'))}</h2><p class="helper">${esc(t('url_desc'))}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
-      <div class="tool-body"><input class="fld-input" id="urlInput" type="url" placeholder="${escAttr(t('url_placeholder'))}" autocomplete="off" spellcheck="false"><div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" type="button" data-url-open>${esc(t('url_open'))}</button></div></div>
+      <div class="tool-body"><input class="fld-input" id="urlInput" type="url" placeholder="${escAttr(t('url_placeholder'))}" autocomplete="off" spellcheck="false"><div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button><button class="btn primary" type="button" data-url-open>${esc(t('url_open'))}</button></div></div>
     </section>`;
     openModal(html);
     const input = $('#urlInput');
@@ -4143,8 +4282,9 @@
     const input = $('#urlInput');
     const url = input ? input.value.trim() : '';
     if (!/^https?:\/\/\S+$/i.test(url)) { toast(esc(t('url_failed'))); return; }
-    closeModal();
-    playUrl(url);
+    closeModalImmediate();
+    osd(t('url_opening'));
+    playUrl(url).catch((err) => toast(esc(t('url_failed') + ': ' + String(err || ''))));
   }
   function showTrimDialog() {
     const file = currentLocalFile();
@@ -4155,7 +4295,7 @@
       <div class="tool-body">
         <div class="tool-row2"><label class="tool-lab">${esc(t('trim_start'))}<input class="fld-input" id="trimStart" value="${esc(timeInputValue(0))}" spellcheck="false"></label><label class="tool-lab">${esc(t('trim_end'))}<input class="fld-input" id="trimEnd" value="${esc(timeInputValue(dur))}" spellcheck="false"></label></div>
         <label class="tool-check"><input type="checkbox" id="trimLossless" checked><span><b>${esc(t('trim_lossless'))}</b><span class="helper">${esc(t('trim_lossless_desc'))}</span></span></label>
-        <div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" type="button" data-run-trim>${esc(t('trim_export'))}</button></div>
+        <div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button><button class="btn primary" type="button" data-run-trim>${esc(t('trim_export'))}</button></div>
       </div>
     </section>`;
     openModal(html);
@@ -4198,7 +4338,7 @@
       <header class="tools-head"><div><h2 id="mp3Title2">${esc(t('mp3_title'))}</h2><p class="helper">${esc(file.name || file.path)}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
       <div class="tool-body">
         <label class="tool-lab">${esc(t('mp3_quality'))}<select class="fld-input" id="mp3Quality"><option value="v0">${esc(t('mp3_v0'))}</option><option value="192" selected>${esc(t('mp3_192'))}</option><option value="128">${esc(t('mp3_128'))}</option></select></label>
-        <div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" type="button" data-run-mp3>${esc(t('mp3_start'))}</button></div>
+        <div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button><button class="btn primary" type="button" data-run-mp3>${esc(t('mp3_start'))}</button></div>
       </div>
     </section>`;
     openModal(html);
@@ -4219,7 +4359,7 @@
         <label class="tool-lab">${esc(t('transcribe_language'))}<select class="fld-input" id="trLang"><option value="auto">${esc(t('transcribe_auto'))}</option><option value="uk">Українська</option><option value="en">English</option></select></label>
         <label class="tool-lab">${esc(t('transcribe_model'))}<select class="fld-input" id="trModel"><option value="base">${esc(t('transcribe_model_base'))}</option><option value="small">${esc(t('transcribe_model_small'))}</option></select></label>
         <p class="helper">${esc(t('transcribe_model_state'))}</p>
-        <div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" type="button" data-run-transcribe>${esc(t('transcribe_start'))}</button></div>
+        <div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button><button class="btn primary" type="button" data-run-transcribe>${esc(t('transcribe_start'))}</button></div>
       </div>
     </section>`;
     openModal(html);
@@ -4278,11 +4418,10 @@
           <label class="tool-lab">${esc(t('display_3d'))}<select class="fld-input disp-select" data-disp="stereo">${opt('off', t('display_3d_off'), v.stereo)}${opt('anaglyph', t('display_3d_anaglyph'), v.stereo)}</select></label>
         </div>
         <div class="tool-toggles">
-          <button class="btn secondary ${v.deinterlace ? 'is-on' : ''}" type="button" data-disp-toggle="deinterlace"><span>${esc(t('display_deinterlace'))}</span><b>${v.deinterlace ? esc(t('on')) : esc(t('off'))}</b></button>
           <button class="btn secondary" type="button" data-disp-orig>${esc(t('original_size'))}</button>
-          <button class="btn secondary" type="button" data-disp-wallpaper>${esc(t('display_wallpaper'))}</button>
           <button class="btn secondary" type="button" data-disp-reset>${esc(t('display_reset'))}</button>
         </div>
+        <div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button></div>
       </div>
     </section>`;
     openModal(html);
@@ -4296,8 +4435,9 @@
       const sw = (window.screen && window.screen.availWidth) || 1920;
       const sh = (window.screen && window.screen.availHeight) || 1080;
       const factor = Math.min(1, (sw - 40) / w, (sh - 80) / h);
-      const tw = Math.max(360, Math.round(w * factor));
-      const th = Math.max(240, Math.round(h * factor));
+      const tw = Math.max(160, Math.round(w * factor));
+      const th = Math.max(90, Math.round(h * factor));
+      await setWindowMinSize(240, 135);
       if (tauri.window && tauri.window.LogicalSize) await appWindow.setSize(new tauri.window.LogicalSize(tw, th));
       if (typeof appWindow.center === 'function') await appWindow.center();
       osd(t('original_size') + ': ' + tw + ' × ' + th);
@@ -4329,7 +4469,7 @@
         await invoke('mpv_set_prop', { name: 'stream-record', value: '' });
         const done = P.recording;
         P.recording = null;
-        toast(esc(t('record_done') + ': ' + done), 5000);
+        showSavedFileToast(t('record_done'), done);
       } else {
         const stem = stemOf(P.file.name || 'stream');
         const path = await invoke('recording_path', { stem });
@@ -4419,10 +4559,10 @@
       [kbds('F'), t('kbd_fs')],
       [kbds('Esc'), t('kbd_esc')],
       [kbds('T'), t('kbd_tracks')],
-      [kbds('Shift+P', '/', 'Shift+N'), t('kbd_queue')],
+      [kbds('Shift + P', '/', 'Shift + N'), t('kbd_queue')],
       [kbds('[', '/', ']'), t('kbd_speed')],
       [kbds('0', 'to', '9'), t('kbd_percent')],
-      [kbds('Ctrl+O'), t('kbd_open')],
+      [kbds('Ctrl + O'), t('kbd_open')],
       [kbds('?'), t('kbd_shortcuts')],
     ];
     const html = `<section class="kbd-dlg" role="dialog" aria-modal="true" aria-labelledby="kbdTitle">
@@ -4823,11 +4963,11 @@
         <section class="gsection">
           <h2 class="section-label">${esc(t('window_tray'))}</h2>
           <div class="card gcard">
-            ${[['tray', 'closeToTray', 'tray_label', 'tray_desc'], ['remember', 'rememberWindow', 'remember_label', 'remember_desc'], ['minitop', 'keepMiniOnTop', 'minitop_label', 'minitop_desc']].map(([act, key, l, d]) => `<div class="grow"><div class="grow-tx"><div class="row-title">${esc(t(l))}</div><p class="helper">${esc(t(d))}</p></div><button class="switch ${settings[key] ? 'is-on' : ''}" data-sact="toggle-${act}" aria-label="${escAttr(t(l))}"></button></div>`).join('')}
+            ${[['tray', 'closeToTray', 'tray_label', 'tray_desc'], ['remember', 'rememberWindow', 'remember_label', 'remember_desc']].map(([act, key, l, d]) => `<div class="grow"><div class="grow-tx"><div class="row-title">${esc(t(l))}</div><p class="helper">${esc(t(d))}</p></div><button class="switch ${settings[key] ? 'is-on' : ''}" data-sact="toggle-${act}" aria-label="${escAttr(t(l))}"></button></div>`).join('')}
           </div>
         </section>`;
     } else if (page === 'playback') {
-      const resumeOpts = [['always', 'resume_always', 'resume_always_d'], ['ask', 'resume_ask', 'resume_ask_d'], ['never', 'resume_never', 'resume_never_d']];
+      const resumeOpts = [['always', 'resume_always', 'resume_always_d'], ['never', 'resume_never', 'resume_never_d']];
       const uiLang = settings.language === 'uk' ? 'uk' : 'en';
       let preferredSub = settings.subLang || 'original';
       if (preferredSub === 'any') preferredSub = 'original';
@@ -4875,7 +5015,7 @@
                 <div class="sseg c3" role="radiogroup" aria-label="${escAttr(t('subs_auto_label'))}">
                   ${autoOpts.map(([v, k]) => `<button class="sseg-btn ${autoMode === v ? 'is-on' : ''}" type="button" role="radio" aria-checked="${autoMode === v ? 'true' : 'false'}" data-sact="subauto" data-val="${v}">${esc(t(k))}</button>`).join('')}<span class="seg-ind" aria-hidden="true"></span>
                 </div>
-                <p class="helper">${esc(autoDesc)}</p>
+                <p class="helper" id="subAutoDesc">${esc(autoDesc)}</p>
               </div>
               <div class="pb-subrow">
                 <div class="pb-subtop">
@@ -4901,12 +5041,12 @@
         <div class="cstack">
           <section class="card ccard">
             <div class="ccard-head"><h2 class="row-title">${esc(t('toolbar_label'))}</h2><span class="helper">${esc(t('live_preview'))}</span></div>
-            <div class="stage ${settings.controlStyle === 'bubbly' ? 'stage-bubbly' : ''}">${tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'))}</div>
+            <div class="stage ${settings.controlStyle === 'bubbly' ? 'stage-bubbly' : ''}" id="tbStage">${tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'))}</div>
             <div class="preset-row">
               <span class="preset-label">${esc(t('preset_label'))}</span>
               <div class="sseg c4">${['default', 'minimal', 'compact', 'custom'].map((v) => `<button class="sseg-btn ${settings.toolbarPreset === v ? 'is-on' : ''}" data-sact="preset" data-val="${v}">${esc(t('preset_' + v))}</button>`).join('')}<span class="seg-ind" aria-hidden="true"></span></div>
+              <button class="hrow-btn preset-edit" type="button" data-sact="customize-toolbar" title="${escAttr(t('customize_toolbar'))}" aria-label="${escAttr(t('customize_toolbar'))}"><svg class="ic"><use href="#i-sliders"/></svg></button>
             </div>
-            <button class="btn-sec" data-sact="customize-toolbar"><svg class="ic"><use href="#i-sliders"/></svg><span>${esc(t('customize_toolbar'))}</span></button>
           </section>
           <section class="card ccard">
             <div class="ccard-head"><h2 class="row-title">${esc(t('control_style_label'))}</h2><span class="helper">${esc(t('control_style_desc'))}</span></div>
@@ -4952,7 +5092,7 @@
                 <div class="mp-foot"><span class="mp-dot"></span><span class="mp-dot"></span><span class="mp-dot"></span><span class="mp-play"><svg class="ic"><use href="#i-play"/></svg></span></div>
               </div></div>
               <span class="chk"><svg class="ic"><use href="#i-check"/></svg></span>
-              <div class="th-foot"><div class="th-name">${esc(t(l))}</div><div class="th-sub">${esc(t(d))}</div></div>
+              <div class="th-foot"><div class="th-name">${esc(t(l))}</div></div>
             </button>`).join('')}
           </div>
         </section>
@@ -4960,9 +5100,8 @@
           <div class="acard-head-row"><h2 class="acard-head">${esc(t('ui_scale_heading'))}</h2><span class="op-val" id="uiScaleVal">${uiScale()}%</span></div>
           <div class="scale-ctl">
             <input class="scale-range" id="uiScaleRange" type="range" min="0" max="${UI_SCALES.length - 1}" step="1" value="${scaleIdx}" style="--pct:${scalePct}%" aria-label="${escAttr(t('ui_scale_heading'))}">
-            <div class="scale-steps">${UI_SCALES.map((v, i) => `<button type="button" class="scale-step ${i === scaleIdx ? 'is-on' : ''}" data-sact="uiscale" data-val="${v}"><i></i><span>${v}%</span></button>`).join('')}</div>
+            <div class="scale-steps">${UI_SCALES.map((v, i) => `<button type="button" class="scale-step ${i === scaleIdx ? 'is-on' : ''}" data-sact="uiscale" data-val="${v}" style="--i:${i}"><i></i><span>${v}%</span></button>`).join('')}</div>
           </div>
-          <p class="op-helper">${esc(t('ui_scale_desc'))}</p>
         </section>
         <section class="card acard">
           <h2 class="acard-head">${esc(t('opacity_heading'))}</h2>
@@ -4996,6 +5135,7 @@
     }
     body.innerHTML = html;
     initSegIndicators(body);
+    if (pageChanged) { body.classList.remove('page-in'); void body.offsetWidth; body.classList.add('page-in'); }
     if (page === 'about') { updateAboutUi(); if (IS_SETTINGS_WINDOW && updaterState.status === 'idle') checkForUpdates(false); }
     applySettingsWindowSize(page);
     if (sMain && !pageChanged) sMain.scrollTop = prevScroll;
@@ -5050,6 +5190,40 @@
     const input = $('#langSearch');
     if (input) setTimeout(() => input.focus(), 0);
   }
+  function activateSegBtn(btn) {
+    const seg = btn && btn.closest('.sseg');
+    if (!seg) return;
+    $$('button', seg).forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle('is-on', on);
+      b.classList.toggle('is-sel', on);
+      if (b.hasAttribute('aria-checked')) b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    updateSegIndicator(seg);
+  }
+  function setSwitchState(btn, on) {
+    if (!btn) return;
+    btn.classList.toggle('is-on', !!on);
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+  function syncUiScaleUi() {
+    const value = uiScale();
+    const idx = Math.max(0, UI_SCALES.indexOf(value));
+    const range = $('#uiScaleRange');
+    if (range) { range.value = String(idx); range.style.setProperty('--pct', (idx / (UI_SCALES.length - 1) * 100).toFixed(1) + '%'); }
+    const val = $('#uiScaleVal'); if (val) val.textContent = value + '%';
+    $$('.scale-step').forEach((n) => {
+      const on = parseInt(n.dataset.val, 10) === value;
+      n.classList.toggle('is-on', on);
+      n.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function refreshToolbarStage() {
+    const stage = document.querySelector('#tbStage');
+    if (!stage) return;
+    stage.innerHTML = tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'));
+    stage.classList.toggle('stage-bubbly', settings.controlStyle === 'bubbly');
+  }
   function bindSettings() {
     $('#sBack').addEventListener('click', closeSettings);
     $('#sNav').addEventListener('click', (e) => {
@@ -5062,21 +5236,38 @@
       const b = e.target.closest('[data-sact]');
       if (!b) return;
       const a = b.dataset.sact;
-      if (a === 'resume') { settings.resume = b.dataset.val; saveSettings(); renderSettings('playback'); showSaved(); }
-      else if (a === 'skip') { settings.skipStep = parseInt(b.dataset.val, 10); saveSettings(); updateSkipLabels(); renderSettings('playback'); showSaved(); }
-      else if (a === 'toggle-quit') { settings.quitWhenQueueEnds = !settings.quitWhenQueueEnds; saveSettings(); renderSettings('playback'); showSaved(); }
-      else if (a === 'subauto') { settings.subAuto = b.dataset.val; saveSettings(); renderSettings('playback'); showSaved(); }
-      else if (a === 'toggle-subsidecar') { settings.subSidecar = !settings.subSidecar; saveSettings(); renderSettings('playback'); showSaved(); }
+      if (a === 'resume') {
+        settings.resume = b.dataset.val; saveSettings();
+        const group = b.closest('.pb-radios');
+        if (group) group.querySelectorAll('.pb-radio').forEach((n) => { const on = n === b; n.classList.toggle('is-on', on); n.setAttribute('aria-checked', on ? 'true' : 'false'); });
+        showSaved();
+      }
+      else if (a === 'skip') { settings.skipStep = parseInt(b.dataset.val, 10); saveSettings(); updateSkipLabels(); activateSegBtn(b); showSaved(); }
+      else if (a === 'toggle-quit') { settings.quitWhenQueueEnds = !settings.quitWhenQueueEnds; saveSettings(); setSwitchState(b, settings.quitWhenQueueEnds); showSaved(); }
+      else if (a === 'subauto') {
+        settings.subAuto = b.dataset.val; saveSettings(); activateSegBtn(b);
+        const desc = $('#subAutoDesc'); if (desc) desc.textContent = t('subs_auto_' + settings.subAuto + '_d');
+        showSaved();
+      }
+      else if (a === 'toggle-subsidecar') { settings.subSidecar = settings.subSidecar === false; saveSettings(); setSwitchState(b, settings.subSidecar !== false); showSaved(); }
       else if (a === 'sub-customize') { showSubStyleDialog(); }
-      else if (a === 'openfiles') { settings.openFiles = b.dataset.val; saveSettings(); renderSettings('general'); showSaved(); }
-      else if (a === 'toggle-tray') { settings.closeToTray = !settings.closeToTray; saveSettings(); invoke('set_close_to_tray', { enabled: !!settings.closeToTray }).catch(() => {}); renderSettings('general'); showSaved(); }
-      else if (a === 'toggle-remember') { settings.rememberWindow = !settings.rememberWindow; saveSettings(); renderSettings('general'); showSaved(); }
-      else if (a === 'toggle-minitop') { settings.keepMiniOnTop = !settings.keepMiniOnTop; saveSettings(); if (appWindow && winMode === 'mini') appWindow.setAlwaysOnTop(!!settings.keepMiniOnTop).catch(() => {}); updateMiniPin(); renderSettings('general'); showSaved(); }
-      else if (a === 'preset') { settings.toolbarPreset = b.dataset.val; saveSettings(); applyToolbarCustomization(); renderSettings('controls'); showSaved(); }
+      else if (a === 'openfiles') { settings.openFiles = b.dataset.val; saveSettings(); activateSegBtn(b); showSaved(); }
+      else if (a === 'toggle-tray') { settings.closeToTray = !settings.closeToTray; saveSettings(); invoke('set_close_to_tray', { enabled: !!settings.closeToTray }).catch(() => {}); setSwitchState(b, settings.closeToTray); showSaved(); }
+      else if (a === 'toggle-remember') { settings.rememberWindow = !settings.rememberWindow; saveSettings(); setSwitchState(b, settings.rememberWindow); showSaved(); }
+      else if (a === 'preset') { settings.toolbarPreset = b.dataset.val; saveSettings(); applyToolbarCustomization(); activateSegBtn(b); refreshToolbarStage(); showSaved(); }
       else if (a === 'customize-toolbar') { showCustomizeToolbar(); }
-      else if (a === 'style') { settings.controlStyle = b.dataset.val; saveSettings(); applyControlStyle(); renderSettings('controls'); showSaved(); }
-      else if (a === 'theme') { settings.theme = b.dataset.val; saveSettings(); applyTheme(); renderSettings('appearance'); showSaved(); }
-      else if (a === 'uiscale') { settings.uiScale = parseInt(b.dataset.val, 10) || 100; saveSettings(); applyUiScale(); renderSettings('appearance'); showSaved(); }
+      else if (a === 'style') {
+        settings.controlStyle = b.dataset.val; saveSettings(); applyControlStyle();
+        $$('.ctl-tile[data-sact="style"]').forEach((n) => n.classList.toggle('sel', n === b));
+        const stage = $('#tbStage'); if (stage) stage.classList.toggle('stage-bubbly', settings.controlStyle === 'bubbly');
+        showSaved();
+      }
+      else if (a === 'theme') {
+        settings.theme = b.dataset.val; saveSettings(); applyTheme();
+        $$('.th[data-sact="theme"]').forEach((n) => n.classList.toggle('sel', n === b));
+        showSaved();
+      }
+      else if (a === 'uiscale') { settings.uiScale = parseInt(b.dataset.val, 10) || 100; saveSettings(); applyUiScale(); syncUiScaleUi(); showSaved(); }
       else if (a === 'shortcuts') showShortcuts();
       else if (a === 'licences') showLicences();
       else if (a === 'whatsnew') showWhatsNew();
@@ -5085,7 +5276,11 @@
       else if (a === 'change-snapshot') {
         try {
           const dir = await invoke('dialog_open_folder');
-          if (dir) { settings.snapshotDir = dir; saveSettings(); renderSettings('general'); showSaved(); }
+          if (dir) {
+            settings.snapshotDir = dir; saveSettings();
+            const pathNode = $('.folder-path'); if (pathNode) { pathNode.textContent = shortSnapPath(dir); pathNode.title = dir; }
+            showSaved();
+          }
         } catch (err) { toast(esc(String(err))); }
       }
     });
@@ -5118,7 +5313,7 @@
         sr.style.setProperty('--pct', pct + '%');
         const valNode = $('#uiScaleVal');
         if (valNode) valNode.textContent = v + '%';
-        $$('.scale-step').forEach((n) => n.classList.toggle('is-on', parseInt(n.dataset.val, 10) === v));
+        $$('.scale-step').forEach((n) => { const on = parseInt(n.dataset.val, 10) === v; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         applyUiScale();
         saveSettings();
         showSaved();
@@ -5226,10 +5421,30 @@
     $('#azIndex').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-letter]');
       if (!b) return;
-      const g = document.getElementById('libGroup_' + b.dataset.letter);
+      const letter = b.dataset.letter;
+      const g = document.getElementById('libGroup_' + letter) || document.querySelector('#libraryList .group[data-letter="' + (window.CSS && CSS.escape ? CSS.escape(letter) : letter) + '"]');
       if (g) g.scrollIntoView({ block: 'start', behavior: 'smooth' });
       $$('#azIndex button').forEach((n) => n.classList.toggle('is-on', n === b));
     });
+    const homeContent = document.querySelector('#homeView .content');
+    if (homeContent) {
+      let azRaf = 0;
+      homeContent.addEventListener('scroll', () => {
+        if (azRaf) return;
+        azRaf = requestAnimationFrame(() => {
+          azRaf = 0;
+          const wrap = $('#libraryList');
+          if (!wrap || $('#librarySection').hidden) return;
+          const top = homeContent.getBoundingClientRect().top + 18;
+          let cur = null;
+          $$('.group', wrap).forEach((g) => { if (!cur && g.getBoundingClientRect().bottom > top) cur = g; });
+          if (!cur) cur = wrap.querySelector('.group:last-child');
+          if (!cur) return;
+          const letter = cur.dataset.letter;
+          $$('#azIndex button').forEach((n) => n.classList.toggle('is-on', n.dataset.letter === letter));
+        });
+      });
+    }
   }
   function bindWindowControls() {
     $$('[data-win]').forEach((b) => {
@@ -5239,7 +5454,7 @@
         if (!appWindow) return;
         try {
           if (a === 'min') await appWindow.minimize();
-          else if (a === 'max') await appWindow.toggleMaximize();
+          else if (a === 'max') { if (P.active && P.isFs) await toggleFullscreen(false); else await appWindow.toggleMaximize(); }
           else if (a === 'close') {
             if (IS_SETTINGS_WINDOW) { await appWindow.close(); return; }
             saveProgress(true); saveAll(); await appWindow.close();
@@ -5461,6 +5676,7 @@
       listen('pip-closed', () => { if (winMode === 'pip') restoreWindowMode(true); }).catch(() => {});
     } catch {}
     applyToolbarCustomization();
+    updatePrevNextState();
     try { if (!PREVIEW) await invoke('set_close_to_tray', { enabled: !!settings.closeToTray }); } catch {}
     try {
       if (!settings.snapshotDir) {
@@ -5471,9 +5687,26 @@
     applyStaticI18n();
     bindHome(); bindPlayer(); bindSettings(); bindModalRoot(); bindWindowControls(); bindKeyboard(); bindDocument();
     restoreWindowBounds();
+    let resizeIdleTimer = 0, moveIdleTimer = 0;
+    const beginResizeFx = () => {
+      document.documentElement.classList.add('is-resizing');
+      clearTimeout(resizeIdleTimer);
+      resizeIdleTimer = setTimeout(() => {
+        document.documentElement.classList.remove('is-resizing');
+        applyAudioLayout();
+        repositionOpenPopovers();
+        repositionQueueItemMenu();
+        saveWindowBounds();
+        syncFullscreenState();
+      }, 140);
+    };
+    const finishMoveFx = () => {
+      clearTimeout(moveIdleTimer);
+      moveIdleTimer = setTimeout(() => { saveWindowBounds(); repositionOpenPopovers(); repositionQueueItemMenu(); }, 140);
+    };
     if (appWindow) {
-      try { if (appWindow.onResized) appWindow.onResized(() => { saveWindowBounds(); syncFullscreenState(); repositionOpenPopovers(); applyAudioLayout(); repositionQueueItemMenu(); }); } catch {}
-      try { if (appWindow.onMoved) appWindow.onMoved(() => { saveWindowBounds(); repositionOpenPopovers(); repositionQueueItemMenu(); }); } catch {}
+      try { if (appWindow.onResized) appWindow.onResized(beginResizeFx); } catch {}
+      try { if (appWindow.onMoved) appWindow.onMoved(finishMoveFx); } catch {}
     }
     setupMpvEvents();
     setupUpdaterEvents();
@@ -5482,7 +5715,7 @@
     updateSkipLabels();
     if (PREVIEW && !recentList.length) recentList = library.map((i) => i.path).slice(0, 6);
     renderHome();
-    window.addEventListener('resize', () => { applyAudioLayout(); repositionOpenPopovers(); repositionQueueItemMenu(); });
+    window.addEventListener('resize', beginResizeFx);
     try {
       const files = await invoke('startup_files');
       if (files && files.length) await handleFiles(files, { play: true });

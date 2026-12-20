@@ -919,6 +919,21 @@ fn spawn_handoff_watcher(app: AppHandle) {
 }
 
 /// Settings file location: %APPDATA%\Reyna\settings.json.
+fn startup_language() -> String {
+    let path = match settings_file_path() {
+        Ok(p) => p,
+        Err(_) => return "en".to_string(),
+    };
+    let text = match std::fs::read_to_string(path) {
+        Ok(t) => t,
+        Err(_) => return "en".to_string(),
+    };
+    serde_json::from_str::<Value>(&text)
+        .ok()
+        .and_then(|v| v.get("language").and_then(|l| l.as_str()).map(|s| s.to_string()))
+        .unwrap_or_else(|| "en".to_string())
+}
+
 fn settings_file_path() -> Result<PathBuf, String> {
     let appdata = std::env::var("APPDATA").map_err(|_| "APPDATA is not set".to_string())?;
     Ok(PathBuf::from(appdata).join("Reyna").join("settings.json"))
@@ -969,8 +984,11 @@ pub fn run() {
         })
         .setup(|app| {
             if let Some(icon) = app.default_window_icon().cloned() {
-                let show = MenuItem::with_id(app, "show", "Show Reyna", true, None::<&str>)?;
-                let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
+                let lang = startup_language();
+                let show_label = if lang == "en" { "Show Reyna" } else { "Показати Reyna" };
+                let quit_label = if lang == "en" { "Quit" } else { "Вийти" };
+                let show = MenuItem::with_id(app, "show", show_label, true, None::<&str>)?;
+                let quit = MenuItem::with_id(app, "quit", quit_label, true, None::<&str>)?;
                 let menu = Menu::with_items(app, &[&show, &quit])?;
                 let _ = TrayIconBuilder::new()
                     .icon(icon)
