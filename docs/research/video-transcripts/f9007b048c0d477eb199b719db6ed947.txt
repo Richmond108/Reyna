@@ -1,0 +1,25 @@
+[0.0] Dark mode wipe.
+[1.2] The new theme spreads out from the toggle just like ink.
+[4.3] Number odometer.
+[5.5] Each digit rolls into place.
+[7.2] It never just swaps out.
+[8.8] Text the code, letter scramble,
+[10.8] then resolve into the headline.
+[12.7] Drag lift.
+[13.6] The card lifts, its shadow grows
+[15.8] and the list parts right around it.
+[17.7] Avatar fan out.
+[19.2] Stack faces spread apart when you start to hover.
+[22.2] Toe stack.
+[23.0] Notifications compress into a pile
+[25.3] and then they start to expand.
+[27.0] Swipe actions.
+[28.2] The row slides in the action stretch right behind it.
+[31.3] Check mark draw.
+[32.4] The circle closes and the tick draws itself.
+[35.3] Carousel depth, side card shrink and blur.
+[38.3] The center one stays sharp.
+[40.0] Delete collapse.
+[41.1] The row folds away and the list closes the gap.
+[44.0] Save this video.
+[45.4] Enjoy.

@@ -1,0 +1,644 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings · Appearance</title>
+<style id="shell-css">
+/* ============================================================
+   Shared Settings shell CSS (identical in all settings3 pages)
+   ============================================================ */
+:root{
+  --bg:#07060E;
+  --surface:#0F0F11;
+  --elevated:#18181B;
+  --hover:#202024;
+  --hair:#26262B;
+  --edge-control:#6E6E7A;
+  --text:#F5F5F7;
+  --muted:#A9A9B4;
+  --accent:#A78BFF;
+  --success:#5FE07A;
+  --ink:#060607;
+  --track:#6863AB;
+  --slider-fill:#F5F5F7;
+  --switch-off-thumb:#8E8E99;
+  --play-1:#5DCCFF;
+  --play-2:#9390FF;
+  --play-3:#FF7BCB;
+  --grad-play:linear-gradient(135deg,var(--play-1) 0%,var(--play-2) 50%,var(--play-3) 100%);
+  --font-ui:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --font-display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg)}
+body{
+  font-family:var(--font-ui);font-size:13px;line-height:18px;color:var(--text);
+  font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.win{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg)}
+.ic{
+  width:18px;height:18px;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+
+/* Floating window: 720 x 500 at (280, 110), Option B Ion Mesh shell */
+.window{
+  position:absolute;left:280px;top:110px;width:720px;height:500px;
+  border-radius:14px;border:1px solid rgb(255 255 255 / .09);
+  border-top-color:rgb(200 198 255 / .22);
+  background-color:#0A0816;
+  background-image:
+    radial-gradient(ellipse 44% 36% at 90% -5%,
+      rgb(95 204 255 / .085) 0%,
+      rgb(95 204 255 / .028) 45%,
+      rgb(95 204 255 / 0) 75%),
+    radial-gradient(ellipse 44% 36% at 10% -5%,
+      rgb(255 123 203 / .075) 0%,
+      rgb(255 123 203 / .028) 45%,
+      rgb(255 123 203 / 0) 75%),
+    radial-gradient(ellipse 98% 68% at 50% -10%,
+      rgb(100 56 245 / .23) 0%,
+      rgb(100 56 245 / .125) 36%,
+      rgb(100 56 245 / .038) 62%,
+      rgb(100 56 245 / 0) 82%),
+    linear-gradient(180deg,
+      #100B20 0%,
+      #0B0817 40%,
+      #080711 72%,
+      #07060E 100%);
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  box-shadow:
+    inset 0 1px 0 rgb(206 214 255 / .10),
+    0 32px 80px rgb(0 0 0 / .70),
+    0 10px 28px rgb(0 0 0 / .50);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+
+/* Title bar: 48 px, transparent over Gradient B, close only */
+.tbar{
+  height:48px;flex:none;display:flex;align-items:center;
+  padding:0 8px 0 14px;background:transparent;
+  border-bottom:1px solid rgb(255 255 255 / .07);
+}
+.logo{
+  width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;
+  background-image:var(--grad-play);color:var(--ink);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .32);
+}
+.logo .ic{width:15px;height:15px;stroke:none}
+.tbar-title{margin-left:10px;font-size:13px;line-height:18px;font-weight:600;letter-spacing:0}
+.close{
+  margin-left:auto;width:32px;height:32px;border-radius:7px;
+  display:grid;place-items:center;color:var(--muted);flex:none;
+}
+.close .ic{width:14px;height:14px;stroke-width:1.8}
+.close:hover{background:rgb(255 255 255 / .06);color:var(--text)}
+
+.wbody{flex:1;min-height:0;display:flex}
+
+/* Sidebar: 176 px, transparent, hairline right, padding 10 / 8 */
+.side{
+  width:176px;flex:none;background:transparent;
+  border-right:1px solid rgb(255 255 255 / .07);
+  padding:10px 8px;display:flex;flex-direction:column;
+}
+.nav{display:flex;flex-direction:column;gap:2px}
+.ni{
+  height:36px;border-radius:8px;display:flex;align-items:center;gap:10px;
+  padding:0 10px;font-size:13px;line-height:18px;font-weight:500;
+  color:var(--muted);white-space:nowrap;
+}
+.ni .ic{width:18px;height:18px;color:var(--muted)}
+.ni .ck{margin-left:auto;width:13px;height:13px;color:var(--accent);stroke-width:2.6}
+.ni.act{
+  background:var(--elevated);color:var(--text);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .045);
+}
+.ni.act > .ic:first-child{color:var(--accent)}
+.side-foot{
+  margin-top:auto;padding:0 2px 2px;text-align:center;
+  font-size:11px;line-height:16px;color:var(--muted);white-space:nowrap;
+}
+.heart svg{
+  width:14px;height:14px;display:inline-block;
+  vertical-align:-3px;margin-left:4px;
+}
+
+/* Pane and content column */
+.pane{flex:1;min-width:0;padding:20px 24px 16px;overflow:hidden;background:transparent}
+.content{width:100%;max-width:496px}
+h1{
+  font-family:var(--font-display);font-size:20px;line-height:26px;font-weight:600;
+  letter-spacing:0;color:var(--text);margin-bottom:12px;
+}
+
+/* Shared type and cards */
+.card{
+  background:var(--surface);border:1px solid var(--hair);border-radius:12px;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .04);
+}
+.card-title,.row-title{font-size:13px;line-height:18px;font-weight:600;color:var(--text)}
+.helper{font-size:12px;line-height:16px;font-weight:400;color:var(--muted)}
+
+/* Raised controls: select, segmented, switches, radios */
+.select{
+  height:36px;width:210px;flex:none;border-radius:8px;
+  background:var(--elevated);border:1px solid var(--edge-control);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .045);
+  display:flex;align-items:center;gap:8px;padding:0 8px 0 10px;
+  font-size:13px;line-height:18px;font-weight:500;color:var(--text);white-space:nowrap;
+}
+.flag{
+  width:20px;height:14px;border-radius:2px;overflow:hidden;flex:none;
+  background:#fff;box-shadow:0 0 0 1px rgb(255 255 255 / .14);
+}
+.flag svg{width:100%;height:100%;display:block}
+.lang-second{color:var(--muted);font-weight:400;margin-left:-3px}
+.select .chev{margin-left:auto;width:14px;height:14px;color:var(--muted);stroke-width:2.1}
+
+.seg{
+  display:grid;gap:2px;padding:2px;height:36px;
+  background:var(--elevated);border:1px solid rgb(255 255 255 / .14);border-radius:8px;
+  box-shadow:inset 0 1px 2px rgb(0 0 0 / .35);
+}
+.seg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg.c7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.seg-btn{
+  display:flex;align-items:center;justify-content:center;padding:0 4px;border-radius:6px;
+  font-size:13px;line-height:18px;font-weight:600;color:var(--text);white-space:nowrap;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.seg-btn.on{
+  background-image:var(--grad-play);color:var(--ink);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .32);
+}
+
+.sw{
+  position:relative;width:40px;height:24px;border-radius:999px;flex:none;
+  background:var(--hover);
+  box-shadow:inset 0 0 0 1px var(--edge-control),inset 0 1px 2px rgb(0 0 0 / .35);
+}
+.sw::after{
+  content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;
+  border-radius:50%;background:var(--switch-off-thumb);
+}
+.sw.on{background:var(--accent);box-shadow:inset 0 1px 0 rgb(255 255 255 / .20)}
+.sw.on::after{left:19px;background:var(--ink)}
+
+.radio{
+  width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:#131316;box-shadow:inset 0 0 0 1.5px var(--edge-control);
+}
+.radio i{width:7px;height:7px;border-radius:50%;background:var(--ink);display:none}
+.on > .radio{background:var(--accent);box-shadow:inset 0 1px 0 rgb(255 255 255 / .20)}
+.on > .radio i{display:block}
+</style>
+<style id="page-css">
+/* Appearance page: Theme tiles + Opacity preview rows */
+.acard{padding:8px 14px 9px}
+.acard + .acard{margin-top:8px}
+.acard-head{font-size:13px;line-height:18px;font-weight:600;color:var(--text)}
+
+/* Theme tiles: four across inside 496 px */
+.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:5px}
+.th{
+  position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  border:1px solid var(--hair);border-radius:10px;background:var(--surface);
+}
+.th.sel{
+  background:var(--elevated);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .05);
+}
+.mp{
+  position:relative;height:53px;flex:none;overflow:hidden;padding:5px;
+  background:linear-gradient(155deg,var(--t1) 0%,var(--t3) 100%);
+}
+.mp::before{
+  content:"";position:absolute;right:-14px;top:-20px;width:64px;height:64px;border-radius:50%;
+  background:var(--p3);opacity:.34;filter:blur(14px);pointer-events:none;
+}
+.mp-card{
+  position:relative;height:100%;border-radius:7px;padding:4px 5px;
+  background:linear-gradient(180deg,var(--t2) 0%,var(--t3) 100%);
+  border:1px solid rgb(255 255 255 / .10);
+  display:flex;flex-direction:column;
+}
+.mp-top{display:flex;align-items:center;gap:4px;padding-right:19px}
+.mp-badge{
+  width:11px;height:11px;border-radius:3.5px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--p1) 0%,var(--p2) 50%,var(--p3) 100%);color:var(--t1);
+}
+.mp-badge .ic{width:6px;height:6px;stroke:none}
+.mp-bars{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.mp-bars i{display:block;border-radius:2px;background:var(--tx)}
+.mp-bars .b1{width:70%;height:3px;opacity:.92}
+.mp-bars .b2{width:46%;height:2px;background:var(--mu);opacity:.68}
+.mp-rail{margin-top:auto;height:2px;border-radius:999px;background:rgb(255 255 255 / .16);overflow:hidden}
+.mp-rail i{display:block;width:64%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--p1) 0%,var(--p2) 50%,var(--p3) 100%)}
+.mp-foot{margin-top:3px;display:flex;align-items:center;gap:3px}
+.mp-dot{width:3px;height:3px;border-radius:50%;background:var(--tx);opacity:.55;display:block}
+.mp-play{
+  margin-left:auto;width:11px;height:11px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--p1) 0%,var(--p2) 50%,var(--p3) 100%);color:var(--t1);
+}
+.mp-play .ic{width:6px;height:6px;stroke:none}
+.chk{
+  position:absolute;top:4px;right:4px;z-index:2;width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;color:transparent;
+  background:rgb(6 6 7 / .46);box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .64);
+}
+.th.sel .chk{
+  background:var(--accent);box-shadow:inset 0 1px 0 rgb(255 255 255 / .22);color:var(--ink);
+}
+.chk .ic{width:11px;height:11px;stroke-width:2.9;display:none}
+.th.sel .chk .ic{display:block}
+.th-foot{
+  height:33px;padding:2px 7px;display:flex;flex-direction:column;justify-content:center;
+  background:var(--surface);min-width:0;
+}
+.th.sel .th-foot{background:var(--elevated)}
+.th-name{
+  font-size:13px;line-height:16px;font-weight:600;color:var(--text);white-space:nowrap;
+  letter-spacing:-.01em;
+}
+.th-sub{
+  font-size:10.5px;line-height:13px;font-weight:400;color:var(--muted);white-space:nowrap;
+  letter-spacing:-.005em;
+}
+
+/* Opacity rows: 176 x 88 preview left, controls and display value right */
+.op-row{
+  display:grid;grid-template-columns:176px minmax(0,1fr);column-gap:12px;align-items:center;
+}
+.acard-head + .op-row{margin-top:5px}
+.op-row + .op-row{margin-top:7px;padding-top:7px;border-top:1px solid var(--hair)}
+.pv{
+  position:relative;width:176px;height:88px;border-radius:8px;overflow:hidden;
+  border:1px solid var(--hair);pointer-events:none;
+}
+.op-ctl{height:88px;display:flex;flex-direction:column;min-width:0}
+.op-head{height:32px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.op-title{font-size:13px;line-height:18px;font-weight:600;color:var(--text);white-space:nowrap}
+.op-val{
+  font-family:var(--font-display);font-size:18px;line-height:24px;font-weight:600;
+  letter-spacing:-.005em;color:var(--text);text-align:right;white-space:nowrap;
+  min-width:52px;font-variant-numeric:tabular-nums lining-nums;
+}
+.op-slider{height:24px;display:flex;align-items:center;padding:0 7px;margin:0 -7px}
+.rail{position:relative;width:100%;height:4px;border-radius:999px;background:var(--track)}
+.fill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;background:var(--slider-fill)}
+.thumb{
+  position:absolute;top:50%;left:100%;width:14px;height:14px;border-radius:50%;
+  transform:translate(-50%,-50%);background:#FFFFFF;box-shadow:0 0 0 2px var(--surface);
+}
+.op-helper{font-size:12px;line-height:16px;font-weight:400;color:var(--muted);height:32px}
+
+/* Video still preview with glass control band */
+.pv-video{background:#0A0D22}
+.pv-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pv-band{
+  position:absolute;left:0;right:0;bottom:0;height:26px;display:flex;align-items:center;gap:6px;
+  padding:0 8px;border-top:1px solid rgb(255 255 255 / .16);
+  background:linear-gradient(180deg,rgb(16 16 24 / .84) 0%,rgb(6 6 10 / .94) 100%);
+  box-shadow:0 -8px 18px rgb(0 0 0 / .28);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+}
+.pv-play{
+  width:15px;height:15px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:rgb(255 255 255 / .94);color:var(--ink);
+}
+.pv-play svg{width:8px;height:8px;display:block;margin-left:1px}
+.pv-track{position:relative;height:3px;flex:1;border-radius:999px;background:rgb(255 255 255 / .26);overflow:hidden}
+.pv-track i{
+  display:block;width:48%;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#7AE0FF 0%,#D0C0FF 50%,#FFB3DF 100%);
+}
+.pv-time{display:flex;gap:2px;flex:none}
+.pv-time i{display:block;width:3px;height:3px;border-radius:50%;background:rgb(255 255 255 / .72)}
+.pv-time i:last-child{width:10px;border-radius:999px;background:rgb(255 255 255 / .40)}
+
+/* Mini player over a desktop-like backdrop */
+.pv-desktop{background:linear-gradient(155deg,#31313A 0%,#26262E 52%,#1B1B21 100%)}
+.dp-win{position:absolute;border-radius:6px;border:1px solid rgb(255 255 255 / .09);background:rgb(255 255 255 / .035)}
+.dp-win::before{content:"";position:absolute;left:5px;top:5px;width:18px;height:3px;border-radius:2px;background:rgb(255 255 255 / .13)}
+.dp-w1{left:7px;top:8px;width:88px;height:48px}
+.dp-w2{right:-10px;top:14px;width:84px;height:54px}
+.dp-task{position:absolute;left:0;right:0;bottom:0;height:9px;border-top:1px solid rgb(255 255 255 / .07);background:rgb(6 6 10 / .22)}
+.pv-mini{
+  position:absolute;left:18px;top:17px;width:138px;height:54px;border-radius:10px;
+  display:flex;align-items:center;gap:7px;padding:7px 8px;
+  background:linear-gradient(160deg,#1C1B3C 0%,#121127 55%,#0C0B1A 100%);
+  border:1px solid rgb(255 255 255 / .15);
+  box-shadow:0 10px 22px rgb(0 0 0 / .58),inset 0 1px 0 rgb(255 255 255 / .12);
+}
+.mm-art{
+  width:26px;height:26px;border-radius:6px;flex:none;
+  background:linear-gradient(135deg,#5DCCFF 0%,#9390FF 50%,#FF7BCB 100%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .35);
+}
+.mm-tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.mm-t1{display:block;width:42px;height:4px;border-radius:2px;background:#F5F5F7;opacity:.92}
+.mm-t2{display:block;width:28px;height:3px;border-radius:2px;background:#A9A9B4;opacity:.7}
+.mm-rail{position:relative;width:100%;height:3px;border-radius:999px;background:rgb(255 255 255 / .20);overflow:hidden}
+.mm-rail i{display:block;width:58%;height:100%;border-radius:999px;background:linear-gradient(90deg,#7AE0FF 0%,#D0C0FF 50%,#FFB3DF 100%)}
+.mm-play{
+  width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,#5DCCFF 0%,#9390FF 50%,#FF7BCB 100%);color:var(--ink);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .30);
+}
+.mm-play svg{width:9px;height:9px;display:block;margin-left:1px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M8 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L9.53 4.05A1 1 0 0 0 8 4.9z" fill="currentColor" stroke="none"/><circle cx="3.0" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.3 4.2L18.8 7.2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-playcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.6l5.5 3.4-5.5 3.4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15.4 7H20M4 12h2.4M11.1 12h8.9M4 17h9.4M17.6 17H20"/><circle cx="13.2" cy="7" r="2.1"/><circle cx="8.8" cy="12" r="2.1"/><circle cx="15.5" cy="17" r="2.1"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 20.8a8.8 8.8 0 1 1 0-17.6c4.9 0 8.8 3.5 8.8 7.8 0 2.5-2 4.1-4.4 4.1h-1.6c-.9 0-1.6.7-1.6 1.6 0 .4.2.8.4 1.1.3.4.4.8.4 1.2 0 1-.9 1.8-2 1.8z"/><circle cx="7.9" cy="11.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="7.8" r="1.05" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.4l2.6 2.5 5-5.2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6.5 9.2l5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path transform="translate(1 0)" d="M6.3 6.25C6.3 5.18 7.46 4.53 8.38 5.08L17.85 11.1C18.78 11.64 18.78 12.36 17.85 12.9L8.38 18.92C7.46 19.47 6.3 18.82 6.3 17.75V6.25Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="flag-us" viewBox="0 0 24 16" preserveAspectRatio="none">
+      <rect width="24" height="16" fill="#FFFFFF"/>
+      <g fill="#B22234">
+        <rect y="0" width="24" height="1.24"/><rect y="2.46" width="24" height="1.24"/>
+        <rect y="4.92" width="24" height="1.24"/><rect y="7.38" width="24" height="1.24"/>
+        <rect y="9.85" width="24" height="1.24"/><rect y="12.31" width="24" height="1.24"/>
+        <rect y="14.77" width="24" height="1.23"/>
+      </g>
+      <rect width="10.2" height="8.62" fill="#3C3B6E"/>
+      <g fill="#FFFFFF">
+        <circle cx="1.1" cy="1.0" r=".4"/><circle cx="3.1" cy="1.0" r=".4"/><circle cx="5.1" cy="1.0" r=".4"/><circle cx="7.1" cy="1.0" r=".4"/><circle cx="9.1" cy="1.0" r=".4"/>
+        <circle cx="2.1" cy="2.6" r=".4"/><circle cx="4.1" cy="2.6" r=".4"/><circle cx="6.1" cy="2.6" r=".4"/><circle cx="8.1" cy="2.6" r=".4"/>
+        <circle cx="1.1" cy="4.2" r=".4"/><circle cx="3.1" cy="4.2" r=".4"/><circle cx="5.1" cy="4.2" r=".4"/><circle cx="7.1" cy="4.2" r=".4"/><circle cx="9.1" cy="4.2" r=".4"/>
+        <circle cx="2.1" cy="5.8" r=".4"/><circle cx="4.1" cy="5.8" r=".4"/><circle cx="6.1" cy="5.8" r=".4"/><circle cx="8.1" cy="5.8" r=".4"/>
+        <circle cx="1.1" cy="7.4" r=".4"/><circle cx="3.1" cy="7.4" r=".4"/><circle cx="5.1" cy="7.4" r=".4"/><circle cx="7.1" cy="7.4" r=".4"/><circle cx="9.1" cy="7.4" r=".4"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="win">
+  <div class="window">
+    <header class="tbar">
+      <div class="logo"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></div>
+      <span class="tbar-title">Settings</span>
+      <button class="close" type="button" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+
+    <div class="wbody">
+      <aside class="side">
+        <nav class="nav" aria-label="Settings sections">
+          <a class="ni" href="settings3-general.html"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span>General</span></a>
+          <a class="ni" href="settings3-playback.html"><svg class="ic" aria-hidden="true"><use href="#i-playcircle"/></svg><span>Playback</span></a>
+          <div class="ni"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>Controls</span></div>
+          <a class="ni act" href="settings3-appearance.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span>Appearance</span><svg class="ic ck" aria-hidden="true"><use href="#i-check"/></svg></a>
+          <div class="ni"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></div>
+        </nav>
+        <div class="side-foot"><span>Made in Ukraine<span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="prefsHeartClip"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></clipPath></defs><g clip-path="url(#prefsHeartClip)"><rect x="0" y="0" width="24" height="12" fill="#0057B7"/><rect x="0" y="12" width="24" height="12" fill="#FFD700"/></g></svg></span></span></div>
+      </aside>
+
+      <main class="pane">
+        <div class="content">
+          <h1>Appearance</h1>
+
+          <section class="card acard" aria-labelledby="h-theme">
+            <h2 class="acard-head" id="h-theme">Theme</h2>
+            <div class="themes" role="radiogroup" aria-label="Theme">
+              <div class="th" role="radio" aria-checked="false" tabindex="-1" style="--t1:#0A0614;--t2:#130D22;--t3:#1D1533;--tx:#F7F3FF;--mu:#B9AFD0;--p1:#7F9BFF;--p2:#B882FF;--p3:#FF72C2">
+                <div class="mp" aria-hidden="true">
+                  <div class="mp-card">
+                    <div class="mp-top">
+                      <span class="mp-badge"><svg class="ic"><use href="#i-play"/></svg></span>
+                      <span class="mp-bars"><i class="b1"></i><i class="b2"></i></span>
+                    </div>
+                    <div class="mp-rail"><i></i></div>
+                    <div class="mp-foot">
+                      <span class="mp-dot"></span><span class="mp-dot"></span><span class="mp-dot"></span>
+                      <span class="mp-play"><svg class="ic"><use href="#i-play"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+                <span class="chk"><svg class="ic"><use href="#i-check"/></svg></span>
+                <div class="th-foot">
+                  <div class="th-name">Violet Arc</div>
+                  <div class="th-sub">Lavender + pink</div>
+                </div>
+              </div>
+
+              <div class="th" role="radio" aria-checked="false" tabindex="-1" style="--t1:#120713;--t2:#1D0D20;--t3:#2A1430;--tx:#FFF4FB;--mu:#CDB0C6;--p1:#FF7BC0;--p2:#E56BFF;--p3:#A28BFF">
+                <div class="mp" aria-hidden="true">
+                  <div class="mp-card">
+                    <div class="mp-top">
+                      <span class="mp-badge"><svg class="ic"><use href="#i-play"/></svg></span>
+                      <span class="mp-bars"><i class="b1"></i><i class="b2"></i></span>
+                    </div>
+                    <div class="mp-rail"><i></i></div>
+                    <div class="mp-foot">
+                      <span class="mp-dot"></span><span class="mp-dot"></span><span class="mp-dot"></span>
+                      <span class="mp-play"><svg class="ic"><use href="#i-play"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+                <span class="chk"><svg class="ic"><use href="#i-check"/></svg></span>
+                <div class="th-foot">
+                  <div class="th-name">Orchid Static</div>
+                  <div class="th-sub">Orchid pink + violet</div>
+                </div>
+              </div>
+
+              <div class="th" role="radio" aria-checked="false" tabindex="-1" style="--t1:#050B1A;--t2:#0B152A;--t3:#12213F;--tx:#F2F7FF;--mu:#A9BAD9;--p1:#56C8FF;--p2:#8A96FF;--p3:#E77FD8">
+                <div class="mp" aria-hidden="true">
+                  <div class="mp-card">
+                    <div class="mp-top">
+                      <span class="mp-badge"><svg class="ic"><use href="#i-play"/></svg></span>
+                      <span class="mp-bars"><i class="b1"></i><i class="b2"></i></span>
+                    </div>
+                    <div class="mp-rail"><i></i></div>
+                    <div class="mp-foot">
+                      <span class="mp-dot"></span><span class="mp-dot"></span><span class="mp-dot"></span>
+                      <span class="mp-play"><svg class="ic"><use href="#i-play"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+                <span class="chk"><svg class="ic"><use href="#i-check"/></svg></span>
+                <div class="th-foot">
+                  <div class="th-name">Cobalt Horizon</div>
+                  <div class="th-sub">Azure + violet</div>
+                </div>
+              </div>
+
+              <div class="th sel" role="radio" aria-checked="true" tabindex="0" style="--t1:#070613;--t2:#111026;--t3:#1B193C;--tx:#F5F5F7;--mu:#A9A9B4;--p1:#5DCCFF;--p2:#9390FF;--p3:#FF7BCB">
+                <div class="mp" aria-hidden="true">
+                  <div class="mp-card">
+                    <div class="mp-top">
+                      <span class="mp-badge"><svg class="ic"><use href="#i-play"/></svg></span>
+                      <span class="mp-bars"><i class="b1"></i><i class="b2"></i></span>
+                    </div>
+                    <div class="mp-rail"><i></i></div>
+                    <div class="mp-foot">
+                      <span class="mp-dot"></span><span class="mp-dot"></span><span class="mp-dot"></span>
+                      <span class="mp-play"><svg class="ic"><use href="#i-play"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+                <span class="chk"><svg class="ic"><use href="#i-check"/></svg></span>
+                <div class="th-foot">
+                  <div class="th-name">Ion Prism</div>
+                  <div class="th-sub">Violet + azure</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card acard" aria-labelledby="h-opacity">
+            <h2 class="acard-head" id="h-opacity">Opacity</h2>
+
+            <div class="op-row" role="group" aria-labelledby="op-label-1" aria-describedby="op-help-1">
+              <div class="pv pv-video" aria-hidden="true">
+                <svg class="pv-art" viewBox="0 0 176 88" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="vsky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#070B1F"/><stop offset=".42" stop-color="#222456"/>
+                      <stop offset=".7" stop-color="#7B3C78"/><stop offset=".86" stop-color="#E6828F"/>
+                      <stop offset="1" stop-color="#5A356B"/>
+                    </linearGradient>
+                    <radialGradient id="vsun" cx=".5" cy=".5" r=".5">
+                      <stop offset="0" stop-color="#FFE6C9"/><stop offset=".48" stop-color="#FFB59B"/>
+                      <stop offset="1" stop-color="#FF8CA4" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="vwater" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#342B66"/><stop offset=".5" stop-color="#141838"/>
+                      <stop offset="1" stop-color="#070A17"/>
+                    </linearGradient>
+                    <linearGradient id="vmount" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#34295F"/><stop offset="1" stop-color="#0D1029"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="176" height="88" fill="url(#vsky)"/>
+                  <circle cx="118" cy="33" r="24" fill="url(#vsun)"/>
+                  <circle cx="118" cy="33" r="8" fill="#FFE2C8" opacity=".96"/>
+                  <g fill="#FFFFFF" opacity=".65">
+                    <circle cx="22" cy="14" r=".8"/><circle cx="48" cy="9" r=".6"/><circle cx="72" cy="19" r=".7"/>
+                    <circle cx="94" cy="10" r=".6"/><circle cx="146" cy="14" r=".8"/><circle cx="160" cy="27" r=".6"/>
+                  </g>
+                  <path d="M0 56 L18 44 L34 51 L54 35 L78 55 L96 45 L116 55 L136 41 L158 53 L176 45 L176 88 L0 88Z" fill="url(#vmount)"/>
+                  <path d="M0 58 L26 50 L48 57 L70 46 L98 58 L122 50 L148 58 L176 50 L176 88 L0 88Z" fill="#0A0D25" opacity=".88"/>
+                  <rect y="57" width="176" height="31" fill="url(#vwater)"/>
+                  <g fill="#FFC4AC" opacity=".55">
+                    <rect x="107" y="59" width="22" height="1.2" rx=".6"/>
+                    <rect x="111" y="62" width="14" height="1.1" rx=".55"/>
+                    <rect x="115" y="65" width="8" height="1" rx=".5"/>
+                  </g>
+                  <g fill="#8EA7FF" opacity=".26">
+                    <rect x="18" y="62" width="28" height="1" rx=".5"/>
+                    <rect x="56" y="68" width="20" height="1" rx=".5"/>
+                    <rect x="144" y="64" width="22" height="1" rx=".5"/>
+                  </g>
+                </svg>
+                <div class="pv-band">
+                  <span class="pv-play"><svg viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg></span>
+                  <span class="pv-track"><i></i></span>
+                  <span class="pv-time"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+              <div class="op-ctl">
+                <div class="op-head">
+                  <span class="op-title" id="op-label-1">Controls over video</span>
+                  <span class="op-val" data-op-val>100%</span>
+                </div>
+                <div class="op-slider" role="slider" tabindex="0" aria-labelledby="op-label-1" aria-describedby="op-help-1" aria-valuemin="80" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100%" data-op-slider data-min="80" data-max="100" data-value="100">
+                  <div class="rail"><span class="fill"></span><span class="thumb"></span></div>
+                </div>
+                <p class="op-helper" id="op-help-1">How see-through the control band is. Stops at 80% so text stays readable.</p>
+              </div>
+            </div>
+
+            <div class="op-row" role="group" aria-labelledby="op-label-2" aria-describedby="op-help-2">
+              <div class="pv pv-desktop" aria-hidden="true">
+                <div class="dp-win dp-w1"></div>
+                <div class="dp-win dp-w2"></div>
+                <div class="dp-task"></div>
+                <div class="pv-mini" data-mini-layer>
+                  <div class="mm-art"></div>
+                  <div class="mm-tx">
+                    <i class="mm-t1"></i>
+                    <i class="mm-t2"></i>
+                    <div class="mm-rail"><i></i></div>
+                  </div>
+                  <span class="mm-play"><svg viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg></span>
+                </div>
+              </div>
+              <div class="op-ctl">
+                <div class="op-head">
+                  <span class="op-title" id="op-label-2">Mini player</span>
+                  <span class="op-val" data-op-val>100%</span>
+                </div>
+                <div class="op-slider" role="slider" tabindex="0" aria-labelledby="op-label-2" aria-describedby="op-help-2" aria-valuemin="70" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100%" data-op-slider data-min="70" data-max="100" data-value="100">
+                  <div class="rail"><span class="fill"></span><span class="thumb"></span></div>
+                </div>
+                <p class="op-helper" id="op-help-2">How see-through the whole mini player is. Stops at 70% so text stays readable.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var rows = document.querySelectorAll('.op-row');
+  function paint(row){
+    var slider = row.querySelector('[data-op-slider]');
+    var val = +slider.dataset.value, min = +slider.dataset.min, max = +slider.dataset.max;
+    var pct = (val - min) / (max - min) * 100;
+    row.querySelector('.fill').style.width = pct + '%';
+    row.querySelector('.thumb').style.left = pct + '%';
+    row.querySelector('[data-op-val]').textContent = val + '%';
+    slider.setAttribute('aria-valuenow', val);
+    slider.setAttribute('aria-valuetext', val + '%');
+    var band = row.querySelector('.pv-band');
+    if (band) {
+      var a = 0.80 + (val - 80) / 20 * 0.20;
+      band.style.background = 'linear-gradient(180deg, rgb(16 16 24 / ' + (a * 0.88).toFixed(3) + ') 0%, rgb(6 6 10 / ' + (a * 0.97).toFixed(3) + ') 100%)';
+    }
+    var mini = row.querySelector('[data-mini-layer]');
+    if (mini) mini.style.opacity = (val / 100).toFixed(2);
+  }
+  rows.forEach(function(row){
+    var slider = row.querySelector('[data-op-slider]');
+    var min = +slider.dataset.min, max = +slider.dataset.max;
+    function set(v){ slider.dataset.value = Math.max(min, Math.min(max, v)); paint(row); }
+    slider.addEventListener('keydown', function(e){
+      var v = +slider.dataset.value, step = e.shiftKey ? 5 : 1;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { set(v - step); e.preventDefault(); }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { set(v + step); e.preventDefault(); }
+      else if (e.key === 'Home') { set(min); e.preventDefault(); }
+      else if (e.key === 'End') { set(max); e.preventDefault(); }
+    });
+    function fromPointer(e){
+      var rail = slider.querySelector('.rail').getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (e.clientX - rail.left) / rail.width));
+      set(Math.round(min + p * (max - min)));
+    }
+    slider.addEventListener('pointerdown', function(e){
+      slider.setPointerCapture(e.pointerId); fromPointer(e);
+    });
+    slider.addEventListener('pointermove', function(e){ if (slider.hasPointerCapture(e.pointerId)) fromPointer(e); });
+    paint(row);
+  });
+})();
+</script>
+</body>
+</html>

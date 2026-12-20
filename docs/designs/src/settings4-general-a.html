@@ -1,0 +1,329 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings · General</title>
+<style id="shell-css">
+/* ============================================================
+   Shared Settings shell CSS (identical in all settings3 pages)
+   ============================================================ */
+:root{
+  --bg:#07060D;
+  --surface:#0F0F11;
+  --elevated:#18181B;
+  --hover:#202024;
+  --hair:#26262B;
+  --edge-control:#6E6E7A;
+  --text:#F5F5F7;
+  --muted:#A9A9B4;
+  --accent:#A78BFF;
+  --success:#5FE07A;
+  --ink:#060607;
+  --track:#6863AB;
+  --slider-fill:#F5F5F7;
+  --switch-off-thumb:#8E8E99;
+  --play-1:#5DCCFF;
+  --play-2:#9390FF;
+  --play-3:#FF7BCB;
+  --grad-play:linear-gradient(135deg,var(--play-1) 0%,var(--play-2) 50%,var(--play-3) 100%);
+  --font-ui:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --font-display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg)}
+body{
+  font-family:var(--font-ui);font-size:13px;line-height:18px;color:var(--text);
+  font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.win{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg)}
+.ic{
+  width:18px;height:18px;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+
+/* Floating window: 720 x 500 at (280, 110), Option A Violet Vault shell */
+.window{
+  position:absolute;left:280px;top:110px;width:720px;height:500px;
+  border-radius:14px;border:1px solid rgb(255 255 255 / .09);
+  border-top-color:rgb(206 190 255 / .22);
+  background-color:#0B0817;
+  background-image:
+    radial-gradient(ellipse 46% 28% at 50% -6%,
+      rgb(167 139 255 / .035) 0%,
+      rgb(167 139 255 / .014) 42%,
+      rgb(167 139 255 / 0) 74%),
+    radial-gradient(ellipse 104% 72% at 50% -12%,
+      rgb(94 48 248 / .20) 0%,
+      rgb(94 48 248 / .105) 36%,
+      rgb(94 48 248 / .032) 62%,
+      rgb(94 48 248 / 0) 82%),
+    linear-gradient(180deg,
+      #120D24 0%,
+      #0E0A1C 28%,
+      #0A0814 55%,
+      #080711 78%,
+      #07060D 100%);
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  box-shadow:
+    inset 0 1px 0 rgb(214 200 255 / .10),
+    0 32px 80px rgb(0 0 0 / .70),
+    0 10px 28px rgb(0 0 0 / .50);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+
+/* Title bar: 48 px, transparent over Gradient B, close only */
+.tbar{
+  height:48px;flex:none;display:flex;align-items:center;
+  padding:0 8px 0 14px;background:transparent;
+  border-bottom:1px solid rgb(255 255 255 / .07);
+}
+.logo{
+  width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;
+  background-image:var(--grad-play);color:var(--ink);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .32);
+}
+.logo .ic{width:15px;height:15px;stroke:none}
+.tbar-title{margin-left:10px;font-size:13px;line-height:18px;font-weight:600;letter-spacing:0}
+.close{
+  margin-left:auto;width:32px;height:32px;border-radius:7px;
+  display:grid;place-items:center;color:var(--muted);flex:none;
+}
+.close .ic{width:14px;height:14px;stroke-width:1.8}
+.close:hover{background:rgb(255 255 255 / .06);color:var(--text)}
+
+.wbody{flex:1;min-height:0;display:flex}
+
+/* Sidebar: 176 px, transparent, hairline right, padding 10 / 8 */
+.side{
+  width:176px;flex:none;background:transparent;
+  border-right:1px solid rgb(255 255 255 / .07);
+  padding:10px 8px;display:flex;flex-direction:column;
+}
+.nav{display:flex;flex-direction:column;gap:2px}
+.ni{
+  height:36px;border-radius:8px;display:flex;align-items:center;gap:10px;
+  padding:0 10px;font-size:13px;line-height:18px;font-weight:500;
+  color:var(--muted);white-space:nowrap;
+}
+.ni .ic{width:18px;height:18px;color:var(--muted)}
+.ni .ck{margin-left:auto;width:13px;height:13px;color:var(--accent);stroke-width:2.6}
+.ni.act{
+  background:var(--elevated);color:var(--text);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .045);
+}
+.ni.act > .ic:first-child{color:var(--accent)}
+.side-foot{
+  margin-top:auto;padding:0 2px 2px;text-align:center;
+  font-size:11px;line-height:16px;color:var(--muted);white-space:nowrap;
+}
+.heart svg{
+  width:14px;height:14px;display:inline-block;
+  vertical-align:-3px;margin-left:4px;
+}
+
+/* Pane and content column */
+.pane{flex:1;min-width:0;padding:20px 24px 16px;overflow:hidden;background:transparent}
+.content{width:100%;max-width:496px}
+h1{
+  font-family:var(--font-display);font-size:20px;line-height:26px;font-weight:600;
+  letter-spacing:0;color:var(--text);margin-bottom:12px;
+}
+
+/* Shared type and cards */
+.card{
+  background:var(--surface);border:1px solid var(--hair);border-radius:12px;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .04);
+}
+.card-title,.row-title{font-size:13px;line-height:18px;font-weight:600;color:var(--text)}
+.helper{font-size:12px;line-height:16px;font-weight:400;color:var(--muted)}
+.sec-label{margin:0 0 6px 2px;font-size:12px;line-height:16px;font-weight:600;color:var(--muted)}
+
+/* Raised controls: select, segmented, switches, radios */
+.select{
+  height:36px;width:210px;flex:none;border-radius:8px;
+  background:var(--elevated);border:1px solid var(--edge-control);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .045);
+  display:flex;align-items:center;gap:8px;padding:0 8px 0 10px;
+  font-size:13px;line-height:18px;font-weight:500;color:var(--text);white-space:nowrap;
+}
+.flag{
+  width:20px;height:14px;border-radius:2px;overflow:hidden;flex:none;
+  background:#fff;box-shadow:0 0 0 1px rgb(255 255 255 / .14);
+}
+.flag svg{width:100%;height:100%;display:block}
+.lang-second{color:var(--muted);font-weight:400;margin-left:-3px}
+.select .chev{margin-left:auto;width:14px;height:14px;color:var(--muted);stroke-width:2.1}
+
+.seg{
+  display:grid;gap:2px;padding:2px;height:36px;
+  background:var(--elevated);border:1px solid rgb(255 255 255 / .14);border-radius:8px;
+  box-shadow:inset 0 1px 2px rgb(0 0 0 / .35);
+}
+.seg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg.c7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.seg-btn{
+  display:flex;align-items:center;justify-content:center;padding:0 4px;border-radius:6px;
+  font-size:13px;line-height:18px;font-weight:600;color:var(--text);white-space:nowrap;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.seg-btn.on{
+  background-image:var(--grad-play);color:var(--ink);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .32);
+}
+
+.sw{
+  position:relative;width:40px;height:24px;border-radius:999px;flex:none;
+  background:var(--hover);
+  box-shadow:inset 0 0 0 1px var(--edge-control),inset 0 1px 2px rgb(0 0 0 / .35);
+}
+.sw::after{
+  content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;
+  border-radius:50%;background:var(--switch-off-thumb);
+}
+.sw.on{background:var(--accent);box-shadow:inset 0 1px 0 rgb(255 255 255 / .20)}
+.sw.on::after{left:19px;background:var(--ink)}
+
+.radio{
+  width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:#131316;box-shadow:inset 0 0 0 1.5px var(--edge-control);
+}
+.radio i{width:7px;height:7px;border-radius:50%;background:var(--ink);display:none}
+.on > .radio{background:var(--accent);box-shadow:inset 0 1px 0 rgb(255 255 255 / .20)}
+.on > .radio i{display:block}
+</style>
+<style id="page-css">
+/* General page */
+.gsection + .gsection{margin-top:16px}
+.gcard{padding:2px 14px}
+.grow{display:flex;align-items:center;gap:16px;min-height:50px;padding:8px 0}
+.grow + .grow{border-top:1px solid var(--hair)}
+.grow-tx{flex:1;min-width:0}
+.grow .helper{white-space:nowrap}
+.grow .select,.grow .seg{flex:none}
+.grow .seg{width:210px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M8 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L9.53 4.05A1 1 0 0 0 8 4.9z" fill="currentColor" stroke="none"/><circle cx="3.0" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.3 4.2L18.8 7.2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-playcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.6l5.5 3.4-5.5 3.4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15.4 7H20M4 12h2.4M11.1 12h8.9M4 17h9.4M17.6 17H20"/><circle cx="13.2" cy="7" r="2.1"/><circle cx="8.8" cy="12" r="2.1"/><circle cx="15.5" cy="17" r="2.1"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 20.8a8.8 8.8 0 1 1 0-17.6c4.9 0 8.8 3.5 8.8 7.8 0 2.5-2 4.1-4.4 4.1h-1.6c-.9 0-1.6.7-1.6 1.6 0 .4.2.8.4 1.1.3.4.4.8.4 1.2 0 1-.9 1.8-2 1.8z"/><circle cx="7.9" cy="11.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="7.8" r="1.05" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.4l2.6 2.5 5-5.2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6.5 9.2l5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path transform="translate(1 0)" d="M6.3 6.25C6.3 5.18 7.46 4.53 8.38 5.08L17.85 11.1C18.78 11.64 18.78 12.36 17.85 12.9L8.38 18.92C7.46 19.47 6.3 18.82 6.3 17.75V6.25Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="flag-us" viewBox="0 0 24 16" preserveAspectRatio="none">
+      <rect width="24" height="16" fill="#FFFFFF"/>
+      <g fill="#B22234">
+        <rect y="0" width="24" height="1.24"/><rect y="2.46" width="24" height="1.24"/>
+        <rect y="4.92" width="24" height="1.24"/><rect y="7.38" width="24" height="1.24"/>
+        <rect y="9.85" width="24" height="1.24"/><rect y="12.31" width="24" height="1.24"/>
+        <rect y="14.77" width="24" height="1.23"/>
+      </g>
+      <rect width="10.2" height="8.62" fill="#3C3B6E"/>
+      <g fill="#FFFFFF">
+        <circle cx="1.1" cy="1.0" r=".4"/><circle cx="3.1" cy="1.0" r=".4"/><circle cx="5.1" cy="1.0" r=".4"/><circle cx="7.1" cy="1.0" r=".4"/><circle cx="9.1" cy="1.0" r=".4"/>
+        <circle cx="2.1" cy="2.6" r=".4"/><circle cx="4.1" cy="2.6" r=".4"/><circle cx="6.1" cy="2.6" r=".4"/><circle cx="8.1" cy="2.6" r=".4"/>
+        <circle cx="1.1" cy="4.2" r=".4"/><circle cx="3.1" cy="4.2" r=".4"/><circle cx="5.1" cy="4.2" r=".4"/><circle cx="7.1" cy="4.2" r=".4"/><circle cx="9.1" cy="4.2" r=".4"/>
+        <circle cx="2.1" cy="5.8" r=".4"/><circle cx="4.1" cy="5.8" r=".4"/><circle cx="6.1" cy="5.8" r=".4"/><circle cx="8.1" cy="5.8" r=".4"/>
+        <circle cx="1.1" cy="7.4" r=".4"/><circle cx="3.1" cy="7.4" r=".4"/><circle cx="5.1" cy="7.4" r=".4"/><circle cx="7.1" cy="7.4" r=".4"/><circle cx="9.1" cy="7.4" r=".4"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="win">
+  <div class="window">
+    <header class="tbar">
+      <div class="logo"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></div>
+      <span class="tbar-title">Settings</span>
+      <button class="close" type="button" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+
+    <div class="wbody">
+      <aside class="side">
+        <nav class="nav" aria-label="Settings sections">
+          <a class="ni act" href="settings3-general.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span>General</span><svg class="ic ck" aria-hidden="true"><use href="#i-check"/></svg></a>
+          <a class="ni" href="settings3-playback.html"><svg class="ic" aria-hidden="true"><use href="#i-playcircle"/></svg><span>Playback</span></a>
+          <div class="ni"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>Controls</span></div>
+          <a class="ni" href="settings3-appearance.html"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span>Appearance</span></a>
+          <div class="ni"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></div>
+        </nav>
+        <div class="side-foot"><span>Made in Ukraine<span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="prefsHeartClip"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></clipPath></defs><g clip-path="url(#prefsHeartClip)"><rect x="0" y="0" width="24" height="12" fill="#0057B7"/><rect x="0" y="12" width="24" height="12" fill="#FFD700"/></g></svg></span></span></div>
+      </aside>
+
+      <main class="pane">
+        <div class="content">
+          <h1>General</h1>
+
+          <section class="gsection" aria-labelledby="sec-lang">
+            <h2 class="sec-label" id="sec-lang">Language and files</h2>
+            <div class="card gcard">
+              <div class="grow">
+                <div class="grow-tx">
+                  <div class="row-title">Language</div>
+                  <p class="helper">Applies immediately.</p>
+                </div>
+                <div class="select" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-label="Language: English, English">
+                  <span class="flag"><svg viewBox="0 0 24 16" aria-hidden="true"><use href="#flag-us"/></svg></span>
+                  <span>English</span><span class="lang-second">· English</span>
+                  <svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg>
+                </div>
+              </div>
+              <div class="grow">
+                <div class="grow-tx">
+                  <div class="row-title">Open files</div>
+                  <p class="helper">Where new files start playing.</p>
+                </div>
+                <div class="seg c2" role="radiogroup" aria-label="Open files">
+                  <span class="seg-btn on" role="radio" aria-checked="true">Same window</span>
+                  <span class="seg-btn" role="radio" aria-checked="false">New window</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="gsection" aria-labelledby="sec-window">
+            <h2 class="sec-label" id="sec-window">Window and tray</h2>
+            <div class="card gcard">
+              <div class="grow">
+                <div class="grow-tx">
+                  <div class="row-title">Close to system tray</div>
+                  <p class="helper">Keeps playback running in the tray; quit from the tray icon.</p>
+                </div>
+                <span class="sw" role="switch" aria-checked="false" aria-label="Close to system tray"></span>
+              </div>
+              <div class="grow">
+                <div class="grow-tx">
+                  <div class="row-title">Remember window size and position</div>
+                  <p class="helper">Reopens at the same size and in the same place.</p>
+                </div>
+                <span class="sw on" role="switch" aria-checked="true" aria-label="Remember window size and position"></span>
+              </div>
+              <div class="grow">
+                <div class="grow-tx">
+                  <div class="row-title">Keep mini player on top</div>
+                  <p class="helper">The mini player stays above other windows, even when you switch apps.</p>
+                </div>
+                <span class="sw on" role="switch" aria-checked="true" aria-label="Keep mini player on top"></span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

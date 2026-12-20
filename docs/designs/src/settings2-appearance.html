@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neutral-ion-b">
+<head>
+<meta charset="utf-8">
+<title>Settings · Appearance · Neutral B</title>
+<style>
+  :root {
+    --bg: #060607; --surface: #0F0F11; --elevated: #18181B; --hover: #202024;
+    --border: #2A2A2F; --hair: #2A2A2F; --hair-el: #33333A;
+    --accent: #A78BFF; --accent2: #5FCCFF;
+    --text: #F5F5F7; --muted: #A9A9B4; --danger: #FF587A; --success: #5FE07A;
+    --ink: #060607; --track: #6863AB;
+    --play-1: #5DCCFF; --play-2: #9390FF; --play-3: #FF7BCB;
+    --grad-play: linear-gradient(135deg, var(--play-1) 0%, var(--play-2) 50%, var(--play-3) 100%);
+    --radius: 12px;
+    --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font-ui); font-size: 14px; line-height: 20px; color: var(--text); font-synthesis: none; }
+  .win { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  .ic { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* Floating window: 1120 x 672 at (80, 24) */
+  .window {
+    position: absolute; left: 80px; top: 24px; width: 1120px; height: 672px;
+    border-radius: var(--radius); background: var(--bg); border: 1px solid var(--hair-el);
+    box-shadow: 0 32px 80px rgb(0 0 0 / .72), 0 8px 24px rgb(0 0 0 / .48);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  /* Title bar 56 px */
+  .tbar {
+    height: 56px; flex: none; display: flex; align-items: center;
+    padding: 0 8px 0 16px; border-bottom: 1px solid var(--hair); background: var(--bg);
+  }
+  .logo {
+    width: 26px; height: 26px; border-radius: 8px; flex: none;
+    background: var(--grad-play); color: var(--ink); display: grid; place-items: center;
+  }
+  .logo .ic { width: 15px; height: 15px; stroke: none; }
+  .tbar-title { margin-left: 10px; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .caption { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+  .cap { width: 46px; height: 32px; border-radius: 6px; display: grid; place-items: center; color: var(--text); }
+  .cap .ic { width: 13px; height: 13px; stroke-width: 1.5; }
+
+  .wbody { flex: 1; min-height: 0; display: flex; }
+
+  /* Sidebar 236 px */
+  .side {
+    width: 236px; flex: none; background: var(--surface); border-right: 1px solid var(--hair);
+    padding: 14px 12px 14px; display: flex; flex-direction: column;
+  }
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .ni {
+    height: 40px; border-radius: 8px; display: flex; align-items: center; gap: 12px;
+    padding: 0 10px 0 12px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--muted);
+  }
+  .ni .ic { width: 20px; height: 20px; color: var(--muted); }
+  .ni .ck { margin-left: auto; width: 16px; height: 16px; color: var(--accent); stroke-width: 2.6; }
+  .ni.act { background: var(--elevated); color: var(--text); }
+  .ni.act .ic:first-child { color: var(--accent); }
+  .side-foot {
+    margin-top: auto; display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px 2px; font-size: 12px; line-height: 16px; color: var(--muted);
+  }
+  .side-foot .ic { width: 16px; height: 16px; color: var(--success); stroke-width: 2; }
+
+  /* Content pane, column max 800 centered */
+  .pane { flex: 1; min-width: 0; padding: 22px 32px 20px; display: flex; flex-direction: column; background: var(--bg); }
+  .col { width: 100%; max-width: 800px; margin: 0 auto; }
+  h1 {
+    font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 700;
+    letter-spacing: -.005em; color: var(--text); margin-bottom: 18px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .card + .card { margin-top: 16px; }
+  .card h2 { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+
+  /* Theme tiles */
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .th {
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+    background: var(--surface); display: flex; flex-direction: column; min-width: 0;
+  }
+  .th.sel { border-color: var(--accent); }
+  .mp {
+    position: relative; height: 118px; flex: none; overflow: hidden;
+    background: linear-gradient(155deg, var(--t1) 0%, var(--t3) 100%);
+    padding: 11px;
+  }
+  .mp::before {
+    content: ""; position: absolute; right: -26px; top: -34px; width: 110px; height: 110px; border-radius: 50%;
+    background: var(--p3); opacity: .30; filter: blur(26px); pointer-events: none;
+  }
+  .mp-card {
+    position: relative; height: 100%; border-radius: 10px; padding: 9px 10px 8px;
+    background: linear-gradient(180deg, var(--t2) 0%, var(--t3) 100%);
+    border: 1px solid rgb(255 255 255 / .09);
+    box-shadow: 0 8px 18px -10px rgb(0 0 0 / .75);
+    display: flex; flex-direction: column;
+  }
+  .mp-top { display: flex; align-items: center; gap: 7px; }
+  .mp-badge {
+    width: 16px; height: 16px; border-radius: 5px; flex: none; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--p1) 0%, var(--p2) 50%, var(--p3) 100%); color: var(--t1);
+  }
+  .mp-badge .ic { width: 9px; height: 9px; stroke: none; }
+  .mp-bars { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+  .mp-bars i { display: block; border-radius: 3px; background: var(--tx); }
+  .mp-bars .b1 { width: 62%; height: 5px; opacity: .92; }
+  .mp-bars .b2 { width: 40%; height: 4px; background: var(--mu); opacity: .62; }
+  .mp-rail { margin-top: auto; height: 3px; border-radius: 999px; background: rgb(255 255 255 / .14); overflow: hidden; }
+  .mp-rail i { display: block; width: 64%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--p1) 0%, var(--p2) 50%, var(--p3) 100%); }
+  .mp-foot { margin-top: 7px; display: flex; align-items: center; gap: 6px; }
+  .mp-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--tx); opacity: .55; display: block; }
+  .mp-play {
+    margin-left: auto; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--p1) 0%, var(--p2) 50%, var(--p3) 100%); color: var(--t1);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .30);
+  }
+  .mp-play .ic { width: 10px; height: 10px; stroke: none; }
+
+  .th-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    height: 54px; padding: 0 11px 0 12px; background: var(--surface);
+  }
+  .th.sel .th-foot { background: var(--elevated); }
+  .th-name { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .th-sub { font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; }
+  .chk {
+    width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    box-shadow: inset 0 0 0 1.5px rgb(167 139 255 / .45);
+  }
+  .th.sel .chk { background: var(--accent); box-shadow: none; color: var(--ink); }
+  .chk .ic { width: 11px; height: 11px; stroke-width: 3; display: none; }
+  .th.sel .chk .ic { display: block; }
+
+  /* Opacity and mini player */
+  .sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .sblock { min-width: 0; }
+  .shead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .sname { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .sval { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums lining-nums; }
+  .slider { position: relative; height: 24px; margin-top: 6px; display: flex; align-items: center; }
+  .rail { position: relative; width: 100%; height: 4px; border-radius: 999px; background: var(--track); }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 999px; background: var(--accent); }
+  .thumb {
+    position: absolute; top: 50%; left: 100%; width: 14px; height: 14px; border-radius: 50%;
+    transform: translate(-50%, -50%); background: var(--text);
+    box-shadow: 0 0 0 3px var(--surface);
+  }
+  .shelp { margin-top: 6px; font-size: 12px; line-height: 16px; color: var(--muted); }
+
+  .tog-row {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hair);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px;
+  }
+  .row-title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .row-desc { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .tog {
+    width: 40px; height: 24px; border-radius: 999px; flex: none; position: relative;
+    background: var(--hover); box-shadow: inset 0 0 0 1px var(--hair-el);
+  }
+  .tog i {
+    position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+    background: #8E8E99; display: block;
+  }
+  .tog.on { background: var(--accent); box-shadow: none; }
+  .tog.on i { left: 19px; background: var(--ink); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M8 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L9.53 4.05A1 1 0 0 0 8 4.9z" fill="currentColor" stroke="none"/><circle cx="3.0" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.3 4.2L18.8 7.2"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-playcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.6l5.5 3.4-5.5 3.4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15.4 7H20M4 12h2.4M11.1 12h8.9M4 17h9.4M17.6 17H20"/><circle cx="13.2" cy="7" r="2.1"/><circle cx="8.8" cy="12" r="2.1"/><circle cx="15.5" cy="17" r="2.1"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 20.8a8.8 8.8 0 1 1 0-17.6c4.9 0 8.8 3.5 8.8 7.8 0 2.5-2 4.1-4.4 4.1h-1.6c-.9 0-1.6.7-1.6 1.6 0 .4.2.8.4 1.1.3.4.4.8.4 1.2 0 1-.9 1.8-2 1.8z"/><circle cx="7.9" cy="11.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="7.8" r="1.05" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.4l2.6 2.5 5-5.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path transform="translate(1 0)" d="M6.3 6.25C6.3 5.18 7.46 4.53 8.38 5.08L17.85 11.1C18.78 11.64 18.78 12.36 17.85 12.9L8.38 18.92C7.46 19.47 6.3 18.82 6.3 17.75V6.25Z" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<div class="win">
+  <div class="window">
+    <header class="tbar">
+      <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
+      <span class="tbar-title">Settings</span>
+      <div class="caption">
+        <div class="cap"><svg class="ic"><use href="#i-min"/></svg></div>
+        <div class="cap"><svg class="ic"><use href="#i-max"/></svg></div>
+        <div class="cap"><svg class="ic"><use href="#i-close"/></svg></div>
+      </div>
+    </header>
+
+    <div class="wbody">
+      <aside class="side">
+        <nav class="nav">
+          <div class="ni"><svg class="ic"><use href="#i-gear"/></svg><span>General</span></div>
+          <div class="ni"><svg class="ic"><use href="#i-playcircle"/></svg><span>Playback</span></div>
+          <div class="ni"><svg class="ic"><use href="#i-sliders"/></svg><span>Controls</span></div>
+          <div class="ni act"><svg class="ic"><use href="#i-palette"/></svg><span>Appearance</span><svg class="ic ck"><use href="#i-check"/></svg></div>
+          <div class="ni"><svg class="ic"><use href="#i-info"/></svg><span>About</span></div>
+        </nav>
+        <div class="side-foot">
+          <svg class="ic"><use href="#i-checkcircle"/></svg>
+          <span>Changes saved automatically</span>
+        </div>
+      </aside>
+
+      <main class="pane">
+        <div class="col">
+          <h1>Appearance</h1>
+
+          <section class="card">
+            <h2>Theme</h2>
+            <div class="themes" role="radiogroup" aria-label="Theme">
+              <div class="th" role="radio" aria-checked="false" tabindex="-1" style="--t1:#0A0614;--t2:#130D22;--t3:#1D1533;--tx:#F7F3FF;--mu:#B9AFD0;--p1:#7F9BFF;--p2:#B882FF;--p3:#FF72C2">
+                <div class="mp" aria-hidden="true">
+                  <div class="mp-card">
+                    <div class="mp-top">
+                      <span class="mp-badge"><svg class="ic"><use href="#i-play"/></svg></span>
+                      <span class="mp-bars"><i class="b1"></i><i class="b2"></i></span>
+                    </div>
+                    <div class="mp-rail"><i></i></div>
+                    <div class="mp-foot">
+                      <span class="mp-dot"></span><span class="mp-dot"></span><span class="mp-dot"></span>
+                      <span class="mp-play"><svg class="ic"><use href="#i-play"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="th-foot">
+                  <div>
+                    <div class="th-name">Violet Arc</div>
+                    <div class="th-sub">Lavender + pink</div>
+                  </div>
+                  <span class="chk"><svg class="ic"><use href="#i-check"/></svg></span>
+                </div>
+              </div>
+
+              <div class="th" role="radio" aria-checked="false" tabindex="-1" style="--t1:#120713;--t2:#1D0D20;--t3:#2A1430;--tx:#FFF4FB;--mu:#CDB0C6;--p1:#FF7BC0;--p2:#E56BFF;--p3:#A28BFF">
+                <div class="mp" aria-hidden="true">
+                  <div class="mp-card">
+                    <div class="mp-top">
+                      <span class="mp-badge"><svg class="ic"><use href="#i-play"/></svg></span>
+                      <span class="mp-bars"><i class="b1"></i><i class="b2"></i></span>
+                    </div>
+                    <div class="mp-rail"><i></i></div>
+                    <div class="mp-foot">
+                      <span class="mp-dot"></span><span class="mp-dot"></span><span class="mp-dot"></span>
+                      <span class="mp-play"><svg class="ic"><use href="#i-play"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="th-foot">
+                  <div>
+                    <div class="th-name">Orchid Static</div>
+                    <div class="th-sub">Orchid pink + violet</div>
+                  </div>
+                  <span class="chk"><svg class="ic"><use href="#i-check"/></svg></span>
+                </div>
+              </div>
+
+              <div class="th" role="radio" aria-checked="false" tabindex="-1" style="--t1:#050B1A;--t2:#0B152A;--t3:#12213F;--tx:#F2F7FF;--mu:#A9BAD9;--p1:#56C8FF;--p2:#8A96FF;--p3:#E77FD8">
+                <div class="mp" aria-hidden="true">
+                  <div class="mp-card">
+                    <div class="mp-top">
+                      <span class="mp-badge"><svg class="ic"><use href="#i-play"/></svg></span>
+                      <span class="mp-bars"><i class="b1"></i><i class="b2"></i></span>
+                    </div>
+                    <div class="mp-rail"><i></i></div>
+                    <div class="mp-foot">
+                      <span class="mp-dot"></span><span class="mp-dot"></span><span class="mp-dot"></span>
+                      <span class="mp-play"><svg class="ic"><use href="#i-play"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="th-foot">
+                  <div>
+                    <div class="th-name">Cobalt Horizon</div>
+                    <div class="th-sub">Azure + violet</div>
+                  </div>
+                  <span class="chk"><svg class="ic"><use href="#i-check"/></svg></span>
+                </div>
+              </div>
+
+              <div class="th sel" role="radio" aria-checked="true" tabindex="0" style="--t1:#070613;--t2:#111026;--t3:#1B193C;--tx:#F5F5F7;--mu:#A9A9B4;--p1:#5DCCFF;--p2:#9390FF;--p3:#FF7BCB">
+                <div class="mp" aria-hidden="true">
+                  <div class="mp-card">
+                    <div class="mp-top">
+                      <span class="mp-badge"><svg class="ic"><use href="#i-play"/></svg></span>
+                      <span class="mp-bars"><i class="b1"></i><i class="b2"></i></span>
+                    </div>
+                    <div class="mp-rail"><i></i></div>
+                    <div class="mp-foot">
+                      <span class="mp-dot"></span><span class="mp-dot"></span><span class="mp-dot"></span>
+                      <span class="mp-play"><svg class="ic"><use href="#i-play"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="th-foot">
+                  <div>
+                    <div class="th-name">Ion Prism</div>
+                    <div class="th-sub">Violet + azure</div>
+                  </div>
+                  <span class="chk"><svg class="ic"><use href="#i-check"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Opacity and mini player</h2>
+            <div class="sliders">
+              <div class="sblock">
+                <div class="shead"><span class="sname">Controls over video</span><span class="sval">100%</span></div>
+                <div class="slider" role="slider" aria-label="Controls over video" aria-valuemin="80" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100%">
+                  <div class="rail"><span class="fill"></span><span class="thumb"></span></div>
+                </div>
+                <div class="shelp">80% is the most see-through the glass band goes while text stays readable.</div>
+              </div>
+              <div class="sblock">
+                <div class="shead"><span class="sname">Mini player window</span><span class="sval">100%</span></div>
+                <div class="slider" role="slider" aria-label="Mini player window" aria-valuemin="50" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100%">
+                  <div class="rail"><span class="fill"></span><span class="thumb"></span></div>
+                </div>
+                <div class="shelp">Fades the whole floating mini player.</div>
+              </div>
+            </div>
+            <div class="tog-row">
+              <div>
+                <div class="row-title">Mini player always on top</div>
+                <div class="row-desc">Keeps the mini player above other windows.</div>
+              </div>
+              <span class="tog on" role="switch" aria-checked="true" aria-label="Mini player always on top"><i></i></span>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+</body>
+</html>

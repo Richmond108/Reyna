@@ -1,0 +1,16 @@
+node_modules
+dist
+src-tauri/target
+src-tauri/gen
+src-tauri/resources/mpv/mpv.exe
+src-tauri/resources/mpv/d3dcompiler_43.dll
+src-tauri/resources/mpv/mpv.com
+src-tauri/*.key
+src-tauri/*.key.pub
+src-tauri/.updater-key-password
+*.log
+.DS_Store
+Thumbs.db
+*.bak
+*.bak-*
+*.bak-*

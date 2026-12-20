@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="mint">
+<head>
+<meta charset="utf-8">
+<title>Tracks, Mint Condition</title>
+<style>
+  :root {
+    --bg: #0E1110;
+    --surface: #161B19;
+    --elevated: #1F2623;
+    --accent: #3DDC97;
+    --text: #F2F7F4;
+    --muted: #9BA8A2;
+    --hover: #27312D;
+    --ink: #08130E;
+    --hair: rgba(39, 49, 45, .6);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font-ui); font-size: 14px; line-height: 20px; color: var(--text); -webkit-font-smoothing: antialiased; }
+  .win { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  .ic { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* Top bar */
+  .topbar { position: absolute; top: 0; left: 0; right: 0; height: 56px; background: var(--surface); border-bottom: 1px solid var(--hair); display: flex; align-items: center; padding-left: 16px; z-index: 40; }
+  .iconbtn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text); flex: none; }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; flex: none; }
+  .logo .ic { width: 18px; height: 18px; }
+  .topbar .logo { margin-left: 8px; }
+  .caption { margin-left: auto; display: flex; align-items: center; height: 100%; }
+  .cap { width: 46px; height: 32px; display: flex; align-items: center; justify-content: center; color: var(--text); }
+  .cap .ic { width: 15px; height: 15px; stroke-width: 1.4; }
+  .cap.close .ic { width: 14px; height: 14px; }
+
+  /* Stage */
+  .stage { position: absolute; top: 56px; left: 8px; right: 8px; bottom: 8px; background: #000; border-radius: var(--radius-md); overflow: hidden; z-index: 1; }
+  .frame { position: absolute; left: 56px; top: 4px; width: 1152px; height: 648px; border-radius: var(--radius-md); overflow: hidden; background: #050706; }
+  .frame svg { width: 100%; height: 100%; display: block; }
+  .scrim-top { position: absolute; top: 0; left: 0; right: 0; height: 160px; background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,0) 100%); z-index: 2; }
+  .scrim-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 240px; background: linear-gradient(0deg, rgba(0,0,0,.90) 0%, rgba(0,0,0,.58) 48%, rgba(0,0,0,0) 100%); z-index: 2; }
+  .titleblock { position: absolute; top: 16px; left: 24px; max-width: min(60%, 720px); z-index: 3; }
+  .titleblock h1 { font-family: var(--font-display); font-size: 20px; line-height: 26px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  .titleblock .meta { margin-top: 2px; font-size: 12px; line-height: 16px; color: rgba(255,255,255,.78); text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  .subtitle { position: absolute; left: 0; right: 0; bottom: 236px; text-align: center; z-index: 3; font-family: var(--font-ui); font-weight: 600; font-size: 24px; line-height: 30px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+
+  /* Bottom overlay band: 8 + 24 + 8 + 72 = 112 */
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 112px; z-index: 10; display: flex; flex-direction: column; padding-top: 8px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.32) 32%, rgba(10,13,12,.88) 100%); }
+  .seekrow { height: 24px; margin: 0 24px; display: flex; align-items: center; position: relative; }
+  .seek { position: relative; width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,.22); }
+  .seek .buf { position: absolute; left: 0; top: 0; bottom: 0; width: 52%; border-radius: 999px; background: rgba(255,255,255,.42); }
+  .seek .played { position: absolute; left: 0; top: 0; bottom: 0; width: 35.6%; border-radius: 999px; background: var(--accent); }
+  .seek .tick { position: absolute; top: -1px; bottom: -1px; width: 2px; border-radius: 1px; background: rgba(255,255,255,.34); }
+  .seek .handle { position: absolute; top: 50%; left: 35.6%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.65); }
+  .controls { height: 72px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 16px; padding: 0 24px; }
+  .cluster { display: flex; align-items: center; gap: 4px; }
+  .left { justify-self: start; }
+  .center { justify-self: center; gap: 8px; }
+  .right { justify-self: end; gap: 4px; }
+  .time { font-size: 13px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+  .elapsed { min-width: 60px; margin-right: 2px; }
+  .total { min-width: 68px; text-align: right; margin-left: 6px; }
+  .iconbtn.is-active { background: var(--hover); color: var(--accent); }
+  .pill { min-width: 48px; height: 32px; border-radius: 999px; background: var(--hover); color: var(--text); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-left: 6px; }
+  .play { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; flex: none; margin: 0 4px; }
+  .play .ic { width: 28px; height: 28px; margin-left: 3px; }
+  .vol { position: relative; width: 96px; height: 24px; display: flex; align-items: center; margin: 0 6px 0 2px; }
+  .vol .vtrk { position: relative; width: 100%; height: 4px; border-radius: 999px; background: rgba(255,255,255,.26); }
+  .vol .vfill { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border-radius: 999px; background: var(--text); }
+  .vol .knob { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--text); transform: translate(-50%, -50%); box-shadow: 0 1px 3px rgba(0,0,0,.6); }
+
+  /* Tracks drawer */
+  .drawer { position: absolute; top: 64px; right: 8px; bottom: 120px; width: 589px; background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius-lg); box-shadow: 0 16px 48px rgba(0,0,0,.55); z-index: 30; display: flex; flex-direction: column; overflow: hidden; }
+  .drawer-head { height: 56px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 20px; border-bottom: 1px solid var(--hair); }
+  .drawer-head h2 { font-family: var(--font-display); font-size: 18px; line-height: 26px; font-weight: 600; flex: none; }
+  .drawer-head .fname { flex: 1; min-width: 0; font-size: 13px; line-height: 18px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .col { padding: 14px 12px 12px; display: flex; flex-direction: column; min-width: 0; }
+  .col + .col { border-left: 1px solid var(--hair); }
+  .col-head { height: 24px; flex: none; display: flex; align-items: center; gap: 7px; padding: 0 2px 0 4px; margin-bottom: 8px; }
+  .col-head .lbl { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .count { min-width: 20px; height: 18px; padding: 0 6px; border-radius: 999px; background: var(--elevated); color: var(--muted); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+  .rows { display: flex; flex-direction: column; gap: 2px; }
+  .trow { min-height: 52px; border-radius: 12px; padding: 7px 10px 7px 12px; display: flex; align-items: center; gap: 6px; }
+  .trow .tx { flex: 1; min-width: 0; }
+  .trow .p { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trow .s { font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .trow.sel { background: var(--elevated); }
+  .trow .ck { width: 18px; height: 18px; color: var(--accent); display: none; flex: none; }
+  .trow.sel .ck { display: block; }
+  .trow .ck .ic { width: 18px; height: 18px; stroke-width: 2.4; }
+  .loadbtn { margin-top: 10px; height: 40px; border-radius: 12px; background: var(--elevated); color: var(--text); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 600; flex: none; width: 100%; }
+  .loadbtn .ic { width: 16px; height: 16px; }
+  .delayrow { margin-top: 10px; height: 32px; display: flex; align-items: center; justify-content: space-between; flex: none; padding-left: 4px; }
+  .delayrow .dl { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .stepper { display: flex; align-items: center; height: 32px; border-radius: 999px; background: var(--elevated); padding: 0 2px; }
+  .stepper .stbtn { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text); }
+  .stepper .stbtn .ic { width: 15px; height: 15px; stroke-width: 2; }
+  .stepper .val { min-width: 46px; text-align: center; font-size: 12px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M8 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L9.53 4.05A1 1 0 0 0 8 4.9z" fill="currentColor" stroke="none"/><circle cx="3.0" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-skipback" viewBox="0 0 24 24"><path d="M12 4.6a7.5 7.5 0 1 1-7 4.8" stroke-width="1.9"/><path d="M3.9 5.2l1.1 4.2 4.2-1.1" stroke-width="1.9"/><text x="12.4" y="16.1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="currentColor" stroke="none">10</text></symbol>
+    <symbol id="i-skipfwd" viewBox="0 0 24 24"><path d="M12 4.6a7.5 7.5 0 1 0 7 4.8" stroke-width="1.9"/><path d="M20.1 5.2l-1.1 4.2-4.2-1.1" stroke-width="1.9"/><text x="11.6" y="16.1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" fill="currentColor" stroke="none">10</text></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6.5 6.5v11"/><path d="M18.5 6.2v11.6a.6.6 0 0 1-.93.5l-8.6-5.8a.6.6 0 0 1 0-1l8.6-5.8a.6.6 0 0 1 .93.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M17.5 6.5v11"/><path d="M5.5 6.2v11.6a.6.6 0 0 0 .93.5l8.6-5.8a.6.6 0 0 0 0-1l-8.6-5.8a.6.6 0 0 0-.93.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.2v13.6a.8.8 0 0 0 1.22.68l11.2-6.8a.8.8 0 0 0 0-1.36L8.72 4.52A.8.8 0 0 0 7.5 5.2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11a.5.5 0 0 1 .5.5v15.2l-6-4.1-6 4.1V5a.5.5 0 0 1 .5-.5z"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M8.5 7h11M8.5 12h11M8.5 17h6.5"/><circle cx="4.6" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="17" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tracks" viewBox="0 0 24 24"><path d="M4.5 7.5h9.4M19.3 7.5h.2M4.5 12h2.3M12.1 12h7.4M4.5 16.5h5.4M15.1 16.5h4.4"/><circle cx="16.5" cy="7.5" r="2.1"/><circle cx="9.4" cy="12" r="2.1"/><circle cx="12.5" cy="16.5" r="2.1"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.3h3.2l4.6-3.9v13.2l-4.6-3.9H4a.6.6 0 0 1-.6-.6V9.9a.6.6 0 0 1 .6-.6z" fill="currentColor" stroke="none"/><path d="M15.2 8.9a4.6 4.6 0 0 1 0 6.2M17.9 6.4a8 8 0 0 1 0 11.2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.2h3.1l1.5-2.2h6.8l1.5 2.2H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.2a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.4" r="3.3"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4.5 9.5v-5h5M14.5 4.5h5v5M19.5 14.5v5h-5M9.5 19.5h-5v-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  </defs>
+</svg>
+
+<div class="win">
+  <!-- Video stage -->
+  <div class="stage">
+    <div class="frame">
+      <svg viewBox="0 0 1152 648" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#232b28"/><stop offset=".5" stop-color="#141a18"/><stop offset="1" stop-color="#0a0d0c"/>
+          </linearGradient>
+          <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#f2f7f4" stop-opacity=".26"/><stop offset=".55" stop-color="#f2f7f4" stop-opacity=".07"/><stop offset="1" stop-color="#f2f7f4" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2f7f4" stop-opacity="0"/><stop offset=".5" stop-color="#f2f7f4" stop-opacity=".09"/><stop offset="1" stop-color="#f2f7f4" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#161d1b"/><stop offset="1" stop-color="#050706"/>
+          </linearGradient>
+          <radialGradient id="vig" cx=".5" cy=".48" r=".75">
+            <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/>
+          </radialGradient>
+        </defs>
+        <rect width="1152" height="648" fill="url(#sky)"/>
+        <g fill="#f2f7f4">
+          <circle cx="120" cy="92" r="1.4" opacity=".5"/><circle cx="212" cy="150" r="1" opacity=".35"/><circle cx="338" cy="84" r="1.3" opacity=".45"/>
+          <circle cx="470" cy="128" r="1" opacity=".3"/><circle cx="560" cy="62" r="1.5" opacity=".5"/><circle cx="676" cy="110" r="1" opacity=".32"/>
+          <circle cx="960" cy="78" r="1.3" opacity=".42"/><circle cx="1046" cy="140" r="1" opacity=".3"/><circle cx="1096" cy="70" r="1.4" opacity=".4"/>
+          <circle cx="418" cy="196" r="1" opacity=".26"/><circle cx="640" cy="188" r="1.1" opacity=".26"/><circle cx="1002" cy="216" r="1" opacity=".22"/>
+        </g>
+        <circle cx="828" cy="200" r="190" fill="url(#moonGlow)"/>
+        <circle cx="828" cy="200" r="46" fill="#e9f0ec" opacity=".86"/>
+        <circle cx="814" cy="190" r="9" fill="#c9d2cd" opacity=".45"/><circle cx="842" cy="212" r="6" fill="#c9d2cd" opacity=".4"/><circle cx="838" cy="184" r="4" fill="#c9d2cd" opacity=".35"/>
+        <!-- far ridge -->
+        <path d="M0 408 L96 356 L188 384 L292 300 L386 356 L494 286 L590 344 L688 300 L790 372 L900 324 L1004 378 L1090 330 L1152 358 V648 H0 Z" fill="#1a2220"/>
+        <rect x="0" y="330" width="1152" height="150" fill="url(#mist)"/>
+        <!-- mid ridge -->
+        <path d="M0 474 L110 414 L216 456 L344 380 L468 446 L596 400 L716 466 L842 418 L956 474 L1060 436 L1152 462 V648 H0 Z" fill="#111716"/>
+        <rect x="0" y="430" width="1152" height="120" fill="url(#mist)" opacity=".7"/>
+        <!-- near hills -->
+        <path d="M0 548 L150 496 L318 536 L494 486 L664 546 L846 506 L1010 552 L1152 524 V648 H0 Z" fill="#090c0b"/>
+        <!-- lake -->
+        <rect x="0" y="566" width="1152" height="82" fill="url(#lake)"/>
+        <ellipse cx="828" cy="588" rx="108" ry="5" fill="#f2f7f4" opacity=".10"/>
+        <ellipse cx="828" cy="602" rx="64" ry="3" fill="#f2f7f4" opacity=".07"/>
+        <ellipse cx="828" cy="614" rx="36" ry="2" fill="#f2f7f4" opacity=".05"/>
+        <rect x="0" y="560" width="1152" height="2" fill="#f2f7f4" opacity=".07"/>
+        <!-- foreground pines -->
+        <g fill="#040605">
+          <path d="M50 648 L50 520 L22 556 L42 556 L12 600 L38 600 L0 646 Z"/>
+          <path d="M96 648 L96 556 L72 590 L90 590 L64 626 L86 626 L54 648 Z"/>
+          <path d="M1104 648 L1104 512 L1130 552 L1112 552 L1142 598 L1118 598 L1152 648 Z"/>
+          <path d="M1052 648 L1052 566 L1074 598 L1058 598 L1082 630 L1062 630 L1090 648 Z"/>
+        </g>
+        <rect width="1152" height="648" fill="url(#vig)"/>
+      </svg>
+    </div>
+    <div class="scrim-top"></div>
+    <div class="scrim-bottom"></div>
+    <div class="titleblock" style="max-width: 620px">
+      <h1>Autumn in the Carpathians</h1>
+      <div class="meta">2024 · 1 h 52 min · 1080p · MKV</div>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="iconbtn"><svg class="ic"><use href="#i-back"/></svg></div>
+    <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
+    <div class="caption">
+      <div class="cap"><svg class="ic"><use href="#i-min"/></svg></div>
+      <div class="cap"><svg class="ic"><use href="#i-max"/></svg></div>
+      <div class="cap close"><svg class="ic"><use href="#i-close"/></svg></div>
+    </div>
+  </header>
+
+  <!-- Bottom overlay band -->
+  <div class="bottom">
+    <div class="seekrow">
+      <div class="seek">
+        <div class="buf"></div>
+        <div class="played"></div>
+        <div class="tick" style="left: 23%"></div>
+        <div class="tick" style="left: 68%"></div>
+        <div class="handle"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="cluster left">
+        <span class="time elapsed">00:42</span>
+        <div class="iconbtn"><svg class="ic"><use href="#i-bookmark"/></svg></div>
+        <div class="iconbtn"><svg class="ic"><use href="#i-queue"/></svg></div>
+        <div class="iconbtn is-active"><svg class="ic"><use href="#i-tracks"/></svg></div>
+        <div class="pill">1×</div>
+      </div>
+      <div class="cluster center">
+        <div class="iconbtn"><svg class="ic"><use href="#i-skipback"/></svg></div>
+        <div class="iconbtn"><svg class="ic"><use href="#i-prev"/></svg></div>
+        <div class="play"><svg class="ic"><use href="#i-play"/></svg></div>
+        <div class="iconbtn"><svg class="ic"><use href="#i-next"/></svg></div>
+        <div class="iconbtn"><svg class="ic"><use href="#i-skipfwd"/></svg></div>
+      </div>
+      <div class="cluster right">
+        <div class="iconbtn"><svg class="ic"><use href="#i-volume"/></svg></div>
+        <div class="vol">
+          <div class="vtrk"><div class="vfill"></div><div class="knob"></div></div>
+        </div>
+        <div class="iconbtn"><svg class="ic"><use href="#i-camera"/></svg></div>
+        <div class="iconbtn"><svg class="ic"><use href="#i-fullscreen"/></svg></div>
+        <span class="time total">01:58</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tracks drawer -->
+  <aside class="drawer">
+    <div class="drawer-head">
+      <h2>Tracks</h2>
+      <div class="fname">Autumn in the Carpathians.mkv</div>
+      <div class="iconbtn"><svg class="ic"><use href="#i-close"/></svg></div>
+    </div>
+    <div class="cols">
+      <section class="col">
+        <div class="col-head"><span class="lbl">Subtitle</span><span class="count">4</span></div>
+        <div class="rows">
+          <div class="trow"><div class="tx"><div class="p">Off</div><div class="s">Subtitles hidden</div></div><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span></div>
+          <div class="trow sel"><div class="tx"><div class="p">Українська</div><div class="s">ASS · Full</div></div><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span></div>
+          <div class="trow"><div class="tx"><div class="p">English</div><div class="s">ASS · SDH</div></div><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span></div>
+          <div class="trow"><div class="tx"><div class="p">Українська SRT</div><div class="s">SRT · External file</div></div><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span></div>
+        </div>
+        <div class="loadbtn"><svg class="ic"><use href="#i-plus"/></svg><span>Load subtitle…</span></div>
+        <div class="delayrow">
+          <span class="dl">Delay</span>
+          <div class="stepper">
+            <div class="stbtn"><svg class="ic"><use href="#i-minus"/></svg></div>
+            <span class="val">0.0 s</span>
+            <div class="stbtn"><svg class="ic"><use href="#i-plus"/></svg></div>
+          </div>
+        </div>
+      </section>
+      <section class="col">
+        <div class="col-head"><span class="lbl">Audio</span><span class="count">3</span></div>
+        <div class="rows">
+          <div class="trow sel"><div class="tx"><div class="p">English 5.1</div><div class="s">AAC · 5.1 · Default</div></div><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span></div>
+          <div class="trow"><div class="tx"><div class="p">Українська</div><div class="s">AAC · 2.0</div></div><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span></div>
+          <div class="trow"><div class="tx"><div class="p">Commentary</div><div class="s">AAC · 2.0</div></div><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span></div>
+        </div>
+      </section>
+      <section class="col">
+        <div class="col-head"><span class="lbl">Video</span><span class="count">3</span></div>
+        <div class="rows">
+          <div class="trow sel"><div class="tx"><div class="p">1080p</div><div class="s">H.264 · 8 bit · SDR</div></div><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span></div>
+          <div class="trow"><div class="tx"><div class="p">720p</div><div class="s">H.264 · 8 bit · SDR</div></div><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span></div>
+          <div class="trow"><div class="tx"><div class="p">Off (audio only)</div><div class="s">Background playback</div></div><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span></div>
+        </div>
+      </section>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

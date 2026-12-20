@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ion-prism">
+<head>
+<meta charset="utf-8">
+<title>Settings — Ion Prism — Clean</title>
+<style>
+  /* ── Palette: Ion Prism ────────────────────────────────────────── */
+  :root {
+    --bg: #070613;       --bg-rgb: 7 6 19;
+    --surface: #111026;  --surface-rgb: 17 16 38;
+    --elevated: #1B193C; --hover: #272356; --border: #2C264D;
+    --hair: #2C264D;                         /* border token on surface */
+    --hair-el: #373063;                      /* 20% accent mixed into elevated */
+    --accent: #A78BFF;   --accent2: #5FCCFF;
+    --play-1: #5DCCFF; --play-2: #9390FF; --play-3: #FF7BCB;
+    --progress-1: #7AE0FF; --progress-2: #D0C0FF; --progress-3: #FFB3DF;
+    --text: #F5F4FF; --muted: #B4B0D4;
+    --success: #5FE07A; --danger: #FF587A;
+    --ink: #070613; --track: #6863AB;
+    --glow: #9390FF; --glow-rgb: 147 144 255;
+    --grad-play: linear-gradient(135deg, var(--play-1) 0%, var(--play-2) 50%, var(--play-3) 100%);
+    --grad-progress: linear-gradient(90deg, var(--progress-1) 0%, var(--progress-2) 50%, var(--progress-3) 100%);
+    --radius: 12px;
+    --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  body {
+    font-family: var(--font-ui); font-size: 14px; line-height: 20px;
+    color: var(--text); font-synthesis: none;
+  }
+  .win { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  .ic {
+    width: 20px; height: 20px; display: block; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none;
+  }
+
+  /* ── Floating Settings window: elevated, 12 px radius, hairline, soft shadow ── */
+  .window {
+    position: absolute; left: 32px; top: 16px; width: 1216px; height: 688px;
+    border-radius: var(--radius); background: var(--elevated);
+    border: 1px solid var(--hair-el);
+    box-shadow: 0 32px 80px rgb(0 0 0 / .62), 0 10px 28px rgb(0 0 0 / .48);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  /* Title bar */
+  .tbar {
+    height: 52px; flex: none; display: flex; align-items: center;
+    padding: 0 0 0 16px;
+    border-bottom: 1px solid var(--hair-el);
+  }
+  .logo {
+    width: 26px; height: 26px; border-radius: 8px; flex: none;
+    background: var(--grad-play); color: var(--ink);
+    display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .30);
+  }
+  .logo .ic { width: 15px; height: 15px; stroke: none; }
+  .tbar-title { margin-left: 10px; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .caption { margin-left: auto; align-self: stretch; display: flex; }
+  .cap { width: 46px; display: grid; place-items: center; color: var(--text); }
+  .cap .ic { width: 13px; height: 13px; stroke-width: 1.5; }
+
+  /* Window body: sidebar (surface) + pane (elevated) */
+  .wbody { flex: 1; min-height: 0; display: flex; }
+  .side {
+    width: 236px; flex: none; background: var(--surface);
+    border-right: 1px solid var(--hair);
+    padding: 16px 12px 14px; display: flex; flex-direction: column;
+  }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .ni {
+    height: 40px; border-radius: 10px; display: flex; align-items: center; gap: 12px;
+    padding: 0 10px 0 12px; font-size: 13px; line-height: 18px; font-weight: 600;
+    color: var(--muted);
+  }
+  .ni .ic { width: 19px; height: 19px; color: var(--muted); }
+  .ni .ck { margin-left: auto; width: 17px; height: 17px; color: var(--accent); stroke-width: 2.6; }
+  .ni.act { background: var(--hover); color: var(--text); }
+  .ni.act .ic:first-child { color: var(--accent); }
+  .side-foot {
+    margin-top: auto; display: flex; align-items: center; gap: 8px;
+    padding: 10px 10px 2px; font-size: 12px; line-height: 16px; color: var(--muted);
+  }
+  .side-foot .ic { width: 16px; height: 16px; color: var(--success); stroke-width: 2; }
+
+  /* Content pane */
+  .pane { flex: 1; min-width: 0; padding: 24px 32px 28px; display: flex; flex-direction: column; }
+  .phead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .phead h1 {
+    font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 700;
+    letter-spacing: -.005em; color: var(--text);
+  }
+  .psub { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .ghost {
+    margin-top: 2px; height: 32px; padding: 0 12px 0 10px; border-radius: 999px; flex: none;
+    background: var(--surface); border: 1px solid var(--hair);
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted);
+  }
+  .ghost .ic { width: 15px; height: 15px; stroke-width: 2; }
+
+  .sec { margin-bottom: 24px; }
+  .sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; height: 20px; margin-bottom: 12px; }
+  .sh h2 { font-family: var(--font-ui); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .sh .hint { font-size: 12px; line-height: 16px; color: var(--muted); }
+
+  /* Option cards */
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .opt {
+    background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 14px 16px 18px; min-width: 0;
+  }
+  .opt.sel {
+    border-color: var(--accent);
+    box-shadow: 0 16px 34px -22px rgb(var(--glow-rgb) / .65);
+  }
+  .opt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .opt-name { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .cur {
+    height: 20px; padding: 0 8px; border-radius: 999px; display: inline-flex; align-items: center;
+    background: var(--accent); color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 600;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .26);
+  }
+  .opt-desc { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--muted); }
+
+  /* Check badges — accent check marks */
+  .chk {
+    width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  }
+  .chk.on { background: var(--accent); color: var(--ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / .28); }
+  .chk.on .ic { width: 14px; height: 14px; stroke-width: 2.7; }
+  .chk.off { box-shadow: inset 0 0 0 1.5px rgb(167 139 255 / .36); }
+  .opt-head .chk { margin-top: -1px; }
+
+  /* Mini player previews inside the option cards */
+  .pv {
+    position: relative; height: 152px; border-radius: 8px; overflow: hidden;
+    background: #060411; border: 1px solid rgb(255 255 255 / .10);
+  }
+  .pv-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pv::before, .pv::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+  .pv::before { top: 0; height: 54px; background: linear-gradient(180deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / 0) 100%); }
+  .pv::after { bottom: 0; height: 84px; background: linear-gradient(0deg, rgb(0 0 0 / .88) 0%, rgb(0 0 0 / .46) 52%, rgb(0 0 0 / 0) 100%); }
+  .pv-top {
+    position: absolute; left: 10px; top: 9px; z-index: 2;
+    display: flex; align-items: center; gap: 7px; color: #FFFFFF;
+  }
+  .pv-logo {
+    width: 18px; height: 18px; border-radius: 6px; flex: none;
+    background: var(--grad-play); color: var(--ink); display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .30);
+  }
+  .pv-logo .ic { width: 10px; height: 10px; stroke: none; }
+  .pv-title { font-size: 12px; line-height: 16px; font-weight: 600; text-shadow: 0 1px 3px rgb(0 0 0 / .85); white-space: nowrap; }
+  .pv-ctrl {
+    position: absolute; left: 0; right: 0; bottom: 12px; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pi { width: 21px; height: 21px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .pv.clean .pv-ctrl { gap: 3px; color: #FFFFFF; }
+  .pv.clean .pi { filter: drop-shadow(0 1px 2px rgb(0 0 0 / .55)); }
+  .playc {
+    width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    background: var(--grad-play); color: var(--ink); margin: 0 7px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), 0 6px 18px -6px rgb(var(--glow-rgb) / .60);
+  }
+  .playc .pi { width: 18px; height: 18px; filter: none; }
+  .pv.bubbly .pv-ctrl { gap: 6px; }
+  .bub {
+    width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    color: var(--text);
+    background: rgb(var(--surface-rgb) / .80);
+    -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / .12);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 4px 10px -4px rgb(0 0 0 / .45);
+  }
+  .bub .pi { width: 16px; height: 16px; stroke-width: 1.7; }
+  .pv.bubbly .playc { width: 38px; height: 38px; margin: 0 1px; }
+
+  /* Skip step segmented row */
+  .seg {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 5px;
+    background: var(--surface); border: 1px solid var(--hair); border-radius: 14px;
+  }
+  .sg {
+    height: 42px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .sg .ic { width: 15px; height: 15px; stroke-width: 2.6; display: none; }
+  .sg.on {
+    background: var(--accent); color: var(--ink);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .28);
+  }
+  .sg.on .ic { display: block; }
+
+  /* Theme + Language */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tile {
+    display: flex; align-items: center; gap: 12px; height: 70px; padding: 0 14px;
+    background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius); min-width: 0;
+  }
+  .tile.sel {
+    border-color: var(--accent);
+    box-shadow: 0 16px 34px -22px rgb(var(--glow-rgb) / .65);
+  }
+  .langs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .langs .tile { padding: 0 12px 0 16px; gap: 8px; }
+  .swatch {
+    width: 36px; height: 36px; border-radius: 10px; flex: none;
+    background: var(--grad-play); color: var(--ink); display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .30);
+  }
+  .swatch .ic { width: 20px; height: 20px; stroke: none; }
+  .rtx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .rt { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .rs { font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M8 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L9.53 4.05A1 1 0 0 0 8 4.9z" fill="currentColor" stroke="none"/><circle cx="3.0" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.3 4.2L18.8 7.2"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-playcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.6l5.5 3.4-5.5 3.4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 20.8a8.8 8.8 0 1 1 0-17.6c4.9 0 8.8 3.5 8.8 7.8 0 2.5-2 4.1-4.4 4.1h-1.6c-.9 0-1.6.7-1.6 1.6 0 .4.2.8.4 1.1.3.4.4.8.4 1.2 0 1-.9 1.8-2 1.8z"/><circle cx="7.9" cy="11.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="7.8" r="1.05" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15.4 7H20M4 12h2.4M11.1 12h8.9M4 17h9.4M17.6 17H20"/><circle cx="13.2" cy="7" r="2.1"/><circle cx="8.8" cy="12" r="2.1"/><circle cx="15.5" cy="17" r="2.1"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.4l2.6 2.5 5-5.2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 4.8v4.4h4.4"/></symbol>
+    <!-- transport glyphs for the mini previews (same family as the Clean player) -->
+    <symbol id="i-skipback" viewBox="0 0 24 24"><path d="M12.2 5.2a8.4 8.4 0 1 1-8.4 8.4" stroke-width="1.8"/><path d="M12.2 5.2H4.2" stroke-width="1.8"/><path d="M8.2 1.7 4.2 5.2 8.2 8.7" stroke-width="1.8"/><text x="12.2" y="16.1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.9" font-weight="700" fill="currentColor" stroke="none">10</text></symbol>
+    <symbol id="i-skipfwd" viewBox="0 0 24 24"><path d="M11.8 5.2a8.4 8.4 0 1 0 8.4 8.4" stroke-width="1.8"/><path d="M11.8 5.2H19.8" stroke-width="1.8"/><path d="M15.8 1.7 19.8 5.2 15.8 8.7" stroke-width="1.8"/><text x="11.8" y="16.1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.9" font-weight="700" fill="currentColor" stroke="none">10</text></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6.5 6.5v11"/><path d="M18.5 6.2v11.6a.6.6 0 0 1-.93.5l-8.6-5.8a.6.6 0 0 1 0-1l8.6-5.8a.6.6 0 0 1 .93.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M17.5 6.5v11"/><path d="M5.5 6.2v11.6a.6.6 0 0 0 .93.5l8.6-5.8a.6.6 0 0 0 0-1l-8.6-5.8a.6.6 0 0 0-.93.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path transform="translate(1 0)" d="M6.3 6.25C6.3 5.18 7.46 4.53 8.38 5.08L17.85 11.1C18.78 11.64 18.78 12.36 17.85 12.9L8.38 18.92C7.46 19.47 6.3 18.82 6.3 17.75V6.25Z" fill="currentColor" stroke="none"/></symbol>
+
+    <!-- Mini night-lake scene for the style previews -->
+    <linearGradient id="pvSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060411"/><stop offset=".44" stop-color="#15104A"/>
+      <stop offset=".76" stop-color="#33258B"/><stop offset="1" stop-color="#5740BC"/>
+    </linearGradient>
+    <radialGradient id="pvHalo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#BFF0FF" stop-opacity=".55"/><stop offset=".5" stop-color="#BFF0FF" stop-opacity=".16"/><stop offset="1" stop-color="#BFF0FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pvHalo2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#D27BFF" stop-opacity=".46"/><stop offset=".55" stop-color="#D27BFF" stop-opacity=".14"/><stop offset="1" stop-color="#D27BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pvMoon" cx=".36" cy=".32" r=".82">
+      <stop offset="0" stop-color="#F1F6FF"/><stop offset=".6" stop-color="#F1F6FF"/><stop offset="1" stop-color="#A9B8EA"/>
+    </radialGradient>
+    <linearGradient id="pvLake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B1660"/><stop offset="1" stop-color="#050311"/>
+    </linearGradient>
+    <radialGradient id="pvVig" cx=".5" cy=".47" r=".78">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/>
+    </radialGradient>
+    <symbol id="pv-scene" viewBox="0 0 418 152" preserveAspectRatio="xMidYMid slice">
+      <rect width="418" height="152" fill="url(#pvSky)"/>
+      <ellipse cx="160" cy="118" rx="236" ry="66" fill="url(#pvHalo2)"/>
+      <g fill="#F5F4FF">
+        <circle cx="30" cy="20" r="1" opacity=".6"/><circle cx="66" cy="38" r=".8" opacity=".4"/><circle cx="96" cy="16" r="1.1" opacity=".55"/>
+        <circle cx="128" cy="46" r=".8" opacity=".38"/><circle cx="158" cy="24" r="1" opacity=".5"/><circle cx="190" cy="56" r=".8" opacity=".34"/>
+        <circle cx="224" cy="28" r="1.1" opacity=".5"/><circle cx="256" cy="58" r=".8" opacity=".32"/><circle cx="282" cy="18" r="1" opacity=".46"/>
+        <circle cx="360" cy="24" r="1" opacity=".5"/><circle cx="386" cy="58" r=".8" opacity=".36"/><circle cx="402" cy="34" r="1" opacity=".42"/>
+        <circle cx="52" cy="64" r=".8" opacity=".3"/><circle cx="228" cy="78" r=".8" opacity=".26"/><circle cx="124" cy="70" r=".7" opacity=".28"/>
+      </g>
+      <circle cx="322" cy="46" r="64" fill="url(#pvHalo)"/>
+      <circle cx="322" cy="46" r="13.5" fill="url(#pvMoon)"/>
+      <circle cx="317.4" cy="42.6" r="2.4" fill="#A9B8EA" opacity=".55"/><circle cx="326.4" cy="49.2" r="1.7" fill="#A9B8EA" opacity=".45"/><circle cx="325.2" cy="40.6" r="1.1" fill="#A9B8EA" opacity=".4"/>
+      <path d="M0 98 L28 78 L58 88 L92 68 L126 86 L160 66 L196 86 L232 70 L268 88 L304 76 L340 90 L376 78 L418 88 V152 H0 Z" fill="#2B2280"/>
+      <path d="M0 116 L40 100 L78 110 L120 90 L164 108 L206 96 L250 112 L296 100 L340 114 L382 104 L418 112 V152 H0 Z" fill="#18134F"/>
+      <path d="M0 132 L54 120 L108 130 L170 114 L232 128 L300 120 L362 132 L418 124 V152 H0 Z" fill="#0A0724"/>
+      <rect y="136" width="418" height="16" fill="url(#pvLake)"/>
+      <rect y="136" width="418" height="1" fill="#B0CCFF" opacity=".2"/>
+      <ellipse cx="322" cy="140" rx="30" ry="1.8" fill="#E6F0FF" opacity=".22"/>
+      <ellipse cx="322" cy="145" rx="17" ry="1.3" fill="#E6F0FF" opacity=".14"/>
+      <g fill="#03020C">
+        <path d="M14 108 L7 124 L21 124 Z"/><path d="M14 118 L4 138 L24 138 Z"/><path d="M14 130 L1 152 L27 152 Z"/>
+        <path d="M404 112 L397 128 L411 128 Z"/><path d="M404 122 L394 142 L414 142 Z"/><path d="M404 134 L391 152 L417 152 Z"/>
+      </g>
+      <rect width="418" height="152" fill="url(#pvVig)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="win">
+  <div class="window">
+    <!-- Title bar -->
+    <header class="tbar">
+      <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
+      <span class="tbar-title">Settings</span>
+      <div class="caption">
+        <div class="cap"><svg class="ic"><use href="#i-min"/></svg></div>
+        <div class="cap"><svg class="ic"><use href="#i-max"/></svg></div>
+        <div class="cap"><svg class="ic"><use href="#i-close"/></svg></div>
+      </div>
+    </header>
+
+    <div class="wbody">
+      <!-- Sidebar -->
+      <aside class="side">
+        <nav class="nav">
+          <div class="ni"><svg class="ic"><use href="#i-gear"/></svg><span>General</span></div>
+          <div class="ni"><svg class="ic"><use href="#i-playcircle"/></svg><span>Playback</span></div>
+          <div class="ni"><svg class="ic"><use href="#i-palette"/></svg><span>Appearance</span></div>
+          <div class="ni act"><svg class="ic"><use href="#i-sliders"/></svg><span>Controls</span><svg class="ic ck"><use href="#i-check"/></svg></div>
+          <div class="ni"><svg class="ic"><use href="#i-globe"/></svg><span>Language</span></div>
+          <div class="ni"><svg class="ic"><use href="#i-info"/></svg><span>About</span></div>
+        </nav>
+        <div class="side-foot">
+          <svg class="ic"><use href="#i-checkcircle"/></svg>
+          <span>Changes saved automatically</span>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <main class="pane">
+        <div class="phead">
+          <div>
+            <h1>Controls</h1>
+            <p class="psub">Shape the player overlay: control style, skip distance, theme and language.</p>
+          </div>
+          <div class="ghost"><svg class="ic"><use href="#i-reset"/></svg><span>Reset to defaults</span></div>
+        </div>
+
+        <!-- Control style -->
+        <section class="sec">
+          <div class="sh">
+            <h2>Control style</h2>
+            <span class="hint">How transport buttons sit over the video</span>
+          </div>
+          <div class="opts">
+            <div class="opt sel">
+              <div class="opt-head">
+                <div>
+                  <div class="opt-name">Clean <span class="cur">Selected</span></div>
+                  <div class="opt-desc">Bare white glyphs on the scrim , calm and precise.</div>
+                </div>
+                <span class="chk on"><svg class="ic"><use href="#i-check"/></svg></span>
+              </div>
+              <div class="pv clean">
+                <svg class="pv-bg" viewBox="0 0 418 152" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#pv-scene"/></svg>
+                <div class="pv-top">
+                  <span class="pv-logo"><svg class="ic"><use href="#i-logo"/></svg></span>
+                  <span class="pv-title">Autumn in the Carpathians</span>
+                </div>
+                <div class="pv-ctrl">
+                  <svg class="pi"><use href="#i-skipback"/></svg>
+                  <svg class="pi"><use href="#i-prev"/></svg>
+                  <span class="playc"><svg class="pi"><use href="#i-play"/></svg></span>
+                  <svg class="pi"><use href="#i-next"/></svg>
+                  <svg class="pi"><use href="#i-skipfwd"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="opt">
+              <div class="opt-head">
+                <div>
+                  <div class="opt-name">Bubbly</div>
+                  <div class="opt-desc">A frosted glass circle behind every transport control.</div>
+                </div>
+                <span class="chk off"></span>
+              </div>
+              <div class="pv bubbly">
+                <svg class="pv-bg" viewBox="0 0 418 152" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#pv-scene"/></svg>
+                <div class="pv-top">
+                  <span class="pv-logo"><svg class="ic"><use href="#i-logo"/></svg></span>
+                  <span class="pv-title">Autumn in the Carpathians</span>
+                </div>
+                <div class="pv-ctrl">
+                  <span class="bub"><svg class="pi"><use href="#i-skipback"/></svg></span>
+                  <span class="bub"><svg class="pi"><use href="#i-prev"/></svg></span>
+                  <span class="playc"><svg class="pi"><use href="#i-play"/></svg></span>
+                  <span class="bub"><svg class="pi"><use href="#i-next"/></svg></span>
+                  <span class="bub"><svg class="pi"><use href="#i-skipfwd"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skip step -->
+        <section class="sec">
+          <div class="sh">
+            <h2>Skip step</h2>
+            <span class="hint">Skip back and forward buttons jump 10 seconds</span>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Skip step">
+            <span class="sg">5 s</span>
+            <span class="sg on"><svg class="ic"><use href="#i-check"/></svg>10 s</span>
+            <span class="sg">15 s</span>
+            <span class="sg">20 s</span>
+            <span class="sg">30 s</span>
+            <span class="sg">60 s</span>
+            <span class="sg">120 s</span>
+          </div>
+        </section>
+
+        <!-- Theme + Language -->
+        <div class="duo">
+          <section>
+            <div class="sh">
+              <h2>Theme</h2>
+              <span class="hint">Applies instantly</span>
+            </div>
+            <div class="tile sel">
+              <span class="swatch"><svg class="ic"><use href="#i-logo"/></svg></span>
+              <span class="rtx">
+                <span class="rt">Ion Prism</span>
+                <span class="rs">Deep indigo night · electric violet</span>
+              </span>
+              <span class="chk on"><svg class="ic"><use href="#i-check"/></svg></span>
+            </div>
+          </section>
+
+          <section>
+            <div class="sh">
+              <h2>Language</h2>
+              <span class="hint">Interface language</span>
+            </div>
+            <div class="langs" role="radiogroup" aria-label="Language">
+              <div class="tile sel">
+                <span class="rtx"><span class="rt">English</span></span>
+                <span class="chk on"><svg class="ic"><use href="#i-check"/></svg></span>
+              </div>
+              <div class="tile">
+                <span class="rtx"><span class="rt">Українська</span></span>
+                <span class="chk off"></span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+</body>
+</html>

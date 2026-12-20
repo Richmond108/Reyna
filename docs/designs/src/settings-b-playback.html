@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neutral-ion-b">
+<head>
+<meta charset="utf-8">
+<title>Settings · Playback · Neutral B · Ion Prism</title>
+<style>
+  /* ── Palette: Pure Neutral B + Ion Prism accents ─────────────── */
+  :root {
+    --bg: #060607;       --bg-rgb: 6 6 7;
+    --surface: #0F0F11;  --surface-rgb: 15 15 17;
+    --elevated: #18181B; --hover: #202024; --border: #2A2A2F;
+    --hair: #2A2A2F;                         /* border token on surface */
+    --hair-el: #33333A;                      /* border on elevated */
+    --accent: #A78BFF;   --accent2: #5FCCFF;
+    --play-1: #5DCCFF; --play-2: #9390FF; --play-3: #FF7BCB;
+    --progress-1: #7AE0FF; --progress-2: #D0C0FF; --progress-3: #FFB3DF;
+    --text: #F5F5F7; --muted: #A9A9B4;
+    --success: #5FE07A; --danger: #FF587A;
+    --ink: #060607; --track: #6863AB;
+    --glow: #9390FF; --glow-rgb: 147 144 255;
+    --grad-play: linear-gradient(135deg, var(--play-1) 0%, var(--play-2) 50%, var(--play-3) 100%);
+    --grad-progress: linear-gradient(90deg, var(--progress-1) 0%, var(--progress-2) 50%, var(--progress-3) 100%);
+    --radius: 12px;
+    --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  body {
+    font-family: var(--font-ui); font-size: 14px; line-height: 20px;
+    color: var(--text); font-synthesis: none;
+  }
+  .win { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  .ic {
+    width: 20px; height: 20px; display: block; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none;
+  }
+
+  /* ── Floating Settings window: elevated, 12 px radius, hairline, soft shadow ── */
+  .window {
+    position: absolute; left: 32px; top: 16px; width: 1216px; height: 688px;
+    border-radius: var(--radius); background: var(--elevated);
+    border: 1px solid var(--hair-el);
+    box-shadow: 0 32px 80px rgb(0 0 0 / .70), 0 10px 28px rgb(0 0 0 / .52);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  /* Title bar */
+  .tbar {
+    height: 52px; flex: none; display: flex; align-items: center;
+    padding: 0 0 0 16px;
+    border-bottom: 1px solid var(--hair-el);
+  }
+  .logo {
+    width: 26px; height: 26px; border-radius: 8px; flex: none;
+    background: var(--grad-play); color: var(--ink);
+    display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .30);
+  }
+  .logo .ic { width: 15px; height: 15px; stroke: none; }
+  .tbar-title { margin-left: 10px; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .caption { margin-left: auto; align-self: stretch; display: flex; }
+  .cap { width: 46px; display: grid; place-items: center; color: var(--text); }
+  .cap .ic { width: 13px; height: 13px; stroke-width: 1.5; }
+
+  /* Window body: sidebar (surface) + pane (elevated) */
+  .wbody { flex: 1; min-height: 0; display: flex; }
+  .side {
+    width: 236px; flex: none; background: var(--surface);
+    border-right: 1px solid var(--hair);
+    padding: 16px 12px 14px; display: flex; flex-direction: column;
+  }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .ni {
+    height: 40px; border-radius: 10px; display: flex; align-items: center; gap: 12px;
+    padding: 0 10px 0 12px; font-size: 13px; line-height: 18px; font-weight: 600;
+    color: var(--muted);
+  }
+  .ni .ic { width: 19px; height: 19px; color: var(--muted); }
+  .ni .ck { margin-left: auto; width: 17px; height: 17px; color: var(--accent); stroke-width: 2.6; }
+  .ni.act { background: var(--hover); color: var(--text); }
+  .ni.act .ic:first-child { color: var(--accent); }
+  .side-foot {
+    margin-top: auto; display: flex; align-items: center; gap: 8px;
+    padding: 10px 10px 2px; font-size: 12px; line-height: 16px; color: var(--muted);
+  }
+  .side-foot .ic { width: 16px; height: 16px; color: var(--success); stroke-width: 2; }
+
+  /* Content pane */
+  .pane { flex: 1; min-width: 0; padding: 24px 32px 28px; display: flex; flex-direction: column; }
+  .phead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .phead h1 {
+    font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 700;
+    letter-spacing: -.005em; color: var(--text);
+  }
+  .psub { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .ghost {
+    margin-top: 2px; height: 32px; padding: 0 12px 0 10px; border-radius: 999px; flex: none;
+    background: var(--surface); border: 1px solid var(--hair);
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted);
+  }
+  .ghost .ic { width: 15px; height: 15px; stroke-width: 2; }
+
+  .sec { margin-bottom: 24px; }
+  .sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; height: 20px; margin-bottom: 12px; }
+  .sh h2 { font-family: var(--font-ui); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .sh .hint { font-size: 12px; line-height: 16px; color: var(--muted); }
+
+  /* Option cards */
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .opt {
+    background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 14px 16px 18px; min-width: 0;
+  }
+  .opt.sel {
+    border-color: var(--accent);
+    box-shadow: 0 16px 34px -22px rgb(var(--glow-rgb) / .65);
+  }
+  .opt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .opt-name { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .cur {
+    height: 20px; padding: 0 8px; border-radius: 999px; display: inline-flex; align-items: center;
+    background: var(--accent); color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 600;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .26);
+  }
+  .opt-desc { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--muted); }
+
+  /* Check badges — accent check marks */
+  .chk {
+    width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  }
+  .chk.on { background: var(--accent); color: var(--ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / .28); }
+  .chk.on .ic { width: 14px; height: 14px; stroke-width: 2.7; }
+  .chk.off { box-shadow: inset 0 0 0 1.5px rgb(167 139 255 / .36); }
+  .opt-head .chk { margin-top: -1px; }
+
+  /* Mini player previews inside the option cards */
+  .pv {
+    position: relative; height: 152px; border-radius: 8px; overflow: hidden;
+    background: #060411; border: 1px solid rgb(255 255 255 / .10);
+  }
+  .pv-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pv::before, .pv::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+  .pv::before { top: 0; height: 54px; background: linear-gradient(180deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / 0) 100%); }
+  .pv::after { bottom: 0; height: 84px; background: linear-gradient(0deg, rgb(0 0 0 / .88) 0%, rgb(0 0 0 / .46) 52%, rgb(0 0 0 / 0) 100%); }
+  .pv-top {
+    position: absolute; left: 10px; top: 9px; z-index: 2;
+    display: flex; align-items: center; gap: 7px; color: #FFFFFF;
+  }
+  .pv-logo {
+    width: 18px; height: 18px; border-radius: 6px; flex: none;
+    background: var(--grad-play); color: var(--ink); display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .30);
+  }
+  .pv-logo .ic { width: 10px; height: 10px; stroke: none; }
+  .pv-title { font-size: 12px; line-height: 16px; font-weight: 600; text-shadow: 0 1px 3px rgb(0 0 0 / .85); white-space: nowrap; }
+  .pv-ctrl {
+    position: absolute; left: 0; right: 0; bottom: 12px; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pi { width: 21px; height: 21px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .pv.clean .pv-ctrl { gap: 3px; color: #FFFFFF; }
+  .pv.clean .pi { filter: drop-shadow(0 1px 2px rgb(0 0 0 / .55)); }
+  .playc {
+    width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    background: var(--grad-play); color: var(--ink); margin: 0 7px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), 0 6px 18px -6px rgb(var(--glow-rgb) / .60);
+  }
+  .playc .pi { width: 18px; height: 18px; filter: none; }
+  .pv.bubbly .pv-ctrl { gap: 6px; }
+  .bub {
+    width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    color: var(--text);
+    background: rgb(var(--surface-rgb) / .80);
+    -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / .12);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 4px 10px -4px rgb(0 0 0 / .45);
+  }
+  .bub .pi { width: 16px; height: 16px; stroke-width: 1.7; }
+  .pv.bubbly .playc { width: 38px; height: 38px; margin: 0 1px; }
+
+  /* Skip step segmented row */
+  .seg {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 5px;
+    background: var(--surface); border: 1px solid var(--hair); border-radius: 14px;
+  }
+  .sg {
+    height: 42px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .sg .ic { width: 15px; height: 15px; stroke-width: 2.6; display: none; }
+  .sg.on {
+    background: var(--accent); color: var(--ink);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .28);
+  }
+  .sg.on .ic { display: block; }
+
+  /* Theme + Language */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tile {
+    display: flex; align-items: center; gap: 12px; height: 70px; padding: 0 14px;
+    background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius); min-width: 0;
+  }
+  .tile.sel {
+    border-color: var(--accent);
+    box-shadow: 0 16px 34px -22px rgb(var(--glow-rgb) / .65);
+  }
+  .swatch {
+    width: 36px; height: 36px; border-radius: 10px; flex: none;
+    background: var(--grad-play); color: var(--ink); display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .30);
+  }
+  .swatch .ic { width: 20px; height: 20px; stroke: none; }
+  .rtx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .rt { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .rs { font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Language select — MarkIt style field, closed */
+  .lang-select { position: relative; }
+  .ls-field {
+    width: 100%; height: 48px; padding: 0 12px 0 13px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px; text-align: left;
+    color: var(--text); font: inherit; font-size: 14px; line-height: 20px; font-weight: 600;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .04);
+    -webkit-appearance: none; appearance: none;
+  }
+  .ls-val { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chev { width: 18px; height: 18px; color: var(--muted); stroke-width: 2.1; }
+  .flag {
+    width: 24px; height: 16px; border-radius: 3px; overflow: hidden; flex: none; display: block;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .16);
+    background: #000;
+  }
+  .flag svg { width: 100%; height: 100%; display: block; }
+
+  /* ── Shared extra components for the Settings section pages ───── */
+  /* Radio choice cards */
+  .choices { display: grid; gap: 12px; }
+  .choices.c2 { grid-template-columns: 1fr 1fr; }
+  .choices.c3 { grid-template-columns: repeat(3, 1fr); }
+  .choice {
+    display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 14px 15px;
+    background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius); min-width: 0;
+  }
+  .choice.sel {
+    border-color: var(--accent);
+    box-shadow: 0 16px 34px -22px rgb(var(--glow-rgb) / .65);
+  }
+  .radio {
+    width: 18px; height: 18px; border-radius: 50%; flex: none; margin-top: 1px;
+    display: grid; place-items: center;
+    box-shadow: inset 0 0 0 1.5px rgb(167 139 255 / .42);
+  }
+  .choice.sel .radio {
+    background: var(--accent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .28);
+  }
+  .radio i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); display: none; }
+  .choice.sel .radio i { display: block; }
+  .choice-body { flex: 1; min-width: 0; }
+  .choice-name {
+    display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px;
+    font-weight: 600; color: var(--text); white-space: nowrap;
+  }
+  .choice-desc { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--muted); }
+
+  /* Toggle rows */
+  .rows {
+    background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .row { display: flex; align-items: center; gap: 13px; padding: 13px 16px 13px 14px; min-height: 66px; }
+  .row + .row { border-top: 1px solid var(--hair); }
+  .row-ic {
+    width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center;
+    background: var(--elevated); border: 1px solid var(--hair-el); color: var(--accent);
+  }
+  .row-ic .ic { width: 18px; height: 18px; }
+  .row-tx { flex: 1; min-width: 0; }
+  .row-title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .row-desc { margin-top: 1px; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .row-desc b { color: var(--text); font-weight: 600; }
+  .tog {
+    width: 42px; height: 24px; border-radius: 999px; flex: none; position: relative;
+    background: var(--hover); box-shadow: inset 0 0 0 1px var(--hair-el);
+  }
+  .tog::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+    background: #8E8E99;
+  }
+  .tog.on {
+    background: var(--accent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .26), 0 6px 16px -8px rgb(var(--glow-rgb) / .80);
+  }
+  .tog.on::after { left: 21px; background: var(--ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18); }
+
+  /* Info note strip */
+  .note {
+    margin-top: 14px; display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px; border-radius: 12px; background: var(--surface);
+    border: 1px solid var(--hair); font-size: 12px; line-height: 16px; color: var(--muted);
+  }
+  .note .ic { width: 17px; height: 17px; color: var(--accent); stroke-width: 2; }
+
+  /* Theme swatch cards */
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .th {
+    padding: 10px 10px 12px; background: var(--surface); border: 1px solid var(--hair);
+    border-radius: var(--radius); min-width: 0;
+  }
+  .th.sel {
+    border-color: var(--accent);
+    box-shadow: 0 16px 34px -22px rgb(var(--glow-rgb) / .65);
+  }
+  .th-prev {
+    position: relative; height: 98px; border-radius: 8px; overflow: hidden;
+    background: linear-gradient(180deg, var(--tb) 0%, var(--te) 100%);
+    border: 1px solid rgb(255 255 255 / .08);
+  }
+  .th-glow {
+    position: absolute; right: -26px; top: -34px; width: 120px; height: 120px; border-radius: 50%;
+    background: var(--p3); opacity: .40; filter: blur(26px);
+  }
+  .th-tile {
+    position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; border-radius: 7px;
+    background: linear-gradient(135deg, var(--p1) 0%, var(--p2) 50%, var(--p3) 100%);
+    color: var(--tb); display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), 0 4px 10px -4px rgb(0 0 0 / .5);
+  }
+  .th-tile .ic { width: 13px; height: 13px; stroke: none; }
+  .th-pill {
+    position: absolute; right: 10px; top: 12px; height: 20px; padding: 0 8px 0 7px; border-radius: 999px;
+    background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .10);
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px; line-height: 12px; font-weight: 700; letter-spacing: .02em; color: var(--tx);
+  }
+  .th-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); display: block; }
+  .th-l1, .th-l2 { position: absolute; left: 11px; border-radius: 4px; display: block; }
+  .th-l1 { bottom: 42px; width: 72px; height: 8px; background: var(--tx); opacity: .9; }
+  .th-l2 { bottom: 29px; width: 46px; height: 6px; background: var(--mu); opacity: .62; }
+  .th-play {
+    position: absolute; right: 10px; bottom: 25px; width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--p1) 0%, var(--p2) 50%, var(--p3) 100%);
+    color: var(--tb); display: grid; place-items: center;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), 0 6px 14px -6px rgb(0 0 0 / .6);
+  }
+  .th-play .ic { width: 13px; height: 13px; stroke: none; }
+  .th-bar {
+    position: absolute; left: 11px; right: 11px; bottom: 11px; height: 4px; border-radius: 999px;
+    background: rgb(255 255 255 / .16); overflow: hidden;
+  }
+  .th-bar i {
+    display: block; width: 64%; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--p1) 0%, var(--p2) 50%, var(--p3) 100%);
+  }
+  .th-meta { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .th-name { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .th-sub { margin-top: 1px; font-size: 11px; line-height: 14px; color: var(--muted); white-space: nowrap; }
+  .th .chk { width: 20px; height: 20px; }
+  .th .chk.on .ic { width: 12px; height: 12px; stroke-width: 2.8; }
+
+  /* Opacity slider card */
+  .opcard {
+    background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 16px 18px 15px;
+  }
+  .op-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .op-title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .op-desc { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .val {
+    height: 28px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; flex: none;
+    background: var(--elevated); border: 1px solid var(--hair-el); color: var(--accent);
+    font-size: 13px; line-height: 18px; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .05);
+  }
+  .slider { position: relative; height: 22px; margin-top: 15px; display: flex; align-items: center; }
+  .slider .rail { position: relative; width: 100%; height: 4px; border-radius: 999px; background: var(--track); }
+  .slider .fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 999px;
+    background: var(--grad-progress);
+  }
+  .slider .thumb {
+    position: absolute; top: 50%; left: 100%; width: 18px; height: 18px; border-radius: 50%;
+    transform: translate(-50%, -50%); background: #F5F5F7;
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 3.5px rgb(var(--glow-rgb) / .55), 0 3px 10px rgb(0 0 0 / .55);
+  }
+  .op-ends {
+    display: flex; justify-content: space-between; margin-top: 6px;
+    font-size: 12px; line-height: 16px; color: var(--muted);
+  }
+
+  /* Language page */
+  .langpad { max-width: 430px; }
+  .ls-field.sm { height: 46px; padding: 0 11px 0 12px; gap: 10px; border-radius: 10px; }
+  .ls-field.sm .chev { width: 17px; height: 17px; }
+  .ln-hint {
+    margin-top: 13px; display: flex; align-items: center; gap: 8px;
+    font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text);
+  }
+  .ln-hint .ic { width: 17px; height: 17px; color: var(--success); stroke-width: 2; }
+  .ln-sub { margin-top: 3px; padding-left: 25px; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .langtile {
+    display: flex; align-items: center; gap: 13px; padding: 14px 15px;
+    background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius); min-width: 0;
+  }
+  .langtile.sel {
+    border-color: var(--accent);
+    box-shadow: 0 16px 34px -22px rgb(var(--glow-rgb) / .65);
+  }
+  .langtile .flag { width: 30px; height: 20px; border-radius: 4px; }
+  .lt-tx { flex: 1; min-width: 0; }
+  .lt-name { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .lt-desc { margin-top: 1px; font-size: 12px; line-height: 16px; color: var(--muted); }
+
+  /* About page */
+  .hero {
+    position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px;
+    padding: 22px; background: var(--surface); border: 1px solid var(--hair);
+    border-radius: 14px; margin-bottom: 24px;
+  }
+  .hero::before {
+    content: ""; position: absolute; right: -70px; top: -120px; width: 320px; height: 280px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(var(--glow-rgb) / .30), rgb(var(--glow-rgb) / 0));
+    pointer-events: none;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .applogo {
+    width: 68px; height: 68px; border-radius: 19px; flex: none; display: grid; place-items: center;
+    background: var(--grad-play); color: var(--ink);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .34), 0 16px 32px -12px rgb(var(--glow-rgb) / .75);
+  }
+  .applogo .ic { width: 38px; height: 38px; stroke: none; }
+  .appname {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 27px; line-height: 34px; font-weight: 700;
+    letter-spacing: -.01em; color: var(--text);
+  }
+  .ver {
+    height: 22px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center;
+    background: var(--accent); color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 700;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .26);
+  }
+  .hero-desc { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .hero-cta { margin-left: auto; display: flex; flex-direction: column; align-items: center; gap: 7px; flex: none; }
+  .btn-primary {
+    height: 40px; padding: 0 17px 0 14px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--grad-play); color: var(--ink);
+    font-size: 13px; line-height: 18px; font-weight: 700;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), 0 12px 26px -12px rgb(var(--glow-rgb) / .80);
+  }
+  .btn-primary .ic { width: 17px; height: 17px; stroke-width: 2.1; }
+  .cta-sub { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .btn-soft {
+    height: 32px; padding: 0 9px 0 12px; border-radius: 999px; flex: none;
+    background: var(--elevated); border: 1px solid var(--hair-el);
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .05);
+  }
+  .btn-soft .ic { width: 14px; height: 14px; color: var(--muted); stroke-width: 2.2; }
+  .about-foot { margin-top: 18px; text-align: center; font-size: 12px; line-height: 16px; color: var(--muted); }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M8 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L9.53 4.05A1 1 0 0 0 8 4.9z" fill="currentColor" stroke="none"/><circle cx="3.0" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.3 4.2L18.8 7.2"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-playcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.6l5.5 3.4-5.5 3.4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 20.8a8.8 8.8 0 1 1 0-17.6c4.9 0 8.8 3.5 8.8 7.8 0 2.5-2 4.1-4.4 4.1h-1.6c-.9 0-1.6.7-1.6 1.6 0 .4.2.8.4 1.1.3.4.4.8.4 1.2 0 1-.9 1.8-2 1.8z"/><circle cx="7.9" cy="11.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="7.8" r="1.05" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15.4 7H20M4 12h2.4M11.1 12h8.9M4 17h9.4M17.6 17H20"/><circle cx="13.2" cy="7" r="2.1"/><circle cx="8.8" cy="12" r="2.1"/><circle cx="15.5" cy="17" r="2.1"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.4l2.6 2.5 5-5.2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 4.8v4.4h4.4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6.5 9.2l5.5 5.5 5.5-5.5"/></symbol>
+    <!-- Inline SVG flags (no emoji) -->
+    <symbol id="flag-us" viewBox="0 0 24 16">
+      <rect width="24" height="16" fill="#FFFFFF"/>
+      <g fill="#B22234">
+        <rect y="0" width="24" height="1.24"/><rect y="2.46" width="24" height="1.24"/>
+        <rect y="4.92" width="24" height="1.24"/><rect y="7.38" width="24" height="1.24"/>
+        <rect y="9.85" width="24" height="1.24"/><rect y="12.31" width="24" height="1.24"/>
+        <rect y="14.77" width="24" height="1.23"/>
+      </g>
+      <rect width="10.2" height="8.62" fill="#3C3B6E"/>
+      <g fill="#FFFFFF">
+        <circle cx="1.1" cy="1.0" r=".4"/><circle cx="3.1" cy="1.0" r=".4"/><circle cx="5.1" cy="1.0" r=".4"/><circle cx="7.1" cy="1.0" r=".4"/><circle cx="9.1" cy="1.0" r=".4"/>
+        <circle cx="2.1" cy="2.6" r=".4"/><circle cx="4.1" cy="2.6" r=".4"/><circle cx="6.1" cy="2.6" r=".4"/><circle cx="8.1" cy="2.6" r=".4"/>
+        <circle cx="1.1" cy="4.2" r=".4"/><circle cx="3.1" cy="4.2" r=".4"/><circle cx="5.1" cy="4.2" r=".4"/><circle cx="7.1" cy="4.2" r=".4"/><circle cx="9.1" cy="4.2" r=".4"/>
+        <circle cx="2.1" cy="5.8" r=".4"/><circle cx="4.1" cy="5.8" r=".4"/><circle cx="6.1" cy="5.8" r=".4"/><circle cx="8.1" cy="5.8" r=".4"/>
+        <circle cx="1.1" cy="7.4" r=".4"/><circle cx="3.1" cy="7.4" r=".4"/><circle cx="5.1" cy="7.4" r=".4"/><circle cx="7.1" cy="7.4" r=".4"/><circle cx="9.1" cy="7.4" r=".4"/>
+      </g>
+    </symbol>
+    <symbol id="flag-ua" viewBox="0 0 24 16">
+      <rect width="24" height="8" fill="#0057B7"/>
+      <rect y="8" width="24" height="8" fill="#FFD700"/>
+    </symbol>
+    <!-- transport glyphs for the mini previews (same family as the Clean player) -->
+    <symbol id="i-skipback" viewBox="0 0 24 24"><path d="M12.2 5.2a8.4 8.4 0 1 1-8.4 8.4" stroke-width="1.8"/><path d="M12.2 5.2H4.2" stroke-width="1.8"/><path d="M8.2 1.7 4.2 5.2 8.2 8.7" stroke-width="1.8"/><text x="12.2" y="16.1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.9" font-weight="700" fill="currentColor" stroke="none">10</text></symbol>
+    <symbol id="i-skipfwd" viewBox="0 0 24 24"><path d="M11.8 5.2a8.4 8.4 0 1 0 8.4 8.4" stroke-width="1.8"/><path d="M11.8 5.2H19.8" stroke-width="1.8"/><path d="M15.8 1.7 19.8 5.2 15.8 8.7" stroke-width="1.8"/><text x="11.8" y="16.1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.9" font-weight="700" fill="currentColor" stroke="none">10</text></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6.5 6.5v11"/><path d="M18.5 6.2v11.6a.6.6 0 0 1-.93.5l-8.6-5.8a.6.6 0 0 1 0-1l8.6-5.8a.6.6 0 0 1 .93.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M17.5 6.5v11"/><path d="M5.5 6.2v11.6a.6.6 0 0 0 .93.5l8.6-5.8a.6.6 0 0 0 0-1l-8.6-5.8a.6.6 0 0 0-.93.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path transform="translate(1 0)" d="M6.3 6.25C6.3 5.18 7.46 4.53 8.38 5.08L17.85 11.1C18.78 11.64 18.78 12.36 17.85 12.9L8.38 18.92C7.46 19.47 6.3 18.82 6.3 17.75V6.25Z" fill="currentColor" stroke="none"/></symbol>
+
+    <!-- Mini night-lake scene for the style previews -->
+    <linearGradient id="pvSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060411"/><stop offset=".44" stop-color="#15104A"/>
+      <stop offset=".76" stop-color="#33258B"/><stop offset="1" stop-color="#5740BC"/>
+    </linearGradient>
+    <radialGradient id="pvHalo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#BFF0FF" stop-opacity=".55"/><stop offset=".5" stop-color="#BFF0FF" stop-opacity=".16"/><stop offset="1" stop-color="#BFF0FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pvHalo2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#D27BFF" stop-opacity=".46"/><stop offset=".55" stop-color="#D27BFF" stop-opacity=".14"/><stop offset="1" stop-color="#D27BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pvMoon" cx=".36" cy=".32" r=".82">
+      <stop offset="0" stop-color="#F1F6FF"/><stop offset=".6" stop-color="#F1F6FF"/><stop offset="1" stop-color="#A9B8EA"/>
+    </radialGradient>
+    <linearGradient id="pvLake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B1660"/><stop offset="1" stop-color="#050311"/>
+    </linearGradient>
+    <radialGradient id="pvVig" cx=".5" cy=".47" r=".78">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/>
+    </radialGradient>
+    <symbol id="pv-scene" viewBox="0 0 418 152" preserveAspectRatio="xMidYMid slice">
+      <rect width="418" height="152" fill="url(#pvSky)"/>
+      <ellipse cx="160" cy="118" rx="236" ry="66" fill="url(#pvHalo2)"/>
+      <g fill="#F5F4FF">
+        <circle cx="30" cy="20" r="1" opacity=".6"/><circle cx="66" cy="38" r=".8" opacity=".4"/><circle cx="96" cy="16" r="1.1" opacity=".55"/>
+        <circle cx="128" cy="46" r=".8" opacity=".38"/><circle cx="158" cy="24" r="1" opacity=".5"/><circle cx="190" cy="56" r=".8" opacity=".34"/>
+        <circle cx="224" cy="28" r="1.1" opacity=".5"/><circle cx="256" cy="58" r=".8" opacity=".32"/><circle cx="282" cy="18" r="1" opacity=".46"/>
+        <circle cx="360" cy="24" r="1" opacity=".5"/><circle cx="386" cy="58" r=".8" opacity=".36"/><circle cx="402" cy="34" r="1" opacity=".42"/>
+        <circle cx="52" cy="64" r=".8" opacity=".3"/><circle cx="228" cy="78" r=".8" opacity=".26"/><circle cx="124" cy="70" r=".7" opacity=".28"/>
+      </g>
+      <circle cx="322" cy="46" r="64" fill="url(#pvHalo)"/>
+      <circle cx="322" cy="46" r="13.5" fill="url(#pvMoon)"/>
+      <circle cx="317.4" cy="42.6" r="2.4" fill="#A9B8EA" opacity=".55"/><circle cx="326.4" cy="49.2" r="1.7" fill="#A9B8EA" opacity=".45"/><circle cx="325.2" cy="40.6" r="1.1" fill="#A9B8EA" opacity=".4"/>
+      <path d="M0 98 L28 78 L58 88 L92 68 L126 86 L160 66 L196 86 L232 70 L268 88 L304 76 L340 90 L376 78 L418 88 V152 H0 Z" fill="#2B2280"/>
+      <path d="M0 116 L40 100 L78 110 L120 90 L164 108 L206 96 L250 112 L296 100 L340 114 L382 104 L418 112 V152 H0 Z" fill="#18134F"/>
+      <path d="M0 132 L54 120 L108 130 L170 114 L232 128 L300 120 L362 132 L418 124 V152 H0 Z" fill="#0A0724"/>
+      <rect y="136" width="418" height="16" fill="url(#pvLake)"/>
+      <rect y="136" width="418" height="1" fill="#B0CCFF" opacity=".2"/>
+      <ellipse cx="322" cy="140" rx="30" ry="1.8" fill="#E6F0FF" opacity=".22"/>
+      <ellipse cx="322" cy="145" rx="17" ry="1.3" fill="#E6F0FF" opacity=".14"/>
+      <g fill="#03020C">
+        <path d="M14 108 L7 124 L21 124 Z"/><path d="M14 118 L4 138 L24 138 Z"/><path d="M14 130 L1 152 L27 152 Z"/>
+        <path d="M404 112 L397 128 L411 128 Z"/><path d="M404 122 L394 142 L414 142 Z"/><path d="M404 134 L391 152 L417 152 Z"/>
+      </g>
+      <rect width="418" height="152" fill="url(#pvVig)"/>
+    </symbol>
+
+    <symbol id="i-tray" viewBox="0 0 24 24"><path d="M12 3.8v9.8M8.2 10.2L12 14l3.8-3.8"/><path d="M4 15.6v2.2A2.2 2.2 0 0 0 6.2 20h11.6a2.2 2.2 0 0 0 2.2-2.2v-2.2"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.6"/><path d="M3.5 9.3h17"/><path d="M6.9 7.15h.02M9.4 7.15h.02"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6.8h11M4 11.8h11M4 16.8h5.4"/><path d="M15.6 13.2v6.2l4.9-3.1z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 16.8a8 8 0 1 1 15.6 0"/><path d="M12 15l3.8-4"/><circle cx="12" cy="15.4" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.1L12 5.6v12.8l-4.9-4H4a.9.9 0 0 1-.9-.9v-3.1a.9.9 0 0 1 .9-.9z"/><path d="M15.3 9.4a3.7 3.7 0 0 1 0 5.2M17.9 6.8a7.4 7.4 0 0 1 0 10.4"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 0 2.3-5.4"/><path d="M4.1 4.9v4.3h4.3"/><path d="M12 8.3V12l2.7 1.7"/></symbol>
+    <symbol id="i-update" viewBox="0 0 24 24"><path d="M19.6 12a7.6 7.6 0 0 1-13.4 4.8"/><path d="M4.4 12a7.6 7.6 0 0 1 13.4-4.8"/><path d="M18.4 3.6v4h-4M5.6 20.4v-4h4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7.6l3.9 3.9v13.1H6.5z"/><path d="M14 3.5v4h4M9.4 12.2h5.8M9.4 15.6h5.8"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3.2l8 4.4v8.8l-8 4.4-8-4.4V7.6z"/><path d="M4 7.6l8 4.4 8-4.4M12 12v8.8"/></symbol>
+    <symbol id="i-chevright" viewBox="0 0 24 24"><path d="M9.2 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="win">
+  <div class="window">
+    <!-- Title bar -->
+    <header class="tbar">
+      <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
+      <span class="tbar-title">Settings</span>
+      <div class="caption">
+        <div class="cap"><svg class="ic"><use href="#i-min"/></svg></div>
+        <div class="cap"><svg class="ic"><use href="#i-max"/></svg></div>
+        <div class="cap"><svg class="ic"><use href="#i-close"/></svg></div>
+      </div>
+    </header>
+
+    <div class="wbody">
+      <!-- Sidebar -->
+      <aside class="side">
+        <nav class="nav">
+          <div class="ni"><svg class="ic"><use href="#i-gear"/></svg><span>General</span></div>
+          <div class="ni act"><svg class="ic"><use href="#i-playcircle"/></svg><span>Playback</span><svg class="ic ck"><use href="#i-check"/></svg></div>
+          <div class="ni"><svg class="ic"><use href="#i-palette"/></svg><span>Appearance</span></div>
+          <div class="ni"><svg class="ic"><use href="#i-sliders"/></svg><span>Controls</span></div>
+          <div class="ni"><svg class="ic"><use href="#i-info"/></svg><span>About</span></div>
+        </nav>
+        <div class="side-foot">
+          <svg class="ic"><use href="#i-checkcircle"/></svg>
+          <span>Changes saved automatically</span>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <main class="pane">
+        <div class="phead">
+          <div>
+            <h1>Playback</h1>
+            <p class="psub">Resuming, skipping and sound behaviour while you watch.</p>
+          </div>
+          <div class="ghost"><svg class="ic"><use href="#i-reset"/></svg><span>Reset to defaults</span></div>
+        </div>
+
+        <!-- Continue playback -->
+        <section class="sec">
+          <div class="sh">
+            <h2>Continue playback</h2>
+            <span class="hint">When you reopen a file you did not finish</span>
+          </div>
+          <div class="choices c3">
+            <div class="choice">
+              <span class="radio"><i></i></span>
+              <div class="choice-body">
+                <div class="choice-name">Never</div>
+                <div class="choice-desc">Start every file from the beginning.</div>
+              </div>
+            </div>
+            <div class="choice sel">
+              <span class="radio"><i></i></span>
+              <div class="choice-body">
+                <div class="choice-name">Ask <span class="cur">Selected</span></div>
+                <div class="choice-desc">Offer to resume from the saved position.</div>
+              </div>
+            </div>
+            <div class="choice">
+              <span class="radio"><i></i></span>
+              <div class="choice-body">
+                <div class="choice-name">Always</div>
+                <div class="choice-desc">Resume automatically without asking.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skip step -->
+        <section class="sec">
+          <div class="sh">
+            <h2>Skip step</h2>
+            <span class="hint">Skip back and forward buttons jump 10 seconds</span>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Skip step">
+            <span class="sg">5 s</span>
+            <span class="sg on"><svg class="ic"><use href="#i-check"/></svg>10 s</span>
+            <span class="sg">15 s</span>
+            <span class="sg">20 s</span>
+            <span class="sg">30 s</span>
+            <span class="sg">60 s</span>
+            <span class="sg">120 s</span>
+          </div>
+        </section>
+
+        <!-- Speed and volume -->
+        <section class="sec">
+          <div class="sh">
+            <h2>Speed and volume</h2>
+            <span class="hint">Applies to every new file</span>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <span class="row-ic"><svg class="ic"><use href="#i-gauge"/></svg></span>
+              <div class="row-tx">
+                <div class="row-title">Reset speed to 1× on a new file</div>
+                <div class="row-desc">Each file starts at normal speed, even if the last one played faster.</div>
+              </div>
+              <span class="tog on" role="switch" aria-checked="true" aria-label="Reset speed to 1× on a new file"></span>
+            </div>
+            <div class="row">
+              <span class="row-ic"><svg class="ic"><use href="#i-volume"/></svg></span>
+              <div class="row-tx">
+                <div class="row-title">Volume up to 200%</div>
+                <div class="row-desc">Let the volume slider go above 100% for quiet recordings.</div>
+              </div>
+              <span class="tog on" role="switch" aria-checked="true" aria-label="Volume up to 200%"></span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+</body>
+</html>

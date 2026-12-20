@@ -1,0 +1,19 @@
+{
+  "name": "reyna",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Reyna: a fast, private Windows video and audio player (Tauri 2 + mpv).",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "check": "cargo check --manifest-path src-tauri/Cargo.toml"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

@@ -1,0 +1,25 @@
+[0.0] Toggle squash.
+[1.0] The knob stretches as it slides, then lands around.
+[4.0] Hold to confirm.
+[5.1] If you let go early, it drains back.
+[7.2] This way you have safer deletes.
+[8.9] Magnetic button, it leans towards your cursor
+[11.4] and then the label leans further.
+[13.2] Tap, pill glide.
+[14.5] The front edge moves first
+[15.8] and then the back catches up later.
+[17.7] Skeleton handoff.
+[19.0] The shimmer itself reveals the content
+[21.2] with no heart swap.
+[22.7] Button to progress.
+[23.9] The button becomes the bar and then it turns back.
+[26.9] Origin aware menu.
+[28.4] It grows from the button that you click down,
+[30.5] not from nowhere.
+[31.8] Search expand.
+[33.0] The icon unrolls until the field and slides aside.
+[36.9] Velocity tilt.
+[38.1] The bubble swings with how fast you actually drag it.
+[41.4] Liquid heart.
+[42.4] It feels like a glass, sloshes, then settles.
+[45.8] Save this for your next project.

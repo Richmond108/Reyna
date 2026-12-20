@@ -1,0 +1,42 @@
+{
+ "file": "8619b32903b84285a9d7f3cabcb9fb76.mp4",
+ "duration": 26.96,
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.4,
+   "text": "This is the age picker AI gives you."
+  },
+  {
+   "start": 2.4,
+   "end": 6.56,
+   "text": "Make it draggable and fix the visual hierarchy, and now it looks designed."
+  },
+  {
+   "start": 6.56,
+   "end": 10.0,
+   "text": "Animate the transition and add some snapping, now it feels alive."
+  },
+  {
+   "start": 10.0,
+   "end": 15.0,
+   "text": "Add a blur animation and make the font spacing consistent, now it feels polished."
+  },
+  {
+   "start": 15.0,
+   "end": 19.0,
+   "text": "Give it some momentum and make every year click, now you can't stop playing with it."
+  },
+  {
+   "start": 19.0,
+   "end": 22.0,
+   "text": "And bend it into a real wheel, now it's finally polished."
+  },
+  {
+   "start": 22.0,
+   "end": 24.68,
+   "text": "Don't just stop when it works, follow for part 2."
+  }
+ ]
+}

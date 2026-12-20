@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Media Player</title><style>
+:root{
+  --bg:#060607; --surface:#0F0F11; --elevated:#18181B; --hover:#202024;
+  --border:#2A2A2F; --border-strong:#33333A; --text:#F5F5F7; --muted:#A9A9B4;
+  --accent:#A78BFF; --accent2:#5FCCFF; --ink:#060607; --saved:#16a34a;
+  --grad-play:linear-gradient(135deg,#5DCCFF 0%,#9390FF 50%,#FF7BCB 100%);
+  --grad-progress:linear-gradient(90deg,#7AE0FF 0%,#D0C0FF 50%,#FFB3DF 100%);
+  --font-ui:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --font-display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#050506;font-family:var(--font-ui);color:var(--text);font-synthesis:none;-webkit-font-smoothing:antialiased}
+.app{
+  position:relative;width:1280px;height:720px;overflow:hidden;
+  background-color:#07060D;
+  background-image:
+    radial-gradient(ellipse 42% 20% at 50% -5%, rgb(255 88 166 / .040) 0%, rgb(255 88 166 / .014) 40%, rgba(255,88,166,0) 80%),
+    radial-gradient(ellipse 84% 58% at 50% -7%, rgb(150 84 255 / .17) 0%, rgb(96 54 190 / .10) 38%, rgba(96,54,190,0) 80%),
+    linear-gradient(180deg,#1A1230 0%,#130E24 22%,#0D0918 46%,#090711 70%,#07060D 88%,#06060B 100%);
+}
+.ic{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.topbar{height:64px;display:flex;align-items:center;gap:12px;padding:0 18px 0 22px;border-bottom:1px solid rgb(255 255 255 / .07)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--grad-play);display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 1px 0 rgb(255 255 255 / .32)}
+.brand-mark .ic{width:17px;height:17px;stroke:none}
+.brand-name{font-size:15px;line-height:20px;font-weight:600;letter-spacing:.005em}
+.tabs{display:flex;align-items:center;gap:4px;margin-left:16px}
+.tab{height:32px;padding:0 12px;border-radius:8px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--muted);cursor:default}
+.tab.active{background:rgb(255 255 255 / .075);color:var(--text);box-shadow:inset 0 1px 0 rgb(255 255 255 / .06)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn{height:34px;border-radius:10px;display:flex;align-items:center;gap:7px;padding:0 13px;font-size:12.5px;line-height:16px;font-weight:600;white-space:nowrap}
+.btn .ic{width:15px;height:15px;stroke-width:1.9}
+.btn.primary{background:var(--grad-play);color:var(--ink);box-shadow:inset 0 1px 0 rgb(255 255 255 / .30),0 6px 18px rgb(93 204 255 / .16)}
+.btn.secondary{background:rgb(255 255 255 / .055);color:var(--text);border:1px solid rgb(255 255 255 / .13);box-shadow:inset 0 1px 0 rgb(255 255 255 / .05)}
+/*
+  MarkIt update button copied: 30px green circle, white down arrow lowered 2px,
+  hover darkens to #15803d and slides the word Update out to the left in a dark pill.
+*/
+.update-btn{position:relative;width:30px;height:30px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:0;order:-1;margin-right:10px;border:none;border-radius:50%;background:#16a34a;color:#fff;cursor:pointer;transition:background .15s ease,transform .12s ease}
+.update-btn:hover{background:#15803d}
+.update-btn:active{transform:scale(.94)}
+.update-arrow{display:block;flex:0 0 auto;transform:translateY(2px)}
+.update-label{position:absolute;right:100%;top:50%;transform:translate(16px,-50%);opacity:0;pointer-events:none;white-space:nowrap;padding:3px 9px;border-radius:11px;background:#26262f;color:#ececf4;font-size:11px;font-weight:600;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .18s ease,opacity .18s ease;z-index:6}
+.update-btn:hover .update-label,.update-btn.demo-hover .update-label{transform:translate(0,-50%);opacity:1}
+.update-btn.demo-hover{background:#15803d}
+.cap{width:32px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+.cap .ic{width:14px;height:14px;stroke-width:1.6}
+.content{padding:22px 48px 18px 28px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.sec-head h2{font-family:var(--font-display);font-size:23px;line-height:28px;font-weight:700;letter-spacing:-.01em}
+.count{font-size:13px;font-weight:600;color:var(--muted)}
+.clear{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.clear .ic{width:14px;height:14px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:#0F0F11;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:inset 0 1px 0 rgb(255 255 255 / .04)}
+.art{position:relative;height:128px;overflow:hidden;background:#0B1020}
+.art svg{display:block;width:100%;height:100%}
+.cbody{padding:10px 12px 11px}
+.ctitle{font-size:13.5px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmeta{font-size:11.5px;line-height:16px;color:var(--muted);margin-top:2px}
+.cprog{height:3px;border-radius:999px;background:#2A2A2F;margin-top:9px;overflow:hidden}
+.cprog i{display:block;height:100%;border-radius:999px;background:var(--grad-progress)}
+.lib-head{margin-top:20px}
+.viewtoggle{margin-left:auto;display:flex;gap:2px;padding:2px;background:#18181B;border:1px solid #2A2A2F;border-radius:9px}
+.viewtoggle span{height:26px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.viewtoggle .on{background:var(--accent);color:var(--ink)}
+.viewtoggle .ic{width:13px;height:13px}
+.group-head{display:flex;align-items:center;gap:8px;margin:6px 0 4px;padding-bottom:4px;border-bottom:1px solid rgb(255 255 255 / .06)}
+.group-head b{font-size:14px;font-weight:700}
+.group-head span{font-size:11px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;height:56px;border-bottom:1px solid rgb(255 255 255 / .055);break-inside:avoid}
+.row:last-child{border-bottom:0}
+.rthumb{width:76px;height:44px;border-radius:7px;overflow:hidden;flex:none;background:#111522}
+.rthumb svg{display:block;width:100%;height:100%}
+.rt{min-width:0;flex:1}
+.rt .n{font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt .m{font-size:11.5px;line-height:16px;color:var(--muted)}
+.rdur{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rbtn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--text);flex:none}
+.rbtn .ic{width:18px;height:18px}
+.rbtn.more{color:var(--muted)}
+.lib-wrap{display:flex;align-items:flex-start;gap:16px}
+.lib-list{flex:1;min-width:0;columns:2;column-gap:36px}
+.group{break-inside:avoid;margin-bottom:6px}
+.idx{flex:none;width:18px;display:flex;flex-direction:column;align-items:center;gap:11px;font-size:10.5px;font-weight:600;color:#676772;padding-top:6px}
+.idx b{width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-size:10px}
+
+.scrim{position:absolute;inset:0;background:rgb(5 5 8 / .72);z-index:20}
+.dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:520px;max-height:520px;z-index:21;display:flex;flex-direction:column;background-color:#18181B;background-image:radial-gradient(ellipse 70% 46% at 50% -8%, rgb(255 88 166 / .10) 0%, rgb(150 84 255 / .13) 36%, rgba(24,24,27,0) 82%);border:1px solid #2A2A2F;border-top-color:rgb(206 190 255 / .22);border-radius:14px;box-shadow:inset 0 1px 0 rgb(214 200 255 / .10),0 32px 80px rgb(0 0 0 / .70),0 10px 28px rgb(0 0 0 / .50);overflow:hidden}
+.dialog-titlebar{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 16px;border-bottom:1px solid rgb(255 255 255 / .07);flex:none}
+.dialog-titlebar span{font-size:14px;line-height:20px;font-weight:600}
+.dialog-x{width:28px;height:28px;border:none;background:none;color:var(--muted);font-size:15px;line-height:1;display:grid;place-items:center;border-radius:7px}
+.dialog-body{padding:4px 16px 14px;overflow-y:auto;max-height:none;flex:1;min-height:0}
+.whatsnew-date{font-size:12px;line-height:18px;color:var(--muted);font-family:"Cascadia Mono","Cascadia Code",Consolas,monospace;font-variant-numeric:tabular-nums;margin:8px 0 10px}
+.ws-section + .ws-section{margin-top:10px}
+.ws-title{margin:0 0 2px;padding:3px 8px;border-left:3px solid var(--accent);background:rgb(167 139 255 / .12);border-radius:0 4px 4px 0;color:var(--text);font-size:12px;font-weight:700;line-height:1.4}
+.ws-list{margin:0;padding:3px 0 3px 22px;color:var(--text);font-size:13px;line-height:1.5}
+.ws-list li{padding:3px 0}
+.ws-list li::marker{color:var(--accent)}
+.dialog-foot{display:flex;justify-content:flex-end;padding:10px 16px 14px;flex:none;border-top:1px solid rgb(255 255 255 / .06)}
+.dialog-btn{height:32px;padding:0 16px;border-radius:8px;border:1px solid #3A3A42;background:#202024;color:var(--text);font-size:13px;font-weight:600}
+</style></head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L9.53 4.05A1 1 0 0 0 8 4.9z" fill="currentColor" stroke="none"/><circle cx="3.0" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg></div>
+      <span class="brand-name">Media Player</span>
+    </div>
+    <nav class="tabs" aria-label="Library sections">
+      <span class="tab active">Home</span><span class="tab">Video</span><span class="tab">Music</span>
+    </nav>
+    <div class="top-right">
+      <span class="btn primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 12.5 12 17l4.5-4.5M5 20h14"/></svg>Open File</span>
+      <span class="btn secondary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.2h6l1.8 2h9.2v9.3a1.2 1.2 0 0 1-1.2 1.2H4.7a1.2 1.2 0 0 1-1.2-1.2V7.2z"/></svg>Open Folder</span>
+      <button id="btn-update" class="update-btn" type="button" title="Media Player Alpha 1.1 is available, click to install" aria-label="Update available">
+        <span class="update-label" aria-hidden="true">Update</span>
+        <svg class="update-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0,-0.72)"><line x1="12" y1="3" x2="12" y2="19.5"/><polyline points="5.5,13 12,19.5 18.5,13"/></g></svg>
+      </button>
+      <div class="cap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></div>
+      <div class="cap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="1.6"/></svg></div>
+      <div class="cap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="sec-head"><h2>Continue Watching</h2><span class="count">4</span><span class="clear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/></svg>Clear</span></div>
+    <div class="cards">
+      <div class="card"><div class="art"><svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#091323"/><stop offset=".58" stop-color="#172B4C"/><stop offset="1" stop-color="#0B1224"/></linearGradient><radialGradient id="mn"><stop offset="0" stop-color="#F2F5FF"/><stop offset="1" stop-color="#B7C5EA"/></radialGradient></defs><rect width="300" height="134" fill="url(#sk)"/><circle cx="212" cy="42" r="15" fill="url(#mn)"/><path d="M0 96 L44 62 L82 92 L124 56 L170 96 L222 64 L266 94 L300 76 V134 H0Z" fill="#24355D"/><path d="M0 112 L58 86 L106 110 L160 84 L218 112 L270 92 L300 108 V134 H0Z" fill="#14213F"/><path d="M0 128 L86 108 L150 124 L218 106 L300 126 V134 H0Z" fill="#091225"/></svg></div><div class="cbody"><div class="ctitle">Autumn in the Carpathians</div><div class="cmeta">47 min left · 1080p</div><div class="cprog"><i style="width:58%"></i></div></div></div>
+      <div class="card"><div class="art"><svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170C2B"/><stop offset=".55" stop-color="#2A1A4E"/><stop offset=".85" stop-color="#472B62"/><stop offset="1" stop-color="#17213B"/></linearGradient></defs><rect width="300" height="134" fill="url(#sk2)"/><circle cx="70" cy="40" r="22" fill="#8D6BC9" opacity=".28"/><g fill="#120C23"><rect x="16" y="80" width="22" height="54"/><rect x="42" y="66" width="16" height="68"/><rect x="62" y="88" width="20" height="46"/><rect x="86" y="72" width="28" height="62"/><rect x="118" y="60" width="18" height="74"/><rect x="140" y="82" width="24" height="52"/><rect x="168" y="70" width="20" height="64"/><rect x="192" y="58" width="26" height="76"/><rect x="224" y="78" width="22" height="56"/><rect x="250" y="64" width="18" height="70"/><rect x="272" y="84" width="20" height="50"/></g><path d="M128 60 L127 44 L136 36 L145 44 L144 60Z" fill="#0E0A1C"/><g fill="#FFD9A0" opacity=".65"><rect x="22" y="90" width="3" height="5"/><rect x="46" y="74" width="3" height="5"/><rect x="92" y="82" width="3" height="5"/><rect x="102" y="96" width="3" height="5"/><rect x="150" y="92" width="3" height="5"/><rect x="200" y="70" width="3" height="5"/><rect x="210" y="88" width="3" height="5"/><rect x="258" y="74" width="3" height="5"/></g><rect y="132" width="300" height="2" fill="#3A2D62"/></svg></div><div class="cbody"><div class="ctitle">Kyiv at Dawn</div><div class="cmeta">4 min left · 1080p</div><div class="cprog"><i style="width:82%"></i></div></div></div>
+      <div class="card"><div class="art"><svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2726"/><stop offset=".6" stop-color="#14413B"/><stop offset="1" stop-color="#081812"/></linearGradient></defs><rect width="300" height="134" fill="url(#sk3)"/><circle cx="238" cy="34" r="20" fill="#D7F4E4" opacity=".16"/><g fill="#081814"><rect x="18" y="0" width="12" height="134"/><rect x="62" y="0" width="17" height="134"/><rect x="116" y="0" width="10" height="134"/><rect x="164" y="0" width="15" height="134"/><rect x="224" y="0" width="12" height="134"/><rect x="270" y="0" width="18" height="134"/></g><g fill="#2E6A5B" opacity=".55"><rect x="44" y="0" width="5" height="134"/><rect x="96" y="0" width="4" height="134"/><rect x="196" y="0" width="6" height="134"/><rect x="252" y="0" width="4" height="134"/></g><g fill="#0D2B25" opacity=".6"><circle cx="70" cy="22" r="24"/><circle cx="218" cy="28" r="28"/><circle cx="272" cy="14" r="22"/></g><rect y="120" width="300" height="14" fill="#07130F"/></svg></div><div class="cbody"><div class="ctitle">The Forest Song</div><div class="cmeta">33 min left · 720p</div><div class="cprog"><i style="width:44%"></i></div></div></div>
+      <div class="card"><div class="art"><svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1C36"/><stop offset=".55" stop-color="#17345B"/><stop offset="1" stop-color="#0A1526"/></linearGradient></defs><rect width="300" height="134" fill="url(#sk4)"/><path d="M0 104 L46 68 L86 92 L140 46 L184 88 L230 58 L268 86 L300 70 V134 H0Z" fill="#223C69"/><path d="M116 66 L140 46 L166 68 L152 62 L140 72 L128 62Z" fill="#93B7E8" opacity=".8"/><path d="M206 76 L230 58 L254 78 L240 72 L230 82 L218 74Z" fill="#7FA6DA" opacity=".65"/><path d="M0 118 L80 90 L142 116 L206 86 L268 114 L300 98 V134 H0Z" fill="#142646"/><path d="M0 130 L96 112 L170 128 L246 110 L300 126 V134 H0Z" fill="#0A1528"/></svg></div><div class="cbody"><div class="ctitle">Hutsul Melodies</div><div class="cmeta">18 min left · 1080p</div><div class="cprog"><i style="width:34%"></i></div></div></div>
+    </div>
+
+    <div class="sec-head lib-head"><h2>Library</h2><span class="count">128 items</span><span class="viewtoggle"><span class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>List</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z"/></svg>Grid</span></span></div>
+    <div class="lib-wrap">
+    <div class="lib-list">
+    <div class="group"><div class="group-head"><b>A</b><span>2</span></div>
+    <div class="row"><div class="rthumb"><svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#091323"/><stop offset=".58" stop-color="#172B4C"/><stop offset="1" stop-color="#0B1224"/></linearGradient><radialGradient id="mn"><stop offset="0" stop-color="#F2F5FF"/><stop offset="1" stop-color="#B7C5EA"/></radialGradient></defs><rect width="300" height="134" fill="url(#sk)"/><circle cx="212" cy="42" r="15" fill="url(#mn)"/><path d="M0 96 L44 62 L82 92 L124 56 L170 96 L222 64 L266 94 L300 76 V134 H0Z" fill="#24355D"/><path d="M0 112 L58 86 L106 110 L160 84 L218 112 L270 92 L300 108 V134 H0Z" fill="#14213F"/><path d="M0 128 L86 108 L150 124 L218 106 L300 126 V134 H0Z" fill="#091225"/></svg></div><div class="rt"><div class="n">Autumn in the Carpathians</div><div class="m">2024 · 1 h 52 min · 1080p</div></div><span class="rdur">1:52:10</span><span class="rbtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18 12 8 18.5z" fill="currentColor" stroke="none"/></svg></span><span class="rbtn more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span></div>
+    <div class="row"><div class="rthumb"><svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2726"/><stop offset=".6" stop-color="#14413B"/><stop offset="1" stop-color="#081812"/></linearGradient></defs><rect width="300" height="134" fill="url(#sk3)"/><circle cx="238" cy="34" r="20" fill="#D7F4E4" opacity=".16"/><g fill="#081814"><rect x="18" y="0" width="12" height="134"/><rect x="62" y="0" width="17" height="134"/><rect x="116" y="0" width="10" height="134"/><rect x="164" y="0" width="15" height="134"/><rect x="224" y="0" width="12" height="134"/><rect x="270" y="0" width="18" height="134"/></g><g fill="#2E6A5B" opacity=".55"><rect x="44" y="0" width="5" height="134"/><rect x="96" y="0" width="4" height="134"/><rect x="196" y="0" width="6" height="134"/><rect x="252" y="0" width="4" height="134"/></g><g fill="#0D2B25" opacity=".6"><circle cx="70" cy="22" r="24"/><circle cx="218" cy="28" r="28"/><circle cx="272" cy="14" r="22"/></g><rect y="120" width="300" height="14" fill="#07130F"/></svg></div><div class="rt"><div class="n">A Quiet Morning</div><div class="m">2022 · 48 min · 1080p</div></div><span class="rdur">48:12</span><span class="rbtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18 12 8 18.5z" fill="currentColor" stroke="none"/></svg></span><span class="rbtn more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span></div>
+    </div>
+    <div class="group"><div class="group-head"><b>B</b><span>1</span></div>
+    <div class="row"><div class="rthumb"><svg viewBox="0 0 300 134" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1C36"/><stop offset=".55" stop-color="#17345B"/><stop offset="1" stop-color="#0A1526"/></linearGradient></defs><rect width="300" height="134" fill="url(#sk4)"/><path d="M0 104 L46 68 L86 92 L140 46 L184 88 L230 58 L268 86 L300 70 V134 H0Z" fill="#223C69"/><path d="M116 66 L140 46 L166 68 L152 62 L140 72 L128 62Z" fill="#93B7E8" opacity=".8"/><path d="M206 76 L230 58 L254 78 L240 72 L230 82 L218 74Z" fill="#7FA6DA" opacity=".65"/><path d="M0 118 L80 90 L142 116 L206 86 L268 114 L300 98 V134 H0Z" fill="#142646"/><path d="M0 130 L96 112 L170 128 L246 110 L300 126 V134 H0Z" fill="#0A1528"/></svg></div><div class="rt"><div class="n">Beyond the Steppe</div><div class="m">2023 · 1 h 24 min · 1080p</div></div><span class="rdur">1:24:05</span><span class="rbtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18 12 8 18.5z" fill="currentColor" stroke="none"/></svg></span><span class="rbtn more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span></div></div>
+    </div>
+    <nav class="idx" aria-hidden="true"><b>A</b><span>B</span><span>C</span><span>D</span><span>F</span><span>H</span><span>K</span><span>M</span><span>S</span><span>T</span></nav>
+    </div>
+  </main>
+  
+  <div class="scrim" aria-hidden="true"></div>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
+    <div class="dialog-titlebar"><span id="wnTitle">What&rsquo;s new</span><button class="dialog-x" type="button" aria-label="Close">&#10005;</button></div>
+    <div class="dialog-body">
+      <div class="whatsnew-date">v1.0.0-alpha.1.1 · 19 December 2026</div>
+      <div class="ws-section"><h3 class="ws-title">Player</h3><ul class="ws-list">
+        <li>New near-black violet shell with a soft pink crest at the top.</li>
+        <li>Left-click the video to pause or resume. Controls and menus do not trigger it.</li>
+        <li>CC button in the player bar, with a simple Off menu and a full Subtitles panel.</li>
+      </ul></div>
+      <div class="ws-section"><h3 class="ws-title">Subtitles</h3><ul class="ws-list">
+        <li>Balanced, Safe and Clean style presets, plus fine control over size, colour, opacity, edge, backplate, position and sync.</li>
+        <li>Live preview with bright and dark halves and real cue text when available.</li>
+        <li>Subtitles lift above the controls and recentre beside the queue drawer.</li>
+      </ul></div>
+      <div class="ws-section"><h3 class="ws-title">Settings and files</h3><ul class="ws-list">
+        <li>Choose your Snapshot folder in General.</li>
+        <li>Language picker now matches MarkIt with the full list, English and Ukrainian active.</li>
+        <li>Themes get their own faint top light, tuned to stay nearly black.</li>
+      </ul></div>
+    </div>
+    <div class="dialog-foot"><button class="dialog-btn" type="button">Close</button></div>
+  </section>
+
+</div>
+</body></html>

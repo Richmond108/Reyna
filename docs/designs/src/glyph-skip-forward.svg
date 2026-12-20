@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <!-- Loop: centre (12, 12.4), centreline radius 8, ring stroke 2; clockwise head at top-right. -->
+  <path d="M12 4.4A8 8 0 1 0 20 12.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M13.3 1.4 18.7 4.4 13.3 7.4Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- "10": Inter Bold 700 outlines (OFL 1.1), numeral height 6.00, ink box 7.86 x 6.00, baseline 15.21. -->
+  <path fill="currentColor" stroke="none" d="M10.52 9.39V15.21H9.35V10.47H9.33L7.97 11.37V10.3L9.35 9.39Z M13.48 15.3Q12.75 15.3 12.22 14.94Q11.7 14.58 11.42 13.91Q11.13 13.24 11.13 12.3Q11.13 11.37 11.42 10.7Q11.7 10.02 12.22 9.66Q12.75 9.3 13.48 9.3Q14.22 9.3 14.74 9.66Q15.27 10.02 15.55 10.7Q15.83 11.37 15.83 12.3Q15.83 13.24 15.55 13.91Q15.27 14.58 14.74 14.94Q14.22 15.3 13.48 15.3ZM13.48 14.32Q13.85 14.32 14.11 14.08Q14.38 13.84 14.52 13.39Q14.66 12.94 14.66 12.3Q14.66 11.66 14.52 11.21Q14.38 10.76 14.11 10.51Q13.85 10.27 13.48 10.27Q13.11 10.27 12.85 10.51Q12.58 10.76 12.44 11.21Q12.3 11.66 12.3 12.3Q12.3 12.94 12.44 13.39Q12.58 13.84 12.85 14.08Q13.11 14.32 13.48 14.32Z"/>
+</svg>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neutral-ion-b">
+<head>
+<meta charset="utf-8">
+<title>Settings · Playback</title>
+<style>
+  :root {
+    --bg: #060607;
+    --surface: #0F0F11;
+    --elevated: #18181B;
+    --hover: #202024;
+    --border: #2A2A2F;
+    --hair: #2A2A2F;
+    --hair-el: #33333A;
+    --text: #F5F5F7;
+    --muted: #A9A9B4;
+    --accent: #A78BFF;
+    --accent2: #5FCCFF;
+    --danger: #FF587A;
+    --success: #5FE07A;
+    --ink: #060607;
+    --play-1: #5DCCFF; --play-2: #9390FF; --play-3: #FF7BCB;
+    --grad-play: linear-gradient(135deg, var(--play-1) 0%, var(--play-2) 50%, var(--play-3) 100%);
+    --radius: 12px;
+    --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  body {
+    font-family: var(--font-ui); font-size: 14px; line-height: 20px;
+    color: var(--text); font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  .win { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  .ic {
+    width: 20px; height: 20px; display: block; fill: none; stroke: currentColor;
+    stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none;
+  }
+
+  /* Floating Settings window */
+  .window {
+    position: absolute; left: 80px; top: 24px; width: 1120px; height: 672px;
+    border-radius: var(--radius); background: var(--bg);
+    border: 1px solid var(--hair-el);
+    box-shadow: 0 32px 80px rgb(0 0 0 / .70), 0 10px 28px rgb(0 0 0 / .50);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  /* Title bar */
+  .tbar {
+    height: 56px; flex: none; display: flex; align-items: center;
+    padding: 0 0 0 18px; background: var(--surface);
+    border-bottom: 1px solid var(--hair);
+  }
+  .logo {
+    width: 26px; height: 26px; border-radius: 8px; flex: none;
+    background: var(--grad-play); color: var(--ink);
+    display: grid; place-items: center;
+  }
+  .logo .ic { width: 15px; height: 15px; stroke: none; }
+  .tbar-title { margin-left: 10px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .005em; }
+  .caption { margin-left: auto; align-self: stretch; display: flex; }
+  .cap { width: 46px; display: grid; place-items: center; color: var(--muted); }
+  .cap .ic { width: 14px; height: 14px; stroke-width: 1.5; }
+
+  /* Body: sidebar + pane */
+  .wbody { flex: 1; min-height: 0; display: flex; }
+  .side {
+    width: 236px; flex: none; background: var(--surface);
+    border-right: 1px solid var(--hair);
+    padding: 20px 12px 16px; display: flex; flex-direction: column;
+  }
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .ni {
+    height: 42px; border-radius: 8px; display: flex; align-items: center; gap: 12px;
+    padding: 0 12px; font-size: 13.5px; line-height: 18px; font-weight: 600;
+    color: var(--muted);
+  }
+  .ni .ic { width: 20px; height: 20px; color: var(--muted); }
+  .ni .ck { margin-left: auto; width: 16px; height: 16px; color: var(--accent); stroke-width: 2.6; }
+  .ni.act { background: var(--elevated); color: var(--text); }
+  .ni.act .ic:first-child { color: var(--accent); }
+  .side-foot {
+    margin-top: auto; display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px 2px; font-size: 12px; line-height: 16px; color: var(--muted);
+  }
+  .side-foot .ic { width: 16px; height: 16px; color: var(--success); stroke-width: 2.1; }
+
+  /* Pane */
+  .pane { flex: 1; min-width: 0; padding: 28px 32px 24px; overflow: hidden; }
+  .content { max-width: 800px; margin: 0 auto; }
+  h1 {
+    font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 700;
+    letter-spacing: -.005em; color: var(--text); margin-bottom: 20px;
+  }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--hair);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .card-title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+  .helper { font-size: 12px; line-height: 16px; color: var(--muted); }
+
+  /* Radio rows */
+  .radio-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 12px; border-radius: 8px; border: 1px solid transparent;
+  }
+  .radio-row + .radio-row { margin-top: 6px; }
+  .radio-row.on { background: var(--elevated); border-color: var(--accent); }
+  .radio {
+    width: 18px; height: 18px; border-radius: 50%; flex: none; margin-top: 1px;
+    display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px #55555F;
+  }
+  .radio i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); display: none; }
+  .radio-row.on .radio { background: var(--accent); box-shadow: none; }
+  .radio-row.on .radio i { display: block; }
+  .radio-tx { flex: 1; min-width: 0; }
+  .radio-title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .radio-row .helper { margin-top: 2px; }
+
+  /* Segmented control */
+  .seg {
+    display: grid; gap: 3px; padding: 3px; height: 40px;
+    background: var(--elevated); border: 1px solid var(--hair-el); border-radius: 8px;
+  }
+  .seg.c7 { grid-template-columns: repeat(7, 1fr); }
+  .seg-btn {
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-size: 12.5px; line-height: 18px; font-weight: 600; color: var(--text);
+    white-space: nowrap; font-variant-numeric: tabular-nums lining-nums;
+  }
+  .seg-btn.on { background: var(--accent); color: var(--ink); }
+  .skip .helper { margin-top: 10px; }
+
+  /* Switch rows */
+  .rows { margin-top: 6px; }
+  .trow { display: flex; align-items: center; gap: 16px; padding: 11px 0; }
+  .trow + .trow { border-top: 1px solid rgb(42 42 47 / .65); }
+  .trow:last-child { padding-bottom: 0; }
+  .trow-tx { flex: 1; min-width: 0; }
+  .trow-title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+  .trow .helper { margin-top: 2px; }
+  .sw {
+    width: 40px; height: 24px; border-radius: 999px; flex: none; position: relative;
+    background: var(--hover); box-shadow: inset 0 0 0 1px var(--hair-el);
+  }
+  .sw::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+    border-radius: 50%; background: #8E8E99;
+  }
+  .sw.on { background: var(--accent); box-shadow: none; }
+  .sw.on::after { left: 19px; background: var(--ink); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M8 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L9.53 4.05A1 1 0 0 0 8 4.9z" fill="currentColor" stroke="none"/><circle cx="3.0" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.3 4.2L18.8 7.2"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-playcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.6l5.5 3.4-5.5 3.4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15.4 7H20M4 12h2.4M11.1 12h8.9M4 17h9.4M17.6 17H20"/><circle cx="13.2" cy="7" r="2.1"/><circle cx="8.8" cy="12" r="2.1"/><circle cx="15.5" cy="17" r="2.1"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 20.8a8.8 8.8 0 1 1 0-17.6c4.9 0 8.8 3.5 8.8 7.8 0 2.5-2 4.1-4.4 4.1h-1.6c-.9 0-1.6.7-1.6 1.6 0 .4.2.8.4 1.1.3.4.4.8.4 1.2 0 1-.9 1.8-2 1.8z"/><circle cx="7.9" cy="11.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="7.8" r="1.05" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.4l2.6 2.5 5-5.2"/></symbol>
+  </defs>
+</svg>
+
+<div class="win">
+  <div class="window">
+    <header class="tbar">
+      <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
+      <span class="tbar-title">Settings</span>
+      <div class="caption">
+        <div class="cap"><svg class="ic"><use href="#i-min"/></svg></div>
+        <div class="cap"><svg class="ic"><use href="#i-max"/></svg></div>
+        <div class="cap"><svg class="ic"><use href="#i-close"/></svg></div>
+      </div>
+    </header>
+
+    <div class="wbody">
+      <aside class="side">
+        <nav class="nav">
+          <div class="ni"><svg class="ic"><use href="#i-gear"/></svg><span>General</span></div>
+          <div class="ni act"><svg class="ic"><use href="#i-playcircle"/></svg><span>Playback</span><svg class="ic ck"><use href="#i-check"/></svg></div>
+          <div class="ni"><svg class="ic"><use href="#i-sliders"/></svg><span>Controls</span></div>
+          <div class="ni"><svg class="ic"><use href="#i-palette"/></svg><span>Appearance</span></div>
+          <div class="ni"><svg class="ic"><use href="#i-info"/></svg><span>About</span></div>
+        </nav>
+        <div class="side-foot">
+          <svg class="ic"><use href="#i-checkcircle"/></svg>
+          <span>Changes saved automatically</span>
+        </div>
+      </aside>
+
+      <main class="pane">
+        <div class="content">
+          <h1>Playback</h1>
+
+          <div class="cols">
+            <div class="col">
+              <section class="card" aria-labelledby="h-continue">
+                <h2 class="card-title" id="h-continue">Continue playback</h2>
+                <div role="radiogroup" aria-label="Continue playback">
+                  <div class="radio-row on" role="radio" aria-checked="true">
+                    <span class="radio"><i></i></span>
+                    <div class="radio-tx">
+                      <div class="radio-title">Ask every time</div>
+                      <p class="helper">Offer to resume when a saved file reopens.</p>
+                    </div>
+                  </div>
+                  <div class="radio-row" role="radio" aria-checked="false">
+                    <span class="radio"><i></i></span>
+                    <div class="radio-tx">
+                      <div class="radio-title">Always resume</div>
+                      <p class="helper">Start from the saved position without asking.</p>
+                    </div>
+                  </div>
+                  <div class="radio-row" role="radio" aria-checked="false">
+                    <span class="radio"><i></i></span>
+                    <div class="radio-tx">
+                      <div class="radio-title">Never</div>
+                      <p class="helper">Start every file from 00:00.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card" aria-labelledby="h-speed">
+                <h2 class="card-title" id="h-speed">Speed</h2>
+                <div class="rows">
+                  <div class="trow">
+                    <div class="trow-tx">
+                      <div class="trow-title">Reset speed on a new file</div>
+                      <p class="helper">Every file starts at 1×.</p>
+                    </div>
+                    <span class="sw on" role="switch" aria-checked="true" aria-label="Reset speed on a new file"></span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="col">
+              <section class="card skip" aria-labelledby="h-skip">
+                <h2 class="card-title" id="h-skip">Skip step</h2>
+                <div class="seg c7" role="radiogroup" aria-label="Skip step">
+                  <span class="seg-btn" role="radio" aria-checked="false">5 s</span>
+                  <span class="seg-btn on" role="radio" aria-checked="true">10 s</span>
+                  <span class="seg-btn" role="radio" aria-checked="false">15 s</span>
+                  <span class="seg-btn" role="radio" aria-checked="false">20 s</span>
+                  <span class="seg-btn" role="radio" aria-checked="false">30 s</span>
+                  <span class="seg-btn" role="radio" aria-checked="false">60 s</span>
+                  <span class="seg-btn" role="radio" aria-checked="false">120 s</span>
+                </div>
+                <p class="helper">How far the skip-back and skip-forward buttons jump.</p>
+              </section>
+
+              <section class="card" aria-labelledby="h-volume">
+                <h2 class="card-title" id="h-volume">Volume</h2>
+                <div class="rows">
+                  <div class="trow">
+                    <div class="trow-tx">
+                      <div class="trow-title">Allow up to 200%</div>
+                      <p class="helper">Lets the slider boost quiet files above 100%.</p>
+                    </div>
+                    <span class="sw on" role="switch" aria-checked="true" aria-label="Allow up to 200%"></span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card" aria-labelledby="h-queue">
+                <h2 class="card-title" id="h-queue">End of queue</h2>
+                <div class="rows">
+                  <div class="trow">
+                    <div class="trow-tx">
+                      <div class="trow-title">Quit when the queue ends</div>
+                      <p class="helper">Closes the player after the last item finishes.</p>
+                    </div>
+                    <span class="sw" role="switch" aria-checked="false" aria-label="Quit when the queue ends"></span>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+</body>
+</html>

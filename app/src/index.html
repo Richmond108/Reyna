@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en" data-mode="home" data-theme="violet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reyna</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 24 24"><path d="M8 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L9.53 4.05A1 1 0 0 0 8 4.9z" fill="currentColor" stroke="none"/><circle cx="3.0" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path transform="translate(1 0)" d="M6.3 6.25C6.3 5.18 7.46 4.53 8.38 5.08L17.85 11.1C18.78 11.64 18.78 12.36 17.85 12.9L8.38 18.92C7.46 19.47 6.3 18.82 6.3 17.75V6.25Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.6" y="5" width="3.8" height="14" rx="1.3" fill="currentColor" stroke="none"/><rect x="13.6" y="5" width="3.8" height="14" rx="1.3" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6.5 6.5v11"/><path d="M18.5 6.2v11.6a.6.6 0 0 1-.93.5l-8.6-5.8a.6.6 0 0 1 0-1l8.6-5.8a.6.6 0 0 1 .93.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M17.5 6.5v11"/><path d="M5.5 6.2v11.6a.6.6 0 0 0 .93.5l8.6-5.8a.6.6 0 0 0 0-1l-8.6-5.8a.6.6 0 0 0-.93.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-queue" viewBox="0 0 24 24"><path d="M8.5 7h11M8.5 12h11M8.5 17h6.5"/><circle cx="4.6" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="17" r="1.1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-tracks" viewBox="0 0 24 24"><path d="M4.5 7.5h9.4M19.3 7.5h.2M4.5 12h2.3M12.1 12h7.4M4.5 16.5h5.4M15.1 16.5h4.4"/><circle cx="16.5" cy="7.5" r="2.1"/><circle cx="9.4" cy="12" r="2.1"/><circle cx="12.5" cy="16.5" r="2.1"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.3h3.2l4.6-3.9v13.2l-4.6-3.9H4a.6.6 0 0 1-.6-.6V9.9a.6.6 0 0 1 .6-.6z" fill="currentColor" stroke="none"/><path d="M15.2 8.9a4.6 4.6 0 0 1 0 6.2M17.9 6.4a8 8 0 0 1 0 11.2"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.3h3.2l4.6-3.9v13.2l-4.6-3.9H4a.6.6 0 0 1-.6-.6V9.9a.6.6 0 0 1 .6-.6z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.2h3.1l1.5-2.2h6.8l1.5 2.2H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.2a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.4" r="3.3"/></symbol>
+      <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4.5 9.5v-5h5M14.5 4.5h5v5M19.5 14.5v5h-5M9.5 19.5h-5v-5"/></symbol>
+      <symbol id="i-fs-exit" viewBox="0 0 24 24"><path d="M9.5 4.5v5h-5M19.5 9.5h-5v-5M14.5 19.5v-5h5M4.5 14.5h5v5"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.4 10.2a2.3 2.3 0 1 0 0 3.6M16.8 10.2a2.3 2.3 0 1 0 0 3.6"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.42l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18.6 14.6l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.6"/></symbol>
+      <symbol id="i-restore" viewBox="0 0 24 24"><rect x="5" y="8" width="11" height="11" rx="1.6"/><path d="M8 8V6.6A1.6 1.6 0 0 1 9.6 5h8.8A1.6 1.6 0 0 1 20 6.6v8.8a1.6 1.6 0 0 1-1.6 1.6H17"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.2h6l1.8 2h9.2v9.3a1.2 1.2 0 0 1-1.2 1.2H4.7a1.2 1.2 0 0 1-1.2-1.2V7.2z"/></symbol>
+      <symbol id="i-open-file" viewBox="0 0 24 24"><path d="M12 4v11M7.5 12.5 12 17l4.5-4.5M5 20h14"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2"/><path d="M16 16l4.5 4.5"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.5l9 10H20M4 17h3.5l9-10H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.8l3.8 3.8L17 10.4"/><path d="M3.4 11.4V10.4a3.8 3.8 0 0 1 3.8-3.8h13.6"/><path d="M7 21.2l-3.8-3.8L7 13.6"/><path d="M20.6 12.6v1a3.8 3.8 0 0 1-3.8 3.8H3.2"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M3.5 7h9.5M3.5 12h6.5M3.5 17h3.5"/><path d="M18 5v14M15.2 7.8 18 5l2.8 2.8M15.2 16.2 18 19l2.8-2.8"/></symbol>
+<symbol id="i-clear" viewBox="0 0 24 24"><path d="M3.7 5.5h9.8M3.7 10.5h7M3.7 15.5h4.6"/><path d="M14.5 13l5.6 5.6M20.1 13l-5.6 5.6"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 4l3 3-3 3M4 12V9a2 2 0 0 1 2-2h14M7 20l-3-3 3-3M20 12v3a2 2 0 0 1-2 2H4"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M7 9.5l5 5 5-5"/></symbol>
+      <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3.5 8h5.6l1.8 2h9.6M3.5 8v10a1.2 1.2 0 0 0 1.2 1.2h13.6a1.2 1.2 0 0 0 1.15-.86l1.7-6.4a.8.8 0 0 0-.77-1.02H7.2"/></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4.5V8h3.5"/></symbol>
+      <symbol id="i-resume" viewBox="0 0 24 24"><path d="M4.8 12a7.2 7.2 0 1 0 2.24-5.2"/><path d="M4.2 4.8v4.4H8.6"/><path d="M12 8.3v4l2.7 1.7"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18.5 8.5v12H7z"/><path d="M13.5 3.5v5h5M10 12.5h5.5M10 16.2h5.5"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+      <symbol id="i-playcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10.3 8.6l5.5 3.4-5.5 3.4z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15.4 7H20M4 12h2.4M11.1 12h8.9M4 17h9.4M17.6 17H20"/><circle cx="13.2" cy="7" r="2.1"/><circle cx="8.8" cy="12" r="2.1"/><circle cx="15.5" cy="17" r="2.1"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 20.8a8.8 8.8 0 1 1 0-17.6c4.9 0 8.8 3.5 8.8 7.8 0 2.5-2 4.1-4.4 4.1h-1.6c-.9 0-1.6.7-1.6 1.6 0 .4.2.8.4 1.1.3.4.4.8.4 1.2 0 1-.9 1.8-2 1.8z"/><circle cx="7.9" cy="11.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="7.8" r="1.05" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.4l2.6 2.5 5-5.2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-3.5L6 20V5.5a1 1 0 0 1 1-1z"/></symbol>
+      <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.4"/><path d="M7 10h.01M10.3 10h.01M13.7 10h.01M17 10h.01M7.5 14h9"/></symbol>
+      <symbol id="i-skipback" viewBox="0 0 24 24"><path d="M12.3 5.6a8 8 0 1 1-8 8"/><path d="M12.3 5.6H5.2"/><path d="M8.5 2.5 5.2 5.6 8.5 8.7"/><text x="12.5" y="16.2" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.2" font-weight="700" fill="currentColor" stroke="none">10</text></symbol>
+      <symbol id="i-skipfwd" viewBox="0 0 24 24"><path d="M11.7 5.6a8 8 0 1 0 8 8"/><path d="M11.7 5.6h7.1"/><path d="M15.5 2.5 18.8 5.6 15.5 8.7"/><text x="11.6" y="16.2" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.2" font-weight="700" fill="currentColor" stroke="none">10</text></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></symbol>
+      <symbol id="i-mini" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.6"/><rect x="12.2" y="11.2" width="6.4" height="4.8" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pip" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.6"/><path d="M7.2 9.2h5.2M7.2 12.2h3.2"/><rect x="12.9" y="12.6" width="5.6" height="4.1" rx="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="10.5" height="10.5" rx="2"/><path d="M6 15H5.2A1.7 1.7 0 0 1 3.5 13.3V5.7A1.7 1.7 0 0 1 5.2 4h7.6a1.7 1.7 0 0 1 1.7 1.7V6.5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9.2 4.5h5.6l-.9 5.2 2.8 2.4v1.4h-9.4v-1.4l2.8-2.4z"/><path d="M12 13.5v6"/></symbol>
+      <symbol id="i-spot-out" viewBox="0 0 24 24"><path d="M8.5 3.5H5.5a2 2 0 0 0-2 2v3M15.5 3.5h3a2 2 0 0 1 2 2v3M20.5 15.5v3a2 2 0 0 1-2 2h-3M8.5 20.5h-3a2 2 0 0 1-2-2v-3"/></symbol>
+      <symbol id="i-spot-in" viewBox="0 0 24 24"><path d="M8.5 3.5v3a2 2 0 0 1-2 2h-3M20.5 8.5h-3a2 2 0 0 1-2-2v-3M15.5 20.5v-3a2 2 0 0 1 2-2h3M3.5 15.5h3a2 2 0 0 1 2 2v3"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.3h3.2l4.6-3.9v13.2l-4.6-3.9H4a.6.6 0 0 1-.6-.6V9.9a.6.6 0 0 1 .6-.6z" fill="currentColor" stroke="none"/><path d="M15.2 8.9a4.6 4.6 0 0 1 0 6.2M17.9 6.4a8 8 0 0 1 0 11.2"/></symbol>
+      <symbol id="i-shuffle-on" viewBox="0 0 24 24"><path d="M3.5 7h3.2c1.9 0 3.1 1 4.2 2.6l2.2 3.3c1.1 1.6 2.3 2.6 4.2 2.6h3" stroke-width="2.4"/><path d="M3.5 15.5h3.2c1.4 0 2.4-.6 3.3-1.6M14.6 8.6c.9-1 1.9-1.6 3.2-1.6h3" stroke-width="2.4"/><path d="M17.6 3.5 21.4 7l-3.8 3.5zM17.6 12.1 21.4 15.6l-3.8 3.5z" fill="currentColor" stroke="none"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+    <section id="homeView" class="view home">
+      <header class="topbar" data-tauri-drag-region>
+        <div class="brand" data-tauri-drag-region>
+          <div class="brand-mark"><svg class="ic"><use href="#i-logo"/></svg></div>
+          <span class="brand-name">Reyna</span>
+        </div>
+        <nav class="tabs" id="tabs" data-i18n-aria="aria_library_sections" aria-label="Library sections">
+          <button class="tab is-active" data-tab="home" data-i18n="tab_home">Home</button>
+          <button class="tab" data-tab="video" data-i18n="tab_video">Video</button>
+          <button class="tab" data-tab="music" data-i18n="tab_music">Music</button>
+        </nav>
+        <div class="top-right">
+          <button class="icon-ghost" id="updateBtn" type="button" data-i18n-title="whats_new_btn2" title="What's new"><svg class="ic"><use href="#i-sparkle"/></svg></button>
+          <button class="btn primary" id="openFileBtn" type="button"><svg class="ic ic-s"><use href="#i-open-file"/></svg><span data-i18n="open_file">Open File</span></button>
+          <button class="btn secondary" id="openFolderBtn" type="button"><svg class="ic ic-s"><use href="#i-folder"/></svg><span data-i18n="open_folder">Open Folder</span></button>
+          <button class="icon-ghost" id="settingsBtn" type="button" data-i18n-title="settings" title="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
+          <div class="win-controls">
+            <button class="win-btn" data-win="min" type="button"><svg class="ic ic-s"><use href="#i-min"/></svg></button>
+            <button class="win-btn" data-win="max" type="button"><svg class="ic ic-s"><use href="#i-max"/></svg></button>
+            <button class="win-btn close" data-win="close" type="button"><svg class="ic ic-s"><use href="#i-close"/></svg></button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="homeContent">
+        <section class="sec" id="continueSection" hidden>
+          <div class="sec-head">
+            <h2 data-i18n="continue_watching">Continue Watching</h2>
+            <span class="count" id="continueCount">0</span>
+            <button class="clear-btn" id="clearContinue" type="button"><svg class="ic ic-xs"><use href="#i-trash"/></svg><span data-i18n="clear">Clear</span></button>
+          </div>
+          <div class="cards" id="continueCards"></div>
+        </section>
+
+        <section class="sec" id="recentSection" hidden>
+          <div class="sec-head">
+            <h2 data-i18n="recent_media">Recent Media</h2>
+            <span class="count" id="recentCount">0</span>
+            <button class="clear-btn" id="clearRecent" type="button"><svg class="ic ic-xs"><use href="#i-trash"/></svg><span data-i18n="clear_all">Clear all</span></button>
+          </div>
+          <div class="cards" id="recentCards"></div>
+        </section>
+
+        <section class="sec" id="librarySection" hidden>
+          <div class="sec-head lib-head">
+            <h2 data-i18n="library">Library</h2>
+            <span class="count" id="libraryCount"></span>
+            <div class="view-toggle" id="viewToggle">
+              <button class="vt is-on" data-view="list" type="button"><svg class="ic ic-xs"><use href="#i-list"/></svg><span data-i18n="list">List</span></button>
+              <button class="vt" data-view="grid" type="button"><svg class="ic ic-xs"><use href="#i-grid"/></svg><span data-i18n="grid">Grid</span></button>
+            </div>
+            <button class="clear-btn" id="clearLibrary" type="button"><svg class="ic ic-xs"><use href="#i-trash"/></svg><span data-i18n="clear">Clear</span></button>
+          </div>
+          <div class="lib-wrap">
+            <div class="lib-list" id="libraryList"></div>
+            <nav class="idx" id="azIndex" data-i18n-aria="aria_az" aria-label="A to Z"></nav>
+          </div>
+        </section>
+
+        <section class="empty" id="emptyState">
+          <div class="empty-mark"><svg><use href="#i-logo"/></svg></div>
+          <h1 data-i18n="empty_title">Your library is empty</h1>
+          <p data-i18n="empty_text">Drop a video here or open a file to start watching.</p>
+          <div class="empty-actions">
+            <button class="btn primary big" id="emptyOpenFile" type="button"><svg class="ic ic-s"><use href="#i-open-file"/></svg><span data-i18n="open_file">Open File</span></button>
+            <button class="btn secondary big" id="emptyOpenFolder" type="button"><svg class="ic ic-s"><use href="#i-folder"/></svg><span data-i18n="open_folder">Open Folder</span></button>
+          </div>
+          <div class="empty-hint">MP4 · MKV · AVI · MOV · WEBM · MP3 · FLAC · WAV</div>
+        </section>
+      </main>
+
+      <div class="drop-overlay" id="dropOverlay"><div class="drop-box"><div class="drop-ic"><svg class="ic"><use href="#i-open-file"/></svg></div><div data-i18n="drop_play">Drop to play</div></div></div>
+    </section>
+
+    <section id="playerView" class="view player" hidden>
+      <div class="video-surface" id="videoSurface"></div>
+      <div class="p-scrim top"></div>
+      <div class="p-scrim bottom"></div>
+      <div class="p-empty" id="pEmpty" hidden>
+        <div class="empty-mark sm"><svg><use href="#i-logo"/></svg></div>
+        <div data-i18n="no_file">No file loaded</div>
+      </div>
+      <section class="ao" id="audioOnly" hidden data-i18n-aria="aria_audio_player" aria-label="Audio player" data-layout="console">
+        <header class="ao-top">
+          <div class="ao-bar" data-tauri-drag-region>
+            <button class="ao-icon ao-back" id="aoBack" type="button" data-i18n-title="back" title="Back" data-i18n-aria="back" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div class="ao-id" data-tauri-drag-region>
+              <div class="ao-id-title" id="aoTitle"></div>
+              <div class="ao-id-sub" id="aoArtist"></div>
+            </div>
+            <div class="ao-top-right">
+              <button class="ao-pill" id="aoSpotlightBtn" type="button" aria-pressed="false" data-i18n-title="spotlight" title="Spotlight"><svg class="ic"><use id="aoSpotIcon" href="#i-spot-out"/></svg><span id="aoSpotLabel" data-i18n="spotlight">Spotlight</span></button>
+              <button class="ao-icon" id="aoMoreBtn" type="button" data-i18n-title="more" title="More" data-i18n-aria="more" aria-label="More"><svg class="ic"><use href="#i-more"/></svg></button>
+            </div>
+          </div>
+        </header>
+        <main class="ao-main">
+          <button class="ao-art" id="aoArt" type="button" data-i18n-aria="aria_open_spotlight" aria-label="Open Spotlight view">
+            <img id="aoArtImg" alt="" style="display:none">
+            <span class="ao-art-ph" aria-hidden="true"><svg class="ic"><use href="#i-volume"/></svg></span>
+          </button>
+
+          <div class="ao-now" id="aoNow">
+            <section class="ao-hero" data-i18n-aria="now_playing" aria-label="Now playing">
+              <div class="ao-hero-title">
+                <h1 id="aoHeroTitle"></h1>
+                <div class="ao-hero-artist" id="aoHeroArtist"></div>
+                <div class="ao-hero-meta" id="aoHeroMeta"></div>
+              </div>
+              <div class="ao-seekblock">
+                <div class="ao-times">
+                  <span class="ao-time" data-atime="pos">00:00</span>
+                  <span class="ao-time is-total" data-atime="dur">00:00</span>
+                </div>
+                <div class="ao-capsule" data-aseekbar role="slider" data-i18n-aria="seek" aria-label="Seek" tabindex="0">
+                  <div class="ao-rail"><div class="ao-fill" data-aseek="played"></div><div class="ao-ticks" data-atiks></div><div class="ao-thumb" data-aseek="thumb"></div></div>
+                </div>
+              </div>
+              <div class="ao-transport-row">
+                <div class="ao-transport" role="group" data-i18n-aria="aria_playback_controls" aria-label="Playback controls">
+                  <button class="ao-tbtn sm" type="button" data-aact="shuffle" data-i18n-title="shuffle" title="Shuffle" data-i18n-aria="shuffle" aria-label="Shuffle" aria-pressed="false"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+                  <button class="ao-tbtn md" type="button" data-aact="prev" data-i18n-title="previous" title="Previous" data-i18n-aria="previous" aria-label="Previous"><svg class="ic"><use href="#i-prev"/></svg></button>
+                  <button class="ao-play" type="button" data-aact="play" data-i18n-title="play" title="Play" data-i18n-aria="play" aria-label="Play"><svg class="ic" data-aicon="play"><use href="#i-play"/></svg></button>
+                  <button class="ao-tbtn md" type="button" data-aact="next" data-i18n-title="next" title="Next" data-i18n-aria="next" aria-label="Next"><svg class="ic"><use href="#i-next"/></svg></button>
+                  <button class="ao-tbtn sm" type="button" data-aact="repeat" data-i18n-title="repeat" title="Repeat" data-i18n-aria="repeat" aria-label="Repeat" aria-pressed="false"><svg class="ic"><use href="#i-repeat"/></svg></button>
+                </div>
+              </div>
+              <div class="ao-utility-row">
+                <div class="ao-vol">
+                  <button class="ao-icon ao-vol-btn" type="button" data-aact="mute" data-i18n-title="mute" title="Mute" data-i18n-aria="mute" aria-label="Mute"><svg class="ic" data-aicon="vol"><use href="#i-volume"/></svg></button>
+                  <div class="ao-vol-rail" data-avolrail role="slider" data-i18n-aria="tb_volume" aria-label="Volume" tabindex="0"><div class="ao-vol-fill" data-avol="fill"></div><div class="ao-vol-knob" data-avol="knob"></div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="ao-pane" data-i18n-aria="aria_up_next_queue" aria-label="Up Next queue">
+              <div class="ao-pane-head">
+                <div class="ao-tabs" id="aoTabs" role="tablist" data-i18n-aria="aria_supporting_pane" aria-label="Supporting pane">
+                  <button class="ao-tab" type="button" role="tab" data-atab="queue" data-i18n="up_next" aria-selected="true">Up Next</button>
+                  <button class="ao-tab" type="button" role="tab" data-atab="lyrics" data-i18n="lyrics" aria-selected="false">Lyrics</button>
+                </div>
+                <div class="ao-pane-meta" id="aoPaneMeta"></div>
+              </div>
+              <div class="ao-pane-body" id="aoPaneBody" role="tabpanel"></div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="ao-dock" id="aoDock">
+          <div class="ao-seekrow">
+            <span class="ao-time" data-atime="pos">00:00</span>
+            <span></span>
+            <div class="ao-capsule" data-aseekbar role="slider" data-i18n-aria="seek" aria-label="Seek" tabindex="0">
+              <div class="ao-rail"><div class="ao-fill" data-aseek="played"></div><div class="ao-ticks" data-atiks></div><div class="ao-thumb" data-aseek="thumb"></div></div>
+            </div>
+            <span></span>
+            <span class="ao-time is-total" data-atime="dur">00:00</span>
+          </div>
+          <div class="ao-controls">
+            <div class="ao-nowid">
+              <div class="ao-nowid-thumb" id="aoDockThumb"><img id="aoDockImg" alt="" style="display:none"><svg class="ic"><use href="#i-volume"/></svg></div>
+              <div class="ao-nowid-tx">
+                <div class="ao-nowid-title" id="aoDockTitle"></div>
+                <div class="ao-nowid-sub" id="aoDockSub"></div>
+              </div>
+            </div>
+            <div class="ao-transport" role="group" data-i18n-aria="aria_playback_controls" aria-label="Playback controls">
+              <button class="ao-tbtn sm" type="button" data-aact="shuffle" data-i18n-title="shuffle" title="Shuffle" data-i18n-aria="shuffle" aria-label="Shuffle" aria-pressed="false"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+              <button class="ao-tbtn md" type="button" data-aact="prev" data-i18n-title="previous" title="Previous" data-i18n-aria="previous" aria-label="Previous"><svg class="ic"><use href="#i-prev"/></svg></button>
+              <button class="ao-play" type="button" data-aact="play" data-i18n-title="play" title="Play" data-i18n-aria="play" aria-label="Play"><svg class="ic" data-aicon="play"><use href="#i-play"/></svg></button>
+              <button class="ao-tbtn md" type="button" data-aact="next" data-i18n-title="next" title="Next" data-i18n-aria="next" aria-label="Next"><svg class="ic"><use href="#i-next"/></svg></button>
+              <button class="ao-tbtn sm" type="button" data-aact="repeat" data-i18n-title="repeat" title="Repeat" data-i18n-aria="repeat" aria-label="Repeat" aria-pressed="false"><svg class="ic"><use href="#i-repeat"/></svg></button>
+            </div>
+            <div class="ao-utility">
+              <div class="ao-vol">
+                <button class="ao-icon ao-vol-btn" type="button" data-aact="mute" data-i18n-title="mute" title="Mute" data-i18n-aria="mute" aria-label="Mute"><svg class="ic" data-aicon="vol"><use href="#i-volume"/></svg></button>
+                <div class="ao-vol-rail" data-avolrail role="slider" data-i18n-aria="tb_volume" aria-label="Volume" tabindex="0"><div class="ao-vol-fill" data-avol="fill"></div><div class="ao-vol-knob" data-avol="knob"></div></div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <div class="mini-ui" id="miniUi" hidden data-tauri-drag-region>
+        <div class="mini-scrim-top"></div>
+        <div class="mini-scrim-bottom"></div>
+        <div class="mini-top" data-tauri-drag-region>
+          <div class="mini-title-wrap" data-tauri-drag-region>
+            <button class="mini-pin" id="miniPin" type="button" data-i18n-title="keep_on_top" title="Keep on top" data-i18n-aria="keep_on_top" aria-label="Keep on top" aria-pressed="false"><svg class="ic"><use href="#i-pin"/></svg></button>
+            <span class="mini-title" id="miniTitle"></span>
+          </div>
+          <button class="mini-glass" id="miniClose" type="button" data-i18n-title="close" title="Close" data-i18n-aria="close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="mini-dock">
+          <div class="mini-seek" id="miniSeek" role="slider" data-i18n-aria="seek" aria-label="Seek" tabindex="0">
+            <div class="mini-rail"><div class="mini-played" id="miniPlayed"></div><div class="mini-ticks" id="miniTicks"></div></div>
+            <div class="mini-thumb" id="miniThumb"></div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-cluster">
+              <button class="mini-btn" id="miniBack" type="button" title="Back 10 s" aria-label="Back 10 s"><svg class="ic"><use href="#i-skipback"/></svg></button>
+              <button class="mini-play" id="miniPlay" type="button" data-i18n-title="play" title="Play" data-i18n-aria="play" aria-label="Play"><svg class="ic" id="miniPlayIcon"><use href="#i-play"/></svg></button>
+              <button class="mini-btn" id="miniFwd" type="button" title="Forward 10 s" aria-label="Forward 10 s"><svg class="ic"><use href="#i-skipfwd"/></svg></button>
+            </div>
+            <div class="mini-cluster mini-right">
+              <div class="mini-vol">
+                <svg class="ic" id="miniVolIcon"><use href="#i-volume"/></svg>
+                <div class="mini-vtrk" id="miniVolTrack" role="slider" data-i18n-aria="tb_volume" aria-label="Volume" tabindex="0"><div class="mini-vfill" id="miniVolFill"></div><div class="mini-vknob" id="miniVolKnob"></div></div>
+              </div>
+              <button class="mini-btn sm" id="miniSnap" type="button" data-i18n-title="snapshot" title="Snapshot" data-i18n-aria="snapshot" aria-label="Snapshot"><svg class="ic"><use href="#i-camera"/></svg></button>
+              <button class="mini-btn sm" id="miniExpand" type="button" data-i18n-title="restore_window" title="Restore window" data-i18n-aria="restore_window" aria-label="Restore window"><svg class="ic"><use href="#i-fullscreen"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pip-ui" id="pipUi" hidden data-tauri-drag-region>
+        <button class="pip-return" id="pipReturn" type="button" data-i18n-title="restore_window" title="Restore window"><svg class="ic"><use href="#i-restore"/></svg></button>
+        <div class="pip-progress"><i id="pipFill"></i></div>
+      </div>
+      <header class="p-top" id="pTop" data-tauri-drag-region>
+        <button class="bare-btn" id="pBack" type="button" data-i18n-title="back" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+        <div class="p-logo"><svg class="ic"><use href="#i-logo"/></svg></div>
+        <div class="p-titles">
+          <h1 id="pTitle"></h1>
+          <div class="p-meta" id="pMeta"></div>
+        </div>
+        <div class="p-top-right win-controls on-video">
+          <button class="win-btn" data-win="min" type="button"><svg class="ic ic-s"><use href="#i-min"/></svg></button>
+          <button class="win-btn" data-win="max" type="button"><svg class="ic ic-s"><use href="#i-max"/></svg></button>
+          <button class="win-btn close" data-win="close" type="button"><svg class="ic ic-s"><use href="#i-close"/></svg></button>
+        </div>
+      </header>
+
+      <div class="p-osd" id="pOsd" hidden></div>
+      <div class="p-spinner" id="pSpinner" hidden></div>
+
+      <div class="p-bottom" id="pBottom">
+        <div class="timerow"><span class="time" id="timePos">00:00</span><span class="time total" id="timeDur">00:00</span></div>
+        <div class="seek" id="seekBar">
+          <div class="rail">
+            <div class="buf" id="seekBuf"></div>
+            <div class="played" id="seekPlayed"></div>
+            <div class="ticks" id="seekTicks" aria-hidden="true"></div>
+            <div class="thumb" id="seekThumb"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="cluster left">
+            <button class="bare-btn" id="queueBtn" type="button" data-i18n-title="playqueue" title="Playqueue"><svg class="ic"><use href="#i-queue"/></svg></button>
+            <button class="bare-btn" id="tracksBtn" type="button" data-i18n-title="tracks" title="Tracks"><svg class="ic"><use href="#i-tracks"/></svg></button>
+            <div class="vol">
+              <button class="vol-btn" id="volBtn" type="button" data-i18n-title="mute" title="Mute"><svg class="ic" id="volIcon"><use href="#i-volume"/></svg></button>
+              <div class="vtrk" id="volTrack"><div class="vfill" id="volFill"></div><div class="vknob" id="volKnob"></div></div>
+            </div>
+          </div>
+          <div class="cluster center">
+            <button class="bare-btn skip-btn" id="skipBackBtn" type="button" title="Back 10 s">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M12.2 5.2a8.4 8.4 0 1 1-8.4 8.4"/><path d="M12.2 5.2H4.2"/><path d="M8.2 1.7 4.2 5.2 8.2 8.7"/><text id="skipBackNum" x="12.2" y="16.1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.9" font-weight="700" fill="currentColor" stroke="none">10</text></svg>
+            </button>
+            <button class="bare-btn" id="prevBtn" type="button" data-i18n-title="previous" title="Previous"><svg class="ic"><use href="#i-prev"/></svg></button>
+            <button class="play-btn" id="playBtn" type="button" title="Play"><svg class="ic" id="playIcon"><use href="#i-play"/></svg></button>
+            <button class="bare-btn" id="nextBtn" type="button" data-i18n-title="next" title="Next"><svg class="ic"><use href="#i-next"/></svg></button>
+            <button class="bare-btn skip-btn" id="skipFwdBtn" type="button" title="Forward 10 s">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M11.8 5.2a8.4 8.4 0 1 0 8.4 8.4"/><path d="M11.8 5.2H19.8"/><path d="M15.8 1.7 19.8 5.2 15.8 8.7"/><text id="skipFwdNum" x="11.8" y="16.1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.9" font-weight="700" fill="currentColor" stroke="none">10</text></svg>
+            </button>
+          </div>
+          <div class="cluster right">
+            <button class="bare-btn cc-btn" id="ccBtn" type="button" hidden data-i18n-title="subtitles" title="Subtitles"><svg class="ic"><use href="#i-cc"/></svg><span class="cc-dot" id="ccDot"></span></button>
+            <button class="speed-btn" id="speedBtn" type="button" data-i18n-title="tb_speed" title="Speed">1×</button>
+            <button class="bare-btn" id="snapshotBtn" type="button" data-i18n-title="snapshot" title="Snapshot"><svg class="ic"><use href="#i-camera"/></svg></button>
+            <button class="bare-btn" id="moreBtn" type="button" data-i18n-title="more" title="More"><svg class="ic"><use href="#i-more"/></svg></button>
+            <button class="bare-btn" id="fullscreenBtn" type="button" data-i18n-title="fullscreen" title="Fullscreen"><svg class="ic" id="fsIcon"><use href="#i-fullscreen"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="queue-panel" id="queuePanel" hidden data-i18n-aria="playqueue" aria-label="Play queue">
+        <div class="drawer-head">
+          <div class="head-text">
+            <h2 data-i18n="playqueue">Play queue</h2>
+            <div class="qsub" id="qSub"></div>
+          </div>
+          <label class="qsearch">
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="text" id="qSearch" data-i18n-ph="search_queue" placeholder="Search queue" data-i18n-aria="search_queue" aria-label="Search play queue" autocomplete="off">
+          </label>
+          <button class="bare-btn q-close" id="qClose" type="button" data-i18n-aria="aria_close_queue" aria-label="Close play queue"><svg class="ic"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="qlist" id="qList" role="listbox" data-i18n-aria="aria_queue_items" aria-label="Queue items"></div>
+        <div class="drawer-foot" role="toolbar" data-i18n-aria="aria_queue_controls" aria-label="Play queue controls">
+          <button class="fbtn" id="qLoop" type="button" data-i18n-title="repeat" aria-label="Repeat" data-i18n-aria="repeat" title="Repeat"><svg class="ic"><use href="#i-repeat"/></svg></button>
+          <button class="fbtn" id="qShuffle" type="button" data-i18n-title="shuffle" aria-label="Shuffle" data-i18n-aria="shuffle" title="Shuffle"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+          <button class="fbtn" id="qSort" type="button" data-i18n-title="sort_queue" aria-label="Sort queue" data-i18n-aria="sort_queue" title="Sort queue"><svg class="ic"><use href="#i-sort"/></svg></button>
+          <button class="fbtn clear" id="qClear" type="button" data-i18n-title="clear_queue" aria-label="Clear queue" data-i18n-aria="clear_queue" title="Clear queue"><svg class="ic"><use href="#i-clear"/></svg></button>
+        </div>
+      </aside>
+
+      <div class="popover tracks-pop" id="tracksPop" hidden></div>
+      <div class="popover menu speed-menu" id="speedMenu" hidden></div>
+      <div class="popover menu sub-panel" id="ccMenu" hidden></div>
+      <div class="popover menu more-menu" id="moreMenu" hidden></div>
+      <div class="ctx-menu" id="ctxMenu" hidden></div>
+      <div class="popover menu q-item-menu" id="qItemMenu" hidden></div>
+      <div class="popover menu snap-menu" id="snapMenu" hidden></div>
+    </section>
+
+    <section id="settingsView" class="view settings" hidden>
+      <header class="s-top" data-tauri-drag-region>
+        <button class="s-back" id="sBack" type="button" data-i18n-title="back" title="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+        <div class="brand-mark s-logo"><svg class="ic"><use href="#i-logo"/></svg></div>
+        <span class="s-top-title" data-i18n="settings">Settings</span>
+        <div class="win-controls s-win">
+          <button class="win-btn" data-win="min" type="button"><svg class="ic ic-s"><use href="#i-min"/></svg></button>
+          <button class="win-btn" data-win="max" type="button"><svg class="ic ic-s"><use href="#i-max"/></svg></button>
+          <button class="win-btn close" data-win="close" type="button"><svg class="ic ic-s"><use href="#i-close"/></svg></button>
+        </div>
+      </header>
+      <div class="s-wrap">
+        <aside class="s-side">
+          <nav class="s-nav" id="sNav">
+            <button data-page="general" class="is-on"><svg class="ic"><use href="#i-gear"/></svg><span data-i18n="s_general">General</span><svg class="ic ni-ck"><use href="#i-check"/></svg></button>
+            <button data-page="playback"><svg class="ic"><use href="#i-playcircle"/></svg><span data-i18n="s_playback">Playback</span><svg class="ic ni-ck"><use href="#i-check"/></svg></button>
+            <button data-page="controls"><svg class="ic"><use href="#i-sliders"/></svg><span data-i18n="s_controls">Controls</span><svg class="ic ni-ck"><use href="#i-check"/></svg></button>
+            <button data-page="appearance"><svg class="ic"><use href="#i-palette"/></svg><span data-i18n="s_appearance">Appearance</span><svg class="ic ni-ck"><use href="#i-check"/></svg></button>
+            <button data-page="about"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="s_about">About</span><svg class="ic ni-ck"><use href="#i-check"/></svg></button>
+          </nav>
+          <div class="s-foot"><span data-i18n="made_in_ukraine">Made in Ukraine</span><span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="reynaHeartClip"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></clipPath></defs><g clip-path="url(#reynaHeartClip)"><rect x="0" y="0" width="24" height="12" fill="#0057B7"/><rect x="0" y="12" width="24" height="12" fill="#FFD700"/></g></svg></span></div>
+        </aside>
+        <main class="s-main">
+          <header class="s-head"><h1 id="sTitle">General</h1><div class="s-saved" id="sSaved" hidden><svg class="ic"><use href="#i-checkcircle"/></svg><span data-i18n="saved">Saved</span></div><div id="sHeadExtra"></div></header>
+          <div class="s-body" id="sBody"></div>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <div id="toastRoot"></div>
+  <div id="modalRoot"></div>
+  <div id="langMenu" class="lang-menu" hidden></div>
+  <script src="main.js"></script>
+</body>
+</html>

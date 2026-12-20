@@ -1,0 +1,327 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="mint">
+<head>
+<meta charset="utf-8">
+<title>Home, Mint Condition</title>
+<style>
+  :root {
+    --bg: #0E1110;
+    --surface: #161B19;
+    --elevated: #1F2623;
+    --accent: #3DDC97;
+    --text: #F2F7F4;
+    --muted: #9BA8A2;
+    --hover: #27312D;
+    --ink: #08130E;
+    --hair: rgba(39, 49, 45, .6);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font-ui); font-size: 14px; line-height: 20px; color: var(--text); -webkit-font-smoothing: antialiased; }
+  .win { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  .ic { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  h2 { font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -.005em; }
+
+  /* Home top bar: 64 px */
+  .topbar { position: absolute; top: 0; left: 0; right: 0; height: 64px; background: var(--surface); border-bottom: 1px solid var(--hair); display: flex; align-items: center; padding-left: 16px; z-index: 40; }
+  .brand { display: flex; align-items: center; gap: 10px; flex: none; }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; flex: none; }
+  .logo .ic { width: 18px; height: 18px; }
+  .wordmark { font-family: var(--font-display); font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: .07em; color: var(--text); }
+  .tabs { display: flex; align-self: stretch; margin-left: 28px; gap: 2px; }
+  .tab { position: relative; display: flex; align-items: center; padding: 0 14px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--muted); }
+  .tab.active { color: var(--text); }
+  .tab.active::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--accent); }
+  .actions { margin-left: auto; display: flex; align-items: center; gap: 8px; margin-right: 12px; }
+  .btn { height: 36px; padding: 0 16px; border-radius: var(--radius-md); display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+  .btn.primary { background: var(--accent); color: var(--ink); }
+  .btn.secondary { background: var(--elevated); color: var(--text); }
+  .btn .ic { width: 16px; height: 16px; }
+  .caption { display: flex; align-items: center; height: 100%; }
+  .cap { width: 46px; height: 32px; display: flex; align-items: center; justify-content: center; color: var(--text); }
+  .cap .ic { width: 15px; height: 15px; stroke-width: 1.4; }
+  .cap.close .ic { width: 14px; height: 14px; }
+
+  /* Continue Watching */
+  .section-head { display: flex; align-items: center; height: 32px; padding: 0 32px; }
+  .count-txt { margin-left: 10px; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .clear { margin-left: auto; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--muted); }
+  .rail { position: relative; margin-top: 12px; padding: 0 32px; display: flex; gap: 16px; }
+  .card { width: 280px; flex: none; background: var(--surface); border-radius: var(--radius-md); overflow: hidden; }
+  .thumb { position: relative; width: 280px; height: 157.5px; border-radius: var(--radius-md); overflow: hidden; background: #0a0d0c; }
+  .thumb svg.scene { width: 100%; height: 100%; display: block; }
+  .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.22); }
+  .progress i { display: block; height: 100%; background: var(--accent); border-radius: 0 999px 999px 0; }
+  .card-body { padding: 10px 14px 12px; }
+  .card-title { font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-meta { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rail-next { position: absolute; right: 16px; top: 59px; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 1px solid var(--hair); color: var(--text); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .rail-next .ic { width: 18px; height: 18px; }
+
+  /* Library */
+  .lib-head { margin-top: 22px; display: flex; align-items: center; height: 32px; padding: 0 56px 0 32px; }
+  .seg { margin-left: auto; display: flex; align-items: center; gap: 2px; height: 34px; padding: 3px; border-radius: var(--radius-md); background: var(--elevated); }
+  .seg-item { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--radius-sm); font-size: 13px; line-height: 18px; font-weight: 600; color: var(--muted); }
+  .seg-item .ic { width: 15px; height: 15px; }
+  .seg-item.active { background: var(--surface); color: var(--text); }
+  .lib { position: relative; margin-top: 10px; }
+  .list { margin: 0 64px 0 32px; }
+  .group-head { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 4px; }
+  .g-letter { font-size: 16px; line-height: 20px; font-weight: 700; }
+  .g-count { font-size: 12px; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .g-rule { flex: 1; height: 1px; background: var(--hair); margin-left: 6px; }
+  .row { height: 72px; display: flex; align-items: center; gap: 16px; padding: 0 4px 0 4px; border-radius: var(--radius-md); }
+  .rthumb { width: 96px; height: 54px; flex: none; border-radius: var(--radius-sm); overflow: hidden; background: #0a0d0c; }
+  .rthumb svg.scene { width: 100%; height: 100%; display: block; }
+  .info { flex: 1; min-width: 0; }
+  .rtitle { font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rmeta { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .dur { width: 60px; text-align: right; font-size: 13px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); flex: none; }
+  .iconbtn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+  .iconbtn.play { color: var(--text); }
+  .iconbtn.more { color: var(--muted); }
+  .iconbtn.play .ic { width: 17px; height: 17px; }
+  .iconbtn.more .ic { width: 20px; height: 20px; }
+
+  /* Letter rail */
+  .rail-alpha { position: absolute; right: 16px; top: 20px; width: 32px; display: flex; flex-direction: column; align-items: center; }
+  .rl { width: 28px; height: 28px; margin-bottom: 2px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted); }
+  .rl.active { color: var(--accent); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M8 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L9.53 4.05A1 1 0 0 0 8 4.9z" fill="currentColor" stroke="none"/><circle cx="3.0" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.2a1.2 1.2 0 0 1 1.2-1.2h4.6l2 2.2h8a1.2 1.2 0 0 1 1.2 1.2v8.4a1.2 1.2 0 0 1-1.2 1.2H4.7a1.2 1.2 0 0 1-1.2-1.2V7.2z"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5" stroke-width="2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 7h11M8.5 12h11M8.5 17h11"/><circle cx="4.6" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="17" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="6.2" height="6.2" rx="1.4"/><rect x="13.3" y="4.5" width="6.2" height="6.2" rx="1.4"/><rect x="4.5" y="13.3" width="6.2" height="6.2" rx="1.4"/><rect x="13.3" y="13.3" width="6.2" height="6.2" rx="1.4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.2v13.6a.8.8 0 0 0 1.22.68l11.2-6.8a.8.8 0 0 0 0-1.36L8.72 4.52A.8.8 0 0 0 7.5 5.2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+
+    <!-- Thumbnail scene gradients -->
+    <linearGradient id="g-sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3431"/><stop offset=".6" stop-color="#141a18"/><stop offset="1" stop-color="#0a0d0c"/></linearGradient>
+    <radialGradient id="g-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f2f7f4" stop-opacity=".26"/><stop offset=".55" stop-color="#f2f7f4" stop-opacity=".07"/><stop offset="1" stop-color="#f2f7f4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f7f4" stop-opacity="0"/><stop offset=".5" stop-color="#f2f7f4" stop-opacity=".09"/><stop offset="1" stop-color="#f2f7f4" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242e2b"/><stop offset=".62" stop-color="#121816"/><stop offset="1" stop-color="#0a0d0c"/></linearGradient>
+    <radialGradient id="g-dawn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f2f7f4" stop-opacity=".22"/><stop offset=".6" stop-color="#f2f7f4" stop-opacity=".06"/><stop offset="1" stop-color="#f2f7f4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2220"/><stop offset=".55" stop-color="#101614"/><stop offset="1" stop-color="#070a09"/></linearGradient>
+    <linearGradient id="g-sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28322f"/><stop offset=".55" stop-color="#131917"/><stop offset="1" stop-color="#0a0d0c"/></linearGradient>
+    <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f7f4" stop-opacity=".30"/><stop offset="1" stop-color="#f2f7f4" stop-opacity=".07"/></linearGradient>
+
+    <!-- Scene 1: mountain lake at night -->
+    <symbol id="s1" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice">
+      <rect width="280" height="158" fill="url(#g-sky1)"/>
+      <circle cx="204" cy="44" r="42" fill="url(#g-glow)"/>
+      <circle cx="204" cy="44" r="13" fill="#e9f0ec" opacity=".86"/>
+      <g fill="#f2f7f4"><circle cx="36" cy="26" r="1" opacity=".5"/><circle cx="84" cy="42" r=".9" opacity=".38"/><circle cx="132" cy="22" r="1" opacity=".45"/><circle cx="252" cy="30" r="1" opacity=".4"/><circle cx="160" cy="50" r=".8" opacity=".3"/></g>
+      <path d="M0 104 L34 86 L62 96 L96 70 L128 92 L160 68 L196 96 L228 78 L256 94 L280 82 V158 H0 Z" fill="#1b2422"/>
+      <rect y="84" width="280" height="38" fill="url(#g-mist)"/>
+      <path d="M0 124 L44 104 L86 120 L128 98 L170 122 L216 104 L252 124 L280 112 V158 H0 Z" fill="#0d1211"/>
+      <rect y="132" width="280" height="26" fill="#070a09"/>
+      <ellipse cx="204" cy="139" rx="34" ry="2.5" fill="#f2f7f4" opacity=".13"/>
+      <ellipse cx="204" cy="146" rx="18" ry="1.6" fill="#f2f7f4" opacity=".08"/>
+      <path d="M0 158 L14 128 L28 150 L42 158 Z" fill="#040605"/>
+      <path d="M280 158 L264 122 L250 150 L236 158 Z" fill="#040605"/>
+    </symbol>
+
+    <!-- Scene 2: city at dawn -->
+    <symbol id="s2" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice">
+      <rect width="280" height="158" fill="url(#g-sky2)"/>
+      <ellipse cx="140" cy="116" rx="126" ry="44" fill="url(#g-dawn)"/>
+      <g fill="#0a0e0d">
+        <rect x="0" y="96" width="34" height="62"/><rect x="38" y="82" width="26" height="76"/><rect x="68" y="104" width="22" height="54"/>
+        <rect x="100" y="106" width="80" height="52"/>
+        <path d="M103 106 Q120 80 137 106 Z"/><rect x="119" y="76" width="2" height="10"/>
+        <path d="M141 106 Q144 86 148 86 Q152 86 155 106 Z"/>
+        <path d="M159 106 Q176 80 193 106 Z"/><rect x="175" y="76" width="2" height="10"/>
+        <path d="M84 114 L90 96 L96 114 Z"/><rect x="84" y="114" width="12" height="44"/>
+        <rect x="198" y="88" width="30" height="70"/><rect x="232" y="100" width="24" height="58"/><rect x="260" y="78" width="20" height="80"/>
+      </g>
+      <g fill="#f2f7f4" opacity=".42">
+        <rect x="42" y="90" width="4" height="5"/><rect x="50" y="90" width="4" height="5"/><rect x="42" y="102" width="4" height="5"/><rect x="50" y="114" width="4" height="5"/>
+        <rect x="204" y="96" width="4" height="5"/><rect x="214" y="96" width="4" height="5"/><rect x="204" y="108" width="4" height="5"/><rect x="214" y="120" width="4" height="5"/>
+        <rect x="266" y="88" width="4" height="5"/><rect x="266" y="102" width="4" height="5"/><rect x="240" y="110" width="4" height="5"/>
+        <rect x="110" y="114" width="3" height="6"/><rect x="118" y="114" width="3" height="6"/><rect x="168" y="114" width="3" height="6"/><rect x="176" y="114" width="3" height="6"/>
+        <rect x="6" y="106" width="4" height="5"/><rect x="18" y="106" width="4" height="5"/><rect x="74" y="112" width="4" height="5"/>
+      </g>
+      <rect y="150" width="280" height="8" fill="#080b0a"/>
+      <g fill="#f2f7f4" opacity=".14"><rect x="110" y="152" width="24" height="1.5"/><rect x="160" y="153" width="32" height="1.5"/><rect x="208" y="152" width="18" height="1.5"/><rect x="42" y="153" width="14" height="1.5"/></g>
+    </symbol>
+
+    <!-- Scene 3: misty forest -->
+    <symbol id="s3" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice">
+      <rect width="280" height="158" fill="url(#g-sky3)"/>
+      <ellipse cx="140" cy="104" rx="150" ry="36" fill="url(#g-mist)"/>
+      <g fill="#0b100f">
+        <path d="M22 158 L26 0 L36 0 L40 158 Z"/><path d="M58 158 L60 0 L68 0 L72 158 Z"/><path d="M92 158 L96 0 L108 0 L112 158 Z"/>
+        <path d="M262 158 L258 0 L248 0 L244 158 Z"/><path d="M220 158 L218 0 L210 0 L206 158 Z"/><path d="M184 158 L182 0 L172 0 L168 158 Z"/>
+      </g>
+      <g fill="#070a09">
+        <path d="M126 158 L130 10 L142 10 L148 158 Z"/><path d="M160 158 L164 22 L172 22 L178 158 Z"/>
+        <path d="M132 42 L104 30 L132 50 Z"/><path d="M142 64 L170 48 L142 74 Z"/><path d="M96 70 L66 56 L96 78 Z"/><path d="M110 92 L80 82 L110 100 Z"/>
+      </g>
+      <rect y="132" width="280" height="26" fill="#060807"/>
+      <ellipse cx="140" cy="132" rx="150" ry="10" fill="url(#g-mist)"/>
+      <g fill="#f2f7f4"><circle cx="76" cy="56" r="1.1" opacity=".4"/><circle cx="150" cy="44" r=".9" opacity=".32"/><circle cx="196" cy="70" r="1" opacity=".3"/><circle cx="40" cy="80" r=".9" opacity=".26"/></g>
+    </symbol>
+
+    <!-- Scene 4: river valley -->
+    <symbol id="s4" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice">
+      <rect width="280" height="158" fill="url(#g-sky4)"/>
+      <circle cx="70" cy="44" r="40" fill="url(#g-glow)"/>
+      <circle cx="70" cy="44" r="11" fill="#e9f0ec" opacity=".62"/>
+      <path d="M0 96 L50 72 L104 92 L156 64 L214 92 L258 74 L280 86 V158 H0 Z" fill="#19211f"/>
+      <rect y="78" width="280" height="36" fill="url(#g-mist)"/>
+      <path d="M0 118 L60 96 L118 116 L180 92 L238 118 L280 104 V158 H0 Z" fill="#0e1312"/>
+      <path d="M124 158 C136 140 108 128 136 114 C156 104 170 102 152 94 C144 90 152 86 160 84 L169 86 C158 92 172 98 168 108 C162 122 192 132 186 158 Z" fill="url(#g-water)"/>
+      <path d="M0 158 L0 130 L72 142 L124 158 Z" fill="#060908"/>
+      <path d="M280 158 L280 124 L204 140 L170 158 Z" fill="#060908"/>
+      <g fill="#f2f7f4"><circle cx="196" cy="30" r="1" opacity=".45"/><circle cx="236" cy="50" r=".9" opacity=".35"/><circle cx="116" cy="34" r="1" opacity=".4"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="win">
+  <!-- Home top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
+      <span class="wordmark">LYRIELLE</span>
+    </div>
+    <nav class="tabs">
+      <div class="tab active">Home</div>
+      <div class="tab">Video</div>
+      <div class="tab">Music</div>
+    </nav>
+    <div class="actions">
+      <div class="btn primary">Open File</div>
+      <div class="btn secondary"><svg class="ic"><use href="#i-folder"/></svg><span>Open Folder</span></div>
+    </div>
+    <div class="caption">
+      <div class="cap"><svg class="ic"><use href="#i-min"/></svg></div>
+      <div class="cap"><svg class="ic"><use href="#i-max"/></svg></div>
+      <div class="cap close"><svg class="ic"><use href="#i-close"/></svg></div>
+    </div>
+  </header>
+
+  <!-- Continue Watching -->
+  <div style="padding-top: 20px">
+    <div class="section-head">
+      <h2>Continue Watching</h2>
+      <span class="count-txt">4</span>
+      <span class="clear">Clear</span>
+    </div>
+    <div class="rail">
+      <div class="card">
+        <div class="thumb">
+          <svg class="scene" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice"><use href="#s1"/></svg>
+          <div class="progress"><i style="width: 58%"></i></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Autumn in the Carpathians</div>
+          <div class="card-meta">12 min left · 1080p</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg class="scene" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice"><use href="#s2"/></svg>
+          <div class="progress"><i style="width: 82%"></i></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Kyiv at Dawn</div>
+          <div class="card-meta">4 min left · 1080p</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg class="scene" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice"><use href="#s3"/></svg>
+          <div class="progress"><i style="width: 34%"></i></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">The Forest Song</div>
+          <div class="card-meta">31 min left · 720p</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="thumb">
+          <svg class="scene" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice"><use href="#s4"/></svg>
+          <div class="progress"><i style="width: 46%"></i></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Hutsul Melodies</div>
+          <div class="card-meta">18 min left · 1080p</div>
+        </div>
+      </div>
+      <div class="rail-next"><svg class="ic"><use href="#i-chevron"/></svg></div>
+    </div>
+  </div>
+
+  <!-- Library -->
+  <div class="lib-head">
+    <h2>Library</h2>
+    <span class="count-txt">128 items</span>
+    <div class="seg">
+      <div class="seg-item active"><svg class="ic"><use href="#i-list"/></svg><span>List</span></div>
+      <div class="seg-item"><svg class="ic"><use href="#i-grid"/></svg><span>Grid</span></div>
+    </div>
+  </div>
+  <div class="lib">
+    <div class="list">
+      <div class="group-head"><span class="g-letter">A</span><span class="g-count">2</span><span class="g-rule"></span></div>
+      <div class="row">
+        <div class="rthumb"><svg class="scene" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice"><use href="#s1"/></svg></div>
+        <div class="info">
+          <div class="rtitle">Autumn in the Carpathians</div>
+          <div class="rmeta">2024 · 1 h 52 min · 1080p</div>
+        </div>
+        <span class="dur">1:52:10</span>
+        <div class="iconbtn play"><svg class="ic"><use href="#i-play"/></svg></div>
+        <div class="iconbtn more"><svg class="ic"><use href="#i-more"/></svg></div>
+      </div>
+      <div class="row">
+        <div class="rthumb"><svg class="scene" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice"><use href="#s3"/></svg></div>
+        <div class="info">
+          <div class="rtitle">A Quiet Morning</div>
+          <div class="rmeta">2022 · 48 min · 1080p</div>
+        </div>
+        <span class="dur">48:12</span>
+        <div class="iconbtn play"><svg class="ic"><use href="#i-play"/></svg></div>
+        <div class="iconbtn more"><svg class="ic"><use href="#i-more"/></svg></div>
+      </div>
+      <div class="group-head"><span class="g-letter">B</span><span class="g-count">1</span><span class="g-rule"></span></div>
+      <div class="row">
+        <div class="rthumb"><svg class="scene" viewBox="0 0 280 158" preserveAspectRatio="xMidYMid slice"><use href="#s4"/></svg></div>
+        <div class="info">
+          <div class="rtitle">Beyond the Steppe</div>
+          <div class="rmeta">2023 · 1 h 24 min · 1080p</div>
+        </div>
+        <span class="dur">1:24:05</span>
+        <div class="iconbtn play"><svg class="ic"><use href="#i-play"/></svg></div>
+        <div class="iconbtn more"><svg class="ic"><use href="#i-more"/></svg></div>
+      </div>
+    </div>
+    <div class="rail-alpha">
+      <div class="rl active">A</div>
+      <div class="rl">B</div>
+      <div class="rl">C</div>
+      <div class="rl">D</div>
+      <div class="rl">H</div>
+      <div class="rl">K</div>
+      <div class="rl">M</div>
+      <div class="rl">S</div>
+      <div class="rl">T</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
