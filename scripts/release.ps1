@@ -222,6 +222,12 @@ try {
 
 $verify = Invoke-Gh 'Get' "https://api.github.com/repos/$Repo/contents/latest.json?ref=main" $H $null $null $null $false
 $raw = $verify.content
+if ($raw -is [string] -and $raw.TrimStart().StartsWith('{')) {
+  try {
+    $probe = $raw | ConvertFrom-Json
+    if ($probe -and $probe.content) { $raw = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($probe.content -replace '\s', ''))) }
+  } catch { }
+}
 if ($raw -is [string] -and $raw -match '^[A-Za-z0-9+/=\r\n]+$') {
   try { $raw = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($raw -replace '\s', ''))) } catch { }
 }

@@ -18,6 +18,15 @@
     const pct = duration > 0 ? Math.max(0, Math.min(100, (time / duration) * 100)) : 0;
     fill.style.width = pct + '%';
   }
+  async function syncInfo() {
+    try {
+      const info = await invoke('mpv_get_info');
+      if (!info) return;
+      if (typeof info.duration === 'number') duration = info.duration;
+      if (typeof info['time-pos'] === 'number') time = info['time-pos'];
+      paint();
+    } catch {}
+  }
   try {
     listen('mpv-event', (evt) => {
       const p = (evt && evt.payload) || {};
@@ -35,6 +44,7 @@
       }
     }).catch(() => {});
   } catch {}
+  syncInfo();
   if (back) back.addEventListener('click', async (e) => {
     e.stopPropagation();
     try { await invoke('exit_pip'); } catch {}

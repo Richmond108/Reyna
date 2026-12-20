@@ -492,10 +492,29 @@
     close_panel: 'Close',
     subs_auto_foreign: 'Foreign only',
     tool_no_file: 'Open a file first',
-    about_version: 'Alpha 1.1',
+    about_version: 'Alpha 1.2',
     wallpaper_set: 'Wallpaper set',
     record_started: 'Recording started',
     canceling: 'Cancelling...',
+    lic_ytdlp_desc: 'Resolves YouTube and other site links for mpv.',
+    lic_whisper_desc: 'Local speech recognition engine, downloaded on first use.',
+    lic_source_ytdlp: 'Source code and release binaries:',
+    lic_source_whisper: 'Source code and release binaries:',
+    lic_text_whisper: 'Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the condition that the copyright notice and this permission notice are included in all copies. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.',
+    lic_copyright_ytdlp: 'Copyright © yt-dlp contributors',
+    lic_copyright_whisper: 'Copyright © ggml-org and whisper.cpp contributors',
+    lic_text_ytdlp: 'yt-dlp is free software. Its source code is released under the Unlicense; the prebuilt Windows executable bundles GPLv3+ components and is distributed under GPLv3+. This software is provided without warranty; see the project repository for the full licence text.',
+    whats_date: 'v0.1.2 · 20 December 2026',
+    wn_player: 'Player', wn_subtitles: 'Subtitles', wn_settings: 'Settings and tools',
+    wn_p1: 'Playback stays responsive after the end of a file, during seeks and after every player action.',
+    wn_p2: 'Speed arrows around the speed value, red mute state, clean seek rail, working snapshots and media information.',
+    wn_p3: 'Picture in picture is a real separate always on top window; the mini player pin and controls work.',
+    wn_s1: 'The subtitle panel stays open while you change colours, size or style, scrolls with the mouse wheel and fits short windows.',
+    wn_s2: 'Delay controls were removed; subtitle style is edited in Settings with a live preview and needs no open video.',
+    wn_s3: 'Tracks popover loads subtitle files and scrolls properly.',
+    wn_f1: 'Settings opens as its own movable resizable window and never shrinks the main window.',
+    wn_f2: 'Themes repaint the whole app, interface scale from 50 to 200 percent works in every window, and opacity sliders really change the player and mini player.',
+    wn_f3: 'Real GitHub updates with install and restart, plus tools for URLs, trim, compress, MP3, transcription, recording and video view.',
   });
   Object.assign(I18N.uk, {
     tab_home: 'Головна', tab_video: 'Відео', tab_music: 'Музика',
@@ -677,7 +696,7 @@
     aria_open_spotlight: 'Відкрити вид «У фокусі»', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
     aria_up_next_queue: 'Череда «Далі»', aria_supporting_pane: 'Додаткова панель',
     aria_close_queue: 'Закрити череду відтворення', aria_queue_items: 'Елементи череди', aria_queue_controls: 'Управління чередою відтворення',
-    kbd_to: 'до', about_version: 'Альфа 1.1', about_build: 'збірка 2026.12.20',
+    kbd_to: 'до', about_version: 'Альфа 1.2', about_build: 'збірка 2026.12.20',
     lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
     lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
     lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
@@ -772,10 +791,29 @@
     job_cancel: 'Відмінити завдання',
     close_panel: 'Закрити',
     tool_no_file: 'Спершу відкрийте файл',
-    about_version: 'Альфа 1.1',
+    about_version: 'Альфа 1.2',
     wallpaper_set: 'Шпалери змінено',
     record_started: 'Запис почато',
     canceling: 'Відміняю...',
+    lic_ytdlp_desc: 'Витягає посилання з YouTube та інших сайтів для mpv.',
+    lic_whisper_desc: 'Локальний рушій розпізнавання мовлення, загружається під час першого використання.',
+    lic_source_ytdlp: 'Вихідний код і готові збірки:',
+    lic_source_whisper: 'Вихідний код і готові збірки:',
+    lic_text_whisper: 'Цим безоплатно надається дозвіл будь-якій особі, яка отримала копію цього програмного забезпечення та супутніх файлів документації, використовувати, копіювати, змінювати, об’єднувати, публікувати, поширювати, субліцензувати й продавати копії Програмного забезпечення за умови збереження повідомлення про авторське право та цього дозволу в усіх копіях. ПРОГРАМНЕ ЗАБЕЗПЕЧЕННЯ НАДАЄТЬСЯ «ЯК Є», БЕЗ БУДЬ-ЯКИХ ГАРАНТІЙ, ЯВНИХ АБО НЕЯВНИХ.',
+    lic_copyright_ytdlp: 'Авторське право © учасники yt-dlp',
+    lic_copyright_whisper: 'Авторське право © ggml-org і учасники whisper.cpp',
+    lic_text_ytdlp: 'yt-dlp є вільним програмним забезпеченням. Вихідний код випущено під Unlicense; готова збірка для Windows містить складники GPLv3+ і поширюється під GPLv3+. Програмне забезпечення надається без гарантій; повний текст ліцензії дивіться в репозиторії проєкту.',
+    whats_date: 'v0.1.2 · 20 грудня 2026',
+    wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і знаряддя',
+    wn_p1: 'Відтворення лишається чутливим після кінця файлу, під час перемотування й після кожної дії.',
+    wn_p2: 'Стрілки бистроти біля значення, червоний стан вимкненого звуку, чиста доріжка часу, робочі знімки й відомості про медіа.',
+    wn_p3: 'Зображення в зображенні тепер справжнє окреме вікно поверх усіх вікон; закріплення й кнопки малого програвача працюють.',
+    wn_s1: 'Панель підписів лишається відкритою, коли ви міняєте краски, розмір чи стиль, прокручується колесом і вміщується в низькому вікні.',
+    wn_s2: 'Затримку прибрано; стиль підписів настроюється в Настройках із живим переглядом і не потребує відкритого відео.',
+    wn_s3: 'Панель доріжок загружає файли підписів і нормально прокручується.',
+    wn_f1: 'Настройки відкриваються окремим рухомим вікном зі зміною розміру й більше не зменшують головне вікно.',
+    wn_f2: 'Теми перефарбовують увесь додаток, масштаб інтерфейсу від 50 до 200 відсотків діє в усіх вікнах, а повзунки прозорості справді змінюють програвач і малий програвач.',
+    wn_f3: 'Справжні оновлення з GitHub зі встановленням і перезапуском, а також знаряддя для посилань, обрізання, стиснення, MP3, розшифрування, запису й вигляду відео.',
   });  function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
     let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
@@ -4227,11 +4265,15 @@
     ffmpeg: { titleKey: 'lic_ffmpeg_title', licence: 'GPL-3.0-or-later', copyKey: 'lic_copyright_ffmpeg', textKey: 'lic_gpl_notice' },
     inter: { title: 'Inter', licence: 'SIL OFL 1.1', textKey: 'lic_text_inter' },
     phosphor: { title: 'Phosphor Icons', licence: 'MIT', textKey: 'lic_text_phosphor' },
+    ytdlp: { title: 'yt-dlp', licence: 'Unlicense / GPL-3.0', copyKey: 'lic_copyright_ytdlp', textKey: 'lic_text_ytdlp' },
+    whisper: { title: 'whisper.cpp', licence: 'MIT', copyKey: 'lic_copyright_whisper', textKey: 'lic_text_whisper' },
   };
   const LIC_SOURCES = {
     app: { titleKey: 'lic_app_title', roleKey: 'lic_source_app', urls: [] },
     mpv: { title: 'mpv 0.42.x', roleKey: 'lic_source_mpv', urls: ['https://github.com/mpv-player/mpv', 'https://github.com/shinchiro/mpv-winbuild-cmake'] },
     ffmpeg: { titleKey: 'lic_ffmpeg_title', roleKey: 'lic_source_ffmpeg', urls: ['https://github.com/FFmpeg/FFmpeg', 'https://github.com/BtbN/FFmpeg-Builds'] },
+    ytdlp: { title: 'yt-dlp', roleKey: 'lic_source_ytdlp', urls: ['https://github.com/yt-dlp/yt-dlp'] },
+    whisper: { title: 'whisper.cpp', roleKey: 'lic_source_whisper', urls: ['https://github.com/ggml-org/whisper.cpp'] },
   };
   function showLicences() {
     const row = (id, name, ver, licence, descKey, hasSource) => `<div class="lic-row${id === 'inter' ? ' gap-lg' : ''}">
@@ -4251,6 +4293,8 @@
         <div class="lic-group"><div class="lic-sec">${esc(t('lic_third'))}</div>
           ${row('mpv', 'mpv', '0.42.x', 'GPL-3.0-or-later', 'lic_mpv_desc', true)}
           ${row('ffmpeg', 'FFmpeg', t('lic_ffmpeg_ver'), 'GPL-3.0-or-later', 'lic_ffmpeg_desc', true)}
+          ${row('ytdlp', 'yt-dlp', '2026.12.12', 'Unlicense / GPL-3.0', 'lic_ytdlp_desc', true)}
+          ${row('whisper', 'whisper.cpp', 'b5907', 'MIT', 'lic_whisper_desc', true)}
           ${row('inter', 'Inter', '', 'SIL OFL 1.1', 'lic_inter_desc', false)}
           ${row('phosphor', 'Phosphor Icons', '', 'MIT', 'lic_phosphor_desc', false)}
         </div>
