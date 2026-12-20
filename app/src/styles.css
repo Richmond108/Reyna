@@ -2476,3 +2476,52 @@ html.is-resizing .player.mini-mode .video-surface, html.is-resizing .player.mini
 .settings .gsection + .gsection { margin-top: 16px !important; }
 .settings .section-label { margin-top: 16px !important; margin-bottom: 6px !important; }
 .settings .grow { min-height: 58px !important; padding: 9px 0 !important; }
+/* ==== Round 6 feedback 20.12.2026 (0.1.13) ==== */
+
+/* Update control stays fully opaque while downloading */
+.topbar .up-head,
+.topbar .up-head:hover,
+.topbar .up-head:focus-visible,
+.topbar .up-head.downloading,
+.topbar .up-head.downloading:hover { opacity: 1 !important; }
+.topbar .up-head.downloading { cursor: progress; background: var(--saved) !important; }
+
+/* Home: clear buttons sit beside the section count, quiet and tidy */
+.sec-head .clear-btn, .lib-head .clear-btn { margin-left: 0 !important; width: 26px; height: 26px; padding: 0; border-radius: 7px; justify-content: center; color: rgb(255 255 255 / .46); flex: none; }
+.sec-head .clear-btn .ic { width: 13px; height: 13px; }
+.sec-head .clear-btn:hover { background: rgb(255 91 113 / .12); color: #FF7A8E; }
+.sec-head .clear-btn:focus-visible { outline-color: #FF7A8E; }
+
+/* Profile rename dialog stays a compact prompt */
+.pnd-dlg.ct-dlg { width: 404px !important; max-width: calc(100vw - 24px) !important; min-height: 0 !important; height: auto !important; padding: 16px 18px 14px !important; overflow: visible !important; border-radius: 16px !important; }
+.pnd-dlg.ct-dlg .ct-head { padding-bottom: 8px; margin-bottom: 4px; }
+.pnd-dlg.ct-dlg .ct-cap { margin-top: 4px !important; font-size: 12px; line-height: 16px; }
+.pnd-dlg.ct-dlg .pnd-input { height: 36px; margin-top: 10px; }
+.pnd-dlg.ct-dlg .pnd-err { margin: 6px 2px 0; }
+.pnd-dlg.ct-dlg .ct-dfoot { margin-top: 12px !important; height: auto !important; }
+
+/* Customize board: calm insertion marker and readable available tiles */
+.ct-dlg .ct-caret { top: 50% !important; height: 30px !important; width: 3px !important; border-radius: 999px; transform: translateY(-50%); background: var(--accent); box-shadow: 0 0 0 2px rgb(var(--glow-2) / .16); }
+.ct-dlg .ct-zone.ct-over { border-style: solid; border-color: rgb(167 139 255 / .38); background: rgb(167 139 255 / .055); }
+.ct-dlg .ct-avail-box { max-height: 198px; }
+.ct-dlg .ct-achip { height: auto !important; min-height: 76px !important; padding: 6px 4px !important; gap: 5px !important; justify-content: center !important; overflow: visible !important; }
+.ct-dlg .ct-achip .ct-cap { display: flex !important; align-items: center; justify-content: center; max-width: 100% !important; height: auto !important; min-height: 24px; font-size: 9.5px !important; line-height: 11.5px !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+
+/* Six backdrop themes in two tidy rows */
+.themes { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+@media (max-width: 980px) { .themes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+html[data-uiscale="150"] .themes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html[data-theme="mint"] {
+  --glow-1: 61 220 151; --glow-2: 95 224 208; --glow-3: 122 216 255;
+  --tint-1: #04100C; --tint-2: #091C16; --tint-3: #0F2E23;
+  --accent: #3DDC97; --accent2: #5FE0D0; --track: #2C6B58;
+  --grad-play: linear-gradient(135deg, #3DDC97 0%, #5FE0D0 50%, #7AD8FF 100%);
+  --grad-progress: linear-gradient(90deg, #3DDC97 0%, #7AE0FF 55%, #C9FFE5 100%);
+}
+html[data-theme="emerald"] {
+  --glow-1: 52 211 153; --glow-2: 110 231 183; --glow-3: 190 242 100;
+  --tint-1: #04110B; --tint-2: #081A13; --tint-3: #0D2B1F;
+  --accent: #34D399; --accent2: #A3E635; --track: #2F6B55;
+  --grad-play: linear-gradient(135deg, #34D399 0%, #6EE7B7 50%, #BEF264 100%);
+  --grad-progress: linear-gradient(90deg, #34D399 0%, #9AF0A0 50%, #D9F99D 100%);
+}

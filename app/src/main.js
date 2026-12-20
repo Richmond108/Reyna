@@ -65,7 +65,7 @@
       key_play: 'Play / Pause', key_seek_back: 'Skip back', key_seek_fwd: 'Skip forward',
       key_volume: 'Volume up / down', key_mute: 'Mute', key_fs: 'Fullscreen', key_cc: 'Subtitles on / off',
       key_snap: 'Save snapshot', key_back: 'Back / exit fullscreen',
-      whats_title: "What's new", whats_sub: 'Reyna 0.1.12', got_it: 'Got it', close: 'Close',
+      whats_title: "What's new", whats_sub: 'Reyna 0.1.13', got_it: 'Got it', close: 'Close',
       whats1: 'Real video thumbnails and a two column library with A to Z index',
       whats2: 'Continue Watching remembers your place in every file',
       whats3: 'mpv engine with subtitle tracks, audio tracks, speed and snapshots',
@@ -246,7 +246,7 @@
       key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
       key_volume: 'Гучніше / тихіше', key_mute: 'Без звуку', key_fs: 'Повний екран', key_cc: 'Субтитри увімк / вимк',
       key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.12', got_it: 'Зрозуміло', close: 'Закрити',
+      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.13', got_it: 'Зрозуміло', close: 'Закрити',
       whats1: 'Справжні мініатюри відео та бібліотека у дві колонки з покажчиком А до Я',
       whats2: 'Продовжити перегляд пам\'ятає позицію в кожному файлі',
       whats3: 'Рушій mpv: доріжки субтитрів, звуку, бистрота відтворення і знімки',
@@ -496,7 +496,7 @@
     close_panel: 'Close',
     subs_auto_foreign: 'Foreign only',
     tool_no_file: 'Open a file first',
-    about_version: '0.1.12',
+    about_version: '0.1.13',
     wallpaper_set: 'Wallpaper set',
     record_started: 'Recording started',
     canceling: 'Cancelling...',
@@ -508,17 +508,17 @@
     lic_copyright_ytdlp: 'Copyright © yt-dlp contributors',
     lic_copyright_whisper: 'Copyright © ggml-org and whisper.cpp contributors',
     lic_text_ytdlp: 'yt-dlp is free software. Its source code is released under the Unlicense; the prebuilt Windows executable bundles GPLv3+ components and is distributed under GPLv3+. This software is provided without warranty; see the project repository for the full licence text.',
-    whats_date: 'v0.1.12 · 20 December 2026',
+    whats_date: 'v0.1.13 · 20 December 2026',
     wn_player: 'Player', wn_subtitles: 'Subtitles', wn_settings: 'Settings and tools',
-    wn_p1: 'The resume notice sits at the bottom left above the seek bar; the window returns to normal bounds after Malohrai or original size.',
-    wn_p2: 'Recording messages have Open folder and open the recordings folder reliably; the menu reads Info and Close.',
-    wn_p3: 'Window resize is smoother: no synchronous video refit, fewer blur effects; subtitle style updates live in both windows.',
-    wn_s1: 'Subtitle style applies instantly during playback and refreshes the summary; the font list uses the app dropdown.',
-    wn_s2: 'The preferred subtitle language list opens without an outline and Original audio no longer overflows.',
-    wn_s3: 'Subtitle style card headers align to the top left; selected checks use the accent colour.',
-    wn_f1: 'The account card is compact, the active profile can be renamed in place, switching profiles keeps the interface language, and profile files save as .rprf.',
-    wn_f2: 'The control board page has a compact live preview; Customize board has the bar on top, available tiles below and a custom preset dropdown.',
-    wn_f3: 'Tools use app styled dropdowns, trim always keeps quality and says Save as, crop and aspect lists are richer, and the mini player is now Malohrai.',
+    wn_p1: 'Back from Settings now brings the main window to the front instead of leaving it behind.',
+    wn_p2: 'The update button keeps full colour and stays opaque while an update is downloading.',
+    wn_p3: 'Home clear buttons are small, tidy icons sitting next to each section count.',
+    wn_s1: 'Appearance adds two backdrops: Mint and Emerald, shown as six theme cards in two rows.',
+    wn_s2: 'Minimal board controls use Back and Forward by the skip step instead of unclear Previous and Next.',
+    wn_s3: 'Customize board shows a neat short accent marker between buttons while dragging.',
+    wn_f1: 'Available button tiles now fit captions like Copy snapshot and Open file completely.',
+    wn_f2: 'The profile rename prompt is now a small compact dialog, not a wide panel.',
+    wn_f3: 'In About, the What is new row uses View changes on its button so it no longer repeats the heading.',
 
   });
   Object.assign(I18N.uk, {
@@ -560,7 +560,7 @@
     key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
     key_volume: 'Гучніше / тихіше', key_mute: 'Вимкнути звук', key_fs: 'На весь екран', key_cc: 'Підписи увімк / вимк',
     key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.12', got_it: 'Зрозуміло', close: 'Закрити',
+    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.13', got_it: 'Зрозуміло', close: 'Закрити',
     whats1: 'Справжні мініатюри відео та збірка у дві колонки з покажчиком від А до Я',
     whats2: 'Продовжити перегляд пам’ятає час у кожному файлі',
     whats3: 'Рушій mpv: доріжки підписів і звуку, бистрота відтворення та знімки',
@@ -701,7 +701,7 @@
     aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
     aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
     aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Управління чередом відтворення',
-    kbd_to: 'до.', about_version: '0.1.12', about_build: 'збірка 2026.12.20',
+    kbd_to: 'до.', about_version: '0.1.13', about_build: 'збірка 2026.12.20',
     lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
     lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
     lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
@@ -797,7 +797,7 @@
     job_cancel: 'Відмінити завдання',
     close_panel: 'Закрити',
     tool_no_file: 'Спершу відкрийте файл',
-    about_version: '0.1.12',
+    about_version: '0.1.13',
     wallpaper_set: 'Шпалери змінено',
     record_started: 'Запис почато',
     canceling: 'Відміняю...',
@@ -809,17 +809,17 @@
     lic_copyright_ytdlp: 'Авторське право © учасники yt-dlp',
     lic_copyright_whisper: 'Авторське право © ggml-org і учасники whisper.cpp',
     lic_text_ytdlp: 'yt-dlp є вільним програмним забезпеченням. Вихідний код випущено під Unlicense; готова збірка для Windows містить складники GPLv3+ і поширюється під GPLv3+. Програмне забезпечення надається без гарантій; повний текст ліцензії дивіться в репозиторії проєкту.',
-    whats_date: 'v0.1.12 · 20 грудня 2026',
+    whats_date: 'v0.1.13 · 20 грудня 2026',
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і знаряддя',
-    wn_p1: 'Підказка «Продовжено з» знизу ліворуч над смугою перемотування; вікно повертає межі після малограю чи первісного розміру.',
-    wn_p2: 'Запис тепер має кнопку «Відкрити теку» й надійно відкриває теку записів; у меню «Відомості» і «Закрити».',
-    wn_p3: 'Вікно тепер змінює розмір плавніше: прибрано синхронне підганяння відео й зайві розмиття; стиль підписів оновлюється наживо в обох вікнах.',
-    wn_s1: 'Стиль підписів застосовується одразу під час відтворення й оновлює підсумок; список черенків у стилі застосунку.',
-    wn_s2: 'Бажана мова підписів відкривається без обведення, а «Первісна мова» більше не виходить за межі.',
-    wn_s3: 'Заголовки картки стилю підписів вирівняні зліва зверху; вибрані галочки акцентного кольору.',
-    wn_f1: 'Картка обліковки компактна, активну обліковку можна перейменувати прямо там, перемикання обліковок лишає мову інтерфейсу, а файли обліковок зберігаються як .rprf.',
-    wn_f2: 'На сторінці управління компактний живий перегляд; «Настроїти дошку» має дошку зверху, плитки доступних кнопок знизу й власний список наборів.',
-    wn_f3: 'Знаряддя мають власні списки, обрізання завжди без втрат якості й пише «Зберегти як», більше варіантів країв і домірностей, а малий програвач тепер «малограй».',
+    wn_p1: '«Назад» у настройках тепер повертає головне вікно на передній план, а не лишає його позаду.',
+    wn_p2: 'Кнопка оновлення не втрачає насиченості й не стає прозорою, поки триває завантаження.',
+    wn_p3: 'Кнопки очищення на головній тепер маленькі й охайні, стоять поруч із числом біля заголовка розділу.',
+    wn_s1: 'У вигляді додано два тла: «М’ята» й «Смарагд», шість карток тем у два охайні ряди.',
+    wn_s2: 'У «Найменшому» наборі дошки замість попереднього й наступного працюють «Назад» і «Уперед» на крок стрибка.',
+    wn_s3: '«Настроїти дошку» показує охайну коротку фіолетову позначку між кнопками під час перетягування.',
+    wn_f1: 'Плитки доступних кнопок тепер повністю вміщають підписи «Копіювати знімок» і «Відкрити файл».',
+    wn_f2: 'Вікно зміни імені обліковки тепер компактне, а не широке на всю панель.',
+    wn_f3: 'У розділі «Про додаток» кнопка біля «Що нового» тепер має напис «Переглянути зміни», а не повторює заголовок.',
 
   });
   Object.assign(I18N.en, {
@@ -828,7 +828,7 @@
     profile_name_title: 'Profile name', profile_name_edit: 'Rename profile', profile_name_ph: 'For example, Evening', profile_name_desc: 'The name is stored inside the profile and its file.',
     profile_name_empty: 'Enter a profile name.', profile_name_reserved: 'This name is reserved.', profile_exists: 'A profile with this name already exists.',
     profile_created: 'Profile saved', profile_imported: 'Profile imported', profile_exported: 'Profile saved to file', profile_bad_file: 'This is not a Reyna profile', profile_reset_done: 'Profile reset', profile_deleted: 'Profile deleted', profile_renamed: 'Profile renamed',
-    profile_reset_confirm: 'Reset this profile to defaults? Other profiles stay.', profile_delete_confirm: 'Delete this profile?', profile_default_protected: 'The default profile stays.'
+    profile_reset_confirm: 'Reset this profile to defaults? Other profiles stay.', profile_delete_confirm: 'Delete this profile?', profile_default_protected: 'The default profile stays.', theme_mint: 'Mint', theme_mint_d: 'Cool mint and aqua', theme_emerald: 'Emerald', theme_emerald_d: 'Deep emerald and lime', about_changes_view: 'View changes'
   });
   Object.assign(I18N.uk, {
     profile_label: 'Обліковка', profile_desc: 'Управління, тло, підписи та відтворення', profile_default: 'Звичайна', profile_mine: 'Моя обліковка',
@@ -836,7 +836,7 @@
     profile_name_title: 'Ім’я обліковки', profile_name_edit: 'Змінити ім’я', profile_name_ph: 'Наприклад, Вечірня', profile_name_desc: 'Ім’я зберігається в обліковці та її файлі.',
     profile_name_empty: 'Введіть ім’я обліковки.', profile_name_reserved: 'Це ім’я зарезервоване.', profile_exists: 'Обліковка з таким ім’ям уже є.',
     profile_created: 'Обліковку збережено', profile_imported: 'Обліковку імпортовано', profile_exported: 'Обліковку збережено у файл', profile_bad_file: 'Це не обліковка Reyna', profile_reset_done: 'Обліковку скинуто', profile_deleted: 'Обліковку видалено', profile_renamed: 'Обліковку перейменовано',
-    profile_reset_confirm: 'Скинути цю обліковку до стандарту? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.'
+    profile_reset_confirm: 'Скинути цю обліковку до стандарту? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.', theme_mint: 'М’ята', theme_mint_d: 'Прохолодна м’ята й аква', theme_emerald: 'Смарагд', theme_emerald_d: 'Глибокий смарагд і лайм', about_changes_view: 'Переглянути зміни'
   });
   function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
@@ -4184,7 +4184,7 @@
 
   const TB_ALL = ['queue', 'tracks', 'volume', 'skipback', 'prev', 'play', 'next', 'skipfwd', 'cc', 'speed', 'snapshot', 'originalsize', 'copyframe', 'record', 'mini-player', 'loop', 'media-info', 'tools', 'settings', 'openfile', 'more', 'fullscreen'];
   const TB_DEFAULT_LAYOUT = { left: ['queue', 'tracks', 'volume'], center: ['skipback', 'prev', 'play', 'next', 'skipfwd'], right: ['cc', 'speed', 'snapshot', 'more', 'fullscreen'] };
-  const TB_MINIMAL_LAYOUT = { left: ['volume'], center: ['prev', 'play', 'next'], right: ['cc', 'more', 'fullscreen'] };
+  const TB_MINIMAL_LAYOUT = { left: ['volume'], center: ['skipback', 'play', 'skipfwd'], right: ['cc', 'more', 'fullscreen'] };
   const TB_LABEL_KEYS = { queue: 'tb_queue', tracks: 'tb_tracks', volume: 'tb_volume', skipback: 'tb_skipback', prev: 'previous', play: 'play', next: 'next', skipfwd: 'tb_skipfwd', cc: 'tb_cc', speed: 'tb_speed', snapshot: 'tb_snapshot', originalsize: 'original_size', copyframe: 'copy_frame', record: 'tb_record', 'mini-player': 'tb_mini_player', loop: 'tb_loop', 'media-info': 'tb_media_info', tools: 'extras_menu', settings: 'settings', openfile: 'open_file', more: 'tb_more', fullscreen: 'tb_fullscreen' };
   const TB_ICON = { queue: 'i-queue', tracks: 'i-tracks', volume: 'i-volume', skipback: 'i-skipback', prev: 'i-prev', play: 'i-play', next: 'i-next', skipfwd: 'i-skipfwd', cc: 'i-cc', snapshot: 'i-camera', originalsize: 'i-spot-in', copyframe: 'i-copy', record: 'i-record', 'mini-player': 'i-mini', loop: 'i-loop', 'media-info': 'i-info', tools: 'i-sliders', settings: 'i-gear', openfile: 'i-open-file', more: 'i-more', fullscreen: 'i-fullscreen' };
   const TB_EXISTING = { queue: '#queueBtn', tracks: '#tracksBtn', volume: '#volCtl', skipback: '#skipBackBtn', prev: '#prevBtn', play: '#playBtn', next: '#nextBtn', skipfwd: '#skipFwdBtn', cc: '#ccBtn', speed: '.speed-ctl', snapshot: '#snapshotBtn', more: '#moreBtn', fullscreen: '#fullscreenBtn' };
@@ -4419,8 +4419,8 @@
       if (!caret) { caret = document.createElement('span'); caret.className = 'ct-caret'; caret.setAttribute('aria-hidden', 'true'); zone.appendChild(caret); }
       const chips = $$('.ct-chip', zone);
       let x = 4;
-      if (index < chips.length) x = chips[index].offsetLeft - 4;
-      else if (chips.length) { const last = chips[chips.length - 1]; x = last.offsetLeft + last.offsetWidth - 2; }
+      if (index < chips.length) x = chips[index].offsetLeft - 5;
+      else if (chips.length) { const last = chips[chips.length - 1]; x = last.offsetLeft + last.offsetWidth + 1; }
       caret.style.left = Math.max(2, x) + 'px';
     };
     const dropTargetAt = (x, y) => {
@@ -5180,6 +5180,7 @@
   async function closeSettings() {
     closeLangMenu();
     if (IS_SETTINGS_WINDOW) {
+      try { await invoke('settings_to_main'); return; } catch {}
       try { if (appWindow) await appWindow.close(); } catch {}
       return;
     }
@@ -5529,6 +5530,8 @@
         ['orchid', 'theme_orchid', 'theme_orchid_d', '#120713', '#1D0D20', '#2A1430', '#FFF4FB', '#CDB0C6', '#FF7BC0', '#E56BFF', '#A28BFF'],
         ['arc', 'theme_arc', 'theme_arc_d', '#0A0614', '#130D22', '#1D1533', '#F7F3FF', '#B9AFD0', '#7F9BFF', '#B882FF', '#FF72C2'],
         ['cobalt', 'theme_cobalt', 'theme_cobalt_d', '#050B1A', '#0B152A', '#12213F', '#F2F7FF', '#A9BAD9', '#56C8FF', '#8A96FF', '#E77FD8'],
+        ['mint', 'theme_mint', 'theme_mint_d', '#04100C', '#091C16', '#0F2E23', '#F2FFF9', '#9EC9BB', '#3DDC97', '#5FE0D0', '#7AD8FF'],
+        ['emerald', 'theme_emerald', 'theme_emerald_d', '#04110B', '#081A13', '#0D2B1F', '#F4FFF8', '#A8CDB9', '#34D399', '#6EE7B7', '#BEF264'],
       ];
       const opRow = (key, act, titleKey, descKey, min) => {
         const val = settings[key];
@@ -5593,7 +5596,7 @@
               <h2 class="row-title">${esc(t('about_licences'))}</h2>
               <div class="licrow"><div><div class="row-title">Reyna</div><p class="helper">${esc(t('about_nw'))}</p></div><button class="btn-soft" data-sact="licences">${esc(t('about_view'))}</button></div>
               <div class="licrow"><div><div class="row-title">${esc(t('about_third'))}</div><p class="helper">${esc(t('about_third_desc'))}</p></div><button class="btn-soft" data-sact="licences">${esc(t('about_view_licences'))}</button></div>
-              <div class="licrow"><div><div class="row-title">${esc(t('whats_new_btn2'))}</div><p class="helper">${esc(t('about_version'))} · ${esc(t('about_build'))}</p></div><button class="btn-soft" data-sact="whatsnew">${esc(t('whats_new_btn2'))}</button></div>
+              <div class="licrow"><div><div class="row-title">${esc(t('whats_new_btn2'))}</div><p class="helper">${esc(t('about_version'))} · ${esc(t('about_build'))}</p></div><button class="btn-soft" data-sact="whatsnew">${esc(t('about_changes_view'))}</button></div>
             </section>
           </div>
         </div>`;

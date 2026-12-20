@@ -627,6 +627,20 @@ fn open_settings_window(app: AppHandle, page: Option<String>) -> Result<(), Stri
     Ok(())
 }
 
+/// Bring the main window forward and close the separate Settings window.
+#[tauri::command]
+fn settings_to_main(app: AppHandle) -> Result<(), String> {
+    if let Some(main) = app.get_webview_window("main") {
+        let _ = main.show();
+        let _ = main.unminimize();
+        let _ = main.set_focus();
+    }
+    if let Some(settings) = app.get_webview_window("settings") {
+        let _ = settings.close();
+    }
+    Ok(())
+}
+
 /// Set the Windows desktop wallpaper to an image file (used by the frame snapshot menu).
 #[tauri::command(async)]
 fn set_wallpaper(path: String) -> Result<(), String> {
@@ -1136,6 +1150,7 @@ pub fn run() {
             save_settings_file,
             delete_to_recycle_bin,
             open_settings_window,
+            settings_to_main,
             set_wallpaper,
             check_update,
             install_update,
