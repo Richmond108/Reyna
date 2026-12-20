@@ -2266,3 +2266,8 @@ html.is-resizing .mini-dock, html.is-resizing .mini-glass { -webkit-backdrop-fil
 .stage .pcl, .ct-pcl { height: 64px !important; min-height: 0 !important; padding: 0 8px !important; align-items: center; }
 .stage .pcl.c, .ct-pcl.c { padding: 0 10px !important; }
 .popover.sub-panel .sp-scroll, .sp-scroll { scrollbar-gutter: auto !important; }
+
+/* Mini player resizing: keep every frame light */
+html.is-resizing *, html.is-resizing *::before, html.is-resizing *::after { transition: none !important; animation: none !important; }
+html.is-resizing .mini-dock, html.is-resizing .mini-glass, html.is-resizing .mini-seek, html.is-resizing .p-osd, html.is-resizing .speed-ctl, html.is-resizing .controls { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.is-resizing .player.mini-mode .video-surface, html.is-resizing .player.mini-mode .mini-ui { border-radius: 0 !important; }

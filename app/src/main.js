@@ -65,7 +65,7 @@
       key_play: 'Play / Pause', key_seek_back: 'Skip back', key_seek_fwd: 'Skip forward',
       key_volume: 'Volume up / down', key_mute: 'Mute', key_fs: 'Fullscreen', key_cc: 'Subtitles on / off',
       key_snap: 'Save snapshot', key_back: 'Back / exit fullscreen',
-      whats_title: "What's new", whats_sub: 'Reyna 0.1.8', got_it: 'Got it', close: 'Close',
+      whats_title: "What's new", whats_sub: 'Reyna 0.1.9', got_it: 'Got it', close: 'Close',
       whats1: 'Real video thumbnails and a two column library with A to Z index',
       whats2: 'Continue Watching remembers your place in every file',
       whats3: 'mpv engine with subtitle tracks, audio tracks, speed and snapshots',
@@ -246,7 +246,7 @@
       key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
       key_volume: 'Гучніше / тихіше', key_mute: 'Без звуку', key_fs: 'Повний екран', key_cc: 'Субтитри увімк / вимк',
       key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.8', got_it: 'Зрозуміло', close: 'Закрити',
+      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.9', got_it: 'Зрозуміло', close: 'Закрити',
       whats1: 'Справжні мініатюри відео та бібліотека у дві колонки з покажчиком А до Я',
       whats2: 'Продовжити перегляд пам\'ятає позицію в кожному файлі',
       whats3: 'Рушій mpv: доріжки субтитрів, звуку, бистрота відтворення і знімки',
@@ -328,7 +328,7 @@
       kbd_title: 'Клавіатурні скорочення', kbd_sub: 'Скорочення програвача. Рядок J / L відповідає налаштуванню кроку переходу.',
       kbd_left_label: 'Відтворення і гучність', kbd_right_label: 'Інтерфейс і навігація',
       kbd_play_pause: 'Відтворити або призупинити.', kbd_frame: 'Кліпанок назад або уперед.',
-      kbd_jl: 'Стрибок назад або уперед на {n} sec.', kbd_seek: 'Назад або уперед на 5 sec.',
+      kbd_jl: 'Стрибок назад або уперед на {n} сек.', kbd_seek: 'Назад або уперед на 5 сек.',
       kbd_volume: 'Гучніше або тихіше на 5%.', kbd_mute: 'Без звуку або увімкнути звук.', kbd_snapshot: 'Зберегти знімок.',
       kbd_cc: 'Увімкнути або вимкнути субтитри.', kbd_fs: 'Повний екран: увімк / вимк.', kbd_esc: 'Вийти з повного екрана.',
       kbd_tracks: 'Доріжки: показати / сховати.', kbd_queue: 'Попередній / наступний у череді.', kbd_loop: 'Повтор: увімк / вимк.',
@@ -496,7 +496,7 @@
     close_panel: 'Close',
     subs_auto_foreign: 'Foreign only',
     tool_no_file: 'Open a file first',
-    about_version: '0.1.8',
+    about_version: '0.1.9',
     wallpaper_set: 'Wallpaper set',
     record_started: 'Recording started',
     canceling: 'Cancelling...',
@@ -508,7 +508,7 @@
     lic_copyright_ytdlp: 'Copyright © yt-dlp contributors',
     lic_copyright_whisper: 'Copyright © ggml-org and whisper.cpp contributors',
     lic_text_ytdlp: 'yt-dlp is free software. Its source code is released under the Unlicense; the prebuilt Windows executable bundles GPLv3+ components and is distributed under GPLv3+. This software is provided without warranty; see the project repository for the full licence text.',
-    whats_date: 'v0.1.8 · 20 December 2026',
+    whats_date: 'v0.1.9 · 20 December 2026',
     wn_player: 'Player', wn_subtitles: 'Subtitles', wn_settings: 'Settings and tools',
     wn_p1: 'The seek bar previews the time and thumb live while dragging, without jumping back.',
     wn_p2: 'The player context menu is compact, scroll free and shows shortcuts on the right.',
@@ -559,7 +559,7 @@
     key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
     key_volume: 'Гучніше / тихіше', key_mute: 'Вимкнути звук', key_fs: 'На весь екран', key_cc: 'Підписи увімк / вимк',
     key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.8', got_it: 'Зрозуміло', close: 'Закрити',
+    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.9', got_it: 'Зрозуміло', close: 'Закрити',
     whats1: 'Справжні мініатюри відео та збірка у дві колонки з покажчиком від А до Я',
     whats2: 'Продовжити перегляд пам’ятає час у кожному файлі',
     whats3: 'Рушій mpv: доріжки підписів і звуку, бистрота відтворення та знімки',
@@ -642,7 +642,7 @@
     kbd_title: 'Скорочення клавіш', kbd_sub: 'Скорочення програвача. J / L дорівнює вибраному стрибку.',
     kbd_left_label: 'Відтворення і гучність', kbd_right_label: 'Інтерфейс і навігація',
     kbd_play_pause: 'Відтворити або призупинити.', kbd_frame: 'Кліпанок назад або уперед.',
-    kbd_jl: 'Стрибок назад або уперед на {n} sec.', kbd_seek: 'Назад або уперед на 5 sec.',
+    kbd_jl: 'Стрибок назад або уперед на {n} сек.', kbd_seek: 'Назад або уперед на 5 сек.',
     kbd_volume: 'Гучніше або тихіше на 5%.', kbd_mute: 'Звук: увімк / вимк.', kbd_snapshot: 'Зберегти знімок.',
     kbd_cc: 'Підписи: увімк / вимк.', kbd_fs: 'Повний екран: увімк / вимк.', kbd_esc: 'Вийти з повного екрана.',
     kbd_tracks: 'Доріжки: показати / сховати.', kbd_queue: 'Попередній / наступний у череді.', kbd_loop: 'Повтор: увімк / вимк.',
@@ -700,7 +700,7 @@
     aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
     aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
     aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Управління чередом відтворення',
-    kbd_to: 'до.', about_version: '0.1.8', about_build: 'збірка 2026.12.20',
+    kbd_to: 'до.', about_version: '0.1.9', about_build: 'збірка 2026.12.20',
     lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
     lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
     lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
@@ -796,7 +796,7 @@
     job_cancel: 'Відмінити завдання',
     close_panel: 'Закрити',
     tool_no_file: 'Спершу відкрийте файл',
-    about_version: '0.1.8',
+    about_version: '0.1.9',
     wallpaper_set: 'Шпалери змінено',
     record_started: 'Запис почато',
     canceling: 'Відміняю...',
@@ -808,7 +808,7 @@
     lic_copyright_ytdlp: 'Авторське право © учасники yt-dlp',
     lic_copyright_whisper: 'Авторське право © ggml-org і учасники whisper.cpp',
     lic_text_ytdlp: 'yt-dlp є вільним програмним забезпеченням. Вихідний код випущено під Unlicense; готова збірка для Windows містить складники GPLv3+ і поширюється під GPLv3+. Програмне забезпечення надається без гарантій; повний текст ліцензії дивіться в репозиторії проєкту.',
-    whats_date: 'v0.1.8 · 20 грудня 2026',
+    whats_date: 'v0.1.9 · 20 грудня 2026',
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і знаряддя',
     wn_p1: 'Смуга перемотування показує час і повзунок наживо під час перетягування, без стрибка назад.',
     wn_p2: 'Контекстне меню програвача компактне, без прокрутки, зі скороченнями клавіш праворуч.',
@@ -829,12 +829,12 @@
     profile_reset_confirm: 'Reset this profile to defaults? Other profiles stay.', profile_delete_confirm: 'Delete this profile?', profile_default_protected: 'The default profile stays.'
   });
   Object.assign(I18N.uk, {
-    profile_label: 'Профіль', profile_desc: 'Один профіль зберігає всі налаштування: тло, підписи, керування й відтворення.', profile_default: 'Звичайна', profile_mine: 'Мій профіль',
-    profile_new: 'Новий профіль...', profile_export: 'Зберегти у файл...', profile_import: 'Загрузити з файлу...', profile_reset: 'Скинути профіль', profile_delete: 'Видалити профіль',
-    profile_name_title: 'Назва профілю', profile_name_edit: 'Перейменувати профіль', profile_name_ph: 'Наприклад, Вечірній', profile_name_desc: 'Назва зберігається в профілі та його файлі.',
-    profile_name_empty: 'Введіть назву профілю.', profile_name_reserved: 'Ця назва зарезервована.', profile_exists: 'Профіль із такою назвою вже є.',
-    profile_created: 'Профіль збережено', profile_imported: 'Профіль імпортовано', profile_exported: 'Профіль збережено у файл', profile_bad_file: 'Це не профіль Reyna', profile_reset_done: 'Профіль скинуто', profile_deleted: 'Профіль видалено',
-    profile_reset_confirm: 'Скинути цей профіль до стандарту? Інші профілі лишаться.', profile_delete_confirm: 'Видалити цей профіль?', profile_default_protected: 'Звичайний профіль лишається.'
+    profile_label: 'Обліковка', profile_desc: 'Одна обліковка зберігає всі налаштування: тло, підписи, керування й відтворення.', profile_default: 'Звичайна', profile_mine: 'Моя обліковка',
+    profile_new: 'Нова обліковка...', profile_export: 'Зберегти у файл...', profile_import: 'Загрузити з файлу...', profile_reset: 'Скинути обліковку', profile_delete: 'Видалити обліковку',
+    profile_name_title: 'Назва обліковки', profile_name_edit: 'Перейменувати обліковку', profile_name_ph: 'Наприклад, Вечірній', profile_name_desc: 'Назва зберігається в обліковці та її файлі.',
+    profile_name_empty: 'Введіть назву обліковки.', profile_name_reserved: 'Ця назва зарезервована.', profile_exists: 'Обліковка з такою назвою вже є.',
+    profile_created: 'Обліковку збережено', profile_imported: 'Обліковку імпортовано', profile_exported: 'Обліковку збережено у файл', profile_bad_file: 'Це не обліковка Reyna', profile_reset_done: 'Обліковку скинуто', profile_deleted: 'Обліковку видалено',
+    profile_reset_confirm: 'Скинути цю обліковку до стандарту? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.'
   });
   function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
@@ -1402,7 +1402,11 @@
     return Math.max(50, Math.min(200, v));
   }
   function applyUiScale() {
-    try { document.documentElement.style.zoom = String(uiScale() / 100); document.documentElement.setAttribute('data-uiscale', String(uiScale())); } catch {}
+    try {
+      const v = uiScale();
+      document.documentElement.style.zoom = v === 100 ? '' : String(v / 100);
+      document.documentElement.setAttribute('data-uiscale', String(v));
+    } catch {}
   }
   function applyControlsOpacity() {
     const v = Math.max(40, Math.min(100, Number(settings.controlsOpacity) || 100));
@@ -2027,37 +2031,20 @@
     try { if (appWindow && settings.keepMiniOnTop) await appWindow.setAlwaysOnTop(true); } catch {}
     if (appWindow) { try { if (appWindow.setSize) await appWindow.setSize(new tauri.window.LogicalSize(520, 320)); } catch {} }
   }
-  async function enterPip() {
-    if (!P.active || !P.file) return;
-    if (winMode !== 'normal') await restoreWindowMode();
-    if (!PREVIEW) {
-      try { await invoke('enter_pip'); } catch (e) { toast(esc(String(e))); return; }
-    }
-    winMode = 'pip';
-    $('#playerView').classList.add('pip-mode');
-    const pipUi = $('#pipUi');
-    if (pipUi) { pipUi.hidden = false; pipUi.dataset.label = t('pip'); }
-    closePopovers();
-    wakeUi();
-  }
   async function restoreWindowMode(fromEvent) {
     if (winMode === 'normal') return;
     const prev = winMode;
     winMode = 'normal';
     const pv = $('#playerView');
-    if (pv) pv.classList.remove('mini-mode', 'pip-mode');
-    const pip = $('#pipUi');
-    if (pip) pip.hidden = true;
+    if (pv) pv.classList.remove('mini-mode');
     const mini = $('#miniUi');
     if (mini) mini.hidden = true;
     try { if (appWindow) await appWindow.setAlwaysOnTop(false); } catch {}
-    // when leaving PiP from the main window the Rust side moves the video back.
-    if (prev === 'pip' && !fromEvent && !PREVIEW) { try { await invoke('exit_pip'); } catch {} }
     if (prev === 'mini') {
       await setWindowMinSize(960, 600);
       if (savedNormalBounds) await setPhysicalWindowBounds(savedNormalBounds);
+      wakeUi();
     }
-    if (prev === 'mini' || prev === 'pip') wakeUi();
     applyAudioLayout();
   }
   function leavePlayer() {
@@ -2124,8 +2111,6 @@
     const pct = P.duration > 0 ? Math.max(0, Math.min(100, (P.time / P.duration) * 100)) : 0;
     $('#seekPlayed').style.width = pct + '%';
     $('#seekThumb').style.left = pct + '%';
-    const pipFill = $('#pipFill');
-    if (pipFill) pipFill.style.width = pct + '%';
     $$('[data-aseek="played"]').forEach((n) => { n.style.width = pct + '%'; });
     $$('[data-aseek="thumb"]').forEach((n) => { n.style.left = pct + '%'; });
     const miniPlayed = $('#miniPlayed'), miniThumb = $('#miniThumb');
@@ -2579,7 +2564,6 @@
     const loopOn = P.loop !== 'off';
     $('#moreMenu').innerHTML = `
       <button class="menu-item" data-act="more-mini"><svg class="mi-ic"><use href="#i-mini"/></svg><span>${esc(t('mini_player'))}</span></button>
-      <button class="menu-item" data-act="more-pip"><svg class="mi-ic"><use href="#i-pip"/></svg><span>${esc(t('pip'))}</span></button>
       <button class="menu-item" data-act="more-loop"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
       <button class="menu-item" data-act="more-info"><svg class="mi-ic"><use href="#i-info"/></svg><span>${esc(t('media_info'))}</span></button>
       <div class="menu-sep"></div>
@@ -2613,7 +2597,6 @@
       ${mi('i-camera', t('save_frame'), 'ctx-snap', '', 'Ctrl + S')}
       <div class="menu-sep"></div>
       ${mi('i-mini', t('mini_player'), 'ctx-mini')}
-      ${mi('i-pip', t('pip'), 'ctx-pip')}
       ${mi('i-info', t('media_info'), 'ctx-info')}
       <div class="menu-sep"></div>
       ${mi('i-open-file', t('open_file'), 'ctx-open', '', 'Ctrl + O')}
@@ -3341,11 +3324,6 @@
     placePop(node, anchor);
     wakeUi();
   }
-  // Picture in picture: mpv renders into a native child HWND, so there is no DOM video element
-  // for documentPictureInPicture to host. The compact always on top window is the PiP path.
-  function docPipAvailable() {
-    return typeof window !== 'undefined' && !!window.documentPictureInPicture && typeof window.documentPictureInPicture.requestWindow === 'function';
-  }
   // ---------------------------------------------------------------- player binding
   function bindPlayer() {
     const pv = $('#playerView');
@@ -3364,7 +3342,6 @@
     }, { passive: false });
 
     $('#pBack').addEventListener('click', () => { if (winMode !== 'normal') restoreWindowMode(); else leavePlayer(); });
-    $('#pipReturn').addEventListener('click', () => restoreWindowMode(false));
     const timerow = document.querySelector('#playerView .timerow');
     if (timerow) timerow.addEventListener('click', () => { showRemaining = !showRemaining; updateTimes(); });
     $('#playBtn').addEventListener('click', togglePlay);
@@ -3625,7 +3602,6 @@
         case 'snap-copy': closePopovers(); copyFrame(); break;
         case 'more-folder': case 'ctx-folder': closePopovers(); if (P.file) invoke('open_in_explorer', { path: P.file.path }).catch(() => {}); break;
         case 'more-mini': case 'ctx-mini': closePopovers(); enterMiniPlayer(); break;
-        case 'more-pip': case 'ctx-pip': closePopovers(); enterPip(); break;
         case 'more-tools': closePopovers(); showToolsDialog(); break;
         case 'more-settings': closePopovers(); openSettings('general'); break;
         case 'ctx-settings': closePopovers(); openSettings('general'); break;
@@ -4060,11 +4036,11 @@
     openModal(html);
   }
 
-  const TB_ALL = ['queue', 'tracks', 'volume', 'skipback', 'prev', 'play', 'next', 'skipfwd', 'cc', 'speed', 'snapshot', 'originalsize', 'copyframe', 'record', 'mini-player', 'pip', 'loop', 'media-info', 'tools', 'settings', 'openfile', 'more', 'fullscreen'];
+  const TB_ALL = ['queue', 'tracks', 'volume', 'skipback', 'prev', 'play', 'next', 'skipfwd', 'cc', 'speed', 'snapshot', 'originalsize', 'copyframe', 'record', 'mini-player', 'loop', 'media-info', 'tools', 'settings', 'openfile', 'more', 'fullscreen'];
   const TB_DEFAULT_LAYOUT = { left: ['queue', 'tracks', 'volume'], center: ['skipback', 'prev', 'play', 'next', 'skipfwd'], right: ['cc', 'speed', 'snapshot', 'more', 'fullscreen'] };
   const TB_MINIMAL_LAYOUT = { left: ['volume'], center: ['prev', 'play', 'next'], right: ['cc', 'more', 'fullscreen'] };
-  const TB_LABEL_KEYS = { queue: 'tb_queue', tracks: 'tb_tracks', volume: 'tb_volume', skipback: 'tb_skipback', prev: 'previous', play: 'play', next: 'next', skipfwd: 'tb_skipfwd', cc: 'tb_cc', speed: 'tb_speed', snapshot: 'tb_snapshot', originalsize: 'original_size', copyframe: 'copy_frame', record: 'tb_record', 'mini-player': 'tb_mini_player', pip: 'tb_pip', loop: 'tb_loop', 'media-info': 'tb_media_info', tools: 'extras_menu', settings: 'settings', openfile: 'open_file', more: 'tb_more', fullscreen: 'tb_fullscreen' };
-  const TB_ICON = { queue: 'i-queue', tracks: 'i-tracks', volume: 'i-volume', skipback: 'i-skipback', prev: 'i-prev', play: 'i-play', next: 'i-next', skipfwd: 'i-skipfwd', cc: 'i-cc', snapshot: 'i-camera', originalsize: 'i-spot-in', copyframe: 'i-copy', record: 'i-record', 'mini-player': 'i-mini', pip: 'i-pip', loop: 'i-loop', 'media-info': 'i-info', tools: 'i-sliders', settings: 'i-gear', openfile: 'i-open-file', more: 'i-more', fullscreen: 'i-fullscreen' };
+  const TB_LABEL_KEYS = { queue: 'tb_queue', tracks: 'tb_tracks', volume: 'tb_volume', skipback: 'tb_skipback', prev: 'previous', play: 'play', next: 'next', skipfwd: 'tb_skipfwd', cc: 'tb_cc', speed: 'tb_speed', snapshot: 'tb_snapshot', originalsize: 'original_size', copyframe: 'copy_frame', record: 'tb_record', 'mini-player': 'tb_mini_player', loop: 'tb_loop', 'media-info': 'tb_media_info', tools: 'extras_menu', settings: 'settings', openfile: 'open_file', more: 'tb_more', fullscreen: 'tb_fullscreen' };
+  const TB_ICON = { queue: 'i-queue', tracks: 'i-tracks', volume: 'i-volume', skipback: 'i-skipback', prev: 'i-prev', play: 'i-play', next: 'i-next', skipfwd: 'i-skipfwd', cc: 'i-cc', snapshot: 'i-camera', originalsize: 'i-spot-in', copyframe: 'i-copy', record: 'i-record', 'mini-player': 'i-mini', loop: 'i-loop', 'media-info': 'i-info', tools: 'i-sliders', settings: 'i-gear', openfile: 'i-open-file', more: 'i-more', fullscreen: 'i-fullscreen' };
   const TB_EXISTING = { queue: '#queueBtn', tracks: '#tracksBtn', volume: '#volCtl', skipback: '#skipBackBtn', prev: '#prevBtn', play: '#playBtn', next: '#nextBtn', skipfwd: '#skipFwdBtn', cc: '#ccBtn', speed: '.speed-ctl', snapshot: '#snapshotBtn', more: '#moreBtn', fullscreen: '#fullscreenBtn' };
   function tbLabel(id) { return t(TB_LABEL_KEYS[id] || id); }
   function tbCloneLayout(layout) {
@@ -4124,7 +4100,6 @@
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (id === 'mini-player') enterMiniPlayer();
-      else if (id === 'pip') enterPip();
       else if (id === 'media-info') showMediaInfo();
       else if (id === 'originalsize') originalVideoSize();
       else if (id === 'copyframe') copyFrame();
@@ -4143,7 +4118,7 @@
   function tbBarEl(id) {
     const sel = TB_EXISTING[id];
     if (sel) return document.querySelector('#playerView .controls ' + sel);
-    if (['mini-player', 'pip', 'loop', 'media-info', 'originalsize', 'copyframe', 'record', 'tools', 'settings', 'openfile'].includes(id)) return ensureExtraTbButton(id);
+    if (['mini-player', 'loop', 'media-info', 'originalsize', 'copyframe', 'record', 'tools', 'settings', 'openfile'].includes(id)) return ensureExtraTbButton(id);
     return null;
   }
   function applyToolbarCustomization() {
@@ -5508,7 +5483,7 @@
       if (a === 'profile-export') {
         const p = activeProfile();
         if (!p) return;
-        const payload = { formatVersion: 1, app: 'Reyna', appVersion: '0.1.8', name: profileDisplayName(p), settings: profileSettingsSnapshot(p.settings), subStyle: profileSubSnapshot(p.subStyle) };
+        const payload = { formatVersion: 1, app: 'Reyna', appVersion: '0.1.9', name: profileDisplayName(p), settings: profileSettingsSnapshot(p.settings), subStyle: profileSubSnapshot(p.subStyle) };
         try {
           const out = await invoke('profile_export_dialog', { json: JSON.stringify(payload, null, 2), suggested: sanitizeProfileFileName(profileDisplayName(p)) });
           if (out) toast(esc(t('profile_exported')));
@@ -6046,7 +6021,6 @@
         if (files.length) handleForwardedFiles(files);
       }).catch(() => {});
       listen('settings-changed', (evt) => applyExternalSettings(evt && evt.payload)).catch(() => {});
-      listen('pip-closed', () => { if (winMode === 'pip') restoreWindowMode(true); }).catch(() => {});
     } catch {}
     applyToolbarCustomization();
     updatePrevNextState();
@@ -6122,7 +6096,6 @@
     enterPlayer();
     updatePlayerChrome(); updatePlayIcon(); updateTimes(); updateSeek(); updateVolumeUI(); updateSpeedUI(); updateCC();
     if (location.search.includes('mini=1')) setTimeout(() => enterMiniPlayer(), 0);
-    else if (location.search.includes('pip=1')) setTimeout(() => enterPip(), 0);
     if (withQueue) toggleQueue(true);
     if (location.search.includes('panel=1')) setTimeout(() => { const b = $('#ccBtn'); if (b) { b.hidden = false; togglePopover('ccMenu', b, renderCCMenu); } }, 80);
     clearTimeout(P.idleTimer);
