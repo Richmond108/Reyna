@@ -65,7 +65,7 @@
       key_play: 'Play / Pause', key_seek_back: 'Skip back', key_seek_fwd: 'Skip forward',
       key_volume: 'Volume up / down', key_mute: 'Mute', key_fs: 'Fullscreen', key_cc: 'Subtitles on / off',
       key_snap: 'Save snapshot', key_back: 'Back / exit fullscreen',
-      whats_title: "What's new", whats_sub: 'Reyna 0.1.16', got_it: 'Got it', close: 'Close',
+      whats_title: "What's new", whats_sub: 'Reyna 0.1.17', got_it: 'Got it', close: 'Close',
       whats1: 'Real video thumbnails and a two column library with A to Z index',
       whats2: 'Continue Watching remembers your place in every file',
       whats3: 'mpv engine with subtitle tracks, audio tracks, speed and snapshots',
@@ -99,7 +99,7 @@
       ct_center_locked: 'Center, locked', ct_locked_every: 'Locked in every preset',
       ct_available: 'Available buttons', ct_drag_add: 'Drag onto a cluster to add',
       ct_reset_default: 'Reset to Default', ct_cancel: 'Cancel', ct_done: 'Done',
-      ct_cluster_full: '{side} cluster is full (6 optional buttons). Move one out first.',
+      ct_cluster_full: 'This group is full (up to 5 buttons). Move one out first.',
       tb_queue: 'Queue', tb_tracks: 'Tracks', tb_volume: 'Volume', tb_speed: 'Speed', tb_snapshot: 'Snapshot', tb_skipback: 'Back', tb_skipfwd: 'Forward', tb_cc: 'Subtitles', tb_record: 'Record', kbd_copyframe: 'Copy snapshot.',
       tb_bookmark: 'Bookmark', tb_mini_player: 'Mini player', tb_pip: 'Picture in picture',
       tb_loop: 'Loop', tb_media_info: 'Info', tb_volume: 'Volume', tb_more: 'More', tb_fullscreen: 'Fullscreen',
@@ -246,7 +246,7 @@
       key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
       key_volume: 'Гучніше / тихіше', key_mute: 'Без звуку', key_fs: 'Повний екран', key_cc: 'Субтитри увімк / вимк',
       key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.16', got_it: 'Зрозуміло', close: 'Закрити',
+      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.17', got_it: 'Зрозуміло', close: 'Закрити',
       whats1: 'Справжні мініатюри відео та бібліотека у дві колонки з покажчиком А до Я',
       whats2: 'Продовжити перегляд пам\'ятає позицію в кожному файлі',
       whats3: 'Рушій mpv: доріжки субтитрів, звуку, бистрота відтворення і знімки',
@@ -280,7 +280,7 @@
       ct_center_locked: 'Середина, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
       ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у кластер, щоб додати',
       ct_reset_default: 'Скинути до стандарту', ct_cancel: 'Скасувати', ct_done: 'Готово',
-      ct_cluster_full: '{side} кластер заповнено (6 додаткових кнопок). Спершу приберіть одну.',
+      ct_cluster_full: 'Група заповнена (до 5 кнопок). Спершу приберіть одну.',
       tb_queue: 'Черед', tb_tracks: 'Доріжки', tb_volume: 'Гучність', tb_speed: 'Бистрота', tb_snapshot: 'Знімок', tb_skipback: 'Назад', tb_skipfwd: 'Уперед', tb_cc: 'Підписи', tb_record: 'Запис', kbd_copyframe: 'Копіювати знімок.',
       tb_bookmark: 'Закладка', tb_mini_player: 'Малограй', tb_pip: 'Картинка в картинці',
       tb_loop: 'Повтор', tb_media_info: 'Відомості', tb_volume: 'Гучність', tb_more: 'Ще', tb_fullscreen: 'На весь екран',
@@ -496,7 +496,7 @@
     close_panel: 'Close',
     subs_auto_foreign: 'Foreign only',
     tool_no_file: 'Open a file first',
-    about_version: '0.1.16',
+    about_version: '0.1.17',
     wallpaper_set: 'Wallpaper set',
     record_started: 'Recording started',
     canceling: 'Cancelling...',
@@ -508,7 +508,7 @@
     lic_copyright_ytdlp: 'Copyright © yt-dlp contributors',
     lic_copyright_whisper: 'Copyright © ggml-org and whisper.cpp contributors',
     lic_text_ytdlp: 'yt-dlp is free software. Its source code is released under the Unlicense; the prebuilt Windows executable bundles GPLv3+ components and is distributed under GPLv3+. This software is provided without warranty; see the project repository for the full licence text.',
-    whats_date: 'v0.1.16 · 20 December 2026',
+    whats_date: 'v0.1.17 · 20 December 2026',
     wn_player: 'Player', wn_subtitles: 'Subtitles', wn_settings: 'Settings and tools',
     wn_p1: 'Back from Settings now brings the main window to the front instead of leaving it behind, and the main window keeps a solid dark backdrop while resizing so it no longer turns transparent.',
     wn_p2: 'The update button keeps full colour and stays opaque while an update is downloading; the Saved badge in Settings now fades out smoothly.',
@@ -560,7 +560,7 @@
     key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
     key_volume: 'Гучніше / тихіше', key_mute: 'Вимкнути звук', key_fs: 'На весь екран', key_cc: 'Підписи увімк / вимк',
     key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.16', got_it: 'Зрозуміло', close: 'Закрити',
+    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.17', got_it: 'Зрозуміло', close: 'Закрити',
     whats1: 'Справжні мініатюри відео та збірка у дві колонки з покажчиком від А до Я',
     whats2: 'Продовжити перегляд пам’ятає час у кожному файлі',
     whats3: 'Рушій mpv: доріжки підписів і звуку, бистрота відтворення та знімки',
@@ -594,7 +594,7 @@
     ct_center_locked: 'Середина, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
     ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у бік, щоб додати',
     ct_reset_default: 'Скинути до звичайного', ct_cancel: 'Відмінити', ct_done: 'Готово',
-    ct_cluster_full: '{side} бік заповнено (6 додаткових кнопок). Спершу приберіть одну.',
+    ct_cluster_full: 'Група заповнена (до 5 кнопок). Спершу приберіть одну.',
     tb_queue: 'Черед', tb_tracks: 'Доріжки', tb_volume: 'Гучність', tb_speed: 'Бистрота', tb_snapshot: 'Знімок', tb_skipback: 'Назад', tb_skipfwd: 'Уперед', tb_cc: 'Підписи', tb_record: 'Запис', kbd_copyframe: 'Копіювати знімок.',
     tb_bookmark: 'Закладка', tb_mini_player: 'Малограй', tb_pip: 'Зображення в зображенні',
     tb_loop: 'Повтор', tb_media_info: 'Відомості', tb_volume: 'Гучність', tb_more: 'Ще', tb_fullscreen: 'На весь екран',
@@ -701,7 +701,7 @@
     aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
     aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
     aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Управління чередом відтворення',
-    kbd_to: 'до.', about_version: '0.1.16', about_build: 'збірка 2026.12.20',
+    kbd_to: 'до.', about_version: '0.1.17', about_build: 'збірка 2026.12.20',
     lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
     lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
     lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
@@ -797,7 +797,7 @@
     job_cancel: 'Відмінити завдання',
     close_panel: 'Закрити',
     tool_no_file: 'Спершу відкрийте файл',
-    about_version: '0.1.16',
+    about_version: '0.1.17',
     wallpaper_set: 'Шпалери змінено',
     record_started: 'Запис почато',
     canceling: 'Відміняю...',
@@ -809,7 +809,7 @@
     lic_copyright_ytdlp: 'Авторське право © учасники yt-dlp',
     lic_copyright_whisper: 'Авторське право © ggml-org і учасники whisper.cpp',
     lic_text_ytdlp: 'yt-dlp є вільним програмним забезпеченням. Вихідний код випущено під Unlicense; готова збірка для Windows містить складники GPLv3+ і поширюється під GPLv3+. Програмне забезпечення надається без гарантій; повний текст ліцензії дивіться в репозиторії проєкту.',
-    whats_date: 'v0.1.16 · 20 грудня 2026',
+    whats_date: 'v0.1.17 · 20 грудня 2026',
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і знаряддя',
     wn_p1: '«Назад» у настройках тепер повертає головне вікно на передній план, а під час зміни розміру вікно має суцільне темне тло й більше не стає прозорим.',
     wn_p2: 'Кнопка оновлення не втрачає насиченості й не стає прозорою, поки триває завантаження, а напис «Збережено» в настройках тепер плавно згасає.',
@@ -961,7 +961,7 @@
   "key_snap": "Zapisz zrzut",
   "key_back": "Wstecz / wyjście z pełnego ekranu",
   "whats_title": "Co nowego",
-  "whats_sub": "Reyna 0.1.16",
+  "whats_sub": "Reyna 0.1.17",
   "got_it": "Rozumiem",
   "close": "Zamknij",
   "whats1": "Prawdziwe miniatury wideo i dwukolumnowa biblioteka z indeksem od A do Z",
@@ -1035,7 +1035,7 @@
   "ct_reset_default": "Przywróć domyślne",
   "ct_cancel": "Anuluj",
   "ct_done": "Gotowe",
-  "ct_cluster_full": "Grupa {side} jest pełna (6 opcjonalnych przycisków). Najpierw przenieś jeden poza nią.",
+  "ct_cluster_full": "Ta grupa jest pełna (do 5 przycisków). Najpierw przenieś jeden poza nią.",
   "tb_queue": "Kolejka",
   "tb_tracks": "Ścieżki",
   "tb_volume": "Głośność",
@@ -1130,19 +1130,19 @@
   "resume_continue": "Kontynuuj",
   "esc_dismiss": "aby zamknąć",
   "esc_close": "aby zamknąć",
-  "whats_date": "v0.1.16 · 20 grudnia 2026",
+  "whats_date": "v0.1.17 · 20 grudnia 2026",
   "wn_player": "Odtwarzacz",
-  "wn_subtitles": "Wygląd i sterowanie",
-  "wn_settings": "Język i pliki",
-  "wn_p1": "Linia postępu małego odtwarzacza płynnie zjeżdża do dolnej krawędzi, gdy elementy sterowania znikają, i wraca po najechaniu kursorem.",
-  "wn_p2": "Panel sterowania, podgląd stylu sterowania i okno dostosowywania paska narzędzi przejmują kolory wybranego motywu zamiast zostawać fioletowe.",
-  "wn_p3": "Zrzuty przezroczystości pokazują aktywny motyw na próbce pulpitu i małego odtwarzacza, a akcenty i poświaty zmieniają się razem z motywem.",
-  "wn_s1": "Wszystkie sześć teł mają teraz własne kolory podglądów: scena panelu sterowania, kafelki stylu sterowania i okno dostosowywania działają w barwach motywu.",
-  "wn_s2": "Obramowania, znaczniki przeciągania, podpowiedzi i poświaty sterowania korzystają z akcentu wybranego motywu.",
-  "wn_s3": "Tła okien, menu i podpowiedzi również podążają za motywem, więc zmiana tła jest widoczna w całym interfejsie.",
-  "wn_f1": "Dodano język polski: wybierz Polski w sekcji Ogólne, a cały interfejs przełączy się na polski.",
-  "wn_f2": "Wszystkie menu, ustawienia, okna narzędzi, napisy, licencje i tekst Co nowego są przetłumaczone na polski.",
-  "wn_f3": "Polski jest też dostępny jako język rozpoznawania mowy i preferowany język napisów.",
+  "wn_subtitles": "Panel i ikony",
+  "wn_settings": "Ustawienia i język",
+  "wn_p1": "Linia postępu małego odtwarzacza nie dubluje się już przy szybkim wyjściu i powrocie kursora; jedna linia płynnie zjeżdża do dolnej krawędzi i wraca.",
+  "wn_p2": "Pasek postępu w spoczynku przejmuje linię z docka i ukrywa jej pas do chwili powrotu.",
+  "wn_p3": "Akcenty motywu obejmują teraz także linię spoczynku małego odtwarzacza i wszystkie podglądy paska.",
+  "wn_s1": "Każda grupa paska ma teraz maksymalnie pięć przycisków, więc duże układy nie nakładają się w odtwarzaczu ani w oknie dostosowywania.",
+  "wn_s2": "Przyciski ponad pięć w grupie wracają do listy Dostępne przyciski, a próba dodania do pełnej grupy pokazuje czytelny komunikat.",
+  "wn_s3": "Dział „Ścieżki” ma teraz ikonę warstw, więc nie wygląda już jak suwaki „Narzędzia”.",
+  "wn_f1": "Okno ustawień otwiera się większe, a przycisk maksymalizacji maksymalizuje i przywraca je zamiast włączać pełny ekran.",
+  "wn_f2": "Wybór języka pokazuje najpierw dostępne języki: angielski, ukraiński, polski, a potem resztę w dotychczasowej kolejności.",
+  "wn_f3": "Polskie etykiety i podpowiedzi napisów są krótsze, więc wybór języka napisów się mieści, a opisy mieszczą się w jednej linii.",
   "mi_general": "Ogólne",
   "mi_metadata": "Metadane",
   "mi_codec": "Kodek",
@@ -1208,14 +1208,14 @@
   "sub_reset_done": "Styl zresetowano",
   "undo": "Cofnij",
   "subs_card": "Napisy i podpisy",
-  "subs_lang_label": "Preferowany język napisów",
-  "subs_lang_desc": "Używany, gdy napisy są pokazane i istnieje ścieżka w tym języku.",
-  "subs_lang_original": "Dźwięk oryginalny",
+  "subs_lang_label": "Język napisów",
+  "subs_lang_desc": "Gdy napisy są widoczne i istnieje taka ścieżka.",
+  "subs_lang_original": "Oryginalny",
   "subs_lang_any": "Dowolny",
   "subs_auto_label": "Pokazuj napisy automatycznie",
   "subs_auto_desc": "Kiedy napisy włączają się same.",
   "subs_auto_off_d": "Napisy nigdy nie włączają się same.",
-  "subs_auto_foreign_d": "Gdy dźwięk jest w innym języku niż preferowany, lub do tłumaczenia obcych kwestii.",
+  "subs_auto_foreign_d": "Gdy dźwięk jest obcy lub do tłumaczenia obcych kwestii.",
   "subs_auto_always_d": "Zawsze, gdy istnieje ścieżka napisów.",
   "subs_auto_off": "Wył.",
   "subs_auto_foreign": "Tylko obce",
@@ -1226,7 +1226,7 @@
   "subs_sdh_prefer": "Preferuj SDH",
   "subs_sdh_only": "Tylko SDH",
   "subs_sidecar_label": "Wczytuj pasujące pliki napisów",
-  "subs_sidecar_desc": "Automatycznie wczytuje pliki w rodzaju Movie.uk.srt z folderu wideo.",
+  "subs_sidecar_desc": "Wczytuje pliki Movie.uk.srt z folderu wideo.",
   "subs_series_label": "Pamiętaj wybór dla każdego serialu",
   "subs_series_desc": "Używa ponownie ścieżki napisów wybranej w poprzednim odcinku.",
   "subs_style_label": "Napisy",
@@ -1285,7 +1285,7 @@
   "aria_queue_items": "Elementy kolejki",
   "aria_queue_controls": "Sterowanie kolejką odtwarzania",
   "kbd_to": "do.",
-  "about_version": "0.1.16",
+  "about_version": "0.1.17",
   "about_build": "kompilacja 2026.12.20",
   "lic_app_title": "Odtwarzacz multimedialny",
   "lic_ffmpeg_title": "FFmpeg 9.1, kompilacja",
@@ -1454,42 +1454,42 @@
 
   Object.assign(I18N.en, {
   "extra_compress_desc": "Shrinks the file size.",
-  "about_version": "0.1.16",
+  "about_version": "0.1.17",
   "about_build": "build 2026.12.20",
-  "whats_sub": "Reyna 0.1.16",
-  "whats_date": "v0.1.16 · 20 December 2026",
+  "whats_sub": "Reyna 0.1.17",
+  "whats_date": "v0.1.17 · 20 December 2026",
   "whats5": "English, Ukrainian and Polish interface",
   "wn_player": "Player",
-  "wn_subtitles": "Look and controls",
-  "wn_settings": "Language and files",
-  "wn_p1": "The mini player progress line now glides down to the bottom edge when the controls fade and slides back up when you move the pointer over it.",
-  "wn_p2": "The control board preview, control style tiles and Customize toolbar dialog now take the selected theme colours instead of staying purple.",
-  "wn_p3": "Opacity previews show the active theme on the desktop and mini player sample cards, and accents, glows and drag markers follow the theme.",
-  "wn_s1": "All six backdrop themes now colour the control board stage, control style previews and the Customize toolbar window.",
-  "wn_s2": "Selection rings, tooltips, window backgrounds and menus follow the selected theme instead of the fixed purple tint.",
-  "wn_s3": "The main window frame and player chrome keep the selected theme colours during resize and fullscreen.",
-  "wn_f1": "Polish is now available: choose Polski in General and the whole interface switches to Polish.",
-  "wn_f2": "All menus, settings, tools, subtitle settings, licences and What is new text are translated into Polish.",
-  "wn_f3": "Polish also appears in speech recognition language and preferred subtitle language."
+  "wn_subtitles": "Control board and icons",
+  "wn_settings": "Settings and language",
+  "wn_p1": "The mini player progress line no longer doubles up when the pointer leaves and returns quickly; one line glides to the bottom edge and back.",
+  "wn_p2": "The idle progress bar takes over from the dock seek rail and keeps the dock rail hidden until the line returns.",
+  "wn_p3": "Theme accent colours now also cover the mini player idle line and all toolbar previews.",
+  "wn_s1": "Each toolbar group now holds at most five buttons, so large layouts never overlap in the player or in the Customize toolbar window.",
+  "wn_s2": "Buttons beyond five per group move back to Available buttons, and adding to a full group shows a clear message.",
+  "wn_s3": "Tracks now uses a stacked layers icon, so it no longer looks like the Tools sliders icon.",
+  "wn_f1": "The Settings window opens larger and its maximize button now maximizes and restores the window instead of toggling fullscreen.",
+  "wn_f2": "The language picker shows available languages first: English, Ukrainian, Polish, then the rest in the existing order.",
+  "wn_f3": "Polish subtitle labels and helpers are shorter, so the preferred language picker fits and descriptions stay on one line."
 });
   Object.assign(I18N.uk, {
-  "about_version": "0.1.16",
+  "about_version": "0.1.17",
   "about_build": "збірка 2026.12.20",
-  "whats_sub": "Reyna 0.1.16",
-  "whats_date": "v0.1.16 · 20 грудня 2026",
+  "whats_sub": "Reyna 0.1.17",
+  "whats_date": "v0.1.17 · 20 грудня 2026",
   "whats5": "Інтерфейс англійською, українською та польською",
   "wn_player": "Програвач",
-  "wn_subtitles": "Вигляд і керування",
-  "wn_settings": "Мова та файли",
-  "wn_p1": "Лінія поступу малого програвача плавно рухається до нижнього краю, коли елементи керування щезають, а після наведення вказівника вертається назад.",
-  "wn_p2": "Дошка керування, плитки стилю та вікно налаштування отримали кольори вибраної теми, а не фіолетовий.",
-  "wn_p3": "Зразки прозорості показують активне тло на знімку робочого столу й малого програвача, а акценти, сяйво та позначки перетягування рухаються за вибраною темою.",
-  "wn_s1": "Кожна тема дає власні кольори сцені дошки керування, зразкам і вікну налаштування.",
-  "wn_s2": "Обійми вибору, підказки, тла вікон і меню підлаштовуються до вибраної теми, а не лишаються фіолетовими.",
-  "wn_s3": "Головне вікно зберігає кольори теми, а оболонка програвача лишається барвистою при зміні розміру та розгортання.",
-  "wn_f1": "Додано польську мову: у розділі «Загальні» оберіть її, і увесь інтерфейс одразу стане польським.",
-  "wn_f2": "Меню, настройки, знаряддя, налаштування підписів і ліцензії, а ще сторінку «Що нового» тепер перекладено польською.",
-  "wn_f3": "Польська мова вже доступна для розпізнавання мовлення та вибору субтитрів."
+  "wn_subtitles": "Дошка та позначки",
+  "wn_settings": "Налаштування і мова",
+  "wn_p1": "Коли вказівник іде геть і вертається, лінія поступу в малограї більше не двоїться: вона плавно рухається до нижнього краю та назад.",
+  "wn_p2": "Смуга поступу заступає доріжку пошуку у малограї, а ховає її до повернення.",
+  "wn_p3": "Барва теми тепер має лінію поступу у спокої та всі зразки дошки.",
+  "wn_s1": "Кожна група дошки має до пʼяти кнопок, а великі набори більше не накладаються у програвачі та самому настроюванні.",
+  "wn_s2": "Зайві кнопки після пʼяти у групі повертаються до списку доступних, а спроба додати шосту показує зрозуміле повідомлення.",
+  "wn_s3": "Позначка «Доріжки» тепер має вигляд охайного стосу шарів, а вона більше не схожа на повзунки «Знаряддя».",
+  "wn_f1": "Вікно настроювання вже більше, і кнопка зверху розгортає та повертає його, а не вмикає повний екран.",
+  "wn_f2": "Меню вибору мови показує доступні мови зверху: англійська, українська, польська, а далі решта у звичному порядку.",
+  "wn_f3": "Польські підписи у блоці субтитрів вже коротші, тому меню мови вміщається, а підказки лишаються однорядковими."
 });
 
   function t(key, vars) {
@@ -4466,13 +4466,15 @@
     $$('#app [data-win="max"] use').forEach((u) => u.setAttribute('href', P.isFs ? '#i-restore' : '#i-max'));
   }
   async function syncFullscreenState() {
-    if (!appWindow || typeof appWindow.isFullscreen !== 'function') return;
+    if (!appWindow) return;
     try {
-      const real = await appWindow.isFullscreen();
       if (IS_SETTINGS_WINDOW) {
-        $$('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', real ? '#i-restore' : '#i-max'));
+        const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
+        $('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', maxed ? '#i-restore' : '#i-max'));
         return;
       }
+      if (typeof appWindow.isFullscreen !== 'function') return;
+      const real = await appWindow.isFullscreen();
       if (!!real !== !!P.isFs) { P.isFs = !!real; applyFullscreenUi(); }
     } catch {}
   }
@@ -4480,9 +4482,11 @@
     if (!appWindow) return;
     try {
       if (IS_SETTINGS_WINDOW) {
-        const next = !(await appWindow.isFullscreen().catch(() => false));
-        await appWindow.setFullscreen(next);
-        $$('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', next ? '#i-restore' : '#i-max'));
+        const wasMax = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
+        if (wasMax) await appWindow.unmaximize();
+        else await appWindow.maximize();
+        const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => !wasMax) : !wasMax;
+        $('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', maxed ? '#i-restore' : '#i-max'));
         return;
       }
     } catch {}
@@ -4880,6 +4884,7 @@
     openModal(html);
   }
 
+  const TB_CLUSTER_MAX = 5;
   const TB_ALL = ['queue', 'tracks', 'volume', 'skipback', 'prev', 'play', 'next', 'skipfwd', 'cc', 'speed', 'snapshot', 'originalsize', 'copyframe', 'record', 'mini-player', 'loop', 'media-info', 'tools', 'settings', 'openfile', 'more', 'fullscreen'];
   const TB_DEFAULT_LAYOUT = { left: ['queue', 'tracks', 'volume'], center: ['skipback', 'prev', 'play', 'next', 'skipfwd'], right: ['cc', 'speed', 'snapshot', 'more', 'fullscreen'] };
   const TB_MINIMAL_LAYOUT = { left: ['volume'], center: ['skipback', 'play', 'skipfwd'], right: ['cc', 'more', 'fullscreen'] };
@@ -4912,6 +4917,7 @@
       });
     });
     if (!seen.size) return tbCloneLayout(TB_DEFAULT_LAYOUT);
+    ['left', 'center', 'right'].forEach((side) => { out[side] = out[side].slice(0, TB_CLUSTER_MAX); });
     return out;
   }
   function tbCustomLayout() {
@@ -5098,6 +5104,10 @@
         return true;
       }
       if (!draft[toSide]) return false;
+      if (toSide !== from && draft[toSide].length >= TB_CLUSTER_MAX) {
+        toast(esc(t('ct_cluster_full')));
+        return false;
+      }
       if (fromList && fromIdx >= 0) fromList.splice(fromIdx, 1);
       let at = typeof index === 'number' ? index : draft[toSide].length;
       if (from === toSide && fromIdx >= 0 && fromIdx < at) at--;
@@ -6333,7 +6343,8 @@
     const list = $('#langList');
     if (!list) return;
     const q = (query || '').toLowerCase().trim();
-    const langs = LANGS.filter((l) => !q || l.native.toLowerCase().includes(q) || l.eng.toLowerCase().includes(q) || l.code.includes(q));
+    const ordered = ENABLED_LANGS.map((c) => LANGS.find((l) => l.code === c)).filter(Boolean).concat(LANGS.filter((l) => !ENABLED_LANGS.includes(l.code)));
+    const langs = ordered.filter((l) => !q || l.native.toLowerCase().includes(q) || l.eng.toLowerCase().includes(q) || l.code.includes(q));
     if (!langs.length) { list.innerHTML = `<div class="lang-empty">${esc(t('none'))}</div>`; return; }
     list.innerHTML = langs.map((l) => {
       const on = l.code === settings.language;
@@ -6955,7 +6966,12 @@
       void settingsView.offsetWidth;
       settingsView.style.animation = '';
     };
-    window.addEventListener('resize', () => { closeLangMenu(); repositionSettingsMenus(); });
+    let settingsResizeSync = 0;
+    window.addEventListener('resize', () => {
+      closeLangMenu(); repositionSettingsMenus();
+      clearTimeout(settingsResizeSync);
+      settingsResizeSync = setTimeout(syncFullscreenState, 120);
+    });
     try {
       await listen('settings-page', (evt) => {
         closeModal(); closeLangMenu();
