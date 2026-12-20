@@ -323,6 +323,7 @@ pub fn tool_mp3(
     ];
     match quality.as_str() {
         "v0" => args.extend(["-q:a".into(), "0".into()]),
+        "320" => args.extend(["-b:a".into(), "320k".into()]),
         "128" => args.extend(["-b:a".into(), "128k".into()]),
         _ => args.extend(["-b:a".into(), "192k".into()]),
     }
