@@ -47,7 +47,7 @@
       resume_from: 'Continue from {t}', start_beginning: 'Start from beginning', resume_title: 'Continue watching?',
       lang_label: 'Language', lang_desc: 'Interface language', snap_label: 'Snapshot folder', change: 'Change...',
       resume_label: 'Saved time', resume_desc: 'When you reopen a video you did not finish',
-      resume_always: 'Always resume', resume_always_d: 'Starts where you left off.',
+      resume_always: 'Always resume', resume_always_d: 'Starts at the saved time.',
       resume_ask: 'Ask every time', resume_ask_d: 'Offers to resume when a saved file reopens.',
       resume_never: 'Never', resume_never_d: 'Starts every file from 00:00.', resume_notice: 'Resumed at {t}', resume_from_start: 'From start',
       skip_label: 'Skip step', skip_desc: 'Used by the skip buttons and J / L keys',
@@ -228,7 +228,7 @@
       resume_from: 'Продовжити з {t}', start_beginning: 'Почати спочатку', resume_title: 'Продовжити перегляд?',
       lang_label: 'Мова', lang_desc: 'Мова інтерфейсу', snap_label: 'Тека знімків', change: 'Змінити...',
       resume_label: 'Збережений час', resume_desc: 'Коли знову відкриваєте недодивлений файл',
-      resume_always: 'Завжди продовжувати', resume_always_d: 'Починає з того часу, де ти зупинився.',
+      resume_always: 'Завжди продовжувати', resume_always_d: 'Починає з того часу, де зупинили відтворення.',
       resume_ask: 'Питати щоразу', resume_ask_d: 'Пропонує продовжити, коли збережений файл відкривається знову.',
       resume_never: 'Ніколи', resume_never_d: 'Починає кожен файл з 00:00.', resume_notice: 'Продовжено з {t}', resume_from_start: 'Спочатку',
       skip_label: 'Крок переходу', skip_desc: 'Для кнопок переходу та клавіш J / L',
@@ -538,7 +538,7 @@
     resume_from: 'Продовжити з {t}', start_beginning: 'Почати спочатку', resume_title: 'Продовжити перегляд?',
     lang_label: 'Мова', lang_desc: 'Мова інтерфейсу', snap_label: 'Тека знімків', change: 'Змінити...',
     resume_label: 'Збережений час', resume_desc: 'Коли знову відкриваєте недодивлений файл',
-    resume_always: 'Завжди продовжувати', resume_always_d: 'Починає з того часу, де ти зупинився.',
+    resume_always: 'Завжди продовжувати', resume_always_d: 'Починає з того часу, де зупинили відтворення.',
     resume_ask: 'Питати щоразу', resume_ask_d: 'Питає, чи продовжити, коли файл відкривається знову.',
     resume_never: 'Ніколи', resume_never_d: 'Починає кожен файл з 00:00.', resume_notice: 'Продовжено з {t}', resume_from_start: 'Спочатку',
     skip_label: 'Стрибок', skip_desc: 'Для кнопок стрибка та клавіш J / L',
@@ -5675,8 +5675,11 @@
       else if (qs.includes('demo=audio')) demoAudio(qs.includes('spotlight=1') || qs.includes('spotlight'));
       else if (qs.includes('demo=settings')) openSettings((qs.match(/page=(\w+)/) || [])[1] || 'general');
     }
-    setTimeout(() => checkForUpdates(false), 2500);
-    setInterval(() => checkForUpdates(false), 60 * 60 * 1000);
+    setTimeout(() => checkForUpdates(false), 1800);
+    setInterval(() => checkForUpdates(false), 10 * 60 * 1000);
+    const recheckUpdate = () => { if (document.visibilityState !== 'hidden') checkForUpdates(false); };
+    window.addEventListener('focus', recheckUpdate);
+    document.addEventListener('visibilitychange', recheckUpdate);
   }  function demoPlayer(withQueue) {
     if (!library.length) return;
     P.file = library[0]; P.duration = 6720; P.time = 1608; P.paused = false; P.volume = 128; P.speed = 1;
