@@ -157,7 +157,7 @@
       lic_application: 'Application', lic_third: 'Third-party components',
       lic_view: 'View licence', lic_source: 'Source code', lic_back: 'Back',
       lic_app_desc: 'Free software, provided without warranty.',
-      lic_mpv_desc: 'Playback engine: plays video, audio and subtitles.',
+      lic_mpv_desc: 'Playback engine.',
       lic_ffmpeg_desc: 'Media framework for decoding audio and video formats.',
       lic_inter_desc: 'Interface fallback typeface.', lic_phosphor_desc: 'Interface icon set.',
       lic_source_app: 'Source code for Media Player is distributed with each release. No public repository is published for this alpha build.',
@@ -179,7 +179,7 @@
       subs_series_desc: 'Reuses the subtitle track you chose on the previous episode.',
       subs_style_label: 'Default subtitle style', subs_customize: 'Customize...',
       subs_no_file: 'No file open. Open a video to customize subtitles.',
-      recent_media: 'Recent Media', clear_all: 'Clear all',
+      recent_media: 'Recent Media', clear_all: 'Clear all', clear_continue_confirm: 'Clear Continue Watching?', clear_recent_confirm: 'Clear recent files?',
       spotlight: 'Spotlight', leave_spotlight: 'Leave Spotlight', spotlight_hint: 'Spotlight needs a wider window',
       up_next: 'Up Next', lyrics: 'Lyrics', tracks_count: '{n} tracks',
       no_lyrics: 'No lyrics for this track', no_lyrics_h: "Lyrics aren't available for this track.", view_up_next: 'View Up Next',
@@ -364,7 +364,7 @@
       subs_series_desc: 'Повторно використовує вибрану доріжку субтитрів із попереднього епізоду.',
       subs_style_label: 'Стандартний стиль субтитрів', subs_customize: 'Налаштувати...',
       subs_no_file: 'Файл не відкрито. Відкрийте відео, щоб налаштувати субтитри.',
-      recent_media: 'Нещодавні медіа', clear_all: 'Очистити все',
+      recent_media: 'Нещодавні медіа', clear_all: 'Очистити все', clear_continue_confirm: 'Очистити «Продовжити перегляд»?', clear_recent_confirm: 'Очистити нещодавні файли?',
       spotlight: 'Зосередження', leave_spotlight: 'Вийти із зосередження', spotlight_hint: 'Для зосередження потрібне ширше вікно',
       up_next: 'Далі', lyrics: 'Текст пісні', tracks_count: '{n} доріжок',
       no_lyrics: 'Немає тексту для цієї доріжки', no_lyrics_h: 'Текст пісні для цієї доріжки недоступний.',
@@ -390,7 +390,7 @@
       lic_copyright_app: 'Авторське право © 2026 учасники проєкту «Медіапрогравач»',
       lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
       lic_copyright_ffmpeg: 'Авторське право © розробники FFmpeg',
-      lic_gpl_notice: 'Ця програма є вільним програмним забезпеченням: ви можете поширювати її та/або змінювати на умовах GNU General Public License, опублікованої Фондом вільного програмного забезпечення, версії 3 Ліцензії або (на ваш вибір) будь-якої пізнішої версії.\n\nЦя програма поширюється в надії, що вона буде корисною, але БЕЗ БУДЬ-ЯКИХ ГАРАНТІЙ; навіть без неявної гарантії ТОВАРНОЇ ПРИДАТНОСТІ або ПРИДАТНОСТІ ДЛЯ ПЕВНОЇ МЕТИ. Див. GNU General Public License для подробиць.\n\nВи мали отримати копію GNU General Public License разом із цією програмою. Якщо ні, див. <https://www.gnu.org/licenses/>.',
+      lic_gpl_notice: 'Ця програма є вільним програмним забезпеченням: ви можете поширювати її та/або змінювати на умовах GNU General Public License 3 або, на ваш вибір, пізнішу, опубліковану Фондом вільного програмного забезпечення.\n\nЦя програма поширюється в надії, що вона буде корисною, але БЕЗ БУДЬ-ЯКИХ ГАРАНТІЙ; без неявної гарантії ТОВАРНОЇ ПРИДАТНОСТІ або ПРИДАТНОСТІ ДЛЯ ПЕВНОЇ МЕТИ. Див. GNU General Public License для подробиць.\n\nВи мали отримати копію GNU General Public License разом із цією програмою. Якщо ні, див. <https://www.gnu.org/licenses/>.',
       lic_text_inter: 'Авторське право © 2016 The Inter Project Authors\n\nЦе програмне забезпечення черенків ліцензовано за SIL Open Font License 1.1. Ця ліцензія доступна разом із поширеними запитаннями на: https://openfontlicense.org\n\nДозволяється безкоштовно будь-якій особі, яка отримала копію програмного забезпечення шрифту, використовувати, вивчати, копіювати, об’єднувати, вбудовувати, змінювати, поширювати та продавати змінені й незмінені копії програмного забезпечення шрифту за умов SIL Open Font License 1.1: програмне забезпечення шрифту не можна продавати окремо; повідомлення про авторське право та ця ліцензія мають бути включені до всіх копій; і зарезервовану назву шрифту "Inter" не можна використовувати для змінених версій.\n\nПРОГРАМНЕ ЗАБЕЗПЕЧЕННЯ ШРИФТУ НАДАЄТЬСЯ "ЯК Є", БЕЗ БУДЬ-ЯКИХ ГАРАНТІЙ, ЯВНИХ АБО НЕЯВНИХ, ВКЛЮЧНО З ГАРАНТІЯМИ ТОВАРНОЇ ПРИДАТНОСТІ, ПРИДАТНОСТІ ДЛЯ ПЕВНОЇ МЕТИ ТА НЕПОРУШЕННЯ ПРАВ НА ОБ’ЄКТИ ІНТЕЛЕКТУАЛЬНОЇ ВЛАСНОСТІ, ПАТЕНТИ, ТОРГОВЕЛЬНІ МАРКИ АБО ІНШІ ПРАВА.',
       lic_text_phosphor: 'Авторське право (c) 2023 Phosphor Icons\n\nЦим безоплатно надається дозвіл будь-якій особі, яка отримала копію цього програмного забезпечення та супутніх файлів документації (далі «Програмне забезпечення»), розповсюджувати Програмне забезпечення без обмежень, включно з правами на використання, копіювання, зміну, об’єднання, публікацію, розповсюдження, субліцензування та/або продаж копій Програмного забезпечення, а також дозволяти особам, яким надано Програмне забезпечення, робити це, за таких умов:\n\nЗазначення авторського права та повідомлення про дозвіл мають бути включені до всіх копій або істотних частин Програмного забезпечення.\n\nПРОГРАМНЕ ЗАБЕЗПЕЧЕННЯ НАДАЄТЬСЯ «ЯК Є», БЕЗ БУДЬ-ЯКИХ ГАРАНТІЙ, ЯВНИХ АБО НЕЯВНИХ, ВКЛЮЧНО З ГАРАНТІЯМИ ТОВАРНОЇ ПРИДАТНОСТІ, ПРИДАТНОСТІ ДЛЯ ПЕВНОЇ МЕТИ ТА НЕПОРУШЕННЯ ПРАВ. У ЖОДНОМУ РАЗІ АВТОРИ АБО ВЛАСНИКИ АВТОРСЬКИХ ПРАВ НЕ ВІДПОВІДАЮТЬ ЗА БУДЬ-ЯКІ ПРЕТЕНЗІЇ, ЗБИТКИ АБО ІНШУ ВІДПОВІДАЛЬНІСТЬ, ЧИ ТО ЗА ДОГОВОРОМ, ДЕЛІКТОМ ЧИ ІНШИМ ЧИНОМ, ЩО ВИНИКЛИ З ПРОГРАМНОГО ЗАБЕЗПЕЧЕННЯ, ЙОГО ВИКОРИСТАННЯ АБО ІНШИХ ДІЙ ІЗ НИМ.',
     },
@@ -498,7 +498,7 @@
     record_started: 'Recording started',
     canceling: 'Cancelling...',
     lic_ytdlp_desc: 'Resolves YouTube and other site links for mpv.',
-    lic_whisper_desc: 'Local speech recognition engine, downloaded on first use.',
+    lic_whisper_desc: 'Recognises speech locally.',
     lic_source_ytdlp: 'Source code and release binaries:',
     lic_source_whisper: 'Source code and release binaries:',
     lic_text_whisper: 'Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the condition that the copyright notice and this permission notice are included in all copies. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.',
@@ -649,8 +649,8 @@
     lic_application: 'Додаток', lic_third: 'Компоненти інших сторін',
     lic_view: 'Переглянути ліцензію', lic_source: 'Вихідний код', lic_back: 'Назад',
     lic_app_desc: 'Вільне програмне забезпечення, без гарантій.',
-    lic_mpv_desc: 'Рушій відтворення: відтворює відео, звук і підписи.',
-    lic_ffmpeg_desc: 'Медіаоснова для декодування звукових і відеоформатів.',
+    lic_mpv_desc: 'Рушій відтворення.',
+    lic_ffmpeg_desc: 'Кодування й декодування медіа.',
     lic_inter_desc: 'Запасні черенки інтерфейсу.', lic_phosphor_desc: 'Набір значків інтерфейсу.',
     lic_source_app: 'Вихідний код Reyna додається до кожного випуску.',
     lic_source_mpv: 'Вихідний код і скрипти збірки для Windows:',
@@ -676,7 +676,7 @@
     subs_series_desc: 'Повторно використовує вибрану доріжку підписів із попереднього епізоду.',
     subs_style_label: 'Звичайний стиль підписів', subs_customize: 'Настроїти...',
     subs_no_file: 'Файл не відкрито. Відкрийте відео, щоб настроїти підписи.',
-    recent_media: 'Нещодавні файли', clear_all: 'Очистити все',
+    recent_media: 'Нещодавні файли', clear_all: 'Очистити все', clear_continue_confirm: 'Очистити «Продовжити перегляд»?', clear_recent_confirm: 'Очистити нещодавні файли?',
     spotlight: 'Зосередження', leave_spotlight: 'Вийти із зосередження', spotlight_hint: 'Для зосередження потрібне ширше вікно',
     up_next: 'Далі', lyrics: 'Текст пісні', tracks_count: '{n} доріжок',
     no_lyrics: 'Немає тексту для цієї доріжки', no_lyrics_h: 'Текст пісні для цієї доріжки недоступний.',
@@ -716,7 +716,7 @@
     update_toast_title: 'Є оновлення',
     update_toast_action: 'Установити',
     stop: 'Зупинити', stopped: 'Зупинено', original_size: 'Первісний розмір відео', close_player: 'Закрити плеєр',
-    ct_profile: 'Обліковка',
+    ct_profile: 'Набір',
     ct_profile_default: 'Звичайна',
     ct_profile_custom: 'Своя',
     ct_icon_palette_hint: 'Перетягніть значок у бік, перетягуйте всередині для порядку, витягніть назовні, щоб прибрати.',
@@ -797,8 +797,8 @@
     wallpaper_set: 'Шпалери змінено',
     record_started: 'Запис почато',
     canceling: 'Відміняю...',
-    lic_ytdlp_desc: 'Витягає посилання з YouTube та інших сайтів для mpv.',
-    lic_whisper_desc: 'Локальний рушій розпізнавання мовлення, загружається під час першого використання.',
+    lic_ytdlp_desc: 'Загружає відео з YouTube та інших сайтів.',
+    lic_whisper_desc: 'Розпізнає мовлення локально.',
     lic_source_ytdlp: 'Вихідний код і готові збірки:',
     lic_source_whisper: 'Вихідний код і готові збірки:',
     lic_text_whisper: 'Цим безоплатно надається дозвіл будь-якій особі, яка отримала копію цього програмного забезпечення та супутніх файлів документації, використовувати, копіювати, змінювати, об’єднувати, публікувати, поширювати, субліцензувати й продавати копії Програмного забезпечення за умови збереження повідомлення про авторське право та цього дозволу в усіх копіях. ПРОГРАМНЕ ЗАБЕЗПЕЧЕННЯ НАДАЄТЬСЯ «ЯК Є», БЕЗ БУДЬ-ЯКИХ ГАРАНТІЙ, ЯВНИХ АБО НЕЯВНИХ.',
@@ -853,7 +853,7 @@
     if (settings.subLang == null || settings.subLang === '' || settings.subLang === 'any') settings.subLang = 'original';
     if (!settings.subAuto) settings.subAuto = 'foreign';
     if (typeof settings.subSidecar !== 'boolean') settings.subSidecar = true;
-    if (Number(settings.uiScale) !== 50 && ![75, 90, 100, 110, 125, 150, 175, 200].includes(Number(settings.uiScale))) settings.uiScale = 100;
+    if (Number(settings.uiScale) !== 50 && ![75, 90, 100, 110, 125, 150].includes(Number(settings.uiScale))) settings.uiScale = 100;
     settings.uiScale = Number(settings.uiScale) || 100;
     if (settings.theme === 'violet') settings.theme = 'ion';
     if (settings.style_clean_d) delete settings.style_clean_d;
@@ -1142,7 +1142,7 @@
     return Math.max(50, Math.min(200, v));
   }
   function applyUiScale() {
-    try { document.documentElement.style.zoom = String(uiScale() / 100); } catch {}
+    try { document.documentElement.style.zoom = String(uiScale() / 100); document.documentElement.setAttribute('data-uiscale', String(uiScale())); } catch {}
   }
   function applyControlsOpacity() {
     const v = Math.max(40, Math.min(100, Number(settings.controlsOpacity) || 100));
@@ -1270,6 +1270,10 @@
       const h1 = $('#emptyState h1'), p = $('#emptyState p');
       h1.textContent = t(currentTab === 'music' ? 'empty_music' : currentTab === 'video' ? 'empty_video' : 'empty_title');
       p.textContent = t(currentTab === 'music' ? 'empty_text_music' : currentTab === 'video' ? 'empty_text_video' : 'empty_text');
+      const emptyWrap = $('#emptyState');
+      if (emptyWrap) emptyWrap.dataset.tab = currentTab;
+      const emptyUse = emptyWrap && emptyWrap.querySelector('.empty-mark use');
+      if (emptyUse) emptyUse.setAttribute('href', currentTab === 'music' ? '#i-volume' : currentTab === 'video' ? '#i-playcircle' : '#i-logo');
     } else {
       libSec.hidden = false;
       empty.hidden = true;
@@ -1723,6 +1727,12 @@
       return { w: s.width, h: s.height, x: p.x, y: p.y };
     } catch { return null; }
   }
+  async function setWindowMinSize(w, h) {
+    if (!appWindow || !tauri || !tauri.window) return;
+    try {
+      if (tauri.window.LogicalSize && appWindow.setMinSize) await appWindow.setMinSize(new tauri.window.LogicalSize(w, h));
+    } catch {}
+  }
   async function setLogicalWindowSize(w, h) {
     if (!appWindow) return;
     try {
@@ -1747,8 +1757,10 @@
     if (mini) mini.hidden = false;
     closePopovers();
     renderMiniUi();
+    await setWindowMinSize(360, 230);
     await setLogicalWindowSize(520, 320);
     try { if (appWindow && settings.keepMiniOnTop) await appWindow.setAlwaysOnTop(true); } catch {}
+    if (appWindow) { try { if (appWindow.setSize) await appWindow.setSize(new tauri.window.LogicalSize(520, 320)); } catch {} }
   }
   async function enterPip() {
     if (!P.active || !P.file) return;
@@ -1776,7 +1788,10 @@
     try { if (appWindow) await appWindow.setAlwaysOnTop(false); } catch {}
     // when leaving PiP from the main window the Rust side moves the video back.
     if (prev === 'pip' && !fromEvent && !PREVIEW) { try { await invoke('exit_pip'); } catch {} }
-    if (prev === 'mini' && savedNormalBounds) await setPhysicalWindowBounds(savedNormalBounds);
+    if (prev === 'mini') {
+      await setWindowMinSize(960, 600);
+      if (savedNormalBounds) await setPhysicalWindowBounds(savedNormalBounds);
+    }
     if (prev === 'mini' || prev === 'pip') wakeUi();
     applyAudioLayout();
   }
@@ -2058,9 +2073,27 @@
     P.idleTimer = setTimeout(() => { if (P.active && !P.paused && !anyOverlayOpen()) pv.classList.add('ui-idle'); }, 1200);
   }
   function scheduleIdle() { wakeUi(); }
+  function openPopoverNode(n) {
+    if (!n) return;
+    if (n._closeTimer) { clearTimeout(n._closeTimer); n._closeTimer = null; }
+    n.classList.remove('is-closing');
+    n.hidden = false;
+  }
+  function closePopoverNode(n, instant) {
+    if (!n) return;
+    if (n._closeTimer) { clearTimeout(n._closeTimer); n._closeTimer = null; }
+    if (n.hidden) { n.classList.remove('is-closing'); return; }
+    if (instant) { n.classList.remove('is-closing'); n.hidden = true; return; }
+    n.classList.add('is-closing');
+    n._closeTimer = setTimeout(() => {
+      n.classList.remove('is-closing');
+      n.hidden = true;
+      n._closeTimer = null;
+    }, 140);
+  }
   function closePopovers(exceptId) {
     ['tracksPop', 'speedMenu', 'ccMenu', 'moreMenu', 'ctxMenu', 'qItemMenu', 'snapMenu'].forEach((id) => {
-      if (id !== exceptId) { const n = document.getElementById(id); if (n) n.hidden = true; }
+      if (id !== exceptId) { const n = document.getElementById(id); if (n) closePopoverNode(n, id === 'ctxMenu' || id === 'qItemMenu' || id === 'snapMenu' || id === 'moreMenu' || id === 'speedMenu'); }
     });
   }
   function uiK() { return uiScale() / 100; }
@@ -2095,10 +2128,10 @@
   }
   function togglePopover(id, anchor, renderFn) {
     const node = document.getElementById(id);
-    if (!node.hidden) { node.hidden = true; wakeUi(); return; }
+    if (!node.hidden && !node.classList.contains('is-closing')) { closePopoverNode(node); wakeUi(); return; }
     closePopovers(id);
     renderFn();
-    node.hidden = false;
+    openPopoverNode(node);
     if (id === 'tracksPop') { node.style.left = ''; node.style.top = ''; }
     else { node._anchor = anchor; if (anchor && anchor.id) node.dataset.anchorId = anchor.id; placePop(node, anchor); }
     wakeUi();
@@ -2255,7 +2288,8 @@
       <button class="menu-item" data-act="more-loop"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
       <button class="menu-item" data-act="more-info"><svg class="mi-ic"><use href="#i-info"/></svg><span>${esc(t('media_info'))}</span></button>
       <div class="menu-sep"></div>
-      <button class="menu-item" data-act="more-tools"><svg class="mi-ic"><use href="#i-sliders"/></svg><span>${esc(t('extras_menu'))}</span></button>`;
+      <button class="menu-item" data-act="more-tools"><svg class="mi-ic"><use href="#i-sliders"/></svg><span>${esc(t('extras_menu'))}</span></button>
+      <button class="menu-item" data-act="more-settings"><svg class="mi-ic"><use href="#i-gear"/></svg><span>${esc(t('settings'))}</span></button>`;
   }
   function showContextMenu(x, y) {
     closePopovers('ctxMenu');
@@ -2278,6 +2312,7 @@
       ${mi('i-cc', t('subtitles'), 'ctx-cc')}
       ${mi('i-spot-in', t('original_size'), 'ctx-orig')}
       ${mi('i-sliders', t('extras_menu'), 'ctx-tools')}
+      ${mi('i-gear', t('settings'), 'ctx-settings')}
       <div class="menu-sep"></div>
       <button class="menu-item" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
       ${mi('i-copy', t('copy_frame'), 'ctx-copy')}
@@ -3234,6 +3269,8 @@
         case 'more-mini': case 'ctx-mini': closePopovers(); enterMiniPlayer(); break;
         case 'more-pip': case 'ctx-pip': closePopovers(); enterPip(); break;
         case 'more-tools': closePopovers(); showToolsDialog(); break;
+        case 'more-settings': closePopovers(); openSettings('general'); break;
+        case 'ctx-settings': closePopovers(); openSettings('general'); break;
         case 'more-loop': P.loop = P.loop === 'off' ? 'all' : 'off'; renderQueue(); renderMoreMenu(); osd(t(P.loop === 'all' ? 'loop_all' : 'loop_off')); break;
         case 'ctx-loop-toggle': P.loop = P.loop === 'off' ? 'all' : 'off'; renderQueue(); closePopovers(); osd(t(P.loop === 'all' ? 'loop_all' : 'loop_off')); break;
         case 'ctx-copy': closePopovers(); copyFrame(); break;
@@ -3283,6 +3320,7 @@
     try { if (appWindow) await appWindow.setFullscreen(next); } catch {}
     closePopovers();
     setTimeout(repositionOpenPopovers, 60);
+    setTimeout(syncFullscreenState, 180);
     wakeUi();
   }
   function applyFullscreenUi() {
@@ -3397,7 +3435,10 @@
   function bindModalRoot() {
     $('#modalRoot').addEventListener('click', (e) => {
       if (e.target.closest('[data-close-modal]')) { closeModal(); return; }
-      if (e.target.hasAttribute('data-modal-back')) { closeModal(); return; }
+      if (e.target.hasAttribute('data-modal-back')) {
+        if (Date.now() < ($('#modalRoot')._lockCloseUntil || 0)) return;
+        closeModal(); return;
+      }
       const toolCard = e.target.closest('[data-tool]');
       if (toolCard) {
         if (toolCard.disabled) return;
@@ -3774,7 +3815,7 @@
     let hintTimer = 0;
     const hiddenIds = () => TB_OPTIONAL.filter((id) => !draft.left.includes(id) && !draft.right.includes(id));
     const chipIcon = (id) => id === 'speed' ? '<span class="ct-speedval">1×</span>' : `<svg class="ct-pic"><use href="#${TB_ICON[id] || 'i-more'}"/></svg>`;
-    const chipHtml = (id, from) => `<span class="ct-chip${from === 'avail' ? ' ct-add' : ''}" draggable="true" tabindex="0" role="listitem" data-tb-id="${id}" data-tb-from="${from}" aria-label="${escAttr(tbLabel(id))}" title="${escAttr(tbLabel(id))}"><span class="ct-tile">${chipIcon(id)}</span><span class="ct-cap">${esc(tbLabel(id))}</span></span>`;
+    const chipHtml = (id, from) => `<span class="ct-chip${from === 'avail' ? ' ct-add' : ''}" draggable="false" tabindex="0" role="listitem" data-tb-id="${id}" data-tb-from="${from}" aria-label="${escAttr(tbLabel(id))}" title="${escAttr(tbLabel(id))}"><span class="ct-tile">${chipIcon(id)}</span><span class="ct-cap">${esc(tbLabel(id))}</span></span>`;
     const lockHtml = (labelKey, icon) => `<span class="ct-chip ct-lock" role="listitem" title="${escAttr(t(labelKey))}"><span class="ct-tile"><svg class="ct-pic"><use href="#${icon}"/></svg></span><span class="ct-cap">${esc(t(labelKey))}</span></span>`;
     const flashHint = (msg) => {
       if (!hintRight) return;
@@ -3881,6 +3922,61 @@
     };
     bindLane(laneLeft, 'left');
     bindLane(laneRight, 'right');
+    let ptrDrag = null;
+    const clearDragMarks = () => {
+      cleanupDrag();
+      if (preview) preview.classList.remove('ct-over');
+    };
+    modal.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      const chip = e.target.closest('.ct-chip[data-tb-id]');
+      if (!chip) return;
+      e.preventDefault();
+      ptrDrag = { id: chip.dataset.tbId, from: chip.dataset.tbFrom, chip, startX: e.clientX, startY: e.clientY, active: false, side: null, idx: 0, pointerId: e.pointerId };
+      try { modal.setPointerCapture(e.pointerId); } catch {}
+    });
+    modal.addEventListener('pointermove', (e) => {
+      if (!ptrDrag || e.pointerId !== ptrDrag.pointerId) return;
+      if (!ptrDrag.active) {
+        if (Math.abs(e.clientX - ptrDrag.startX) < 4 && Math.abs(e.clientY - ptrDrag.startY) < 4) return;
+        ptrDrag.active = true;
+        ptrDrag.chip.classList.add('is-drag');
+        document.body.classList.add('ct-dragging');
+        const mr = $('#modalRoot'); if (mr) mr._lockCloseUntil = Date.now() + 900;
+      }
+      clearDragMarks();
+      ptrDrag.chip.classList.add('is-drag');
+      ptrDrag.side = null;
+      const target = document.elementFromPoint(e.clientX, e.clientY);
+      const lane = target && target.closest('#ctLaneLeft, #ctLaneRight');
+      if (lane) {
+        const side = lane.id === 'ctLaneLeft' ? 'left' : 'right';
+        const sameIdx = ptrDrag.from === side ? draft[side].indexOf(ptrDrag.id) : -1;
+        if (sameIdx < 0 && draft[side].length >= 6) { if (lane.classList.contains('ct-over')) flashHint(t('ct_cluster_full', { side: t(side === 'left' ? 'ct_left_cluster' : 'ct_right_cluster') })); }
+        else { lane.classList.add('ct-over'); placeCaret(lane, laneIndexAt(lane, e.clientX)); ptrDrag.side = side; ptrDrag.idx = laneIndexAt(lane, e.clientX); }
+      } else if (preview && target && target.closest('#ctPreview')) {
+        const r = preview.getBoundingClientRect();
+        const side = e.clientX < r.left + r.width / 2 ? 'left' : 'right';
+        const sameIdx = ptrDrag.from === side ? draft[side].indexOf(ptrDrag.id) : -1;
+        if (sameIdx < 0 && draft[side].length >= 6) flashHint(t('ct_cluster_full', { side: t(side === 'left' ? 'ct_left_cluster' : 'ct_right_cluster') }));
+        else { preview.classList.add('ct-over'); ptrDrag.side = side; ptrDrag.idx = draft[side].length; }
+      } else if (availBox && target && target.closest('#ctAvail')) {
+        availBox.classList.add('ct-over');
+        ptrDrag.side = 'avail';
+      }
+    });
+    const endPointerDrag = (e) => {
+      if (!ptrDrag || (e && e.pointerId !== undefined && e.pointerId !== ptrDrag.pointerId)) return;
+      const d = ptrDrag;
+      ptrDrag = null;
+      document.body.classList.remove('ct-dragging');
+      if (d.chip) d.chip.classList.remove('is-drag');
+      clearDragMarks();
+      if (d.active && d.side) moveItem(d.id, d.from, d.side, d.idx);
+      else if (d.active) renderDraft();
+    };
+    modal.addEventListener('pointerup', endPointerDrag);
+    modal.addEventListener('pointercancel', endPointerDrag);
     if (availBox) {
       availBox.addEventListener('dragover', (e) => {
         if (!drag || drag.from === 'avail') return;
@@ -4538,7 +4634,7 @@
     const w = v === 'bubbly';
     return ic('skipback', w) + ic('prev', w) + `<span class="tplay"><svg class="tpi"><use href="#i-play"/></svg></span>` + ic('next', w) + ic('skipfwd', w);
   }
-  const UI_SCALES = [50, 75, 90, 100, 110, 125, 150, 175, 200];
+  const UI_SCALES = [50, 75, 90, 100, 110, 125, 150];
   let updaterState = { status: 'idle', version: '', body: '', date: '', error: '', done: 0, total: 0, progress: 0 };
   let updateToastNode = null;
   function updateToastText() {
@@ -4690,7 +4786,7 @@
     const pageChanged = page !== currentSettingsPage;
     currentSettingsPage = page;
     applyStaticI18n();
-    const sMain = document.querySelector('.settings .s-main');
+    const sMain = document.querySelector('.settings .s-body');
     const prevScroll = sMain ? sMain.scrollTop : 0;
     const savedBadge = $('#sSaved');
     if (savedBadge) savedBadge.hidden = true;
@@ -5058,9 +5154,9 @@
     const toolsBtn = $('#toolsBtn');
     if (toolsBtn) toolsBtn.addEventListener('click', showToolsDialog);
     $('#updateBtn').addEventListener('click', showWhatsNew);
-    $('#clearContinue').addEventListener('click', () => { resumeMap = {}; saveResume(); renderHome(); });
+    $('#clearContinue').addEventListener('click', () => { showConfirm(t('clear_continue_confirm'), t('clear'), () => { resumeMap = {}; saveResume(); renderHome(); }); });
     const clearRecentBtn = $('#clearRecent');
-    if (clearRecentBtn) clearRecentBtn.addEventListener('click', () => { recentList = []; saveRecent(); renderHome(); });
+    if (clearRecentBtn) clearRecentBtn.addEventListener('click', () => { showConfirm(t('clear_recent_confirm'), t('clear'), () => { recentList = []; saveRecent(); renderHome(); }); });
     const recentCards = $('#recentCards');
     if (recentCards) {
       recentCards.addEventListener('click', (e) => {
@@ -5161,25 +5257,30 @@
     });
   }
   function bindDragDrop() {
-    if (!webview || typeof webview.onDragDropEvent !== 'function') return;
     const overlay = $('#dropOverlay');
-    webview.onDragDropEvent(async (event) => {
-      const p = (event && event.payload) || {};
-      if (p.type === 'enter' || p.type === 'over') {
-        if (currentMode === 'home') overlay.classList.add('is-on');
-      } else if (p.type === 'leave') {
-        overlay.classList.remove('is-on');
-      } else if (p.type === 'drop') {
-        overlay.classList.remove('is-on');
-        const paths = p.paths || [];
-        if (!paths.length) return;
-        const media = await expandPaths(paths);
-        if (media.length) {
-          if (await openInNewWindowIfNeeded(media)) return;
-          await handleFiles(media, { play: true });
-        }
-      }
-    }).catch(() => {});
+    const handleDrop = async (paths) => {
+      if (!Array.isArray(paths) || !paths.length) return;
+      const media = await expandPaths(paths);
+      if (!media.length) return;
+      if (await openInNewWindowIfNeeded(media)) return;
+      await handleFiles(media, { play: true });
+    };
+    try {
+      listen('tauri://drag-enter', () => {
+        if (currentMode === 'home' && overlay) overlay.classList.add('is-on');
+      }).catch(() => {});
+      listen('tauri://drag-over', () => {
+        if (currentMode === 'home' && overlay) overlay.classList.add('is-on');
+      }).catch(() => {});
+      listen('tauri://drag-leave', () => {
+        if (overlay) overlay.classList.remove('is-on');
+      }).catch(() => {});
+      listen('tauri://drag-drop', async (evt) => {
+        if (overlay) overlay.classList.remove('is-on');
+        const payload = (evt && evt.payload) || {};
+        await handleDrop(payload.paths || []);
+      }).catch(() => {});
+    } catch {}
   }
   function bindKeyboard() {
     document.addEventListener('keydown', (e) => {

@@ -11,36 +11,46 @@
   const fill = document.getElementById('pipFill');
   const shell = document.getElementById('pipShell');
   const back = document.getElementById('pipBack');
+  const back10 = document.getElementById('pipBack10');
+  const fwd10 = document.getElementById('pipFwd10');
+  const playBtn = document.getElementById('pipPlay');
+  const playIcon = document.getElementById('pipPlayIcon');
+  const progress = document.getElementById('pipProgress');
   let duration = 0;
   let time = 0;
+  let paused = false;
+  let seeking = false;
+  const ICON_PLAY = 'M8 5.4v13.2L19 12z';
+  const ICON_PAUSE = 'M7.2 5.4h3.5v13.2H7.2zM13.3 5.4h3.5v13.2h-3.5z';
   function paint() {
-    if (!fill) return;
-    const pct = duration > 0 ? Math.max(0, Math.min(100, (time / duration) * 100)) : 0;
-    fill.style.width = pct + '%';
+    if (fill) fill.style.width = (duration > 0 ? Math.max(0, Math.min(100, (time / duration) * 100)) : 0) + '%';
+    if (playIcon) playIcon.innerHTML = `<path d="${paused ? ICON_PLAY : ICON_PAUSE}"/>`;
+    if (playBtn) {
+      const label = paused ? 'Play' : 'Pause';
+      playBtn.title = label;
+      playBtn.setAttribute('aria-label', label);
+    }
+  }
+  function applyInfo(info) {
+    if (!info) return;
+    if (typeof info.duration === 'number') duration = info.duration;
+    if (typeof info['time-pos'] === 'number' && !seeking) time = info['time-pos'];
+    if (typeof info.pause === 'boolean') paused = info.pause;
+    paint();
   }
   async function syncInfo() {
-    try {
-      const info = await invoke('mpv_get_info');
-      if (!info) return;
-      if (typeof info.duration === 'number') duration = info.duration;
-      if (typeof info['time-pos'] === 'number') time = info['time-pos'];
-      paint();
-    } catch {}
+    try { applyInfo(await invoke('mpv_get_info')); } catch {}
   }
   try {
     listen('mpv-event', (evt) => {
       const p = (evt && evt.payload) || {};
       if (p.event === 'property-change') {
         if (p.name === 'duration' && typeof p.data === 'number') duration = p.data;
-        else if (p.name === 'time-pos' && typeof p.data === 'number') time = p.data;
+        else if (p.name === 'time-pos' && typeof p.data === 'number' && !seeking) time = p.data;
+        else if (p.name === 'pause' && typeof p.data === 'boolean') paused = p.data;
         paint();
       } else if (p.event === 'file-loaded') {
-        invoke('mpv_get_info').then((info) => {
-          if (!info) return;
-          if (typeof info.duration === 'number') duration = info.duration;
-          if (typeof info['time-pos'] === 'number') time = info['time-pos'];
-          paint();
-        }).catch(() => {});
+        syncInfo();
       }
     }).catch(() => {});
   } catch {}
@@ -49,14 +59,58 @@
     e.stopPropagation();
     try { await invoke('exit_pip'); } catch {}
   });
+  if (playBtn) playBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    paused = !paused;
+    paint();
+    try { await invoke('mpv_toggle_pause'); } catch {}
+  });
+  function seekBy(delta) {
+    if (!duration) return;
+    time = Math.max(0, Math.min(duration - 0.2, time + delta));
+    paint();
+    invoke('mpv_seek', { pos: time }).catch(() => {});
+  }
+  if (back10) back10.addEventListener('click', (e) => { e.stopPropagation(); seekBy(-10); });
+  if (fwd10) fwd10.addEventListener('click', (e) => { e.stopPropagation(); seekBy(10); });
+  function seekToEvent(e) {
+    if (!progress || !duration) return;
+    const r = progress.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+    time = ratio * duration;
+    paint();
+    return time;
+  }
+  if (progress) {
+    progress.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      seeking = true;
+      try { progress.setPointerCapture(e.pointerId); } catch {}
+      seekToEvent(e);
+      invoke('mpv_seek', { pos: time }).catch(() => {});
+    });
+    progress.addEventListener('pointermove', (e) => {
+      if (!seeking) return;
+      seekToEvent(e);
+      invoke('mpv_seek', { pos: time }).catch(() => {});
+    });
+    const endSeek = () => { seeking = false; };
+    progress.addEventListener('pointerup', endSeek);
+    progress.addEventListener('pointercancel', endSeek);
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); playBtn && playBtn.click(); }
+    else if (e.key === 'ArrowLeft') seekBy(-5);
+    else if (e.key === 'ArrowRight') seekBy(5);
+  });
   if (shell) {
     shell.addEventListener('mousedown', async (e) => {
-      if (e.button !== 0 || e.target.closest('button')) return;
+      if (e.button !== 0 || e.target.closest('button, .pip-progress')) return;
       try { await appWindow.startDragging(); } catch {}
     });
     shell.addEventListener('dblclick', async (e) => {
-      if (e.target.closest('button')) return;
-      try { await invoke('exit_pip'); } catch {}
+      if (e.target.closest('button, .pip-progress')) return;
+      try { playBtn && playBtn.click(); } catch {}
     });
   }
 })();
