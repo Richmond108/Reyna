@@ -115,8 +115,9 @@ mod win {
     use windows_sys::Win32::Foundation::{BOOL, HWND};
     use windows_sys::Win32::System::Com::{CoInitializeEx, CoTaskMemFree, COINIT_APARTMENTTHREADED};
     use windows_sys::Win32::UI::Controls::Dialogs::{
-        GetOpenFileNameW, OPENFILENAMEW, OFN_ALLOWMULTISELECT, OFN_EXPLORER,
-        OFN_FILEMUSTEXIST, OFN_HIDEREADONLY, OFN_NOCHANGEDIR, OFN_PATHMUSTEXIST,
+        GetOpenFileNameW, GetSaveFileNameW, OPENFILENAMEW, OFN_ALLOWMULTISELECT, OFN_EXPLORER,
+        OFN_FILEMUSTEXIST, OFN_HIDEREADONLY, OFN_NOCHANGEDIR, OFN_OVERWRITEPROMPT,
+        OFN_PATHMUSTEXIST,
     };
     use windows_sys::Win32::UI::Shell::{
         SHBrowseForFolderW, SHGetPathFromIDListW, BIF_NEWDIALOGSTYLE, BIF_RETURNONLYFSDIRS,
@@ -205,6 +206,68 @@ mod win {
         Ok(vec![String::from_utf16_lossy(&buf[..len])])
     }
 
+    pub fn save_profile(hwnd: isize, json: &str, suggested: &str) -> Result<Option<String>, String> {
+        let filter = "Reyna profile\0*.json\0All files\0*.*\0";
+        let filter_w: Vec<u16> = filter.encode_utf16().collect();
+        let title = wide("Save Reyna profile");
+        let ext = wide("json");
+        let mut buf = vec![0u16; 1024];
+        let name_utf16: Vec<u16> = suggested.encode_utf16().take(900).collect();
+        for (i, c) in name_utf16.iter().enumerate() { buf[i] = *c; }
+        let mut ofn: OPENFILENAMEW = unsafe { std::mem::zeroed() };
+        ofn.lStructSize = std::mem::size_of::<OPENFILENAMEW>() as u32;
+        ofn.hwndOwner = hwnd as HWND;
+        ofn.lpstrFilter = filter_w.as_ptr();
+        ofn.nFilterIndex = 1;
+        ofn.lpstrFile = buf.as_mut_ptr();
+        ofn.nMaxFile = buf.len() as u32;
+        ofn.lpstrTitle = title.as_ptr();
+        ofn.lpstrDefExt = ext.as_ptr();
+        ofn.Flags = OFN_EXPLORER | OFN_PATHMUSTEXIST | OFN_OVERWRITEPROMPT | OFN_NOCHANGEDIR | OFN_HIDEREADONLY;
+        let ok: BOOL = unsafe { GetSaveFileNameW(&mut ofn) };
+        if ok == 0 {
+            return Ok(None);
+        }
+        let len = buf.iter().position(|&c| c == 0).unwrap_or(0);
+        if len == 0 {
+            return Ok(None);
+        }
+        let path = String::from_utf16_lossy(&buf[..len]);
+        std::fs::write(&path, json.as_bytes()).map_err(|e| format!("cannot save profile: {e}"))?;
+        Ok(Some(path))
+    }
+
+    pub fn open_profile(hwnd: isize) -> Result<Option<String>, String> {
+        let filter = "Reyna profile\0*.json\0All files\0*.*\0";
+        let filter_w: Vec<u16> = filter.encode_utf16().collect();
+        let title = wide("Open Reyna profile");
+        let mut buf = vec![0u16; 4096];
+        let mut ofn: OPENFILENAMEW = unsafe { std::mem::zeroed() };
+        ofn.lStructSize = std::mem::size_of::<OPENFILENAMEW>() as u32;
+        ofn.hwndOwner = hwnd as HWND;
+        ofn.lpstrFilter = filter_w.as_ptr();
+        ofn.nFilterIndex = 1;
+        ofn.lpstrFile = buf.as_mut_ptr();
+        ofn.nMaxFile = buf.len() as u32;
+        ofn.lpstrTitle = title.as_ptr();
+        ofn.Flags = OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR | OFN_HIDEREADONLY;
+        let ok: BOOL = unsafe { GetOpenFileNameW(&mut ofn) };
+        if ok == 0 {
+            return Ok(None);
+        }
+        let len = buf.iter().position(|&c| c == 0).unwrap_or(0);
+        if len == 0 {
+            return Ok(None);
+        }
+        let path = String::from_utf16_lossy(&buf[..len]);
+        let meta = std::fs::metadata(&path).map_err(|e| format!("cannot read profile: {e}"))?;
+        if meta.len() > 1_524_288 {
+            return Err("profile file is too large".into());
+        }
+        let text = std::fs::read_to_string(&path).map_err(|e| format!("cannot read profile: {e}"))?;
+        Ok(Some(text))
+    }
+
     pub fn open_folder(hwnd: isize) -> Result<Option<String>, String> {
         unsafe {
             CoInitializeEx(std::ptr::null(), COINIT_APARTMENTTHREADED as u32);
@@ -245,6 +308,12 @@ mod win {
     pub fn open_subtitle(_hwnd: isize) -> Result<Vec<String>, String> {
         Err("native dialogs are implemented for Windows only".into())
     }
+    pub fn save_profile(_hwnd: isize, _json: &str, _suggested: &str) -> Result<Option<String>, String> {
+        Err("native dialogs are implemented for Windows only".into())
+    }
+    pub fn open_profile(_hwnd: isize) -> Result<Option<String>, String> {
+        Err("native dialogs are implemented for Windows only".into())
+    }
 }
 
 pub fn open_file_dialog(hwnd: isize) -> Result<Vec<String>, String> {
@@ -257,6 +326,14 @@ pub fn open_folder_dialog(hwnd: isize) -> Result<Option<String>, String> {
 
 pub fn open_subtitle_dialog(hwnd: isize) -> Result<Vec<String>, String> {
     win::open_subtitle(hwnd)
+}
+
+pub fn save_profile_dialog(hwnd: isize, json: &str, suggested: &str) -> Result<Option<String>, String> {
+    win::save_profile(hwnd, json, suggested)
+}
+
+pub fn open_profile_dialog(hwnd: isize) -> Result<Option<String>, String> {
+    win::open_profile(hwnd)
 }
 
 fn collect_media(dir: &Path, depth: u32, out: &mut Vec<Value>, limit: usize) {

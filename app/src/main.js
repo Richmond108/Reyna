@@ -33,7 +33,7 @@
       drop_play: 'Drop to play', settings: 'Settings', back: 'Back', no_file: 'No file loaded',
       playqueue: 'Play queue', tracks: 'Tracks', mute: 'Mute', previous: 'Previous', next: 'Next',
       subtitles: 'Subtitles', snapshot: 'Snapshot', more: 'More', fullscreen: 'Fullscreen',
-      shuffle: 'Shuffle', loop_off: 'Loop off', loop_one: 'Repeat one', loop_all: 'Repeat all',
+      shuffle: 'Shuffle', loop_off: 'Loop off', loop_one: 'Repeat one', loop_all: 'Loop on',
       saved: 'Saved', s_general: 'General', s_playback: 'Playback', s_controls: 'Controls',
       s_appearance: 'Appearance', s_about: 'About', made_in_ukraine: 'Made in Ukraine',
       search: 'Search', snapshot_saved: 'Snapshot saved', open_folder_small: 'Open folder',
@@ -100,7 +100,7 @@
       ct_available: 'Available buttons', ct_drag_add: 'Drag onto a cluster to add',
       ct_reset_default: 'Reset to Default', ct_cancel: 'Cancel', ct_done: 'Done',
       ct_cluster_full: '{side} cluster is full (6 optional buttons). Move one out first.',
-      tb_queue: 'Queue', tb_tracks: 'Tracks', tb_volume: 'Volume', tb_speed: 'Speed', tb_snapshot: 'Snapshot', tb_skipback: 'Back', tb_skipfwd: 'Forward', tb_cc: 'Subtitles', tb_record: 'Record', kbd_copyframe: 'Copy snapshot',
+      tb_queue: 'Queue', tb_tracks: 'Tracks', tb_volume: 'Volume', tb_speed: 'Speed', tb_snapshot: 'Snapshot', tb_skipback: 'Back', tb_skipfwd: 'Forward', tb_cc: 'Subtitles', tb_record: 'Record', kbd_copyframe: 'Copy snapshot.',
       tb_bookmark: 'Bookmark', tb_mini_player: 'Mini player', tb_pip: 'Picture in picture',
       tb_loop: 'Loop', tb_media_info: 'Media information', tb_volume: 'Volume', tb_more: 'More', tb_fullscreen: 'Fullscreen',
       control_style_desc: 'Bare icons or frosted plates.', style_clean_d2: 'Bare white glyphs',
@@ -115,12 +115,12 @@
       sub_size: 'Size', sub_font: 'Font', sub_colour: 'Colour', sub_opacity: 'Opacity', sub_edge: 'Edge',
       sub_edge_shadow: 'Shadow', sub_edge_outline: 'Outline', sub_edge_off: 'Off', sub_strength: 'Strength',
       sub_strength_thin: 'Thin', sub_strength_normal: 'Normal', sub_strength_thick: 'Thick', sub_backplate: 'Backplate',
-      sub_override: 'My style over the track style', sub_position: 'Position', sub_anchor: 'Anchor',
+      sub_override: 'My style over the track style', sub_position: 'Placement', sub_anchor: 'Anchor',
       sub_anchor_lower: 'Lower', sub_anchor_middle: 'Middle', sub_anchor_upper: 'Upper', sub_height: 'Height',
-      sub_sync: 'Sync', sub_delay: 'Delay', sub_reset: 'Reset style', sub_settings: 'Subtitle settings',
+      sub_sync: 'Sync', sub_delay: 'Delay', sub_reset: 'Reset', sub_settings: 'Subtitle settings',
       sub_external: 'External', sub_locked_image: 'This track is image based. It keeps its own look and position; timing still works.',
-      sub_locked_ass: 'This track has its own styling. Turn on Use my style to override it.', on: 'On',
-      key_frame: 'Frame back / forward', key_position: 'Subtitle position', key_percent: 'Jump to percent', key_shortcuts: 'Shortcut sheet',
+      sub_locked_ass: 'This track has its own styling.', on: 'On',
+      key_frame: 'Frame back / forward', key_position: 'Subtitle placement', key_percent: 'Jump to percent', key_shortcuts: 'Shortcut sheet',
       play_as_audio: 'Play as audio', enqueue: 'Enqueue', queued: 'Added to playqueue', add_favorite: 'Add to favourites',
       add_playlist: 'Add to playlist', add_video_playlist: 'Add to video playlist', mark_unseen: 'Mark as unseen',
       delete_file: 'Delete file', delete_btn: 'Delete', delete_confirm: 'Delete this file? It will be moved to the Recycle Bin.',
@@ -146,13 +146,13 @@
       mi_no_metadata: 'No embedded metadata found', copy_details: 'Copy details', details_copied: 'Details copied to clipboard',
       kbd_title: 'Keyboard shortcuts', kbd_sub: 'Player shortcuts. The J / L row follows your Skip step setting.',
       kbd_left_label: 'Playback and volume', kbd_right_label: 'Interface and navigation',
-      kbd_play_pause: 'Play or pause', kbd_frame: 'Step one frame back or forward',
-      kbd_jl: 'Skip back or forward {n} seconds', kbd_seek: 'Seek back or forward 5 seconds',
-      kbd_volume: 'Increase or decrease volume 5%', kbd_mute: 'Mute or unmute', kbd_snapshot: 'Save snapshot',
-      kbd_cc: 'Turn subtitles on or off', kbd_fs: 'Enter or exit fullscreen', kbd_esc: 'Exit fullscreen or close panel',
-      kbd_tracks: 'Show or hide tracks', kbd_queue: 'Previous / next queue item',
-      kbd_speed: 'Step playback speed down or up', kbd_percent: 'Jump to 0 to 90% of video',
-      kbd_open: 'Open a file', kbd_shortcuts: 'Show keyboard shortcuts',
+      kbd_play_pause: 'Play or pause.', kbd_frame: 'Step one frame back or forward.',
+      kbd_jl: 'Skip back or forward {n} seconds.', kbd_seek: 'Seek back or forward 5 seconds.',
+      kbd_volume: 'Increase or decrease volume 5%.', kbd_mute: 'Mute or unmute.', kbd_snapshot: 'Save snapshot.',
+      kbd_cc: 'Turn subtitles on or off.', kbd_fs: 'Enter or exit fullscreen.', kbd_esc: 'Exit fullscreen.',
+      kbd_tracks: 'Show or hide tracks.', kbd_queue: 'Previous / next queue item.', kbd_loop: 'Loop: on / off.',
+      kbd_speed: 'Step playback speed down or up.', kbd_percent: 'Jump to 0 to 90% of video.',
+      kbd_open: 'Open a file.', kbd_shortcuts: 'Show keyboard shortcuts.',
       lic_title: 'Licences', lic_sub: 'Reyna uses open-source software. Licence texts and source links are included below.',
       lic_application: 'Application', lic_third: 'Third-party components',
       lic_view: 'View licence', lic_source: 'Source code', lic_back: 'Back',
@@ -177,7 +177,7 @@
       subs_sidecar_desc: "Automatically loads Movie.uk.srt-style files from the video's folder.",
       subs_series_label: 'Remember choice for each series',
       subs_series_desc: 'Reuses the subtitle track you chose on the previous episode.',
-      subs_style_label: 'Subtitle style', subs_customize: 'Customize',
+      subs_style_label: 'Subtitles', subs_customize: 'Customize',
       subs_no_file: 'No file open. Open a video to customize subtitles.',
       recent_media: 'Recent Media', clear_all: 'Clear all', clear_continue_confirm: 'Clear Continue Watching?', clear_recent_confirm: 'Clear recent files?',
       spotlight: 'Spotlight', leave_spotlight: 'Leave Spotlight', spotlight_hint: 'Spotlight needs a wider window',
@@ -200,7 +200,7 @@
       aria_open_spotlight: 'Open Spotlight view', seek: 'Seek', aria_playback_controls: 'Playback controls',
       aria_up_next_queue: 'Up Next queue', aria_supporting_pane: 'Supporting pane',
       aria_close_queue: 'Close play queue', aria_queue_items: 'Queue items', aria_queue_controls: 'Play queue controls',
-      kbd_to: 'to', about_version: 'Alpha 1', about_build: 'build 2026.12.19',
+      kbd_to: 'to.', about_version: 'Alpha 1', about_build: 'build 2026.12.19',
       lic_app_title: 'Media Player', lic_ffmpeg_title: 'FFmpeg 9.1 build', lic_ffmpeg_ver: '9.1 build',
       lic_copyright_app: 'Copyright © 2026 Media Player contributors',
       lic_copyright_mpv: 'Copyright © mpv, MPlayer and mplayer2 contributors',
@@ -218,7 +218,7 @@
       drop_play: 'Відпустіть, аби почати перегляд', settings: 'Налаштування', back: 'Назад', no_file: 'Файл не відкрито',
       playqueue: 'Черед', tracks: 'Доріжки', mute: 'Тихо', previous: 'Попередній', next: 'Наступний',
       subtitles: 'Субтитри', snapshot: 'Знімок', more: 'Більше', fullscreen: 'Повний екран',
-      shuffle: 'Перемішати', loop_off: 'Повтор вимкнено', loop_one: 'Повтор одного', loop_all: 'Повтор усіх',
+      shuffle: 'Перемішати', loop_off: 'Повтор вимкнено', loop_one: 'Повтор одного', loop_all: 'Повтор увімкнено',
       saved: 'Збережено', s_general: 'Загальні', s_playback: 'Відтворення', s_controls: 'Керування',
       s_appearance: 'Вигляд', s_about: 'Про застосунок', made_in_ukraine: 'Зроблено в Україні',
       search: 'Пошук', snapshot_saved: 'Знімок збережено', open_folder_small: 'Відкрити теку',
@@ -262,7 +262,7 @@
       open_files_desc: 'Як саме відкривається новий файл?', same_window: 'Те саме вікно', new_window: 'Нове вікно',
       snap_desc: 'Де зберігатимуться знімки?', window_tray: 'Вікно і трей', tray_label: 'Закривати в лоток',
       tray_desc: 'Відтворення триває, коли вікно закрите; вихід через значок унизу праворуч.',
-      remember_label: 'Пам’ятати розмір і розташування вікна', remember_desc: 'Відкривається того самого розміру й у тому самому розташуванні.',
+      remember_label: 'Пам’ятати розмір і розміщення вікна', remember_desc: 'Відкривається того самого розміру й у тому самому розміщенні.',
       minitop_label: 'Тримати малий програвач поверх інших вікон', minitop_desc: 'Малий програвач лишається поверх інших вікон і тоді, коли ви перемикаєте застосунки.',
       saved_auto: 'Збережено', theme_heading: 'Тло',
       theme_arc: 'Бузок', theme_arc_d: '',
@@ -281,7 +281,7 @@
       ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у кластер, щоб додати',
       ct_reset_default: 'Скинути до стандарту', ct_cancel: 'Скасувати', ct_done: 'Готово',
       ct_cluster_full: '{side} кластер заповнено (6 додаткових кнопок). Спершу приберіть одну.',
-      tb_queue: 'Черед', tb_tracks: 'Доріжки', tb_volume: 'Гучність', tb_speed: 'Бистрота', tb_snapshot: 'Знімок', tb_skipback: 'Назад', tb_skipfwd: 'Уперед', tb_cc: 'Підписи', tb_record: 'Запис', kbd_copyframe: 'Копіювати знімок',
+      tb_queue: 'Черед', tb_tracks: 'Доріжки', tb_volume: 'Гучність', tb_speed: 'Бистрота', tb_snapshot: 'Знімок', tb_skipback: 'Назад', tb_skipfwd: 'Уперед', tb_cc: 'Підписи', tb_record: 'Запис', kbd_copyframe: 'Копіювати знімок.',
       tb_bookmark: 'Закладка', tb_mini_player: 'Малий програвач', tb_pip: 'Картинка в картинці',
       tb_loop: 'Повтор', tb_media_info: 'Інформація про медіа', tb_volume: 'Гучність', tb_more: 'Ще', tb_fullscreen: 'На весь екран',
       control_style_desc: 'Прості значки або матові плашки.', style_clean_d2: 'Прості білі значки',
@@ -296,12 +296,12 @@
       sub_size: 'Розмір', sub_font: 'Черенки', sub_colour: 'Краска', sub_opacity: 'Прозорість', sub_edge: 'Край',
       sub_edge_shadow: 'Тінь', sub_edge_outline: 'Обведення', sub_edge_off: 'Вимкнено', sub_strength: 'Сила',
       sub_strength_thin: 'Тонке', sub_strength_normal: 'Звичайне', sub_strength_thick: 'Товсте', sub_backplate: 'Підкладка',
-      sub_override: 'Мій стиль замість стилю доріжки', sub_position: 'Розташування', sub_anchor: 'Положення',
+      sub_override: 'Мій стиль замість стилю доріжки', sub_position: 'Розміщення', sub_anchor: 'Положення',
       sub_anchor_lower: 'Нижче', sub_anchor_middle: 'Посередині', sub_anchor_upper: 'Вище', sub_height: 'Висота',
-      sub_sync: 'Синхронізація', sub_delay: 'Затримка', sub_reset: 'Скинути стиль', sub_settings: 'Настроїти',
-      sub_external: 'Зовнішні', sub_locked_image: 'Ця доріжка растрова. Вона зберігає власний вигляд і розташування; час змінювати можна.',
-      sub_locked_ass: 'Ця доріжка має власний вигляд. Увімкніть «Мій стиль замість стилю доріжки», щоб його перекрити.', on: 'Увімк',
-      key_frame: 'Кліпанок назад / уперед', key_position: 'Розташування субтитрів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
+      sub_sync: 'Синхронізація', sub_delay: 'Затримка', sub_reset: 'Скинути', sub_settings: 'Настроїти',
+      sub_external: 'Зовнішні', sub_locked_image: 'Ця доріжка растрова. Вона зберігає власний вигляд і розміщення; час змінювати можна.',
+      sub_locked_ass: 'Ця доріжка має власний вигляд.', on: 'Увімк',
+      key_frame: 'Кліпанок назад / уперед', key_position: 'Розміщення субтитрів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
       play_as_audio: 'Відтворити як аудіо', enqueue: 'Додати в черед', queued: 'Додано в черед', add_favorite: 'Додати в улюблені',
       add_playlist: 'Додати в плейліст', add_video_playlist: 'Додати у відеоплейліст', mark_unseen: 'Позначити як небачений',
       delete_file: 'Видалити файл', delete_btn: 'Видалити', delete_confirm: 'Видалити файл? Він переміститься в кошик.',
@@ -327,13 +327,13 @@
       mi_no_metadata: 'Вбудованих метаданих не знайдено', copy_details: 'Копіювати дані', details_copied: 'Дані скопійовано в буфер обміну',
       kbd_title: 'Клавіатурні скорочення', kbd_sub: 'Скорочення програвача. Рядок J / L відповідає налаштуванню кроку переходу.',
       kbd_left_label: 'Відтворення і гучність', kbd_right_label: 'Інтерфейс і навігація',
-      kbd_play_pause: 'Відтворити або призупинити', kbd_frame: 'Кліпанок назад або уперед',
-      kbd_jl: 'Стрибок назад або уперед на {n} с', kbd_seek: 'Назад або уперед на 5 с',
-      kbd_volume: 'Гучніше або тихіше на 5%', kbd_mute: 'Без звуку або увімкнути звук', kbd_snapshot: 'Зберегти знімок',
-      kbd_cc: 'Увімкнути або вимкнути субтитри', kbd_fs: 'Повний екран: увімк / вимк', kbd_esc: 'Вийти з повного екрана / закрити дошку',
-      kbd_tracks: 'Доріжки: показати / сховати', kbd_queue: 'Попередній / наступний у череді',
-      kbd_speed: 'Бистрота: менше / більше', kbd_percent: 'Перехід до 0 - 90% відео',
-      kbd_open: 'Відкрити файл', kbd_shortcuts: 'Показати клавіатурні скорочення',
+      kbd_play_pause: 'Відтворити або призупинити.', kbd_frame: 'Кліпанок назад або уперед.',
+      kbd_jl: 'Стрибок назад або уперед на {n} sec.', kbd_seek: 'Назад або уперед на 5 sec.',
+      kbd_volume: 'Гучніше або тихіше на 5%.', kbd_mute: 'Без звуку або увімкнути звук.', kbd_snapshot: 'Зберегти знімок.',
+      kbd_cc: 'Увімкнути або вимкнути субтитри.', kbd_fs: 'Повний екран: увімк / вимк.', kbd_esc: 'Вийти з повного екрана.',
+      kbd_tracks: 'Доріжки: показати / сховати.', kbd_queue: 'Попередній / наступний у череді.', kbd_loop: 'Повтор: увімк / вимк.',
+      kbd_speed: 'Бистрота: менше / більше.', kbd_percent: 'Перехід до 0 - 90% відео.',
+      kbd_open: 'Відкрити файл.', kbd_shortcuts: 'Показати клавіатурні скорочення.',
       lic_title: 'Ліцензії', lic_sub: 'Медіапрогравач використовує відкрите програмне забезпечення. Тексти ліцензій і посилання на джерела наведено нижче.',
       lic_application: 'Застосунок', lic_third: 'Компоненти третіх сторін',
       lic_view: 'Переглянути ліцензію', lic_source: 'Вихідний код', lic_back: 'Назад',
@@ -362,7 +362,7 @@
       subs_sidecar_desc: 'Самочинно загружає підписи з теки відео.',
       subs_series_label: "Запам'ятовувати вибір для кожного серіалу",
       subs_series_desc: 'Повторно використовує вибрану доріжку субтитрів із попереднього епізоду.',
-      subs_style_label: 'Стиль підписів', subs_customize: 'Настроїти',
+      subs_style_label: 'Підписи', subs_customize: 'Настроїти',
       subs_no_file: 'Файл не відкрито. Відкрийте відео, щоб налаштувати субтитри.',
       recent_media: 'Нещодавні медіа', clear_all: 'Очистити все', clear_continue_confirm: 'Очистити «Продовжити перегляд»?', clear_recent_confirm: 'Очистити нещодавні файли?',
       spotlight: 'Зосередження', leave_spotlight: 'Вийти із зосередження', spotlight_hint: 'Для зосередження потрібне ширше вікно',
@@ -385,7 +385,7 @@
       aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Керування відтворенням',
       aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
       aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Керування чередом відтворення',
-      kbd_to: 'до', about_version: 'Альфа 1', about_build: 'збірка 2026.12.19',
+      kbd_to: 'до.', about_version: 'Альфа 1', about_build: 'збірка 2026.12.19',
       lic_app_title: 'Медіапрогравач', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
       lic_copyright_app: 'Авторське право © 2026 учасники проєкту «Медіапрогравач»',
       lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
@@ -400,7 +400,7 @@
     empty_text_music: 'Drop music here or open a file to start listening.',
     exit_fullscreen: 'Exit fullscreen',
     osd_muted: 'Muted',
-    sub_style_desc: 'Default subtitle look for every file.',
+    sub_style_desc: 'Subtitles for every file.',
     ui_scale_heading: 'Interface scale',
     ui_scale_desc: 'Size of the whole interface. Applies at once in every window.',
     about_checking: 'Checking for updates...',
@@ -414,7 +414,7 @@
     update_restart: 'Reyna will restart after installing the update.',
     update_toast_title: 'Update available',
     update_toast_action: 'Update',
-      stop: 'Stop', stopped: 'Stopped', original_size: 'Original video size', close_player: 'Close player',
+      stop: 'Stop', stopped: 'Stopped', original_size: 'Original size', close_player: 'Close player',
     ct_profile: 'Profile',
     ct_profile_default: 'Default',
     ct_profile_custom: 'My own',
@@ -531,7 +531,7 @@
     drop_play: 'Відпустіть, аби почати перегляд', settings: 'Настройки', back: 'Назад', no_file: 'Файл не відкрито',
     playqueue: 'Черед', tracks: 'Доріжки', mute: 'Вимкнути звук', previous: 'Попередній', next: 'Наступний',
     subtitles: 'Підписи', snapshot: 'Знімок', more: 'Більше', fullscreen: 'На весь екран', exit_fullscreen: 'Вийти з повного екрана',
-    shuffle: 'Перемішати', loop_off: 'Повтор вимкнено', loop_one: 'Повтор одного', loop_all: 'Повтор усіх',
+    shuffle: 'Перемішати', loop_off: 'Повтор вимкнено', loop_one: 'Повтор одного', loop_all: 'Повтор увімкнено',
     saved: 'Збережено', s_general: 'Загальні', s_playback: 'Відтворення', s_controls: 'Управління',
     s_appearance: 'Вигляд', s_about: 'Про додаток', made_in_ukraine: 'Зроблено в Україні',
     search: 'Пошук', snapshot_saved: 'Знімок збережено', open_folder_small: 'Відкрити теку',
@@ -575,7 +575,7 @@
     open_files_desc: 'Як саме відкривається новий файл?', same_window: 'Те саме вікно', new_window: 'Нове вікно',
     snap_desc: 'Де зберігатимуться знімки?', window_tray: 'Вікно й лоток', tray_label: 'Закривати в лоток',
     tray_desc: 'Відтворення триває, коли вікно закрите; вихід через значок унизу праворуч.',
-    remember_label: 'Пам’ятати розмір і розташування вікна', remember_desc: 'Відкривається того самого розміру й у тому самому розташуванні.',
+    remember_label: 'Пам’ятати розмір і розміщення вікна', remember_desc: 'Відкривається того самого розміру й у тому самому розміщенні.',
     minitop_label: 'Тримати малий програвач поверх інших вікон', minitop_desc: 'Малий програвач лишається поверх інших вікон і тоді, коли ви перемикаєте додатки.',
     saved_auto: 'Збережено', theme_heading: 'Тло',
     theme_arc: 'Бузок', theme_arc_d: '',
@@ -594,7 +594,7 @@
     ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у бік, щоб додати',
     ct_reset_default: 'Скинути до звичайного', ct_cancel: 'Відмінити', ct_done: 'Готово',
     ct_cluster_full: '{side} бік заповнено (6 додаткових кнопок). Спершу приберіть одну.',
-    tb_queue: 'Черед', tb_tracks: 'Доріжки', tb_volume: 'Гучність', tb_speed: 'Бистрота', tb_snapshot: 'Знімок', tb_skipback: 'Назад', tb_skipfwd: 'Уперед', tb_cc: 'Підписи', tb_record: 'Запис', kbd_copyframe: 'Копіювати знімок',
+    tb_queue: 'Черед', tb_tracks: 'Доріжки', tb_volume: 'Гучність', tb_speed: 'Бистрота', tb_snapshot: 'Знімок', tb_skipback: 'Назад', tb_skipfwd: 'Уперед', tb_cc: 'Підписи', tb_record: 'Запис', kbd_copyframe: 'Копіювати знімок.',
     tb_bookmark: 'Закладка', tb_mini_player: 'Малий програвач', tb_pip: 'Зображення в зображенні',
     tb_loop: 'Повтор', tb_media_info: 'Відомості про медіа', tb_volume: 'Гучність', tb_more: 'Ще', tb_fullscreen: 'На весь екран',
     control_style_desc: 'Прості значки або тьмяні плашки.', style_clean_d2: 'Прості білі значки',
@@ -609,13 +609,13 @@
     sub_size: 'Розмір', sub_font: 'Черенки', sub_colour: 'Краска', sub_opacity: 'Прозорість', sub_edge: 'Край',
     sub_edge_shadow: 'Тінь', sub_edge_outline: 'Обведення', sub_edge_off: 'Вимкнено', sub_strength: 'Сила',
     sub_strength_thin: 'Тонке', sub_strength_normal: 'Звичайне', sub_strength_thick: 'Товсте', sub_backplate: 'Підкладка',
-    sub_override: 'Мій стиль замість стилю доріжки', sub_position: 'Розташування', sub_anchor: 'Положення',
+    sub_override: 'Мій стиль замість стилю доріжки', sub_position: 'Розміщення', sub_anchor: 'Положення',
     sub_anchor_lower: 'Нижче', sub_anchor_middle: 'Посередині', sub_anchor_upper: 'Вище', sub_height: 'Висота',
-    sub_sync: 'Синхронізація', sub_delay: 'Затримка', sub_reset: 'Скинути стиль', sub_settings: 'Настроїти',
-    sub_style_desc: 'Стиль підписів для всіх файлів.',
-    sub_external: 'Зовнішня', sub_locked_image: 'Ця доріжка растрова. Вона зберігає власний вигляд і розташування; час змінювати можна.',
-    sub_locked_ass: 'Ця доріжка має власний вигляд. Увімкніть «Мій стиль замість стилю доріжки», щоб його перекрити.', on: 'Увімк',
-    key_frame: 'Кліпанок назад / уперед', key_position: 'Розташування підписів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
+    sub_sync: 'Синхронізація', sub_delay: 'Затримка', sub_reset: 'Скинути', sub_settings: 'Настроїти',
+    sub_style_desc: 'Підписи для всіх файлів.',
+    sub_external: 'Зовнішня', sub_locked_image: 'Ця доріжка растрова. Вона зберігає власний вигляд і розміщення; час змінювати можна.',
+    sub_locked_ass: 'Ця доріжка має власний вигляд.', on: 'Увімк',
+    key_frame: 'Кліпанок назад / уперед', key_position: 'Розміщення підписів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
     play_as_audio: 'Відтворити як звук', enqueue: 'Додати в черед', queued: 'Додано в черед', add_favorite: 'Додати в обрані',
     add_playlist: 'Додати в список', add_video_playlist: 'Додати у відеосписок', mark_unseen: 'Позначити як небачений',
     delete_file: 'Видалити файл', delete_btn: 'Видалити', delete_confirm: 'Видалити файл? Він переміститься в кошик.',
@@ -641,13 +641,13 @@
     mi_no_metadata: 'Доданих метаданих не знайдено', copy_details: 'Копіювати відомості', details_copied: 'Відомості скопійовано в кишеньку',
     kbd_title: 'Скорочення клавіш', kbd_sub: 'Скорочення програвача. J / L дорівнює вибраному стрибку.',
     kbd_left_label: 'Відтворення і гучність', kbd_right_label: 'Інтерфейс і навігація',
-    kbd_play_pause: 'Відтворити або призупинити', kbd_frame: 'Кліпанок назад або уперед',
-    kbd_jl: 'Стрибок назад або уперед на {n} с', kbd_seek: 'Назад або уперед на 5 с',
-    kbd_volume: 'Гучніше або тихіше на 5%', kbd_mute: 'Звук: увімк / вимк', kbd_snapshot: 'Зберегти знімок',
-    kbd_cc: 'Підписи: увімк / вимк', kbd_fs: 'Повний екран: увімк / вимк', kbd_esc: 'Вийти з повного екрана / закрити дошку',
-    kbd_tracks: 'Доріжки: показати / сховати', kbd_queue: 'Попередній / наступний у череді',
-    kbd_speed: 'Бистрота: менше / більше', kbd_percent: 'Перехід до 0 - 90% відео',
-    kbd_open: 'Відкрити файл', kbd_shortcuts: 'Ці скорочення',
+    kbd_play_pause: 'Відтворити або призупинити.', kbd_frame: 'Кліпанок назад або уперед.',
+    kbd_jl: 'Стрибок назад або уперед на {n} sec.', kbd_seek: 'Назад або уперед на 5 sec.',
+    kbd_volume: 'Гучніше або тихіше на 5%.', kbd_mute: 'Звук: увімк / вимк.', kbd_snapshot: 'Зберегти знімок.',
+    kbd_cc: 'Підписи: увімк / вимк.', kbd_fs: 'Повний екран: увімк / вимк.', kbd_esc: 'Вийти з повного екрана.',
+    kbd_tracks: 'Доріжки: показати / сховати.', kbd_queue: 'Попередній / наступний у череді.', kbd_loop: 'Повтор: увімк / вимк.',
+    kbd_speed: 'Бистрота: менше / більше.', kbd_percent: 'Перехід до 0 - 90% відео.',
+    kbd_open: 'Відкрити файл.', kbd_shortcuts: 'Ці скорочення.',
     lic_title: 'Ліцензії', lic_sub: 'Відкрите програмне забезпечення Reyna. Нижче тексти ліцензій і посилання.',
     lic_application: 'Додаток', lic_third: 'Компоненти інших сторін',
     lic_view: 'Переглянути ліцензію', lic_source: 'Вихідний код', lic_back: 'Назад',
@@ -677,7 +677,7 @@
     subs_sidecar_desc: 'Файли .srt поруч із відео підхоплюються самі.',
     subs_series_label: 'Пам’ятати вибір для кожного серіалу',
     subs_series_desc: 'Повторно використовує вибрану доріжку підписів із попереднього епізоду.',
-    subs_style_label: 'Стиль підписів', subs_customize: 'Настроїти',
+    subs_style_label: 'Підписи', subs_customize: 'Настроїти',
     subs_no_file: 'Файл не відкрито. Відкрийте відео, щоб настроїти підписи.',
     recent_media: 'Нещодавні файли', clear_all: 'Очистити все', clear_continue_confirm: 'Очистити «Продовжити перегляд»?', clear_recent_confirm: 'Очистити нещодавні файли?',
     spotlight: 'Зосередження', leave_spotlight: 'Вийти із зосередження', spotlight_hint: 'Для зосередження потрібне ширше вікно',
@@ -700,7 +700,7 @@
     aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
     aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
     aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Управління чередом відтворення',
-    kbd_to: 'до', about_version: '0.1.8', about_build: 'збірка 2026.12.20',
+    kbd_to: 'до.', about_version: '0.1.8', about_build: 'збірка 2026.12.20',
     lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
     lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
     lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
@@ -718,7 +718,7 @@
     update_restart: 'Reyna перезапуститься після встановлення оновлення.',
     update_toast_title: 'Є оновлення',
     update_toast_action: 'Оновити',
-    stop: 'Зупинити', stopped: 'Зупинено', original_size: 'Первісний розмір відео', close_player: 'Закрити програвач',
+    stop: 'Зупинити', stopped: 'Зупинено', original_size: 'Первісний розмір', close_player: 'Закрити програвач',
     ct_profile: 'Набір',
     ct_profile_default: 'Звичайна',
     ct_profile_custom: 'Своя',
@@ -819,7 +819,24 @@
     wn_f1: 'Значок зберігає попередній розмір трикутника, вирівняний оптично й без крапки; тло має однослівні назви й точні поділки.',
     wn_f2: 'Живий перегляд дошки управління збігається зі справжньою дошкою, з підписами й бистротою; в редакторі немає замків.',
     wn_f3: 'Тексти чистіші: черед, програвач, дошка управління; оновлення підписане «Оновити»; меню лотка йде за мовою застосунку.',
-  });  function t(key, vars) {
+  });
+  Object.assign(I18N.en, {
+    profile_label: 'Profile', profile_desc: 'One profile keeps every setting: theme, subtitles, controls and playback.', profile_default: 'Default', profile_mine: 'My profile',
+    profile_new: 'New profile...', profile_export: 'Save to file...', profile_import: 'Load from file...', profile_reset: 'Reset profile', profile_delete: 'Delete profile',
+    profile_name_title: 'Profile name', profile_name_edit: 'Rename profile', profile_name_ph: 'For example, Evening', profile_name_desc: 'The name is stored inside the profile and its file.',
+    profile_name_empty: 'Enter a profile name.', profile_name_reserved: 'This name is reserved.', profile_exists: 'A profile with this name already exists.',
+    profile_created: 'Profile saved', profile_imported: 'Profile imported', profile_exported: 'Profile saved to file', profile_bad_file: 'This is not a Reyna profile', profile_reset_done: 'Profile reset', profile_deleted: 'Profile deleted',
+    profile_reset_confirm: 'Reset this profile to defaults? Other profiles stay.', profile_delete_confirm: 'Delete this profile?', profile_default_protected: 'The default profile stays.'
+  });
+  Object.assign(I18N.uk, {
+    profile_label: 'Профіль', profile_desc: 'Один профіль зберігає всі налаштування: тло, підписи, керування й відтворення.', profile_default: 'Звичайна', profile_mine: 'Мій профіль',
+    profile_new: 'Новий профіль...', profile_export: 'Зберегти у файл...', profile_import: 'Загрузити з файлу...', profile_reset: 'Скинути профіль', profile_delete: 'Видалити профіль',
+    profile_name_title: 'Назва профілю', profile_name_edit: 'Перейменувати профіль', profile_name_ph: 'Наприклад, Вечірній', profile_name_desc: 'Назва зберігається в профілі та його файлі.',
+    profile_name_empty: 'Введіть назву профілю.', profile_name_reserved: 'Ця назва зарезервована.', profile_exists: 'Профіль із такою назвою вже є.',
+    profile_created: 'Профіль збережено', profile_imported: 'Профіль імпортовано', profile_exported: 'Профіль збережено у файл', profile_bad_file: 'Це не профіль Reyna', profile_reset_done: 'Профіль скинуто', profile_deleted: 'Профіль видалено',
+    profile_reset_confirm: 'Скинути цей профіль до стандарту? Інші профілі лишаться.', profile_delete_confirm: 'Видалити цей профіль?', profile_default_protected: 'Звичайний профіль лишається.'
+  });
+  function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
     let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
     if (vars) for (const k of Object.keys(vars)) s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
@@ -868,19 +885,249 @@
     if (!Array.isArray(settings.playlists.video)) settings.playlists.video = [];
   }
   normalizeSettings();
-  let subStyle = Object.assign({ preset: 'balanced', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'shadow', strength: 'normal', backplate: false, bpOpacity: 65, size: 100, font: 'Segoe UI Semibold', anchor: 'lower', lift: 0, delay: 0, assOverride: true, v: 2 }, store.get('reyna.substyle', {}));
-  if (subStyle.v !== 2) {
-    subStyle.assOverride = true;
-    subStyle.v = 2;
-    const migrated = Object.assign({}, subStyle);
-    delete migrated.delay;
-    store.set('reyna.substyle', migrated);
-  }
+  const DEFAULT_SUBSTYLE = { preset: 'balanced', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'shadow', strength: 'normal', backplate: false, bpOpacity: 65, size: 100, font: 'Segoe UI Semibold', anchor: 'lower', lift: 0, delay: 0, assOverride: true, v: 2 };
+  let subStyle = Object.assign({}, DEFAULT_SUBSTYLE, store.get('reyna.substyle', {}));
+  subStyle.assOverride = true;
+  subStyle.v = 2;
   subStyle.delay = 0;
+
+  // ---------------------------------------------------------------- unified profiles
+  let profileApplying = false;
+  const PROFILE_SKIP_KEYS = new Set(['favorites', 'playlists']);
+  function profileSettingsSnapshot(src) {
+    const out = {};
+    const s = src && typeof src === 'object' ? src : {};
+    const allowed = new Set([...Object.keys(DEFAULT_SETTINGS), ...Object.keys(settings || {})]);
+    for (const k of allowed) {
+      if (PROFILE_SKIP_KEYS.has(k)) continue;
+      const v = Object.prototype.hasOwnProperty.call(s, k) ? s[k] : DEFAULT_SETTINGS[k];
+      if (v === undefined || typeof v === 'function') continue;
+      try { out[k] = JSON.parse(JSON.stringify(v)); } catch { out[k] = v; }
+    }
+    return out;
+  }
+  function profileSubSnapshot(src) {
+    const s = src && typeof src === 'object' ? src : {};
+    const d = DEFAULT_SUBSTYLE;
+    const num = (v, mn, mx, fb) => { const n = Number(v); return isFinite(n) ? Math.max(mn, Math.min(mx, n)) : fb; };
+    const out = {};
+    out.preset = ['balanced', 'safe', 'clean'].includes(s.preset) ? s.preset : null;
+    out.colour = typeof s.colour === 'string' ? s.colour.slice(0, 24) : d.colour;
+    out.hex = typeof s.hex === 'string' && /^#[0-9a-fA-F]{6}$/.test(s.hex) ? s.hex.toUpperCase() : d.hex;
+    out.opacity = num(s.opacity, 50, 100, d.opacity);
+    out.edge = ['shadow', 'outline', 'off'].includes(s.edge) ? s.edge : d.edge;
+    out.strength = ['thin', 'normal', 'thick'].includes(s.strength) ? s.strength : d.strength;
+    out.backplate = !!s.backplate;
+    out.bpOpacity = num(s.bpOpacity, 0, 100, d.bpOpacity);
+    out.size = num(s.size, 50, 300, d.size);
+    out.font = ['Segoe UI Semibold', 'Arial', 'Verdana'].includes(s.font) ? s.font : d.font;
+    out.anchor = ['lower', 'middle', 'upper'].includes(s.anchor) ? s.anchor : d.anchor;
+    out.lift = num(s.lift, 0, 70, d.lift);
+    out.assOverride = true;
+    out.v = 2;
+    return out;
+  }
+  function newProfileId() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function makeDefaultProfile() { return { id: 'default', builtin: true, name: '', settings: profileSettingsSnapshot(DEFAULT_SETTINGS), subStyle: profileSubSnapshot(DEFAULT_SUBSTYLE) }; }
+  const hadSavedProfiles = !!store.get('reyna.profiles', null);
+  let profilesState = (() => {
+    const saved = store.get('reyna.profiles', null);
+    if (saved && typeof saved === 'object' && Array.isArray(saved.profiles)) {
+      const profiles = saved.profiles
+        .filter((p) => p && typeof p === 'object' && typeof p.id === 'string' && p.id && p.settings && typeof p.settings === 'object')
+        .map((p) => ({ id: p.id, builtin: !!p.builtin || p.id === 'default', name: typeof p.name === 'string' ? p.name.slice(0, 48) : '', settings: profileSettingsSnapshot(p.settings), subStyle: profileSubSnapshot(p.subStyle) }));
+      if (profiles.length) {
+        if (!profiles.some((p) => p.id === 'default')) profiles.unshift(makeDefaultProfile());
+        const activeId = profiles.some((p) => p.id === saved.activeId) ? saved.activeId : profiles[0].id;
+        return { activeId, profiles };
+      }
+    }
+    const mine = { id: newProfileId(), builtin: false, name: '', settings: profileSettingsSnapshot(settings), subStyle: profileSubSnapshot(subStyle) };
+    return { activeId: mine.id, profiles: [makeDefaultProfile(), mine] };
+  })();
+  function profileDisplayName(p) { if (!p) return ''; return p.name || (p.builtin ? t('profile_default') : t('profile_mine')); }
+  function activeProfile() { return profilesState.profiles.find((p) => p.id === profilesState.activeId) || profilesState.profiles[0]; }
+  function profileOptionsHtml() {
+    return profilesState.profiles.map((p) => '<option value="' + escAttr(p.id) + '" ' + (p.id === profilesState.activeId ? 'selected' : '') + '>' + esc(profileDisplayName(p)) + '</option>').join('');
+  }
+  function updateProfileUi() {
+    const badge = document.querySelector('#sProfileBadge');
+    if (badge) badge.textContent = profileDisplayName(activeProfile());
+    const sel = document.querySelector('#profileSelect');
+    if (sel) {
+      const html = profileOptionsHtml();
+      if (sel.dataset.optsHtml !== html) { sel.innerHTML = html; sel.dataset.optsHtml = html; }
+      sel.value = profilesState.activeId;
+    }
+    const p = activeProfile();
+    const locked = !p || p.builtin;
+    ['profile-reset', 'profile-delete'].forEach((act) => {
+      const btn = document.querySelector('[data-sact="' + act + '"]');
+      if (!btn) return;
+      const dis = act === 'profile-delete' ? locked : false;
+      btn.disabled = dis;
+      btn.classList.toggle('is-disabled', dis);
+    });
+  }
+  function saveProfilesState(silent) {
+    store.set('reyna.profiles', profilesState);
+    if (!silent && !PREVIEW) { try { emitEvent('profiles-changed', profilesState); } catch {} }
+    updateProfileUi();
+  }
+  function syncActiveProfile() {
+    if (profileApplying) return;
+    let p = activeProfile();
+    if (!p) return;
+    if (p.builtin) {
+      const tn = t('profile_mine');
+      const nm = profilesState.profiles.some((x) => profileDisplayName(x).toLowerCase() === tn.toLowerCase()) ? uniqueProfileName(tn) : '';
+      const mine = { id: newProfileId(), builtin: false, name: nm, settings: profileSettingsSnapshot(settings), subStyle: profileSubSnapshot(subStyle) };
+      profilesState.profiles.push(mine);
+      profilesState.activeId = mine.id;
+    } else {
+      p.settings = profileSettingsSnapshot(settings);
+      p.subStyle = profileSubSnapshot(subStyle);
+    }
+    saveProfilesState(false);
+  }
+  async function applyProfileById(id) {
+    const p = profilesState.profiles.find((x) => x.id === id);
+    if (!p) return;
+    const prevFav = Array.isArray(settings.favorites) ? settings.favorites.slice() : [];
+    const prevPl = settings.playlists && typeof settings.playlists === 'object' ? JSON.parse(JSON.stringify(settings.playlists)) : { playlist: [], video: [] };
+    profileApplying = true;
+    profilesState.activeId = p.id;
+    try {
+      settings = Object.assign({}, DEFAULT_SETTINGS, profileSettingsSnapshot(p.settings));
+      settings.favorites = prevFav;
+      settings.playlists = prevPl;
+      normalizeSettings();
+      subStyle = profileSubSnapshot(p.subStyle);
+      subStyle.delay = 0;
+      store.set('reyna.settings', settings);
+      const sc = Object.assign({}, subStyle); delete sc.delay;
+      store.set('reyna.substyle', sc);
+      applyTheme(); applyControlsOpacity(); applyUiScale(); applyToolbarCustomization(); applyControlStyle();
+      if (P.active) applySubStyle();
+      if (!PREVIEW) {
+        try { await invoke('save_settings_file', { json: JSON.stringify(settings) }); } catch {}
+        try { await invoke('set_close_to_tray', { enabled: !!settings.closeToTray }); } catch {}
+        try { await emitEvent('profile-applied', { id: p.id, settings, subStyle: profileSubSnapshot(subStyle), profiles: profilesState }); } catch {}
+      }
+      if (IS_SETTINGS_WINDOW) { applyStaticI18n(); renderSettings(currentSettingsPage); }
+      else {
+        applyLanguage();
+        if (P.file) { updatePlayerChrome(); updatePlayIcon(); updateTimes(); updateSeek(); updateVolumeUI(); updateSpeedUI(); updateCC(); renderMiniUi(); renderQueue(); }
+        updateMiniPin();
+      }
+      saveProfilesState(true);
+      updateProfileUi();
+      showSaved();
+    } finally { profileApplying = false; }
+  }
+  function adoptProfileApplied(payload) {
+    if (!payload || typeof payload !== 'object') return;
+    const prevFav = Array.isArray(settings.favorites) ? settings.favorites.slice() : [];
+    const prevPl = settings.playlists && typeof settings.playlists === 'object' ? JSON.parse(JSON.stringify(settings.playlists)) : { playlist: [], video: [] };
+    profileApplying = true;
+    try {
+      if (payload.profiles) profilesState = payload.profiles;
+      settings = Object.assign({}, DEFAULT_SETTINGS, profileSettingsSnapshot(payload.settings));
+      settings.favorites = prevFav;
+      settings.playlists = prevPl;
+      normalizeSettings();
+      subStyle = profileSubSnapshot(payload.subStyle);
+      subStyle.delay = 0;
+      store.set('reyna.settings', settings);
+      const sc = Object.assign({}, subStyle); delete sc.delay;
+      store.set('reyna.substyle', sc);
+      applyTheme(); applyControlsOpacity(); applyUiScale(); applyToolbarCustomization(); applyControlStyle();
+      if (P.active) applySubStyle();
+      if (IS_SETTINGS_WINDOW) { applyStaticI18n(); renderSettings(currentSettingsPage); }
+      else {
+        applyLanguage();
+        if (P.file) { updatePlayerChrome(); updatePlayIcon(); updateTimes(); updateSeek(); updateVolumeUI(); updateSpeedUI(); updateCC(); renderMiniUi(); renderQueue(); }
+        updateMiniPin();
+      }
+      updateProfileUi();
+    } finally { profileApplying = false; }
+  }
+  function bindProfileSync() {
+    try {
+      listen('profiles-changed', (evt) => {
+        const st = evt && evt.payload;
+        if (!st || typeof st !== 'object' || !Array.isArray(st.profiles)) return;
+        profilesState = st;
+        const ap = activeProfile();
+        if (ap && ap.subStyle) {
+          const keepDelay = subStyle.delay || 0;
+          subStyle = profileSubSnapshot(ap.subStyle);
+          subStyle.delay = keepDelay;
+          if (P.active) applySubStyle();
+        }
+        updateProfileUi();
+      }).catch(() => {});
+      listen('profile-applied', (evt) => adoptProfileApplied(evt && evt.payload)).catch(() => {});
+    } catch {}
+  }
+  function uniqueProfileName(base) {
+    let root = String(base || '').trim().replace(/\s+/g, ' ').slice(0, 48) || t('profile_mine');
+    const taken = new Set(profilesState.profiles.map((p) => profileDisplayName(p).toLowerCase()));
+    let name = root;
+    let n = 2;
+    while (taken.has(name.toLowerCase())) { name = (root.replace(/\s*\(\d+\)$/, '') + ' (' + n + ')').slice(0, 48); n++; }
+    return name;
+  }
+  function sanitizeProfileFileName(name) {
+    const clean = String(name || '').replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    return (clean || 'Reyna profile') + '.reyna-profile.json';
+  }
+  function parseImportedProfile(raw) {
+    let obj;
+    try { obj = JSON.parse(raw); } catch { return null; }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+    if (obj.formatVersion !== 1) return null;
+    if (!obj.settings || typeof obj.settings !== 'object' || Array.isArray(obj.settings)) return null;
+    if (!obj.subStyle || typeof obj.subStyle !== 'object' || Array.isArray(obj.subStyle)) return null;
+    const nm = typeof obj.name === 'string' ? obj.name.trim().replace(/\s+/g, ' ').slice(0, 48) : '';
+    return { id: newProfileId(), builtin: false, name: nm, settings: profileSettingsSnapshot(obj.settings), subStyle: profileSubSnapshot(obj.subStyle) };
+  }
+  function showProfileNameDialog(titleKey, initial, onSave, excludeId) {
+    const html = `<section class="ct-dlg pnd-dlg" role="dialog" aria-modal="true" aria-labelledby="pndTitle">
+      <header class="ct-head"><h2 class="ct-title" id="pndTitle">${esc(t(titleKey))}</h2><button class="ct-close" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ct-ic"><use href="#i-close"/></svg></button></header>
+      <p class="ct-cap">${esc(t('profile_name_desc'))}</p>
+      <input class="fld-input pnd-input" id="profileNameInput" type="text" maxlength="48" value="${escAttr(initial || '')}" placeholder="${escAttr(t('profile_name_ph'))}" autocomplete="off" spellcheck="false" aria-labelledby="pndTitle">
+      <p class="pnd-err" id="profileNameErr" role="alert" hidden></p>
+      <footer class="ct-dfoot"><span class="ct-dsp"></span><button class="ct-dbtn ghost" type="button" data-close-modal>${esc(t('ct_cancel'))}</button><button class="ct-dbtn primary" type="button" id="pndSave">${esc(t('ct_done'))}</button></footer>
+    </section>`;
+    openModal(html);
+    const input = $('#profileNameInput');
+    const err = $('#profileNameErr');
+    const fail = (msg) => { if (!err) return; err.textContent = msg; err.hidden = false; if (input) input.focus(); };
+    const save = () => {
+      if (!input) return;
+      const name = input.value.trim().replace(/\s+/g, ' ');
+      if (!name) { fail(t('profile_name_empty')); return; }
+      if (name.length > 48) { fail(t('profile_name_empty')); return; }
+      const low = name.toLowerCase();
+      if (low === 'default' || low === t('profile_default').toLowerCase()) { fail(t('profile_name_reserved')); return; }
+      if (profilesState.profiles.some((p) => p.id !== excludeId && profileDisplayName(p).toLowerCase() === low)) { fail(t('profile_exists')); return; }
+      closeModal();
+      onSave(name);
+    };
+    const btn = $('#pndSave');
+    if (btn) btn.addEventListener('click', save);
+    if (input) {
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
+      input.addEventListener('input', () => { if (err) err.hidden = true; });
+      setTimeout(() => { try { input.focus(); input.select(); } catch {} }, 30);
+    }
+  }
   const saveSubStyle = () => {
     const copy = Object.assign({}, subStyle);
     delete copy.delay;
     store.set('reyna.substyle', copy);
+    syncActiveProfile();
   };
   let subDelayMap = store.get('reyna.subdelay', {});
   if (!subDelayMap || typeof subDelayMap !== 'object' || Array.isArray(subDelayMap)) subDelayMap = {};
@@ -919,6 +1166,7 @@
   }
   const saveSettings = () => {
     store.set('reyna.settings', settings);
+    syncActiveProfile();
     if (!PREVIEW) {
       try { invoke('save_settings_file', { json: JSON.stringify(settings) }).catch(() => {}); } catch {}
       emitEvent('settings-changed', settings);
@@ -1227,6 +1475,7 @@
     $$('[data-i18n]').forEach((n) => { n.textContent = t(n.getAttribute('data-i18n')); });
     $$('[data-i18n-title]').forEach((n) => { n.title = t(n.getAttribute('data-i18n-title')); });
     $$('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
+    $$('[data-i18n-tip]').forEach((n) => { n.setAttribute('data-tip', t(n.getAttribute('data-i18n-tip'))); });
     $$('[data-i18n-ph]').forEach((n) => { n.placeholder = t(n.getAttribute('data-i18n-ph')); });
   }
   function setMode(mode) {
@@ -2273,7 +2522,7 @@
       return `<button class="sp-track ${on ? 'is-sel' : ''}" data-act="cc-pick" data-id="${tr.id}"><span class="sp-radio"></span><span class="sp-tname">${esc(trackLabel('sub', tr, i))}</span><span class="sp-tmeta">${esc(meta + metaLock)}</span>${on ? '<svg class="ic sp-tcheck" aria-hidden="true"><use href="#i-check"/></svg>' : ''}</button>`;
     }).join('');
     const html = `<div class="sp-wrap">
-      <header class="sp-head"><div class="sp-title">${esc(t('subtitles'))}</div><span class="sp-chip"><i aria-hidden="true"></i><span class="sp-chip-tx">${esc(chipText)}</span></span><button class="sp-x" data-act="cc-close" aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <header class="sp-head"><div class="sp-title">${esc(t('subtitles'))}</div><button class="sp-x" data-act="cc-close" aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
       <div class="sp-scroll">
         <section class="sp-sec"><h3>${esc(t('sub_track'))}</h3><div class="sp-tracks">
           <button class="sp-track ${!ccOn() ? 'is-sel' : ''}" data-act="cc-off"><span class="sp-radio"></span><span class="sp-tname">${esc(t('off'))}</span>${!ccOn() ? '<svg class="ic sp-tcheck" aria-hidden="true"><use href="#i-check"/></svg>' : ''}</button>
@@ -2359,7 +2608,7 @@
       ${mi('i-sliders', t('extras_menu'), 'ctx-tools')}
       ${mi('i-gear', t('settings'), 'ctx-settings')}
       <div class="menu-sep"></div>
-      <button class="menu-item" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
+      <button class="menu-item" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span><span class="mi-key">R</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
       ${mi('i-copy', t('copy_frame'), 'ctx-copy', '', 'Ctrl + C')}
       ${mi('i-camera', t('save_frame'), 'ctx-snap', '', 'Ctrl + S')}
       <div class="menu-sep"></div>
@@ -2976,6 +3225,8 @@
     const pin = $('#miniPin');
     if (!pin) return;
     pin.classList.toggle('is-on', !!settings.keepMiniOnTop);
+    const pinUse = pin.querySelector('use');
+    if (pinUse) pinUse.setAttribute('href', settings.keepMiniOnTop ? '#i-pin-filled' : '#i-pin');
     pin.setAttribute('aria-pressed', settings.keepMiniOnTop ? 'true' : 'false');
     pin.title = t('keep_on_top');
     pin.setAttribute('aria-label', t('keep_on_top'));
@@ -3174,11 +3425,32 @@
       const miniMute = $('#miniMute');
       if (miniMute) miniMute.addEventListener('click', toggleMuted);
       const miniRoot = $('#miniUi');
-      if (miniRoot) miniRoot.addEventListener('mousedown', (e) => {
-        if (e.button !== 0) return;
-        if (e.target.closest('button, .mini-dock, .mini-seek, .mini-vol')) return;
-        if (appWindow) appWindow.startDragging().catch(() => {});
-      });
+      if (miniRoot) {
+        let miniDown = null, miniDrag = false, miniDragUntil = 0;
+        miniRoot.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          if (e.target.closest('button, .mini-dock, .mini-seek, .mini-vol')) return;
+          miniDown = { x: e.clientX, y: e.clientY };
+          miniDrag = false;
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!miniDown || miniDrag) return;
+          if (Math.hypot(e.clientX - miniDown.x, e.clientY - miniDown.y) < 5) return;
+          miniDrag = true;
+          if (appWindow) appWindow.startDragging().catch(() => {});
+        });
+        window.addEventListener('mouseup', () => {
+          if (miniDown && miniDrag) miniDragUntil = Date.now() + 260;
+          miniDown = null;
+          miniDrag = false;
+        });
+        miniRoot.addEventListener('click', (e) => {
+          if (e.target.closest('button, .mini-dock, .mini-seek, .mini-vol')) return;
+          if (Date.now() < miniDragUntil) return;
+          togglePlay();
+          wakeUi();
+        });
+      }
       bindSeekSurface($('#miniSeek'));
       bindVolumeRail($('#miniVolTrack'));
     }
@@ -3301,7 +3573,7 @@
         case 'sp-anchor': subStyleSubset({ anchor: act.dataset.val, preset: null }); renderCCMenu(); break;
         case 'sp-reset': {
           const prev = Object.assign({}, subStyle);
-          subStyleSubset({ preset: 'balanced', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'shadow', strength: 'normal', backplate: false, bpOpacity: 65, size: 100, font: 'Segoe UI Semibold', anchor: 'lower', lift: 0, assOverride: false });
+          subStyleSubset({ preset: 'balanced', colour: 'White', hex: '#FFFFFF', opacity: 100, edge: 'shadow', strength: 'normal', backplate: false, bpOpacity: 65, size: 100, font: 'Segoe UI Semibold', anchor: 'lower', lift: 0, assOverride: true });
           renderCCMenu();
           showUndoToast(t('sub_reset_done'), () => {
             const keepDelay = subStyle.delay;
@@ -3416,14 +3688,30 @@
     if (use) use.setAttribute('href', P.isFs ? '#i-fs-exit' : '#i-fullscreen');
     const btn = $('#fullscreenBtn');
     if (btn) btn.title = t(P.isFs ? 'exit_fullscreen' : 'fullscreen');
-    $$('#playerView [data-win="max"] use').forEach((u) => u.setAttribute('href', P.isFs ? '#i-restore' : '#i-max'));
+    $$('#app [data-win="max"] use').forEach((u) => u.setAttribute('href', P.isFs ? '#i-restore' : '#i-max'));
   }
   async function syncFullscreenState() {
     if (!appWindow || typeof appWindow.isFullscreen !== 'function') return;
     try {
       const real = await appWindow.isFullscreen();
+      if (IS_SETTINGS_WINDOW) {
+        $$('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', real ? '#i-restore' : '#i-max'));
+        return;
+      }
       if (!!real !== !!P.isFs) { P.isFs = !!real; applyFullscreenUi(); }
     } catch {}
+  }
+  async function toggleChromeFullscreen() {
+    if (!appWindow) return;
+    try {
+      if (IS_SETTINGS_WINDOW) {
+        const next = !(await appWindow.isFullscreen().catch(() => false));
+        await appWindow.setFullscreen(next);
+        $$('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', next ? '#i-restore' : '#i-max'));
+        return;
+      }
+    } catch {}
+    await toggleFullscreen();
   }
   // ---------------------------------------------------------------- modals
   function openModal(html) {
@@ -3535,7 +3823,6 @@
           <div class="sp-row"><span class="sp-lab">${esc(t('sub_edge'))}</span><div class="sp-seg">${[['shadow', 'sub_edge_shadow'], ['outline', 'sub_edge_outline'], ['off', 'sub_edge_off']].map(([v, k]) => `<button class="${s.edge === v ? 'is-sel' : ''}" data-sd="edge" data-val="${v}">${esc(t(k))}</button>`).join('')}</div></div>
           <div class="sp-row ${s.edge === 'off' ? 'is-disabled' : ''}"><span class="sp-lab">${esc(t('sub_strength'))}</span><div class="sp-seg">${[['thin', 'sub_strength_thin'], ['normal', 'sub_strength_normal'], ['thick', 'sub_strength_thick']].map(([v, k]) => `<button class="${s.strength === v ? 'is-sel' : ''}" data-sd="strength" data-val="${v}" ${s.edge === 'off' ? 'disabled' : ''}>${esc(t(k))}</button>`).join('')}</div></div>
           <div class="sp-row"><span class="sp-lab">${esc(t('sub_backplate'))}</span><div class="sp-back"><button class="sp-switch ${s.backplate ? 'is-on' : ''}" data-sd="back" role="switch" aria-checked="${s.backplate ? 'true' : 'false'}"></button><span class="sp-state">${esc(s.backplate ? t('on') : t('off'))}</span><div class="sp-slider"><input class="sp-range" type="range" min="0" max="100" step="5" value="${s.bpOpacity}" data-sub="bpOpacity" ${s.backplate ? '' : 'disabled'}><span class="sp-val">${s.bpOpacity} %</span></div></div></div>
-          <div class="sp-row"><label class="sp-check"><input type="checkbox" data-sub="assOverride" ${s.assOverride ? 'checked' : ''}><span>${esc(t('sub_override'))}</span></label></div>
         </section>
         <section class="sp-sec"><h3>${esc(t('sub_position'))}</h3>
           <div class="sp-row"><span class="sp-lab">${esc(t('sub_anchor'))}</span><div class="sp-seg">${[['lower', 'sub_anchor_lower'], ['middle', 'sub_anchor_middle'], ['upper', 'sub_anchor_upper']].map(([v, k]) => `<button class="${s.anchor === v ? 'is-sel' : ''}" data-sd="anchor" data-val="${v}">${esc(t(k))}</button>`).join('')}</div></div>
@@ -3707,13 +3994,19 @@
       return ok;
     } catch { return false; }
   }
-  let resumeNoteNode = null, resumeNoteTimer = null;
-  function dismissResumeNotice() {
+  let resumeNoteNode = null, resumeNoteTimer = null, resumeNoteOutTimer = null;
+  function dismissResumeNotice(immediate) {
     if (resumeNoteTimer) { clearTimeout(resumeNoteTimer); resumeNoteTimer = null; }
-    if (resumeNoteNode) { resumeNoteNode.remove(); resumeNoteNode = null; }
+    if (resumeNoteOutTimer) { clearTimeout(resumeNoteOutTimer); resumeNoteOutTimer = null; }
+    const node = resumeNoteNode;
+    resumeNoteNode = null;
+    if (!node) return;
+    if (immediate) { node.remove(); return; }
+    node.classList.add('is-out');
+    resumeNoteOutTimer = setTimeout(() => node.remove(), 200);
   }
   function showResumeNotice(pos) {
-    dismissResumeNotice();
+    dismissResumeNotice(true);
     const host = $('#playerView');
     if (!host) return;
     const node = el('div', 'resume-note', `<span class="rn-tx">${esc(t('resume_notice', { t: fmtTime(pos) }))}</span><button class="rn-btn" type="button">${esc(t('resume_from_start'))}</button><button class="rn-x" type="button" aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button>`);
@@ -3769,7 +4062,7 @@
 
   const TB_ALL = ['queue', 'tracks', 'volume', 'skipback', 'prev', 'play', 'next', 'skipfwd', 'cc', 'speed', 'snapshot', 'originalsize', 'copyframe', 'record', 'mini-player', 'pip', 'loop', 'media-info', 'tools', 'settings', 'openfile', 'more', 'fullscreen'];
   const TB_DEFAULT_LAYOUT = { left: ['queue', 'tracks', 'volume'], center: ['skipback', 'prev', 'play', 'next', 'skipfwd'], right: ['cc', 'speed', 'snapshot', 'more', 'fullscreen'] };
-  const TB_MINIMAL_LAYOUT = { left: [], center: ['prev', 'play', 'next'], right: ['cc', 'more', 'fullscreen'] };
+  const TB_MINIMAL_LAYOUT = { left: ['volume'], center: ['prev', 'play', 'next'], right: ['cc', 'more', 'fullscreen'] };
   const TB_LABEL_KEYS = { queue: 'tb_queue', tracks: 'tb_tracks', volume: 'tb_volume', skipback: 'tb_skipback', prev: 'previous', play: 'play', next: 'next', skipfwd: 'tb_skipfwd', cc: 'tb_cc', speed: 'tb_speed', snapshot: 'tb_snapshot', originalsize: 'original_size', copyframe: 'copy_frame', record: 'tb_record', 'mini-player': 'tb_mini_player', pip: 'tb_pip', loop: 'tb_loop', 'media-info': 'tb_media_info', tools: 'extras_menu', settings: 'settings', openfile: 'open_file', more: 'tb_more', fullscreen: 'tb_fullscreen' };
   const TB_ICON = { queue: 'i-queue', tracks: 'i-tracks', volume: 'i-volume', skipback: 'i-skipback', prev: 'i-prev', play: 'i-play', next: 'i-next', skipfwd: 'i-skipfwd', cc: 'i-cc', snapshot: 'i-camera', originalsize: 'i-spot-in', copyframe: 'i-copy', record: 'i-record', 'mini-player': 'i-mini', pip: 'i-pip', loop: 'i-loop', 'media-info': 'i-info', tools: 'i-sliders', settings: 'i-gear', openfile: 'i-open-file', more: 'i-more', fullscreen: 'i-fullscreen' };
   const TB_EXISTING = { queue: '#queueBtn', tracks: '#tracksBtn', volume: '#volCtl', skipback: '#skipBackBtn', prev: '#prevBtn', play: '#playBtn', next: '#nextBtn', skipfwd: '#skipFwdBtn', cc: '#ccBtn', speed: '.speed-ctl', snapshot: '#snapshotBtn', more: '#moreBtn', fullscreen: '#fullscreenBtn' };
@@ -3945,6 +4238,7 @@
     const preview = $('#ctPreview');
     const laneLeft = $('#ctLaneLeft'), laneCenter = $('#ctLaneCenter'), laneRight = $('#ctLaneRight');
     const availBox = $('#ctAvail');
+    const profileSel = $('#ctProfile');
     const lanes = { left: laneLeft, center: laneCenter, right: laneRight };
     const chipIcon = (id) => id === 'speed' ? '<span class="ct-speedval">1×</span>' : `<svg class="ct-pic"><use href="#${TB_ICON[id] || 'i-more'}"/></svg>`;
     const capHtml = (id) => {
@@ -3961,12 +4255,19 @@
       Object.keys(lanes).forEach((side) => { if (lanes[side]) lanes[side].innerHTML = draft[side].map((id) => chipHtml(id, side)).join(''); });
       if (availBox) availBox.innerHTML = hiddenIds().map((id) => chipHtml(id, 'avail')).join('');
     };
+    const markCustom = () => {
+      if (activeProfile === 'custom') return;
+      activeProfile = 'custom';
+      if (profileSel) profileSel.value = 'custom';
+    };
     const moveItem = (id, from, toSide, index) => {
       if (!TB_ALL.includes(id)) return false;
+      const before = JSON.stringify(draft);
       const fromList = (from === 'left' || from === 'center' || from === 'right') ? draft[from] : null;
       const fromIdx = fromList ? fromList.indexOf(id) : -1;
       if (toSide === 'avail') {
         if (fromList && fromIdx >= 0) fromList.splice(fromIdx, 1);
+        if (JSON.stringify(draft) !== before) markCustom();
         renderDraft();
         return true;
       }
@@ -3976,6 +4277,7 @@
       if (from === toSide && fromIdx >= 0 && fromIdx < at) at--;
       at = Math.max(0, Math.min(at, draft[toSide].length));
       draft[toSide].splice(at, 0, id);
+      if (JSON.stringify(draft) !== before) markCustom();
       renderDraft();
       return true;
     };
@@ -4084,7 +4386,10 @@
           const ns = sideList[Math.max(0, Math.min(2, sideList.indexOf(from) + dir))];
           if (ns !== from) { moveItem(id, from, ns, draft[ns].length); focusChip(id); }
         } else {
-          draft[from].splice(idx, 1); draft[from].splice(target, 0, id); renderDraft(); focusChip(id);
+          const before = JSON.stringify(draft);
+          draft[from].splice(idx, 1); draft[from].splice(target, 0, id);
+          if (JSON.stringify(draft) !== before) markCustom();
+          renderDraft(); focusChip(id);
         }
         return;
       }
@@ -4095,7 +4400,6 @@
         if (ns !== from) { moveItem(id, from, ns, draft[ns].length); focusChip(id); }
       }
     });
-    const profileSel = $('#ctProfile');
     if (profileSel) profileSel.addEventListener('change', () => {
       activeProfile = profileSel.value;
       draft = tbCloneLayout(tbProfileLayout(activeProfile));
@@ -4475,6 +4779,7 @@
       [kbds('Esc'), t('kbd_esc')],
       [kbds('T'), t('kbd_tracks')],
       [kbds('Shift + P', '/', 'Shift + N'), t('kbd_queue')],
+      [kbds('R'), t('kbd_loop')],
       [kbds('[', '/', ']'), t('kbd_speed')],
       [kbds('0', 'to', '9'), t('kbd_percent')],
       [kbds('Ctrl + O'), t('kbd_open')],
@@ -4482,7 +4787,6 @@
     ];
     const html = `<section class="kbd-dlg" role="dialog" aria-modal="true" aria-labelledby="kbdTitle">
       <header class="kbd-head"><h2 class="kbd-title" id="kbdTitle">${esc(t('kbd_title'))}</h2><button class="kbd-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
-      <p class="kbd-sub">${esc(t('kbd_sub'))}</p>
       <div class="kbd-cols">
         <div class="kbd-col kl" role="list" aria-label="${escAttr(t('kbd_left_label'))}">${leftRows.map(([k, l]) => row(k, l)).join('')}</div>
         <div class="kbd-col kr" role="list" aria-label="${escAttr(t('kbd_right_label'))}">${rightRows.map(([k, l]) => row(k, l)).join('')}</div>
@@ -4849,6 +5153,7 @@
     if (savedBadge) savedBadge.hidden = true;
     $$('#sNav button').forEach((b) => b.classList.toggle('is-on', b.dataset.page === page));
     $('#sTitle').textContent = t('s_' + page);
+    updateProfileUi();
     const extra = $('#sHeadExtra');
     if (extra) extra.innerHTML = '';
     const body = $('#sBody');
@@ -4860,6 +5165,22 @@
       const langSecond = curLang.eng;
       const snap = shortSnapPath(settings.snapshotDir || '');
       html = `
+        <section class="gsection">
+          <h2 class="section-label">${esc(t('profile_label'))}</h2>
+          <div class="card gcard profile-card">
+            <div class="grow profile-pick-row">
+              <div class="grow-tx"><div class="row-title">${esc(t('profile_label'))}</div><p class="helper">${esc(t('profile_desc'))}</p></div>
+              <select class="sp-select profile-select" id="profileSelect" data-profile-select aria-label="${escAttr(t('profile_label'))}">${profileOptionsHtml()}</select>
+            </div>
+            <div class="profile-actions">
+              <button class="btn-soft" type="button" data-sact="profile-new"><svg class="ic"><use href="#i-plus"/></svg><span>${esc(t('profile_new'))}</span></button>
+              <button class="btn-soft" type="button" data-sact="profile-export"><svg class="ic"><use href="#i-folder"/></svg><span>${esc(t('profile_export'))}</span></button>
+              <button class="btn-soft" type="button" data-sact="profile-import"><svg class="ic"><use href="#i-open-file"/></svg><span>${esc(t('profile_import'))}</span></button>
+              <button class="btn-soft" type="button" data-sact="profile-reset"><svg class="ic"><use href="#i-refresh"/></svg><span>${esc(t('profile_reset'))}</span></button>
+              <button class="btn-soft danger" type="button" data-sact="profile-delete"><svg class="ic"><use href="#i-trash"/></svg><span>${esc(t('profile_delete'))}</span></button>
+            </div>
+          </div>
+        </section>
         <section class="gsection">
           <h2 class="section-label">${esc(t('lang_files'))}</h2>
           <div class="card gcard">
@@ -4973,18 +5294,18 @@
           <section class="card ccard">
             <div class="ccard-head"><h2 class="row-title">${esc(t('control_style_label'))}</h2><span class="helper">${esc(t('control_style_desc'))}</span></div>
             <div class="ctl-tiles">
-              ${styles.map(([v, l, d]) => `<button class="ctl-tile ${settings.controlStyle === v ? 'sel' : ''}" data-sact="style" data-val="${v}">
-                <div class="tpv ${v === 'bubbly' ? 'bubbly' : 'clean'}"><div class="tctrl">${previewControls(v)}</div></div>
+              ${styles.map(([v, l, d]) => `<button class="ctl-tile ${settings.controlStyle === v ? 'sel' : ''}" type="button" data-sact="style" data-val="${v}">
                 <div class="tfoot"><span class="radio"><i></i></span><div class="ttx"><div class="tname">${esc(t(l))}</div><div class="tdesc">${esc(t(d))}</div></div></div>
+                <div class="tpv ${v === 'bubbly' ? 'bubbly' : 'clean'}"><div class="tctrl">${previewControls(v)}</div></div>
               </button>`).join('')}
             </div>
           </section>
         </div>`;
     } else if (page === 'appearance') {
       const themes = [
-        ['arc', 'theme_arc', 'theme_arc_d', '#0A0614', '#130D22', '#1D1533', '#F7F3FF', '#B9AFD0', '#7F9BFF', '#B882FF', '#FF72C2'],
         ['ion', 'theme_ion', 'theme_ion_d', '#070613', '#111026', '#1B193C', '#F5F5F7', '#A9A9B4', '#5DCCFF', '#9390FF', '#FF7BCB'],
         ['orchid', 'theme_orchid', 'theme_orchid_d', '#120713', '#1D0D20', '#2A1430', '#FFF4FB', '#CDB0C6', '#FF7BC0', '#E56BFF', '#A28BFF'],
+        ['arc', 'theme_arc', 'theme_arc_d', '#0A0614', '#130D22', '#1D1533', '#F7F3FF', '#B9AFD0', '#7F9BFF', '#B882FF', '#FF72C2'],
         ['cobalt', 'theme_cobalt', 'theme_cobalt_d', '#050B1A', '#0B152A', '#12213F', '#F2F7FF', '#A9BAD9', '#56C8FF', '#8A96FF', '#E77FD8'],
       ];
       const opRow = (key, act, titleKey, descKey, min) => {
@@ -5056,6 +5377,7 @@
         </div>`;
     }
     body.innerHTML = html;
+    updateProfileUi();
     initSegIndicators(body);
     if (pageChanged) { body.classList.remove('page-in'); void body.offsetWidth; body.classList.add('page-in'); }
     if (page === 'about') { updateAboutUi(); if (IS_SETTINGS_WINDOW && updaterState.status === 'idle') checkForUpdates(false); }
@@ -5172,6 +5494,67 @@
       const b = e.target.closest('[data-sact]');
       if (!b) return;
       const a = b.dataset.sact;
+      if (a === 'profile-new') {
+        showProfileNameDialog('profile_name_title', '', async (name) => {
+          const p = { id: newProfileId(), builtin: false, name, settings: profileSettingsSnapshot(settings), subStyle: profileSubSnapshot(subStyle) };
+          profilesState.profiles.push(p);
+          profilesState.activeId = p.id;
+          saveProfilesState(true);
+          await applyProfileById(p.id);
+          toast(esc(t('profile_created')));
+        });
+        return;
+      }
+      if (a === 'profile-export') {
+        const p = activeProfile();
+        if (!p) return;
+        const payload = { formatVersion: 1, app: 'Reyna', appVersion: '0.1.8', name: profileDisplayName(p), settings: profileSettingsSnapshot(p.settings), subStyle: profileSubSnapshot(p.subStyle) };
+        try {
+          const out = await invoke('profile_export_dialog', { json: JSON.stringify(payload, null, 2), suggested: sanitizeProfileFileName(profileDisplayName(p)) });
+          if (out) toast(esc(t('profile_exported')));
+        } catch (err) { toast(esc(String(err))); }
+        return;
+      }
+      if (a === 'profile-import') {
+        try {
+          const raw = await invoke('profile_import_dialog');
+          if (!raw) return;
+          const imp = parseImportedProfile(raw);
+          if (!imp) { toast(esc(t('profile_bad_file'))); return; }
+          imp.name = uniqueProfileName(imp.name || t('profile_mine'));
+          profilesState.profiles.push(imp);
+          profilesState.activeId = imp.id;
+          saveProfilesState(true);
+          await applyProfileById(imp.id);
+          toast(esc(t('profile_imported')));
+        } catch (err) { toast(esc(String(err))); }
+        return;
+      }
+      if (a === 'profile-reset') {
+        const p = activeProfile();
+        if (!p) return;
+        showConfirm(t('profile_reset_confirm'), t('profile_reset'), async () => {
+          p.settings = profileSettingsSnapshot(DEFAULT_SETTINGS);
+          p.subStyle = profileSubSnapshot(DEFAULT_SUBSTYLE);
+          saveProfilesState(true);
+          await applyProfileById(p.id);
+          toast(esc(t('profile_reset_done')));
+        });
+        return;
+      }
+      if (a === 'profile-delete') {
+        const p = activeProfile();
+        if (!p || p.builtin) { toast(esc(t('profile_default_protected'))); return; }
+        showConfirm(t('profile_delete_confirm'), t('profile_delete'), async () => {
+          const id = p.id;
+          profilesState.profiles = profilesState.profiles.filter((x) => x.id !== id || x.builtin);
+          profilesState.activeId = 'default';
+          saveProfilesState(true);
+          await applyProfileById('default');
+          toast(esc(t('profile_deleted')));
+        });
+        return;
+      }
       if (a === 'subLangMenu') {
         const wrap = b.closest('.pb-pick');
         const menu = wrap && wrap.querySelector('.pb-pick-menu');
@@ -5243,6 +5626,8 @@
       if (e.target.id === 'langSearch') renderLangList(e.target.value);
     });
     host.addEventListener('change', (e) => {
+      const profSel = e.target.closest('select[data-profile-select]');
+      if (profSel) { applyProfileById(profSel.value); return; }
       const sel = e.target.closest('select[data-ssub]');
       if (!sel) return;
       settings[sel.dataset.ssub] = sel.value;
@@ -5401,13 +5786,25 @@
         if (!appWindow) return;
         try {
           if (a === 'min') await appWindow.minimize();
-          else if (a === 'max') { if (P.active && P.isFs) await toggleFullscreen(false); else await appWindow.toggleMaximize(); }
+          else if (a === 'max') { await toggleChromeFullscreen(); }
           else if (a === 'close') {
             if (IS_SETTINGS_WINDOW) { await appWindow.close(); return; }
             saveProgress(true); saveAll(); await appWindow.close();
           }
         } catch {}
       });
+    });
+    const homeTop = document.querySelector('#homeView .topbar');
+    if (homeTop) homeTop.addEventListener('dblclick', (e) => {
+      if (e.target.closest('button, input, select, textarea, a, .update-btn')) return;
+      e.preventDefault();
+      toggleChromeFullscreen();
+    });
+    const setTop = document.querySelector('#settingsView .s-top');
+    if (setTop) setTop.addEventListener('dblclick', (e) => {
+      if (e.target.closest('button, input, select, textarea, a')) return;
+      e.preventDefault();
+      toggleChromeFullscreen();
     });
     document.addEventListener('mousedown', async (e) => {
       if (e.button !== 0 || !appWindow) return;
@@ -5459,7 +5856,7 @@
         if (pick) { pick.hidden = true; const pb = pick.closest('.pb-pick')?.querySelector('.pb-pick-btn'); if (pb) pb.setAttribute('aria-expanded', 'false'); return; }
         if ($('#modalRoot').children.length) { closeModal(); return; }
         if (IS_SETTINGS_WINDOW || currentMode === 'settings') { closeSettings(); return; }
-        if (currentMode === 'player' && P.active && P.isFs) { e.preventDefault(); toggleFullscreen(false); return; }
+        if (P.isFs) { e.preventDefault(); toggleFullscreen(false); return; }
         if (anyOverlayOpen()) { closePopovers(); const qp = $('#queuePanel'); if (!qp.hidden) toggleQueue(false); wakeUi(); return; }
         if (currentMode === 'player' && P.active && settings.spotlightPreferred && $('#playerView').classList.contains('audio-mode') && canSpotlight()) { toggleSpotlight(false); return; }
         if (currentMode === 'player') leavePlayer();
@@ -5468,6 +5865,18 @@
       if (currentMode !== 'player' || !P.active) return;
       if (anyOverlayOpen() || !$('#langMenu').hidden) {
         if (is('m') && !e.ctrlKey && !e.altKey && !e.metaKey) { toggleMuted(); wakeUi(); }
+        if (!$('#langMenu').hidden || $('#modalRoot').children.length) return;
+        if (is('t') && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); const tb = $('#tracksBtn'); if (tb) tb.click(); wakeUi(); return; }
+        if (is('c') && !e.ctrlKey && !e.altKey && !e.metaKey) {
+          e.preventDefault();
+          const wasCC = !$('#ccMenu').hidden;
+          closePopovers();
+          if (wasCC && hasSubs()) toggleCC();
+          else if (hasSubs()) toggleCC();
+          else { const cb = $('#ccBtn'); if (cb) togglePopover('ccMenu', cb, renderCCMenu); }
+          wakeUi();
+          return;
+        }
         return;
       }
       const step = settings.skipStep || 10;
@@ -5511,9 +5920,15 @@
       if (e.key === '.' || code === 'Period') { e.preventDefault(); invoke('mpv_simple_command', { command: 'frame-step' }).catch(() => {}); wakeUi(); return; }
       if (e.key === '?' || (e.shiftKey && (code === 'Slash' || code === 'Digit7'))) { e.preventDefault(); showShortcuts(); wakeUi(); return; }
       if (is('t')) { e.preventDefault(); const b = $('#tracksBtn'); if (b) b.click(); wakeUi(); return; }
+      if (is('r')) { e.preventDefault(); P.loop = P.loop === 'off' ? 'all' : 'off'; renderQueue(); renderMoreMenu(); osd(t(P.loop === 'all' ? 'loop_all' : 'loop_off')); wakeUi(); return; }
       if (is('m')) { e.preventDefault(); toggleMuted(); wakeUi(); return; }
       if (is('f')) { e.preventDefault(); toggleFullscreen(); wakeUi(); return; }
-      if (is('c')) { e.preventDefault(); toggleCC(); wakeUi(); return; }
+      if (is('c')) {
+        e.preventDefault();
+        if (!hasSubs()) { const cb = $('#ccBtn'); if (cb) togglePopover('ccMenu', cb, renderCCMenu); }
+        else toggleCC();
+        wakeUi(); return;
+      }
       if (e.key >= '0' && e.key <= '9' && P.duration) {
         e.preventDefault();
         const pos = (parseInt(e.key, 10) / 10) * P.duration;
@@ -5615,9 +6030,15 @@
   }
   async function init() {
     await loadSettingsFile();
+    if (!hadSavedProfiles) {
+      const mine0 = activeProfile();
+      if (mine0 && !mine0.builtin) { mine0.settings = profileSettingsSnapshot(settings); mine0.subStyle = profileSubSnapshot(subStyle); }
+    }
+    store.set('reyna.profiles', profilesState);
     applyTheme();
     applyControlsOpacity();
     applyUiScale();
+    bindProfileSync();
     if (IS_SETTINGS_WINDOW) { await initSettingsWindow(); return; }
     try {
       listen('single-instance-open', (evt) => {
@@ -5650,6 +6071,9 @@
         repositionQueueItemMenu();
         saveWindowBounds();
         syncFullscreenState();
+        if (!IS_SETTINGS_WINDOW && appWindow && typeof appWindow.isMaximized === 'function') {
+          appWindow.isMaximized().then((m) => { if (m && !P.isFs) toggleFullscreen(true); }).catch(() => {});
+        }
       }, 140);
     };
     const finishMoveFx = () => {

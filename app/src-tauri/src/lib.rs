@@ -343,7 +343,7 @@ fn delete_to_recycle_bin(path: String) -> Result<(), String> {
 mod pipwin {
     use windows_sys::Win32::Foundation::{BOOL, HWND, LPARAM, RECT};
     use windows_sys::Win32::UI::WindowsAndMessaging::{
-        EnumChildWindows, GetClassNameW, GetClientRect, SetParent, SetWindowPos, HWND_BOTTOM,
+        EnumChildWindows, GetClassNameW, GetClientRect, IsWindowVisible, SetParent, SetWindowPos, HWND_BOTTOM,
         SWP_NOACTIVATE, SWP_SHOWWINDOW,
     };
 
@@ -404,6 +404,13 @@ mod pipwin {
     }
 
     pub fn refit_child(child: HWND, parent: HWND) -> Result<(), String> {
+        fit_child(child, parent)
+    }
+
+    pub fn refit_child_if_visible(child: HWND, parent: HWND) -> Result<(), String> {
+        if unsafe { IsWindowVisible(child) } == 0 {
+            return Ok(());
+        }
         fit_child(child, parent)
     }
 }
@@ -794,6 +801,21 @@ fn dialog_open_subtitle(window: WebviewWindow) -> Result<Vec<String>, String> {
 }
 
 #[tauri::command(async)]
+fn profile_export_dialog(window: WebviewWindow, json: String, suggested: String) -> Result<Option<String>, String> {
+    if json.len() > 1_500_000 {
+        return Err("profile is too large to export".into());
+    }
+    let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
+    media::save_profile_dialog(hwnd, &json, &suggested)
+}
+
+#[tauri::command(async)]
+fn profile_import_dialog(window: WebviewWindow) -> Result<Option<String>, String> {
+    let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
+    media::open_profile_dialog(hwnd)
+}
+
+#[tauri::command(async)]
 fn media_scan_folder(path: String) -> Result<Value, String> {
     Ok(Value::Array(media::scan_folder(&path)?))
 }
@@ -1060,6 +1082,19 @@ pub fn run() {
                     _ => {}
                 }
             }
+            #[cfg(windows)]
+            if window.label() == "main" {
+                if let tauri::WindowEvent::Resized(_) = event {
+                    let app = window.app_handle();
+                    if let Some(main) = app.get_webview_window("main") {
+                        if let Ok(h) = tauri_window_hwnd(&main) {
+                            if let Some(child) = pipwin::find_mpv_child(h) {
+                                let _ = pipwin::refit_child_if_visible(child, h);
+                            }
+                        }
+                    }
+                }
+            }
         })
         .invoke_handler(tauri::generate_handler![
             mpv_start,
@@ -1083,6 +1118,8 @@ pub fn run() {
             dialog_open_media,
             dialog_open_folder,
             dialog_open_subtitle,
+            profile_export_dialog,
+            profile_import_dialog,
             media_scan_folder,
             media_probe,
             media_thumb,
