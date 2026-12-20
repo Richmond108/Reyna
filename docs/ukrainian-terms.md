@@ -14,7 +14,7 @@ Rule from Richard: prefer native Slavic words over loanwords where they stay nat
 | System tray | таця |
 | Controls | управління |
 | Position | місце |
-| Queue | череда |
+| Queue | черед (чоловічий рід: череду, чередом, у череді) |
 | Skip step | стрибок |
 | Library | збірка |
 | Recent media | нещодавні файли |

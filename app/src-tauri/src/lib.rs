@@ -562,16 +562,21 @@ async fn install_update(app: AppHandle) -> Result<(), String> {
         .updater_builder()
         .header("Authorization", format!("Bearer {token}"))
         .map_err(|e| e.to_string())?
+        .header("Accept", "application/vnd.github.raw")
+        .map_err(|e| e.to_string())?
         .header("User-Agent", "reyna-updater")
         .map_err(|e| e.to_string())?
         .timeout(std::time::Duration::from_secs(600))
         .build()
         .map_err(|e| e.to_string())?;
-    let update = updater
+    let mut update = updater
         .check()
         .await
         .map_err(|e| e.to_string())?
         .ok_or_else(|| "no update available".to_string())?;
+    // The manifest request needs the GitHub raw Accept header; the asset
+    // download sets application/octet-stream itself only when Accept is absent.
+    update.headers.remove("accept");
     let emit_app = app.clone();
     update
         .download_and_install(
