@@ -442,6 +442,7 @@ fn enter_pip(app: AppHandle) -> Result<(), String> {
             .resizable(true)
             .decorations(false)
             .transparent(true)
+            .background_color(tauri::window::Color(0, 0, 0, 0))
             .shadow(true)
             .always_on_top(true)
             .skip_taskbar(true)
@@ -608,7 +609,9 @@ fn open_settings_window(app: AppHandle, page: Option<String>) -> Result<(), Stri
         .resizable(true)
         .decorations(false)
         .transparent(true)
+        .background_color(tauri::window::Color(0, 0, 0, 0))
         .shadow(true)
+        .visible(false)
         .center();
     builder.build().map_err(|e| format!("cannot open settings window: {e}"))?;
     Ok(())
@@ -951,8 +954,8 @@ pub fn run() {
     #[cfg(windows)]
     {
         let explicit_new_window = std::env::args().any(|a| a == "--new-window");
-        if !explicit_new_window && another_instance_is_running() {
-            let files = startup_files();
+        let files = startup_files();
+        if !explicit_new_window && !files.is_empty() && another_instance_is_running() {
             forward_files_to_running_instance(&files);
             focus_running_window();
             std::process::exit(0);
