@@ -2356,3 +2356,49 @@ html.is-resizing .player.mini-mode .video-surface, html.is-resizing .player.mini
 /* Round 3 polish 2 */
 .fld-input:focus, .fld-input:focus-visible { border-color: rgb(255 255 255 / .24) !important; box-shadow: none !important; outline: none !important; }
 .tool-body select.fld-input, .tool-lab select.fld-input { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px !important; }
+
+/* ==== Round 4 feedback 20.12.2026 (0.1.11) ==== */
+
+/* Account card: compact, no empty holes, buttons fill the row */
+.settings .profile-card { padding: 14px 16px 12px !important; display: flex; flex-direction: column; gap: 12px; }
+.profile-card .profile-pick-row { min-height: 0 !important; padding: 0 !important; gap: 16px !important; align-items: center; }
+.profile-card .profile-actions { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px !important; padding: 0 !important; width: 100%; }
+.profile-card .profile-actions .btn-soft { width: 100%; justify-content: center; height: 32px !important; padding: 0 8px !important; }
+.profile-card .profile-actions .btn-soft span { overflow: hidden; text-overflow: ellipsis; }
+.pb-pick-opt .pb-opt-check { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; color: var(--accent); }
+
+/* Toolbar customizer: compact editor, no three lanes, custom preset picker */
+.ct-dlg { width: 720px !important; min-height: 0 !important; height: auto !important; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); padding: 16px 20px 16px !important; overflow: visible !important; }
+.ct-dlg .ct-head { padding-bottom: 10px; border-bottom: 1px solid rgb(255 255 255 / .08); height: auto; align-items: center; }
+.ct-dlg .ct-profile-row { padding: 2px 4px 2px 10px !important; gap: 6px; }
+.ct-dlg .ct-pick-btn { min-width: 118px !important; max-width: 180px !important; height: 28px !important; padding: 0 4px 0 8px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; font-size: 12.5px !important; border-radius: 7px !important; gap: 6px !important; }
+.ct-dlg .ct-pick-btn:hover { background: rgb(255 255 255 / .06) !important; }
+.ct-dlg .ct-pick-btn .chev { width: 13px; height: 13px; }
+.ct-dlg .ct-pick-menu { right: 0; top: calc(100% + 4px); min-width: 100%; width: max-content; max-width: 220px; z-index: 90; }
+.ct-dlg .ct-cap { margin-top: 8px !important; }
+.ct-dlg .ct-editbar { position: relative; margin-top: 10px; height: 58px; flex: none; border-radius: 12px; border: 1px solid rgb(255 255 255 / .09); background: radial-gradient(120% 170% at 10% 0%, #19172d 0%, #0c0b13 52%, #08080d 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .05); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 8px; padding: 0 8px; }
+.ct-dlg .ct-zone { position: relative; display: flex; align-items: center; gap: 4px; min-height: 44px; min-width: 0; padding: 2px 4px; border-radius: 10px; border: 1px dashed transparent; transition: border-color .12s ease, background-color .12s ease; }
+.ct-dlg .ct-zone.l { justify-content: flex-start; }
+.ct-dlg .ct-zone.c { justify-content: center; min-width: 132px; }
+.ct-dlg .ct-zone.r { justify-content: flex-end; }
+.ct-dlg .ct-zone.ct-over { border-color: rgb(167 139 255 / .65); background: rgb(167 139 255 / .07); }
+.ct-dlg .ct-bchip { width: 36px !important; height: 36px !important; padding: 0 !important; border-radius: 10px !important; justify-content: center !important; flex-direction: row !important; gap: 0 !important; background: #1D1D22 !important; border: 1px solid rgb(255 255 255 / .13) !important; }
+.ct-dlg .ct-bchip .ct-tile { width: 26px !important; height: 26px !important; border-radius: 7px !important; background: transparent !important; border: 0 !important; }
+.ct-dlg .ct-bchip .ct-tile .ct-pic { width: 17px !important; height: 17px !important; }
+.ct-dlg .ct-bchip .ct-speedval { font-size: 11.5px !important; }
+.ct-dlg .ct-bchip.is-drag, .ct-dlg .ct-achip.is-drag { pointer-events: none; opacity: .42; }
+.ct-dlg .ct-avail { margin-top: 12px !important; flex: none; min-height: 0; }
+.ct-dlg .ct-avail-box { height: auto !important; min-height: 0 !important; max-height: 190px; overflow-y: auto !important; overflow-x: hidden !important; padding: 8px !important; display: flex !important; flex-wrap: wrap; gap: 6px !important; align-items: flex-start !important; border-radius: 12px !important; background: rgb(0 0 0 / .20) !important; }
+.ct-dlg .ct-achip { width: auto !important; height: 32px !important; flex-direction: row !important; padding: 0 9px 0 5px !important; gap: 6px !important; border-radius: 9px !important; font-size: 11.5px !important; line-height: 15px !important; }
+.ct-dlg .ct-achip .ct-tile { width: 24px !important; height: 24px !important; border-radius: 7px !important; }
+.ct-dlg .ct-achip .ct-tile .ct-pic { width: 15px !important; height: 15px !important; }
+.ct-dlg .ct-achip .ct-cap { max-width: none !important; height: auto !important; font-size: 11.5px !important; line-height: 15px !important; white-space: nowrap !important; display: inline !important; }
+.ct-dlg .ct-caret { top: 11px !important; height: 36px !important; width: 2px; }
+.ct-dlg .ct-dfoot { margin-top: 12px !important; height: 36px !important; }
+.ct-dlg .ct-lane-label { margin-bottom: 6px !important; font-size: 11.5px; }
+
+/* Resume notice: bottom left above the control board */
+.resume-note { top: auto !important; right: auto !important; bottom: 170px !important; left: 22px !important; animation: resumeLeftIn .22s ease-out !important; }
+@keyframes resumeLeftIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.resume-note.is-out { opacity: 0; transform: translateY(8px) !important; pointer-events: none; }
+@media (max-width: 720px) { .resume-note { top: auto !important; right: auto !important; bottom: 190px !important; left: 12px !important; } }

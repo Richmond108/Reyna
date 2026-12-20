@@ -65,7 +65,7 @@
       key_play: 'Play / Pause', key_seek_back: 'Skip back', key_seek_fwd: 'Skip forward',
       key_volume: 'Volume up / down', key_mute: 'Mute', key_fs: 'Fullscreen', key_cc: 'Subtitles on / off',
       key_snap: 'Save snapshot', key_back: 'Back / exit fullscreen',
-      whats_title: "What's new", whats_sub: 'Reyna 0.1.10', got_it: 'Got it', close: 'Close',
+      whats_title: "What's new", whats_sub: 'Reyna 0.1.11', got_it: 'Got it', close: 'Close',
       whats1: 'Real video thumbnails and a two column library with A to Z index',
       whats2: 'Continue Watching remembers your place in every file',
       whats3: 'mpv engine with subtitle tracks, audio tracks, speed and snapshots',
@@ -95,7 +95,7 @@
       customize_toolbar: 'Customize board', control_style_label: 'Control style',
       ct_title: 'Customize toolbar', ct_saves_cap: 'Saves as your Custom preset. Default stays unchanged.',
       ct_live_preview: 'Live preview', ct_ref_width: 'Preview width 1280 px',
-      ct_left_cluster: 'Left cluster', ct_center_cluster: 'Center', ct_right_cluster: 'Right cluster', ct_drag_reorder: 'Drag to reorder',
+      ct_left_cluster: 'Left cluster', ct_center_cluster: 'Middle', ct_right_cluster: 'Right cluster', ct_drag_reorder: 'Drag to reorder',
       ct_center_locked: 'Center, locked', ct_locked_every: 'Locked in every preset',
       ct_available: 'Available buttons', ct_drag_add: 'Drag onto a cluster to add',
       ct_reset_default: 'Reset to Default', ct_cancel: 'Cancel', ct_done: 'Done',
@@ -246,7 +246,7 @@
       key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
       key_volume: 'Гучніше / тихіше', key_mute: 'Без звуку', key_fs: 'Повний екран', key_cc: 'Субтитри увімк / вимк',
       key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.10', got_it: 'Зрозуміло', close: 'Закрити',
+      whats_title: 'Що нового', whats_sub: 'Reyna 0.1.11', got_it: 'Зрозуміло', close: 'Закрити',
       whats1: 'Справжні мініатюри відео та бібліотека у дві колонки з покажчиком А до Я',
       whats2: 'Продовжити перегляд пам\'ятає позицію в кожному файлі',
       whats3: 'Рушій mpv: доріжки субтитрів, звуку, бистрота відтворення і знімки',
@@ -277,7 +277,7 @@
       ct_title: 'Настроїти дошку', ct_saves_cap: 'Зберігається як ваш власний набір. Стандартний не змінюється.',
       ct_live_preview: 'Живий перегляд', ct_ref_width: 'Ширина перегляду 1280 px',
       ct_left_cluster: 'Лівий кластер', ct_right_cluster: 'Правий кластер', ct_drag_reorder: 'Перетягніть для порядку',
-      ct_center_locked: 'Центр, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
+      ct_center_locked: 'Середина, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
       ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у кластер, щоб додати',
       ct_reset_default: 'Скинути до стандарту', ct_cancel: 'Скасувати', ct_done: 'Готово',
       ct_cluster_full: '{side} кластер заповнено (6 додаткових кнопок). Спершу приберіть одну.',
@@ -496,7 +496,7 @@
     close_panel: 'Close',
     subs_auto_foreign: 'Foreign only',
     tool_no_file: 'Open a file first',
-    about_version: '0.1.10',
+    about_version: '0.1.11',
     wallpaper_set: 'Wallpaper set',
     record_started: 'Recording started',
     canceling: 'Cancelling...',
@@ -508,7 +508,7 @@
     lic_copyright_ytdlp: 'Copyright © yt-dlp contributors',
     lic_copyright_whisper: 'Copyright © ggml-org and whisper.cpp contributors',
     lic_text_ytdlp: 'yt-dlp is free software. Its source code is released under the Unlicense; the prebuilt Windows executable bundles GPLv3+ components and is distributed under GPLv3+. This software is provided without warranty; see the project repository for the full licence text.',
-    whats_date: 'v0.1.10 · 20 December 2026',
+    whats_date: 'v0.1.11 · 20 December 2026',
     wn_player: 'Player', wn_subtitles: 'Subtitles', wn_settings: 'Settings and tools',
     wn_p1: 'The seek bar previews the time and thumb live while dragging, without jumping back.',
     wn_p2: 'The player context menu is compact, scroll free and shows shortcuts on the right.',
@@ -559,7 +559,7 @@
     key_play: 'Відтворити / призупинити', key_seek_back: 'Назад', key_seek_fwd: 'Уперед',
     key_volume: 'Гучніше / тихіше', key_mute: 'Вимкнути звук', key_fs: 'На весь екран', key_cc: 'Підписи увімк / вимк',
     key_snap: 'Зберегти знімок', key_back: 'Назад / вийти з повного екрана',
-    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.10', got_it: 'Зрозуміло', close: 'Закрити',
+    whats_title: 'Що нового', whats_sub: 'Reyna 0.1.11', got_it: 'Зрозуміло', close: 'Закрити',
     whats1: 'Справжні мініатюри відео та збірка у дві колонки з покажчиком від А до Я',
     whats2: 'Продовжити перегляд пам’ятає час у кожному файлі',
     whats3: 'Рушій mpv: доріжки підписів і звуку, бистрота відтворення та знімки',
@@ -589,7 +589,7 @@
     customize_toolbar: 'Настроїти дошку', control_style_label: 'Стиль управління',
     ct_title: 'Настроїти дошку', ct_saves_cap: 'Зберігається як ваш свій набір. Звичайний не змінюється.',
     ct_live_preview: 'Живий перегляд', ct_ref_width: 'Ширина перегляду 1280 px',
-    ct_left_cluster: 'Лівий бік', ct_center_cluster: 'Центр', ct_right_cluster: 'Правий бік', ct_drag_reorder: 'Перетягніть, щоб змінити порядок',
+    ct_left_cluster: 'Лівий бік', ct_center_cluster: 'Середина', ct_right_cluster: 'Правий бік', ct_drag_reorder: 'Перетягніть, щоб змінити порядок',
     ct_center_locked: 'Середина, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
     ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у бік, щоб додати',
     ct_reset_default: 'Скинути до звичайного', ct_cancel: 'Відмінити', ct_done: 'Готово',
@@ -700,7 +700,7 @@
     aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
     aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
     aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Управління чередом відтворення',
-    kbd_to: 'до.', about_version: '0.1.10', about_build: 'збірка 2026.12.20',
+    kbd_to: 'до.', about_version: '0.1.11', about_build: 'збірка 2026.12.20',
     lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
     lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
     lic_copyright_mpv: 'Авторське право © учасники mpv, MPlayer і mplayer2',
@@ -796,7 +796,7 @@
     job_cancel: 'Відмінити завдання',
     close_panel: 'Закрити',
     tool_no_file: 'Спершу відкрийте файл',
-    about_version: '0.1.10',
+    about_version: '0.1.11',
     wallpaper_set: 'Шпалери змінено',
     record_started: 'Запис почато',
     canceling: 'Відміняю...',
@@ -808,7 +808,7 @@
     lic_copyright_ytdlp: 'Авторське право © учасники yt-dlp',
     lic_copyright_whisper: 'Авторське право © ggml-org і учасники whisper.cpp',
     lic_text_ytdlp: 'yt-dlp є вільним програмним забезпеченням. Вихідний код випущено під Unlicense; готова збірка для Windows містить складники GPLv3+ і поширюється під GPLv3+. Програмне забезпечення надається без гарантій; повний текст ліцензії дивіться в репозиторії проєкту.',
-    whats_date: 'v0.1.10 · 20 грудня 2026',
+    whats_date: 'v0.1.11 · 20 грудня 2026',
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і знаряддя',
     wn_p1: 'Смуга перемотування показує час і повзунок наживо під час перетягування, без стрибка назад.',
     wn_p2: 'Контекстне меню програвача компактне, без прокрутки, зі скороченнями клавіш праворуч.',
@@ -950,7 +950,7 @@
   function profileMenuHtml() {
     return profilesState.profiles.map((p) => {
       const on = p.id === profilesState.activeId;
-      return `<button type="button" class="pb-pick-opt ${on ? 'is-on' : ''}" data-profile-id="${escAttr(p.id)}" role="option" aria-selected="${on ? 'true' : 'false'}"><span class="pb-opt-main">${esc(profileDisplayName(p))}</span>${on ? '<svg class="pb-opt-check"><use href="#i-check"/></svg>' : ''}</button>`;
+      return `<button type="button" class="pb-pick-opt ${on ? 'is-on' : ''}" data-profile-id="${escAttr(p.id)}" role="option" aria-selected="${on ? 'true' : 'false'}"><span class="pb-opt-main">${esc(profileDisplayName(p))}</span>${on ? '<svg class="ic pb-opt-check"><use href="#i-check"/></svg>' : ''}</button>`;
     }).join('');
   }
   function updateProfileUi() {
@@ -1997,6 +1997,11 @@
   }
   let winMode = 'normal';
   let savedNormalBounds = null;
+  let customWindowSize = false;
+  const WIN_MIN_W = 960, WIN_MIN_H = 600;
+  function validNormalBounds(b) {
+    return !!(b && Number.isFinite(b.w) && Number.isFinite(b.h) && b.w >= WIN_MIN_W && b.h >= WIN_MIN_H);
+  }
   async function readWindowBounds() {
     if (!appWindow) return null;
     try {
@@ -2025,10 +2030,21 @@
       if (typeof b.x === 'number' && typeof b.y === 'number' && tauri.window.PhysicalPosition) await appWindow.setPosition(new tauri.window.PhysicalPosition(b.x, b.y));
     } catch {}
   }
+  async function resetWindowToNormalBounds() {
+    if (!appWindow) return;
+    await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
+    if (validNormalBounds(savedNormalBounds)) { await setPhysicalWindowBounds(savedNormalBounds); return; }
+    const stored = store.get('reyna.window', null);
+    if (validNormalBounds(stored)) { await setPhysicalWindowBounds(stored); return; }
+    await setLogicalWindowSize(1280, 800);
+    try { if (typeof appWindow.center === 'function') await appWindow.center(); } catch {}
+  }
   async function enterMiniPlayer() {
     if (!P.active || !P.file) return;
     if (winMode !== 'normal') await restoreWindowMode();
-    savedNormalBounds = await readWindowBounds();
+    const cur = await readWindowBounds();
+    if (validNormalBounds(cur)) savedNormalBounds = cur;
+    customWindowSize = false;
     winMode = 'mini';
     $('#playerView').classList.add('mini-mode');
     const mini = $('#miniUi');
@@ -2049,9 +2065,11 @@
     const mini = $('#miniUi');
     if (mini) mini.hidden = true;
     try { if (appWindow) await appWindow.setAlwaysOnTop(false); } catch {}
+    customWindowSize = false;
     if (prev === 'mini') {
-      await setWindowMinSize(960, 600);
-      if (savedNormalBounds) await setPhysicalWindowBounds(savedNormalBounds);
+      await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
+      if (validNormalBounds(savedNormalBounds)) await setPhysicalWindowBounds(savedNormalBounds);
+      else await resetWindowToNormalBounds();
       wakeUi();
     }
     applyAudioLayout();
@@ -2059,7 +2077,10 @@
   function leavePlayer() {
     dismissResumeNotice();
     saveProgress(true);
-    if (winMode === 'normal') setWindowMinSize(960, 600);
+    if (winMode === 'normal') {
+      setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
+      if (customWindowSize) { customWindowSize = false; resetWindowToNormalBounds(); }
+    }
     if (P.active) invoke('mpv_stop').catch(() => {});
     clearTimeout(P.idleTimer);
     if (winMode !== 'normal') restoreWindowMode();
@@ -4200,24 +4221,27 @@
     let draft = tbCloneLayout(tbProfileLayout(activeProfile));
     let initialDraft = JSON.stringify(draft);
     const profiles = ['default', 'minimal', 'custom'];
+    const pickOpts = () => profiles.map((p) => {
+      const on = p === activeProfile;
+      return `<button type="button" class="pb-pick-opt ${on ? 'is-on' : ''}" data-ct-preset="${p}" role="option" aria-selected="${on ? 'true' : 'false'}"><span class="pb-opt-main">${esc(t('preset_' + p))}</span>${on ? '<svg class="ic pb-opt-check"><use href="#i-check"/></svg>' : ''}</button>`;
+    }).join('');
     const html = `<section class="ct-dlg" role="dialog" aria-modal="true" aria-labelledby="ctTitle">
       <header class="ct-head">
         <h2 class="ct-title" id="ctTitle">${esc(t('ct_title'))}</h2>
         <div class="ct-profile-row">
-          <label class="ct-profile-label" for="ctProfile">${esc(t('ct_profile'))}</label>
-          <select class="sp-select ct-profile-select" id="ctProfile">${profiles.map((p) => `<option value="${p}" ${p === activeProfile ? 'selected' : ''}>${esc(t('preset_' + p))}</option>`).join('')}</select>
+          <span class="ct-profile-label" id="ctProfileLabel">${esc(t('ct_profile'))}</span>
+          <div class="pb-pick ct-pick">
+            <button class="pb-select pb-pick-btn ct-pick-btn" id="ctProfileBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ctProfileLabel ctProfileVal"><span class="pb-pick-val" id="ctProfileVal">${esc(t('preset_' + activeProfile))}</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+            <div class="pb-pick-menu ct-pick-menu" id="ctProfileMenu" role="listbox" hidden>${pickOpts()}</div>
+          </div>
         </div>
         <button class="ct-close" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ct-ic"><use href="#i-close"/></svg></button>
       </header>
       <p class="ct-cap">${esc(t('ct_saves_cap'))}</p>
-      <div class="ct-pvblock">
-        <div class="ct-pv-head"><span class="ct-pv-title">${esc(t('ct_live_preview'))}</span><span class="ct-pv-ref">${esc(t('ct_ref_width'))}</span></div>
-        <div class="ct-pstage" id="ctPreview" aria-hidden="true"></div>
-      </div>
-      <div class="ct-lanes ct-lanes3">
-        <div class="ct-lane-col"><div class="ct-lane-label"><span>${esc(t('ct_left_cluster'))}</span></div><div class="ct-lane" id="ctLaneLeft" role="list" aria-label="${escAttr(t('ct_left_cluster'))}"></div></div>
-        <div class="ct-lane-col"><div class="ct-lane-label"><span>${esc(t('ct_center_cluster'))}</span></div><div class="ct-lane" id="ctLaneCenter" role="list" aria-label="${escAttr(t('ct_center_cluster'))}"></div></div>
-        <div class="ct-lane-col"><div class="ct-lane-label"><span>${esc(t('ct_right_cluster'))}</span></div><div class="ct-lane" id="ctLaneRight" role="list" aria-label="${escAttr(t('ct_right_cluster'))}"></div></div>
+      <div class="ct-editbar" id="ctBar" role="list" aria-label="${escAttr(t('toolbar_label'))}">
+        <div class="ct-zone l" id="ctZoneLeft" role="group" aria-label="${escAttr(t('ct_left_cluster'))}"></div>
+        <div class="ct-zone c" id="ctZoneCenter" role="group" aria-label="${escAttr(t('ct_center_cluster'))}"></div>
+        <div class="ct-zone r" id="ctZoneRight" role="group" aria-label="${escAttr(t('ct_right_cluster'))}"></div>
       </div>
       <div class="ct-avail">
         <div class="ct-lane-label"><span>${esc(t('ct_available'))}</span></div>
@@ -4231,32 +4255,35 @@
       </footer>
     </section>`;
     openModal(html);
-    const modal = $('#modalRoot .ct-dlg');
+    const modal = document.querySelector('#modalRoot .ct-dlg');
     if (!modal) return;
-    const preview = $('#ctPreview');
-    const laneLeft = $('#ctLaneLeft'), laneCenter = $('#ctLaneCenter'), laneRight = $('#ctLaneRight');
-    const availBox = $('#ctAvail');
-    const profileSel = $('#ctProfile');
-    const lanes = { left: laneLeft, center: laneCenter, right: laneRight };
+    const availBox = modal.querySelector('#ctAvail');
+    const zones = { left: modal.querySelector('#ctZoneLeft'), center: modal.querySelector('#ctZoneCenter'), right: modal.querySelector('#ctZoneRight') };
+    const pickBtn = modal.querySelector('#ctProfileBtn');
+    const pickMenu = modal.querySelector('#ctProfileMenu');
+    const pickVal = modal.querySelector('#ctProfileVal');
     const chipIcon = (id) => id === 'speed' ? '<span class="ct-speedval">1×</span>' : `<svg class="ct-pic"><use href="#${TB_ICON[id] || 'i-more'}"/></svg>`;
     const capHtml = (id) => {
       const text = esc(tbLabel(id));
       return id === 'pip' ? text.replace(/ (в|in) /, '<br>$1 ') : text;
     };
-    const chipHtml = (id, from) => `<span class="ct-chip${from === 'avail' ? ' ct-add' : ''}" draggable="false" tabindex="0" role="listitem" data-tb-id="${id}" data-tb-from="${from}" aria-label="${escAttr(tbLabel(id))}" title="${escAttr(tbLabel(id))}"><span class="ct-tile">${chipIcon(id)}</span><span class="ct-cap">${capHtml(id)}</span></span>`;
+    const barChip = (id, side) => `<span class="ct-chip ct-bchip" draggable="false" tabindex="0" role="listitem" data-tb-id="${id}" data-tb-from="${side}" aria-label="${escAttr(tbLabel(id))}" title="${escAttr(tbLabel(id))}"><span class="ct-tile">${chipIcon(id)}</span></span>`;
+    const availChip = (id) => `<span class="ct-chip ct-achip ct-add" draggable="false" tabindex="0" role="listitem" data-tb-id="${id}" data-tb-from="avail" aria-label="${escAttr(tbLabel(id))}" title="${escAttr(tbLabel(id))}"><span class="ct-tile">${chipIcon(id)}</span><span class="ct-cap">${capHtml(id)}</span></span>`;
     const hiddenIds = () => TB_ALL.filter((id) => !draft.left.includes(id) && !draft.center.includes(id) && !draft.right.includes(id));
+    const syncPick = () => {
+      if (pickVal) pickVal.textContent = t('preset_' + activeProfile);
+      if (pickMenu) pickMenu.innerHTML = pickOpts();
+      if (pickBtn) pickBtn.setAttribute('aria-expanded', pickMenu && !pickMenu.hidden ? 'true' : 'false');
+    };
     const renderDraft = () => {
-      if (preview) {
-        preview.innerHTML = tbDialogPreviewHtml(draft);
-        preview.classList.toggle('ct-pstage-bubbly', settings.controlStyle === 'bubbly');
-      }
-      Object.keys(lanes).forEach((side) => { if (lanes[side]) lanes[side].innerHTML = draft[side].map((id) => chipHtml(id, side)).join(''); });
-      if (availBox) availBox.innerHTML = hiddenIds().map((id) => chipHtml(id, 'avail')).join('');
+      Object.keys(zones).forEach((side) => { if (zones[side]) zones[side].innerHTML = draft[side].map((id) => barChip(id, side)).join(''); });
+      if (availBox) availBox.innerHTML = hiddenIds().map(availChip).join('');
+      syncPick();
     };
     const markCustom = () => {
       if (activeProfile === 'custom') return;
       activeProfile = 'custom';
-      if (profileSel) profileSel.value = 'custom';
+      syncPick();
     };
     const moveItem = (id, from, toSide, index) => {
       if (!TB_ALL.includes(id)) return false;
@@ -4282,28 +4309,54 @@
     const cleanupDrag = () => {
       $$('.ct-caret', modal).forEach((n) => n.remove());
       $$('.ct-chip.is-drag', modal).forEach((n) => n.classList.remove('is-drag'));
-      ['#ctLaneLeft', '#ctLaneCenter', '#ctLaneRight', '#ctAvail', '#ctPreview'].forEach((sel) => { const n = modal.querySelector(sel); if (n) n.classList.remove('ct-over'); });
+      modal.querySelectorAll('.ct-zone, #ctAvail').forEach((n) => n.classList.remove('ct-over'));
     };
-    const laneIndexAt = (lane, clientX) => {
-      const chips = $$('.ct-chip:not(.ct-lock)', lane);
-      const rect = lane.getBoundingClientRect();
-      const px = clientX - rect.left + lane.scrollLeft;
-      for (let i = 0; i < chips.length; i++) {
-        const c = chips[i];
-        if (px < c.offsetLeft + c.offsetWidth / 2) return i;
-      }
-      return chips.length;
-    };
-    const placeCaret = (lane, index) => {
-      let caret = lane.querySelector('.ct-caret');
-      if (!caret) { caret = document.createElement('span'); caret.className = 'ct-caret'; caret.setAttribute('aria-hidden', 'true'); lane.appendChild(caret); }
-      const chips = $$('.ct-chip:not(.ct-lock)', lane);
-      let x = 6;
+    const placeCaret = (zone, index) => {
+      let caret = zone.querySelector('.ct-caret');
+      if (!caret) { caret = document.createElement('span'); caret.className = 'ct-caret'; caret.setAttribute('aria-hidden', 'true'); zone.appendChild(caret); }
+      const chips = $$('.ct-chip', zone);
+      let x = 4;
       if (index < chips.length) x = chips[index].offsetLeft - 4;
       else if (chips.length) { const last = chips[chips.length - 1]; x = last.offsetLeft + last.offsetWidth - 2; }
       caret.style.left = Math.max(2, x) + 'px';
     };
+    const dropTargetAt = (x, y) => {
+      const el = document.elementFromPoint(x, y);
+      if (!el) return null;
+      if (el.closest('#ctAvail')) return { side: 'avail' };
+      const zoneEl = el.closest('.ct-zone');
+      if (!zoneEl && !el.closest('#ctBar')) return null;
+      let zone = zoneEl;
+      if (!zone) {
+        const list = [zones.left, zones.center, zones.right].filter(Boolean);
+        zone = list.reduce((best, z) => { const r = z.getBoundingClientRect(); const d = Math.abs(x - (r.left + r.right) / 2); return d < best.d ? { z, d } : best; }, { z: list[0], d: Infinity }).z;
+      }
+      if (!zone) return null;
+      const side = zone.id === 'ctZoneLeft' ? 'left' : zone.id === 'ctZoneCenter' ? 'center' : 'right';
+      const chips = $$('.ct-chip', zone);
+      let idx = chips.length;
+      for (let i = 0; i < chips.length; i++) { const r = chips[i].getBoundingClientRect(); if (x < r.left + r.width / 2) { idx = i; break; } }
+      return { side, idx, zone };
+    };
     renderDraft();
+    if (pickBtn && pickMenu) {
+      pickBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = pickMenu.hidden;
+        $$('.pb-pick-menu').forEach((m) => { m.hidden = true; const pb = m.closest('.pb-pick')?.querySelector('.pb-pick-btn'); if (pb) pb.setAttribute('aria-expanded', 'false'); });
+        pickMenu.hidden = !open;
+        pickBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      pickMenu.addEventListener('click', (e) => {
+        const opt = e.target.closest('[data-ct-preset]');
+        if (!opt) return;
+        activeProfile = opt.dataset.ctPreset;
+        draft = tbCloneLayout(tbProfileLayout(activeProfile));
+        initialDraft = JSON.stringify(draft);
+        pickMenu.hidden = true;
+        renderDraft();
+      });
+    }
     let ptrDrag = null;
     modal.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
@@ -4318,32 +4371,18 @@
       if (!ptrDrag.active) {
         if (Math.hypot(e.clientX - ptrDrag.startX, e.clientY - ptrDrag.startY) < 4) return;
         ptrDrag.active = true;
-        ptrDrag.chip.classList.add('is-drag');
         document.body.classList.add('ct-dragging');
-        const mr = $('#modalRoot'); if (mr) mr._lockCloseUntil = Date.now() + 900;
+        const mr = document.querySelector('#modalRoot'); if (mr) mr._lockCloseUntil = Date.now() + 900;
       }
       cleanupDrag();
       ptrDrag.chip.classList.add('is-drag');
+      const t = dropTargetAt(e.clientX, e.clientY);
       ptrDrag.side = null;
-      const target = document.elementFromPoint(e.clientX, e.clientY);
-      if (!target) return;
-      const lane = target.closest('#ctLaneLeft, #ctLaneCenter, #ctLaneRight');
-      if (lane) {
-        const side = lane.id === 'ctLaneLeft' ? 'left' : lane.id === 'ctLaneCenter' ? 'center' : 'right';
-        lane.classList.add('ct-over');
-        const idx = laneIndexAt(lane, e.clientX);
-        placeCaret(lane, idx);
-        ptrDrag.side = side; ptrDrag.idx = idx;
-        return;
-      }
-      if (target.closest('#ctAvail')) { availBox.classList.add('ct-over'); ptrDrag.side = 'avail'; return; }
-      if (target.closest('#ctPreview')) {
-        const r = preview.getBoundingClientRect();
-        const rel = (e.clientX - r.left) / Math.max(1, r.width);
-        const side = rel < 1 / 3 ? 'left' : rel < 2 / 3 ? 'center' : 'right';
-        preview.classList.add('ct-over');
-        ptrDrag.side = side; ptrDrag.idx = draft[side].length;
-      }
+      if (!t) return;
+      if (t.side === 'avail') { availBox.classList.add('ct-over'); ptrDrag.side = 'avail'; return; }
+      t.zone.classList.add('ct-over');
+      placeCaret(t.zone, t.idx);
+      ptrDrag.side = t.side; ptrDrag.idx = t.idx;
     });
     const endPointerDrag = (e) => {
       if (!ptrDrag || (e && e.pointerId !== undefined && e.pointerId !== ptrDrag.pointerId)) return;
@@ -4372,17 +4411,18 @@
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         if (from === 'avail') { moveItem(id, from, 'center', draft.center.length); focusChip(id); }
+        else { moveItem(id, from, 'avail'); focusChip(id); }
         return;
       }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
         const dir = e.key === 'ArrowLeft' ? -1 : 1;
-        if (from === 'avail') { moveItem(id, from, dir < 0 ? 'left' : 'right', draft[dir < 0 ? 'left' : 'right'].length); focusChip(id); return; }
+        if (from === 'avail') { const ns = dir < 0 ? 'left' : 'right'; moveItem(id, from, ns, draft[ns].length); focusChip(id); return; }
         const idx = draft[from].indexOf(id);
         const target = idx + dir;
         if (target < 0 || target >= draft[from].length) {
           const ns = sideList[Math.max(0, Math.min(2, sideList.indexOf(from) + dir))];
-          if (ns !== from) { moveItem(id, from, ns, draft[ns].length); focusChip(id); }
+          if (ns !== from) { moveItem(id, from, ns, dir < 0 ? draft[ns].length : 0); focusChip(id); }
         } else {
           const before = JSON.stringify(draft);
           draft[from].splice(idx, 1); draft[from].splice(target, 0, id);
@@ -4393,26 +4433,18 @@
       }
       if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
         e.preventDefault();
-        if (from === 'avail') return;
-        const ns = sideList[Math.max(0, Math.min(2, sideList.indexOf(from) + (e.key === 'ArrowUp' ? -1 : 1)))];
-        if (ns !== from) { moveItem(id, from, ns, draft[ns].length); focusChip(id); }
+        if (from === 'avail' || e.key === 'ArrowDown') return;
+        moveItem(id, from, 'avail'); focusChip(id);
       }
     });
-    if (profileSel) profileSel.addEventListener('change', () => {
-      activeProfile = profileSel.value;
-      draft = tbCloneLayout(tbProfileLayout(activeProfile));
-      initialDraft = JSON.stringify(draft);
-      renderDraft();
-    });
-    const resetBtn = $('#ctReset');
+    const resetBtn = modal.querySelector('#ctReset');
     if (resetBtn) resetBtn.addEventListener('click', () => {
       activeProfile = 'default';
-      if (profileSel) profileSel.value = 'default';
       draft = tbCloneLayout(TB_DEFAULT_LAYOUT);
       initialDraft = JSON.stringify(draft);
       renderDraft();
     });
-    const doneBtn = $('#ctDone');
+    const doneBtn = modal.querySelector('#ctDone');
     if (doneBtn) doneBtn.addEventListener('click', () => {
       const next = tbNormalizeLayout(draft);
       const changed = JSON.stringify(next) !== JSON.stringify(JSON.parse(initialDraft));
@@ -4668,10 +4700,14 @@
   }
   async function originalVideoSize() {
     if (!appWindow) return;
+    if (winMode !== 'normal') await restoreWindowMode();
     const w = P.videoW || (P.file && P.file.width) || 0;
     const h = P.videoH || (P.file && P.file.height) || 0;
     if (!w || !h) { toast(esc(t('tool_no_file'))); return; }
     try {
+      const cur = await readWindowBounds();
+      if (validNormalBounds(cur)) savedNormalBounds = cur;
+      customWindowSize = true;
       const sw = (window.screen && window.screen.availWidth) || 1920;
       const sh = (window.screen && window.screen.availHeight) || 1080;
       const factor = Math.min(1, (sw - 40) / w, (sh - 80) / h);
@@ -5308,8 +5344,7 @@
       html = `
         <div class="cstack">
           <section class="card ccard">
-            <div class="ccard-head"><h2 class="row-title">${esc(t('toolbar_label'))}</h2><span class="helper">${esc(t('live_preview'))}</span></div>
-            <div class="stage ${settings.controlStyle === 'bubbly' ? 'stage-bubbly' : ''}" id="tbStage">${tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'))}</div>
+            <div class="ccard-head"><h2 class="row-title">${esc(t('toolbar_label'))}</h2></div>
             <div class="preset-row">
               <span class="preset-label">${esc(t('preset_label'))}</span>
               <div class="sseg c3">${['default', 'minimal', 'custom'].map((v) => `<button class="sseg-btn ${settings.toolbarPreset === v ? 'is-on' : ''}" data-sact="preset" data-val="${v}">${esc(t('preset_' + v))}</button>`).join('')}<span class="seg-ind" aria-hidden="true"></span></div>
@@ -5551,7 +5586,7 @@
       if (a === 'profile-export') {
         const p = activeProfile();
         if (!p) return;
-        const payload = { formatVersion: 1, app: 'Reyna', appVersion: '0.1.10', name: profileDisplayName(p), settings: profileSettingsSnapshot(p.settings), subStyle: profileSubSnapshot(p.subStyle) };
+        const payload = { formatVersion: 1, app: 'Reyna', appVersion: '0.1.11', name: profileDisplayName(p), settings: profileSettingsSnapshot(p.settings), subStyle: profileSubSnapshot(p.subStyle) };
         try {
           const out = await invoke('profile_export_dialog', { json: JSON.stringify(payload, null, 2), suggested: sanitizeProfileFileName(profileDisplayName(p)) });
           if (out) toast(esc(t('profile_exported')));
@@ -6003,19 +6038,22 @@
   }
 
   async function saveWindowBounds() {
-    if (!appWindow || !settings.rememberWindow || winMode !== 'normal' || currentMode === 'settings') return;
+    if (!appWindow || !settings.rememberWindow || winMode !== 'normal' || currentMode === 'settings' || customWindowSize) return;
     try {
       const s = await appWindow.outerSize();
+      if (s.width < WIN_MIN_W || s.height < WIN_MIN_H) return;
       const p = await appWindow.outerPosition();
       store.set('reyna.window', { w: s.width, h: s.height, x: p.x, y: p.y });
     } catch {}
   }
   async function restoreWindowBounds() {
-    if (!appWindow || !settings.rememberWindow) return;
+    if (!appWindow) return;
+    await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
+    if (!settings.rememberWindow) return;
     const b = store.get('reyna.window', null);
-    if (!b || b.w < 900 || b.h < 560) return;
+    if (!validNormalBounds(b)) return;
     try {
-      if (b.w && b.h && tauri.window.PhysicalSize) await appWindow.setSize(new tauri.window.PhysicalSize(b.w, b.h));
+      if (tauri.window.PhysicalSize) await appWindow.setSize(new tauri.window.PhysicalSize(b.w, b.h));
       if (typeof b.x === 'number' && typeof b.y === 'number' && tauri.window.PhysicalPosition) await appWindow.setPosition(new tauri.window.PhysicalPosition(b.x, b.y));
     } catch {}
   }
