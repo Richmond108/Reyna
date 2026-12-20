@@ -73,6 +73,26 @@ fn stem_and_parent(path: &Path) -> (PathBuf, String) {
     (parent, stem)
 }
 
+fn output_path(out_path: Option<String>, dir: &Path, stem: &str, suffix: &str, ext: &str) -> Result<PathBuf, String> {
+    if let Some(raw) = out_path {
+        let raw = raw.trim();
+        if !raw.is_empty() {
+            let mut p = PathBuf::from(raw);
+            let clean_ext = ext.trim_start_matches('.');
+            if p.extension().is_none() && !clean_ext.is_empty() {
+                p.set_extension(clean_ext);
+            }
+            if let Some(parent) = p.parent() {
+                if !parent.as_os_str().is_empty() {
+                    std::fs::create_dir_all(parent).map_err(|e| format!("cannot create output folder: {e}"))?;
+                }
+            }
+            return Ok(p);
+        }
+    }
+    Ok(unique_file(dir, stem, suffix, ext))
+}
+
 fn unique_file(dir: &Path, stem: &str, suffix: &str, ext: &str) -> PathBuf {
     let mut n = 1;
     loop {
@@ -237,6 +257,7 @@ pub fn tool_trim(
     start: f64,
     end: f64,
     lossless: bool,
+    out_path: Option<String>,
     job_id: String,
 ) -> Result<String, String> {
     let src = check_source(&path)?;
@@ -246,11 +267,7 @@ pub fn tool_trim(
         return Err("the end time must be after the start time".into());
     }
     let (dir, stem) = stem_and_parent(&src);
-    let out = if lossless {
-        unique_file(&dir, &stem, "_cut", ".mkv")
-    } else {
-        unique_file(&dir, &stem, "_cut", ".mp4")
-    };
+    let out = output_path(out_path, &dir, &stem, "_cut", if lossless { ".mkv" } else { ".mp4" })?;
     let mut args: Vec<String> = vec![
         "-hide_banner".into(), "-y".into(), "-loglevel".into(), "error".into(),
         "-progress".into(), "pipe:1".into(), "-nostats".into(),
@@ -274,12 +291,13 @@ pub fn tool_compress(
     quality: String,
     fps: Option<u32>,
     duration: Option<f64>,
+    out_path: Option<String>,
     job_id: String,
 ) -> Result<String, String> {
     let src = check_source(&path)?;
     let ffmpeg = resolve_ffmpeg(&app)?;
     let (dir, stem) = stem_and_parent(&src);
-    let out = unique_file(&dir, &stem, "_compressed", ".mp4");
+    let out = output_path(out_path, &dir, &stem, "_compressed", ".mp4")?;
     let crf = match quality.as_str() {
         "high" => "18",
         "small" => "28",
@@ -309,12 +327,13 @@ pub fn tool_mp3(
     path: String,
     quality: String,
     duration: Option<f64>,
+    out_path: Option<String>,
     job_id: String,
 ) -> Result<String, String> {
     let src = check_source(&path)?;
     let ffmpeg = resolve_ffmpeg(&app)?;
     let (dir, stem) = stem_and_parent(&src);
-    let out = unique_file(&dir, &stem, "", ".mp3");
+    let out = output_path(out_path, &dir, &stem, "", ".mp3")?;
     let mut args: Vec<String> = vec![
         "-hide_banner".into(), "-y".into(), "-loglevel".into(), "error".into(),
         "-progress".into(), "pipe:1".into(), "-nostats".into(),
@@ -420,6 +439,7 @@ pub fn tool_transcribe(
     path: String,
     language: String,
     model: String,
+    out_path: Option<String>,
     job_id: String,
 ) -> Result<String, String> {
     let src = check_source(&path)?;
@@ -436,7 +456,16 @@ pub fn tool_transcribe(
     run_ffmpeg(&app, &job_id, &ffmpeg, &args, 0.0, &wav)?;
     let (dir, stem) = stem_and_parent(&src);
     let suffix = match language.as_str() { "uk" => "_uk", "en" => "_en", _ => "_transcript" };
-    let base_out = unique_file(&dir, &stem, suffix, "");
+    let base_out = match out_path.filter(|p| !p.trim().is_empty()) {
+        Some(raw) => {
+            let p = PathBuf::from(raw.trim());
+            let parent = p.parent().map(|x| x.to_path_buf()).unwrap_or_else(|| dir.clone());
+            let name = p.file_stem().map(|x| x.to_string_lossy().to_string()).unwrap_or_else(|| format!("{stem}{suffix}"));
+            if !parent.as_os_str().is_empty() { let _ = std::fs::create_dir_all(&parent); }
+            parent.join(name)
+        }
+        None => unique_file(&dir, &stem, suffix, ""),
+    };
     let out_base = base_out.to_string_lossy().to_string();
     let lang = match language.as_str() { "uk" => "uk", "en" => "en", _ => "auto" };
     let wargs: Vec<String> = vec![

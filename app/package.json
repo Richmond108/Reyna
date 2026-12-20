@@ -1,7 +1,7 @@
 {
   "name": "reyna",
   "private": true,
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Reyna: a fast, private Windows video and audio player (Tauri 2 + mpv).",
   "license": "GPL-3.0-or-later",
   "scripts": {

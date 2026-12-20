@@ -816,6 +816,12 @@ fn profile_import_dialog(window: WebviewWindow) -> Result<Option<String>, String
 }
 
 #[tauri::command(async)]
+fn pick_save_path(window: WebviewWindow, title: String, suggested: String, ext: String) -> Result<Option<String>, String> {
+    let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
+    media::pick_save_path_dialog(hwnd, &title, &suggested, &ext)
+}
+
+#[tauri::command(async)]
 fn media_scan_folder(path: String) -> Result<Value, String> {
     Ok(Value::Array(media::scan_folder(&path)?))
 }
@@ -1120,6 +1126,7 @@ pub fn run() {
             dialog_open_subtitle,
             profile_export_dialog,
             profile_import_dialog,
+            pick_save_path,
             media_scan_folder,
             media_probe,
             media_thumb,

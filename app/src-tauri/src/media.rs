@@ -237,6 +237,33 @@ mod win {
         Ok(Some(path))
     }
 
+    pub fn pick_save_path(hwnd: isize, title: &str, suggested: &str, ext: &str) -> Result<Option<String>, String> {
+        let ext_clean = ext.trim_start_matches('.').to_string();
+        let label = if ext_clean.is_empty() { "Output file".to_string() } else { format!("{ext_clean} file") };
+        let filter = format!("{label}\0*.{ext_clean}\0All files\0*.*\0");
+        let filter_w: Vec<u16> = filter.encode_utf16().collect();
+        let title_w = wide(if title.trim().is_empty() { "Save file" } else { title });
+        let ext_w = wide(&ext_clean);
+        let mut buf = vec![0u16; 1024];
+        let name_utf16: Vec<u16> = suggested.encode_utf16().take(900).collect();
+        for (i, c) in name_utf16.iter().enumerate() { buf[i] = *c; }
+        let mut ofn: OPENFILENAMEW = unsafe { std::mem::zeroed() };
+        ofn.lStructSize = std::mem::size_of::<OPENFILENAMEW>() as u32;
+        ofn.hwndOwner = hwnd as HWND;
+        ofn.lpstrFilter = filter_w.as_ptr();
+        ofn.nFilterIndex = 1;
+        ofn.lpstrFile = buf.as_mut_ptr();
+        ofn.nMaxFile = buf.len() as u32;
+        ofn.lpstrTitle = title_w.as_ptr();
+        ofn.lpstrDefExt = ext_w.as_ptr();
+        ofn.Flags = OFN_EXPLORER | OFN_PATHMUSTEXIST | OFN_OVERWRITEPROMPT | OFN_NOCHANGEDIR | OFN_HIDEREADONLY;
+        let ok: BOOL = unsafe { GetSaveFileNameW(&mut ofn) };
+        if ok == 0 { return Ok(None); }
+        let len = buf.iter().position(|&c| c == 0).unwrap_or(0);
+        if len == 0 { return Ok(None); }
+        Ok(Some(String::from_utf16_lossy(&buf[..len])))
+    }
+
     pub fn open_profile(hwnd: isize) -> Result<Option<String>, String> {
         let filter = "Reyna profile\0*.json\0All files\0*.*\0";
         let filter_w: Vec<u16> = filter.encode_utf16().collect();
@@ -314,6 +341,9 @@ mod win {
     pub fn open_profile(_hwnd: isize) -> Result<Option<String>, String> {
         Err("native dialogs are implemented for Windows only".into())
     }
+    pub fn pick_save_path(_hwnd: isize, _title: &str, _suggested: &str, _ext: &str) -> Result<Option<String>, String> {
+        Err("native dialogs are implemented for Windows only".into())
+    }
 }
 
 pub fn open_file_dialog(hwnd: isize) -> Result<Vec<String>, String> {
@@ -334,6 +364,10 @@ pub fn save_profile_dialog(hwnd: isize, json: &str, suggested: &str) -> Result<O
 
 pub fn open_profile_dialog(hwnd: isize) -> Result<Option<String>, String> {
     win::open_profile(hwnd)
+}
+
+pub fn pick_save_path_dialog(hwnd: isize, title: &str, suggested: &str, ext: &str) -> Result<Option<String>, String> {
+    win::pick_save_path(hwnd, title, suggested, ext)
 }
 
 fn collect_media(dir: &Path, depth: u32, out: &mut Vec<Value>, limit: usize) {

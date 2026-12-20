@@ -283,21 +283,24 @@
             <div class="mini-thumb" id="miniThumb"></div>
           </div>
           <div class="mini-row">
-            <div class="mini-cluster">
+            <div class="mini-cluster mini-left">
+              <div class="mini-vol">
+                <button class="mini-vbtn" id="miniMute" type="button" data-i18n-title="mute" title="Mute" data-i18n-aria="mute" aria-label="Mute"><svg class="ic" id="miniVolIcon"><use href="#i-volume"/></svg></button>
+                <div class="mini-vtrk" id="miniVolTrack" role="slider" data-i18n-aria="tb_volume" aria-label="Volume" tabindex="0"><div class="mini-vfill" id="miniVolFill"></div><div class="mini-vknob" id="miniVolKnob"></div></div>
+              </div>
+            </div>
+            <div class="mini-cluster mini-center">
               <button class="mini-btn" id="miniBack" type="button" title="Back 10 s" aria-label="Back 10 s"><svg class="ic"><use href="#i-skipback"/></svg></button>
               <button class="mini-play" id="miniPlay" type="button" data-i18n-title="play" title="Play" data-i18n-aria="play" aria-label="Play"><svg class="ic" id="miniPlayIcon"><use href="#i-play"/></svg></button>
               <button class="mini-btn" id="miniFwd" type="button" title="Forward 10 s" aria-label="Forward 10 s"><svg class="ic"><use href="#i-skipfwd"/></svg></button>
             </div>
             <div class="mini-cluster mini-right">
-              <div class="mini-vol">
-                <button class="mini-vbtn" id="miniMute" type="button" data-i18n-title="mute" title="Mute" data-i18n-aria="mute" aria-label="Mute"><svg class="ic" id="miniVolIcon"><use href="#i-volume"/></svg></button>
-                <div class="mini-vtrk" id="miniVolTrack" role="slider" data-i18n-aria="tb_volume" aria-label="Volume" tabindex="0"><div class="mini-vfill" id="miniVolFill"></div><div class="mini-vknob" id="miniVolKnob"></div></div>
-              </div>
               <button class="mini-btn sm" id="miniSnap" type="button" data-i18n-title="snapshot" title="Snapshot" data-i18n-aria="snapshot" aria-label="Snapshot"><svg class="ic"><use href="#i-camera"/></svg></button>
               <button class="mini-btn sm" id="miniExpand" type="button" data-i18n-title="restore_window" title="Restore window" data-i18n-aria="restore_window" aria-label="Restore window"><svg class="ic"><use href="#i-fullscreen"/></svg></button>
             </div>
           </div>
         </div>
+        <div class="mini-idle-bar" aria-hidden="true"><i id="miniIdleFill"></i></div>
       </div>
 
       <header class="p-top" id="pTop">
