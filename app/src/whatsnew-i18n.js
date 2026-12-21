@@ -5,13 +5,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Qrupdakı düymələr uyğun gəlmədikdə başqa cərgəyə bükülür.",
     "wn_p3": "Pleyerdə düymələr əvvəlcə büzülür və sonra bükülür; heç bir düymə gizlənmir.",
     "wn_subtitles": "Dil siyahısı",
-    "wn_s1": "Dil sırası indi ingilis, ukrayna, sonra qalanları əlifba sırası ilədir.",
+    "wn_s1": "Dil sırası indi MarkIt-ə uyğun gəlir: İngilis, Ukrayna, sonra MarkIt-də istifadə edilən eyni Google üslublu skript sırası.",
     "wn_s2": "Polyak dili artıq digər dillərdən üstün deyil.",
     "wn_s3": "Seçilmiş dil hələ də proqram gradientini alır və siyahı onun üzərində açılır.",
     "wn_settings": "Pəncərə və buraxın",
     "wn_f1": "Qrupun tam xəbərdarlığı getdi və boş lövhə mesajı əlavə edilmədi.",
     "wn_f2": "Alətlər paneli redaktoru daha geniş açılır ki, daha böyük qrupları təşkil etmək daha asan olsun.",
-    "wn_f3": "0.1.24 versiyası daxili yeniləyici üçün ictimai buraxılış lentində dərc edilmişdir."
+    "wn_f3": "0.1.25 versiyası daxili yeniləyici üçün ictimai buraxılış lentində dərc edilmişdir."
   },
   "id": {
     "wn_player": "Bilah alat dan kontrol",
@@ -19,13 +19,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Tombol-tombol dalam grup akan dililitkan ke baris lain jika tidak pas.",
     "wn_p3": "Di pemutar, tombol dikecilkan terlebih dahulu lalu dibungkus; tidak ada tombol yang disembunyikan.",
     "wn_subtitles": "Daftar bahasa",
-    "wn_s1": "Urutan bahasa sekarang adalah Inggris, Ukraina, lalu sisanya berdasarkan abjad.",
+    "wn_s1": "Urutan bahasa sekarang cocok dengan MarkIt: Inggris, Ukraina, lalu urutan skrip gaya Google yang sama yang digunakan di MarkIt.",
     "wn_s2": "Bahasa Polandia tidak lagi disematkan di atas bahasa lainnya.",
     "wn_s3": "Bahasa yang dipilih masih mendapatkan gradien aplikasi, dan daftarnya terbuka.",
     "wn_settings": "Jendela dan lepaskan",
     "wn_f1": "Peringatan penuh grup hilang, dan tidak ada pesan papan kosong yang ditambahkan.",
     "wn_f2": "Editor toolbar terbuka lebih lebar sehingga grup yang lebih besar lebih mudah diatur.",
-    "wn_f3": "Versi 0.1.24 diterbitkan pada feed rilis publik untuk pembaru bawaan."
+    "wn_f3": "Versi 0.1.25 diterbitkan pada feed rilis publik untuk pembaru bawaan."
   },
   "ms": {
     "wn_player": "Bar alat dan kawalan",
@@ -33,13 +33,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Butang dalam kumpulan membalut ke baris lain apabila ia tidak muat.",
     "wn_p3": "Dalam pemain, butang mengecut dahulu dan kemudian membalut; tiada butang tersembunyi.",
     "wn_subtitles": "Senarai bahasa",
-    "wn_s1": "Susunan bahasa kini ialah bahasa Inggeris, Ukraine, kemudian selebihnya dalam susunan abjad.",
+    "wn_s1": "Susunan bahasa kini sepadan dengan MarkIt: Inggeris, Ukraine, kemudian susunan skrip gaya Google yang sama yang digunakan dalam MarkIt.",
     "wn_s2": "Poland tidak lagi disematkan di atas bahasa lain.",
     "wn_s3": "Bahasa yang dipilih masih mendapat kecerunan apl dan senarai dibuka padanya.",
     "wn_settings": "Tingkap dan lepaskan",
     "wn_f1": "Amaran penuh kumpulan telah hilang dan tiada mesej papan kosong ditambahkan.",
     "wn_f2": "Editor bar alat dibuka lebih luas supaya kumpulan yang lebih besar lebih mudah diatur.",
-    "wn_f3": "Versi 0.1.24 diterbitkan pada suapan keluaran awam untuk pengemas kini terbina dalam."
+    "wn_f3": "Versi 0.1.25 diterbitkan pada suapan keluaran awam untuk pengemas kini terbina dalam."
   },
   "cs": {
     "wn_player": "Panel nástrojů a ovládací prvky",
@@ -47,13 +47,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Tlačítka ve skupině se zabalí do jiného řádku, když se nevejdou.",
     "wn_p3": "V přehrávači se tlačítka nejprve zmenšují a poté zabalují; žádné tlačítko není skryté.",
     "wn_subtitles": "Seznam jazyků",
-    "wn_s1": "Pořadí jazyků je nyní angličtina, ukrajinština a zbytek v abecedním pořadí.",
+    "wn_s1": "Pořadí jazyků nyní odpovídá MarkIt: angličtina, ukrajinština, pak stejné pořadí skriptů ve stylu Google jako v MarkIt.",
     "wn_s2": "Polština již není postavena nad ostatní jazyky.",
     "wn_s3": "Vybraný jazyk stále získá přechod aplikace a otevře se na něm seznam.",
     "wn_settings": "Okno a uvolnění",
     "wn_f1": "Varování plné skupiny je pryč a nebyla přidána žádná prázdná zpráva na nástěnce.",
     "wn_f2": "Editor panelu nástrojů se otevírá širší, takže lze snáze uspořádat větší skupiny.",
-    "wn_f3": "Verze 0.1.24 je publikována ve veřejném kanálu pro vydání vestavěného aktualizačního programu."
+    "wn_f3": "Verze 0.1.25 je publikována ve veřejném kanálu pro vydání vestavěného aktualizačního programu."
   },
   "cy": {
     "wn_player": "Bar offer a rheolyddion",
@@ -61,13 +61,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Mae botymau mewn grŵp yn lapio ar res arall pan nad ydynt yn ffitio.",
     "wn_p3": "Yn y chwaraewr, mae botymau yn crebachu yn gyntaf ac yna'n lapio; does dim botwm wedi'i guddio.",
     "wn_subtitles": "Rhestr iaith",
-    "wn_s1": "Mae trefn iaith bellach yn Saesneg, Wcreineg, yna'r gweddill yn nhrefn yr wyddor.",
+    "wn_s1": "Mae trefn iaith bellach yn cyfateb i MarkIt: Saesneg, Wcreineg, yna'r un drefn sgript arddull Google a ddefnyddir yn MarkIt.",
     "wn_s2": "Nid yw Pwyleg bellach yn uwch na'r ieithoedd eraill.",
     "wn_s3": "Mae'r iaith a ddewiswyd yn dal i gael graddiant yr ap, ac mae'r rhestr yn agor arno.",
     "wn_settings": "Ffenestr a rhyddhau",
     "wn_f1": "Mae rhybudd llawn y grŵp wedi mynd, ac ni ychwanegwyd neges fwrdd wag.",
     "wn_f2": "Mae golygydd y bar offer yn agor yn ehangach fel bod grwpiau mwy yn haws eu trefnu.",
-    "wn_f3": "Cyhoeddir fersiwn 0.1.24 ar y porthiant rhyddhau cyhoeddus ar gyfer y diweddarwr adeiledig."
+    "wn_f3": "Cyhoeddir fersiwn 0.1.25 ar y porthiant rhyddhau cyhoeddus ar gyfer y diweddarwr adeiledig."
   },
   "da": {
     "wn_player": "Værktøjslinje og kontroller",
@@ -75,13 +75,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Knapper i en gruppe vikles ind på en anden række, når de ikke passer.",
     "wn_p3": "I afspilleren krymper knapperne først og ombrydes derefter; ingen knap er skjult.",
     "wn_subtitles": "Sprogliste",
-    "wn_s1": "Sprogrækkefølgen er nu engelsk, ukrainsk, derefter resten i alfabetisk rækkefølge.",
+    "wn_s1": "Sprogrækkefølgen matcher nu MarkIt: Engelsk, ukrainsk, derefter den samme Google-stilskriftrækkefølge, der blev brugt i MarkIt.",
     "wn_s2": "Polsk er ikke længere fastgjort over de andre sprog.",
     "wn_s3": "Det valgte sprog får stadig app-gradienten, og listen åbnes på det.",
     "wn_settings": "Vindue og udløser",
     "wn_f1": "Advarslen om fuld gruppe er væk, og der blev ikke tilføjet nogen tom tavlemeddelelse.",
     "wn_f2": "Værktøjslinjeeditoren åbner bredere, så større grupper er nemmere at arrangere.",
-    "wn_f3": "Version 0.1.24 er udgivet på den offentlige udgivelsesfeed for den indbyggede opdatering."
+    "wn_f3": "Version 0.1.25 er udgivet på den offentlige udgivelsesfeed for den indbyggede opdatering."
   },
   "de": {
     "wn_player": "Symbolleiste und Steuerelemente",
@@ -89,13 +89,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Knöpfe in einer Gruppe werden in eine andere Reihe umgebrochen, wenn sie nicht passen.",
     "wn_p3": "Im Player werden die Schaltflächen zuerst verkleinert und dann umgebrochen; Keine Schaltfläche ist ausgeblendet.",
     "wn_subtitles": "Sprachliste",
-    "wn_s1": "Die Sprachreihenfolge ist jetzt Englisch, Ukrainisch, der Rest dann in alphabetischer Reihenfolge.",
+    "wn_s1": "Die Sprachreihenfolge entspricht jetzt MarkIt: Englisch, Ukrainisch, dann dieselbe Skriptreihenfolge im Google-Stil wie in MarkIt.",
     "wn_s2": "Polnisch steht nicht mehr über den anderen Sprachen.",
     "wn_s3": "Die ausgewählte Sprache erhält weiterhin den App-Farbverlauf und die Liste wird darauf geöffnet.",
     "wn_settings": "Fenster und Freigabe",
     "wn_f1": "Die Warnung „Gruppe voll“ ist verschwunden und es wurde keine Meldung „Leeres Board“ hinzugefügt.",
     "wn_f2": "Der Symbolleisten-Editor öffnet sich weiter, sodass größere Gruppen einfacher angeordnet werden können.",
-    "wn_f3": "Version 0.1.24 wird im öffentlichen Release-Feed für den integrierten Updater veröffentlicht."
+    "wn_f3": "Version 0.1.25 wird im öffentlichen Release-Feed für den integrierten Updater veröffentlicht."
   },
   "et": {
     "wn_player": "Tööriistariba ja juhtnupud",
@@ -103,13 +103,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Grupi nupud mähitakse teise reale, kui need ei sobi.",
     "wn_p3": "Mängijas nupud kahanevad esmalt ja seejärel mähivad; ükski nupp pole peidetud.",
     "wn_subtitles": "Keelte loend",
-    "wn_s1": "Keelejärjestus on nüüd inglise, ukraina, siis ülejäänud tähestikulises järjekorras.",
+    "wn_s1": "Keelte järjekord vastab nüüd MarkItile: inglise, ukraina, seejärel sama Google'i stiilis skriptide järjekord, mida kasutatakse MarkItis.",
     "wn_s2": "Poola keel ei ole enam teiste keelte kohal.",
     "wn_s3": "Valitud keel saab endiselt rakenduse gradiendi ja sellel avaneb loend.",
     "wn_settings": "Aken ja vabasta",
     "wn_f1": "Grupi täisoleku hoiatus on kadunud ja tühja tahvli teadet ei lisatud.",
     "wn_f2": "Tööriistariba redaktor avaneb laiemalt, nii et suuremaid rühmi on lihtsam korraldada.",
-    "wn_f3": "Versioon 0.1.24 on avaldatud sisseehitatud värskendaja avalikus väljalaskevoos."
+    "wn_f3": "Versioon 0.1.25 on avaldatud sisseehitatud värskendaja avalikus väljalaskevoos."
   },
   "es": {
     "wn_player": "Barra de herramientas y controles",
@@ -117,13 +117,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Los botones de un grupo se envuelven en otra fila cuando no encajan.",
     "wn_p3": "En el reproductor, los botones se reducen primero y luego se ajustan; ningún botón está oculto.",
     "wn_subtitles": "Lista de idiomas",
-    "wn_s1": "El orden de los idiomas ahora es inglés, ucraniano y luego el resto en orden alfabético.",
+    "wn_s1": "El orden de los idiomas ahora coincide con MarkIt: inglés, ucraniano y luego el mismo orden de escritura al estilo de Google utilizado en MarkIt.",
     "wn_s2": "El polaco ya no está por encima de los demás idiomas.",
     "wn_s3": "El idioma seleccionado aún obtiene el degradado de la aplicación y la lista se abre en él.",
     "wn_settings": "Ventana y liberación",
     "wn_f1": "La advertencia de grupo completo desapareció y no se agregó ningún mensaje de tablero vacío.",
     "wn_f2": "El editor de la barra de herramientas se abre más para que sea más fácil organizar grupos más grandes.",
-    "wn_f3": "La versión 0.1.24 se publica en el feed de lanzamiento público del actualizador integrado."
+    "wn_f3": "La versión 0.1.25 se publica en el feed de lanzamiento público del actualizador integrado."
   },
   "fil": {
     "wn_player": "Toolbar at mga kontrol",
@@ -131,13 +131,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Ang mga pindutan sa isang pangkat ay bumabalot sa isa pang hilera kapag hindi magkasya ang mga ito.",
     "wn_p3": "Sa player, ang mga pindutan ay lumiliit muna at pagkatapos ay ibalot; walang button na nakatago.",
     "wn_subtitles": "Listahan ng wika",
-    "wn_s1": "Ang pagkakasunud-sunod ng wika ay English, Ukrainian, pagkatapos ay ang iba pa sa alpabetikong pagkakasunud-sunod.",
+    "wn_s1": "Ang pagkakasunud-sunod ng wika ay tumutugma na ngayon sa MarkIt: English, Ukrainian, pagkatapos ay ang parehong pagkakasunud-sunod ng script ng istilo ng Google na ginamit sa MarkIt.",
     "wn_s2": "Ang Polish ay hindi na naka-pin sa itaas ng iba pang mga wika.",
     "wn_s3": "Nakukuha pa rin ng napiling wika ang gradient ng app, at bubukas dito ang listahan.",
     "wn_settings": "Bintana at bitawan",
     "wn_f1": "Wala na ang buong babala ng grupo, at walang idinagdag na mensahe sa board na walang laman.",
     "wn_f2": "Ang editor ng toolbar ay nagbubukas nang mas malawak para mas madaling ayusin ang mas malalaking grupo.",
-    "wn_f3": "Ang bersyon 0.1.24 ay na-publish sa pampublikong release feed para sa built-in na updater."
+    "wn_f3": "Ang bersyon 0.1.25 ay na-publish sa pampublikong release feed para sa built-in na updater."
   },
   "fr": {
     "wn_player": "Barre d'outils et contrôles",
@@ -145,13 +145,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Les boutons d’un groupe s’enroulent sur une autre rangée lorsqu’ils ne rentrent pas.",
     "wn_p3": "Dans le lecteur, les boutons rétrécissent d'abord, puis s'enroulent ; aucun bouton n'est caché.",
     "wn_subtitles": "Liste des langues",
-    "wn_s1": "L'ordre des langues est désormais l'anglais, l'ukrainien, puis le reste par ordre alphabétique.",
+    "wn_s1": "L'ordre des langues correspond désormais à MarkIt : anglais, ukrainien, puis le même ordre de script de style Google utilisé dans MarkIt.",
     "wn_s2": "Le polonais n’est plus placé au-dessus des autres langues.",
     "wn_s3": "La langue sélectionnée obtient toujours le dégradé de l'application et la liste s'ouvre dessus.",
     "wn_settings": "Fenêtre et libération",
     "wn_f1": "L'avertissement de groupe complet a disparu et aucun message de tableau vide n'a été ajouté.",
     "wn_f2": "L'éditeur de barre d'outils s'ouvre plus largement afin que les groupes plus grands soient plus faciles à organiser.",
-    "wn_f3": "La version 0.1.24 est publiée sur le flux de versions publiques pour le programme de mise à jour intégré."
+    "wn_f3": "La version 0.1.25 est publiée sur le flux de versions publiques pour le programme de mise à jour intégré."
   },
   "ga": {
     "wn_player": "Barra uirlisí agus rialtáin",
@@ -159,13 +159,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Fillteann cnaipí i ngrúpa ar shraith eile nuair nach bhfuil siad oiriúnach.",
     "wn_p3": "Sa imreoir, crapadh cnaipí ar dtús agus ansin fillte; níl aon chnaipe i bhfolach.",
     "wn_subtitles": "Liosta teanga",
-    "wn_s1": "Tá ord teanga anois Béarla, Úcráinis, ansin an chuid eile in ord aibítre.",
+    "wn_s1": "Tagann an t-ordú teanga le MarkIt anois: Béarla, Úcráinis, ansin an t-ord scripte céanna ar stíl Google a úsáidtear in MarkIt.",
     "wn_s2": "Níl an Pholainnis pionta os cionn na dteangacha eile a thuilleadh.",
     "wn_s3": "Faigheann an teanga roghnaithe grádán na haipe fós, agus osclaíonn an liosta air.",
     "wn_settings": "Fuinneog agus scaoileadh",
     "wn_f1": "Tá rabhadh iomlán an ghrúpa imithe, agus níor cuireadh aon teachtaireacht boird folamh leis.",
     "wn_f2": "Osclaíonn eagarthóir an bharra uirlisí níos leithne ionas gur fusa grúpaí níos mó a shocrú.",
-    "wn_f3": "Foilsítear leagan 0.1.24 ar an bhfotha scaoileadh poiblí don nuashonróir ionsuite."
+    "wn_f3": "Foilsítear leagan 0.1.25 ar an bhfotha scaoileadh poiblí don nuashonróir ionsuite."
   },
   "gd": {
     "wn_player": "Bàr-inneal agus smachdan",
@@ -173,13 +173,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Bidh putanan ann am buidheann a’ dol a-steach do shreath eile nuair nach eil iad a’ freagairt.",
     "wn_p3": "Anns a 'chluicheadair, bidh putanan a' crìonadh an toiseach agus an uairsin a 'pasgadh; chan eil putan falaichte.",
     "wn_subtitles": "Clàr cànain",
-    "wn_s1": "Tha òrdugh cànain a-nis Beurla, Ucràinis, agus an còrr ann an òrdugh na h-aibideil.",
+    "wn_s1": "Tha òrdugh cànain a-nis a rèir MarkIt: Beurla, Ucràinis, an uairsin an aon òrdugh sgriobt ann an stoidhle Google a chaidh a chleachdadh ann am MarkIt.",
     "wn_s2": "Chan eil Pòlainnis tuilleadh os cionn nan cànanan eile.",
     "wn_s3": "Bidh an cànan taghte fhathast a’ faighinn caisead na h-aplacaid, agus tha an liosta a’ fosgladh air.",
     "wn_settings": "Uinneag agus sgaoileadh",
     "wn_f1": "Tha làn rabhadh don bhuidheann air falbh, agus cha deach teachdaireachd bùird falamh a chuir ris.",
     "wn_f2": "Bidh deasaiche a’ bhàr-inneal a’ fosgladh nas fharsainge gus am bi e nas fhasa buidhnean nas motha a chuir air dòigh.",
-    "wn_f3": "Tha dreach 0.1.24 air fhoillseachadh air a’ bhiadhadh foillseachaidh poblach airson an ùrachaidh togte."
+    "wn_f3": "Tha dreach 0.1.25 air fhoillseachadh air a’ bhiadhadh foillseachaidh poblach airson an ùrachaidh togte."
   },
   "hr": {
     "wn_player": "Alatna traka i kontrole",
@@ -187,13 +187,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Gumbi u grupi prelamaju se u drugi red kada ne stanu.",
     "wn_p3": "U playeru se gumbi prvo skupljaju, a zatim omotaju; nijedan gumb nije skriven.",
     "wn_subtitles": "Popis jezika",
-    "wn_s1": "Redoslijed jezika sada je engleski, ukrajinski, a zatim ostali abecednim redom.",
+    "wn_s1": "Redoslijed jezika sada odgovara MarkIt-u: engleski, ukrajinski, zatim isti Googleov redoslijed pisma u stilu koji se koristi u MarkIt-u.",
     "wn_s2": "Poljski se više ne stavlja iznad ostalih jezika.",
     "wn_s3": "Odabrani jezik i dalje dobiva gradijent aplikacije i na njemu se otvara popis.",
     "wn_settings": "Prozor i otpuštanje",
     "wn_f1": "Upozorenje o punoj grupi je nestalo i nije dodana prazna poruka na ploču.",
     "wn_f2": "Uređivač alatne trake otvara se šire pa je lakše organizirati veće grupe.",
-    "wn_f3": "Verzija 0.1.24 objavljena je na javnom feedu izdanja za ugrađeni program za ažuriranje."
+    "wn_f3": "Verzija 0.1.25 objavljena je na javnom izdanju feeda za ugrađeni program za ažuriranje."
   },
   "is": {
     "wn_player": "Tækjastikan og stýringar",
@@ -201,13 +201,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Hnappar í hópi vefjast inn í aðra röð þegar þeir passa ekki.",
     "wn_p3": "Í spilaranum minnka hnappar fyrst og vefjast síðan; enginn takki er falinn.",
     "wn_subtitles": "Tungumálalisti",
-    "wn_s1": "Tungumálaröð er nú enska, úkraínska, svo restin í stafrófsröð.",
+    "wn_s1": "Tungumálaröð samsvarar nú MarkIt: Enska, úkraínska, þá er sama Google stílaröð og notuð í MarkIt.",
     "wn_s2": "Pólska er ekki lengur fest yfir önnur tungumál.",
     "wn_s3": "Valið tungumál fær enn halla forritsins og listinn opnast á því.",
     "wn_settings": "Gluggi og losun",
     "wn_f1": "Fullviðvörun hópsins er horfin og engum skilaboðum um tómt borð var bætt við.",
     "wn_f2": "Tækjastikuritlin opnast víðar svo auðveldara er að raða stærri hópum saman.",
-    "wn_f3": "Útgáfa 0.1.24 er birt á opinbera útgáfustraumnum fyrir innbyggða uppfærsluforritið."
+    "wn_f3": "Útgáfa 0.1.25 er birt á opinbera útgáfustraumnum fyrir innbyggða uppfærslur."
   },
   "it": {
     "wn_player": "Barra degli strumenti e controlli",
@@ -215,13 +215,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "I pulsanti di un gruppo si avvolgono su un'altra riga quando non si adattano.",
     "wn_p3": "Nel lettore, i pulsanti prima si restringono e poi si avvolgono; nessun pulsante è nascosto.",
     "wn_subtitles": "Elenco delle lingue",
-    "wn_s1": "L'ordine delle lingue ora è inglese, ucraino, poi il resto in ordine alfabetico.",
+    "wn_s1": "L'ordine delle lingue ora corrisponde a MarkIt: inglese, ucraino, quindi lo stesso ordine di script in stile Google utilizzato in MarkIt.",
     "wn_s2": "Il polacco non è più collocato al di sopra delle altre lingue.",
     "wn_s3": "La lingua selezionata riceve comunque il gradiente dell'app e l'elenco si apre su di essa.",
     "wn_settings": "Finestra e rilascio",
     "wn_f1": "L'avviso di gruppo pieno è scomparso e non è stato aggiunto alcun messaggio di bacheca vuota.",
     "wn_f2": "L'editor della barra degli strumenti si apre in modo più ampio in modo che i gruppi più grandi siano più facili da organizzare.",
-    "wn_f3": "La versione 0.1.24 è pubblicata sul feed di rilascio pubblico per il programma di aggiornamento integrato."
+    "wn_f3": "La versione 0.1.25 è pubblicata sul feed di rilascio pubblico per il programma di aggiornamento integrato."
   },
   "sw": {
     "wn_player": "Upau wa vidhibiti na vidhibiti",
@@ -229,13 +229,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Vifungo kwenye kikundi hufunga kwenye safu mlalo nyingine wakati havitoshei.",
     "wn_p3": "Katika mchezaji, vifungo hupungua kwanza na kisha kuifunga; hakuna kitufe kilichofichwa.",
     "wn_subtitles": "Orodha ya lugha",
-    "wn_s1": "Mpangilio wa lugha sasa ni Kiingereza, Kiukreni, kisha zingine kwa mpangilio wa alfabeti.",
+    "wn_s1": "Mpangilio wa lugha sasa unalingana na MarkIt: Kiingereza, Kiukreni, kisha mpangilio sawa wa hati ya mtindo wa Google unaotumiwa katika MarkIt.",
     "wn_s2": "Kipolandi hakijabandikwa tena juu ya lugha zingine.",
     "wn_s3": "Lugha iliyochaguliwa bado inapata upinde rangi wa programu, na orodha inafunguka juu yake.",
     "wn_settings": "Dirisha na kutolewa",
     "wn_f1": "Onyo kamili la kikundi limetoweka, na hakuna ujumbe tupu wa ubao ulioongezwa.",
     "wn_f2": "Kihariri cha upau wa vidhibiti hufungua kwa upana zaidi ili vikundi vikubwa iwe rahisi kupanga.",
-    "wn_f3": "Toleo la 0.1.24 limechapishwa kwenye mipasho ya kutolewa kwa umma kwa kiboreshaji kilichojumuishwa."
+    "wn_f3": "Toleo la 0.1.25 limechapishwa kwenye mipasho ya kutolewa kwa umma kwa kiboreshaji kilichojumuishwa."
   },
   "ku": {
     "wn_player": "Toolbar û kontrol",
@@ -243,13 +243,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Bişkokên di komekê de dema ku li hev nebin li rêzek din dikevin.",
     "wn_p3": "Di lîstikvan de, bişkok pêşî dipijiqin û dûv re dipêçin; tu bişkok veşartî ye.",
     "wn_subtitles": "Lîsteya ziman",
-    "wn_s1": "Rêzkirina ziman niha Îngilîzî, Ukraynî ye, paşê yên mayî bi rêza alfabetîk e.",
+    "wn_s1": "Rêza ziman naha bi MarkIt re li hev dike: Îngilîzî, Ukraynî, dûv re heman rêzika tîpa Google-ê ku di MarkIt de tê bikar anîn.",
     "wn_s2": "Polonî êdî li ser zimanên din namîne.",
     "wn_s3": "Zimanê hilbijartî hîn jî gradienta sepanê digire, û navnîş li ser vedibe.",
     "wn_settings": "Pace û berdan",
     "wn_f1": "Hişyariya tevahî ya komê nema, û ti peyamek panelê ya vala nehat zêdekirin.",
     "wn_f2": "Edîtorê toolbarê firehtir vedike ji ber vê yekê komên mezin hêsantir têne saz kirin.",
-    "wn_f3": "Guhertoya 0.1.24-ê ji bo nûvekera çêkirî li ser pêveka serbestberdana gelemperî tê weşandin."
+    "wn_f3": "Guhertoya 0.1.25-ê ji bo nûvekerê çêkirî li ser pêveka serbestberdana gelemperî tê weşandin."
   },
   "lv": {
     "wn_player": "Rīkjosla un vadīklas",
@@ -257,13 +257,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Grupas pogas tiek apvilktas citā rindā, kad tās neiederas.",
     "wn_p3": "Atskaņotājā pogas vispirms samazinās un pēc tam aptin; neviena poga nav paslēpta.",
     "wn_subtitles": "Valodu saraksts",
-    "wn_s1": "Valodu secība tagad ir angļu, ukraiņu, pēc tam pārējās alfabēta secībā.",
+    "wn_s1": "Valodu secība tagad atbilst MarkIt: angļu, ukraiņu, pēc tam tā pati Google stila skriptu secība, ko izmanto MarkIt.",
     "wn_s2": "Poļu valoda vairs nav piesprausta augstāk par citām valodām.",
     "wn_s3": "Atlasītā valoda joprojām saņem lietotnes gradientu, un tajā tiek atvērts saraksts.",
     "wn_settings": "Logs un atlaišana",
     "wn_f1": "Brīdinājums par pilnu grupu ir pazudis, un netika pievienots tukšs tāfeles ziņojums.",
     "wn_f2": "Rīkjoslas redaktors tiek atvērts plašāk, tāpēc lielākas grupas ir vieglāk sakārtot.",
-    "wn_f3": "Versija 0.1.24 ir publicēta iebūvētā atjauninātāja publiskajā izlaiduma plūsmā."
+    "wn_f3": "Versija 0.1.25 ir publicēta iebūvētā atjauninātāja publiskajā izlaiduma plūsmā."
   },
   "lt": {
     "wn_player": "Įrankių juosta ir valdikliai",
@@ -271,13 +271,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Grupės mygtukai apvyniojami kitoje eilėje, kai netelpa.",
     "wn_p3": "Grotuve mygtukai pirmiausia susitraukia, o paskui apsivynioja; nėra paslėptas joks mygtukas.",
     "wn_subtitles": "Kalbų sąrašas",
-    "wn_s1": "Kalbų tvarka dabar yra anglų, ukrainiečių, o likusios abėcėlės tvarka.",
+    "wn_s1": "Kalbos tvarka dabar atitinka „MarkIt“: anglų, ukrainiečių, tada ta pati „Google“ stiliaus scenarijų tvarka, naudojama „MarkIt“.",
     "wn_s2": "Lenkų kalba nebėra aukščiau kitų kalbų.",
     "wn_s3": "Pasirinkta kalba vis tiek gauna programos gradientą ir joje atidaromas sąrašas.",
     "wn_settings": "Langas ir atleidimas",
     "wn_f1": "Įspėjimas apie visą grupę dingo ir nebuvo pridėtas tuščios lentos pranešimas.",
     "wn_f2": "Įrankių juostos rengyklė atidaroma plačiau, todėl didesnes grupes lengviau išdėstyti.",
-    "wn_f3": "Versija 0.1.24 paskelbta viešajame įtaisytosios naujinimo priemonės leidimo sklaidos kanale."
+    "wn_f3": "Versija 0.1.25 paskelbta viešajame įtaisytosios naujinimo priemonės leidimo sklaidos kanale."
   },
   "hu": {
     "wn_player": "Eszköztár és vezérlők",
@@ -285,13 +285,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "A csoport gombjai egy másik sorba tekernek, ha nem illenek.",
     "wn_p3": "A lejátszóban a gombok először összezsugorodnak, majd beburkolódnak; nincs elrejtve gomb.",
     "wn_subtitles": "Nyelvlista",
-    "wn_s1": "A nyelvi sorrend most angol, ukrán, majd a többi ábécé sorrendben.",
+    "wn_s1": "A nyelvi sorrend most megegyezik a MarkIt-vel: angol, ukrán, majd ugyanaz a Google-stílusú script-sorrend, mint a MarkIt-ben.",
     "wn_s2": "A lengyel már nincs a többi nyelv fölé szorítva.",
     "wn_s3": "A kiválasztott nyelv továbbra is megkapja az alkalmazás színátmenetét, és megnyílik rajta a lista.",
     "wn_settings": "Ablak és elengedés",
     "wn_f1": "A csoport megtelt figyelmeztetése eltűnt, és nem került üres tábla üzenet.",
     "wn_f2": "Az eszköztár szerkesztő szélesebbre nyílik, így a nagyobb csoportok könnyebben rendezhetők.",
-    "wn_f3": "A 0.1.24-es verzió a beépített frissítő nyilvános kiadási hírfolyamában van közzétéve."
+    "wn_f3": "A 0.1.25-ös verzió a beépített frissítő nyilvános kiadási hírfolyamában van közzétéve."
   },
   "mt": {
     "wn_player": "Toolbar u kontrolli",
@@ -299,13 +299,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Buttuni fi grupp wrap fuq ringiela oħra meta ma jidħlux.",
     "wn_p3": "Fil-player, buttuni jiċkienu l-ewwel u mbagħad wrap; l-ebda buttuna ma hija moħbija.",
     "wn_subtitles": "Lista tal-lingwi",
-    "wn_s1": "L-ordni tal-lingwa issa hija l-Ingliż, l-Ukrajna, imbagħad il-bqija f'ordni alfabetiku.",
+    "wn_s1": "L-ordni tal-lingwa issa taqbel ma' MarkIt: Ingliż, Ukrain, imbagħad l-istess ordni tal-iskript tal-istil tal-Google użata f'MarkIt.",
     "wn_s2": "Il-Pollakk m'għadux ippinjat fuq il-lingwi l-oħra.",
     "wn_s3": "Il-lingwa magħżula xorta tikseb il-gradjent tal-app, u l-lista tiftaħ fuqha.",
     "wn_settings": "Tieqa u rilaxx",
     "wn_f1": "It-twissija sħiħa tal-grupp spiċċat, u ma ġie miżjud l-ebda messaġġ tal-bord vojt.",
     "wn_f2": "L-editur tal-toolbar jiftaħ usa' sabiex gruppi akbar ikunu aktar faċli biex jiġu rranġati.",
-    "wn_f3": "Il-verżjoni 0.1.24 hija ppubblikata fuq il-feed tar-rilaxx pubbliku għall-aġġornament inkorporat."
+    "wn_f3": "Il-verżjoni 0.1.25 hija ppubblikata fuq il-feed tar-rilaxx pubbliku għall-aġġornament inkorporat."
   },
   "nl": {
     "wn_player": "Werkbalk en bedieningselementen",
@@ -313,13 +313,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Knopen in een groep wikkelen zich naar een andere rij als ze niet passen.",
     "wn_p3": "In de speler krimpen de knoppen eerst en wikkelen zich vervolgens; er is geen knop verborgen.",
     "wn_subtitles": "Taallijst",
-    "wn_s1": "De taalvolgorde is nu Engels, Oekraïens en de rest in alfabetische volgorde.",
+    "wn_s1": "De taalvolgorde komt nu overeen met MarkIt: Engels, Oekraïens en vervolgens dezelfde scriptvolgorde in Google-stijl die in MarkIt wordt gebruikt.",
     "wn_s2": "Pools staat niet langer boven de andere talen.",
     "wn_s3": "De geselecteerde taal krijgt nog steeds het app-verloop en de lijst wordt daarop geopend.",
     "wn_settings": "Venster en vrijgave",
     "wn_f1": "De waarschuwing dat de groep vol is, is verdwenen en er is geen leeg bordbericht toegevoegd.",
     "wn_f2": "De werkbalkeditor wordt breder geopend, zodat grotere groepen gemakkelijker kunnen worden gerangschikt.",
-    "wn_f3": "Versie 0.1.24 is gepubliceerd op de publieke releasefeed voor de ingebouwde updater."
+    "wn_f3": "Versie 0.1.25 is gepubliceerd op de publieke releasefeed voor de ingebouwde updater."
   },
   "nb": {
     "wn_player": "Verktøylinje og kontroller",
@@ -327,13 +327,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Knapper i en gruppe vikles inn på en annen rad når de ikke passer.",
     "wn_p3": "I spilleren krymper knappene først og brytes deretter inn; ingen knapp er skjult.",
     "wn_subtitles": "Språkliste",
-    "wn_s1": "Språkrekkefølgen er nå engelsk, ukrainsk, deretter resten i alfabetisk rekkefølge.",
+    "wn_s1": "Språkrekkefølgen samsvarer nå med MarkIt: engelsk, ukrainsk, deretter samme Google-stil-skriptrekkefølge som brukes i MarkIt.",
     "wn_s2": "Polsk er ikke lenger festet over de andre språkene.",
     "wn_s3": "Det valgte språket får fortsatt appgradienten, og listen åpnes på det.",
     "wn_settings": "Vindu og utløser",
     "wn_f1": "Gruppefull-advarselen er borte, og ingen melding om tom tavle ble lagt til.",
     "wn_f2": "Verktøylinjeredigering åpnes bredere slik at større grupper er lettere å ordne.",
-    "wn_f3": "Versjon 0.1.24 er publisert på den offentlige utgivelsesfeeden for den innebygde oppdateringen."
+    "wn_f3": "Versjon 0.1.25 er publisert på den offentlige utgivelsesfeeden for den innebygde oppdateringen."
   },
   "uz": {
     "wn_player": "Asboblar paneli va boshqaruv elementlari",
@@ -341,13 +341,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Guruhdagi tugmalar mos kelmasa, boshqa qatorga oʻraladi.",
     "wn_p3": "Pleyerda tugmalar avval qisqaradi va keyin o'raladi; hech qanday tugma yashirilmaydi.",
     "wn_subtitles": "Tillar ro'yxati",
-    "wn_s1": "Til tartibi endi ingliz, ukrain, keyin qolganlari alifbo tartibida.",
+    "wn_s1": "Til tartibi endi MarkIt-ga mos keladi: ingliz, ukrain, keyin MarkIt-da ishlatiladigan Google uslubidagi skript tartibi.",
     "wn_s2": "Polsha endi boshqa tillardan ustun emas.",
     "wn_s3": "Tanlangan til hali ham ilova gradientini oladi va roʻyxat unda ochiladi.",
     "wn_settings": "Oyna va bo'shatish",
     "wn_f1": "Guruhning to'liq ogohlantirishi yo'qoldi va bo'sh taxta xabari qo'shilmadi.",
     "wn_f2": "Asboblar paneli muharriri kengroq ochiladi, shuning uchun katta guruhlarni tartibga solish osonroq bo'ladi.",
-    "wn_f3": "0.1.24 versiyasi o'rnatilgan yangilovchi uchun ommaviy relizlar tasmasida nashr etilgan."
+    "wn_f3": "0.1.25 versiyasi o'rnatilgan yangilovchi uchun ommaviy relizlar tasmasida nashr etilgan."
   },
   "pt-BR": {
     "wn_player": "Barra de ferramentas e controles",
@@ -355,13 +355,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Os botões de um grupo passam para outra linha quando não cabem.",
     "wn_p3": "No player, os botões encolhem primeiro e depois quebram; nenhum botão está oculto.",
     "wn_subtitles": "Lista de idiomas",
-    "wn_s1": "A ordem dos idiomas agora é inglês, ucraniano e o restante em ordem alfabética.",
+    "wn_s1": "A ordem dos idiomas agora corresponde ao MarkIt: inglês, ucraniano e, em seguida, a mesma ordem de script no estilo Google usada no MarkIt.",
     "wn_s2": "O polonês não está mais acima dos outros idiomas.",
     "wn_s3": "O idioma selecionado ainda recebe o gradiente do aplicativo e a lista é aberta nele.",
-    "wn_settings": "Janela e lançamento",
+    "wn_settings": "Janela e liberação",
     "wn_f1": "O aviso de grupo cheio desapareceu e nenhuma mensagem de quadro vazio foi adicionada.",
     "wn_f2": "O editor da barra de ferramentas abre mais para que grupos maiores sejam mais fáceis de organizar.",
-    "wn_f3": "A versão 0.1.24 é publicada no feed de lançamento público do atualizador integrado."
+    "wn_f3": "A versão 0.1.25 é publicada no feed de lançamento público do atualizador integrado."
   },
   "pt-PT": {
     "wn_player": "Barra de ferramentas e controlos",
@@ -369,13 +369,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Os botões de um grupo passam para outra linha quando não cabem.",
     "wn_p3": "No leitor, os botões encolhem primeiro e depois partem; nenhum botão está oculto.",
     "wn_subtitles": "Lista de idiomas",
-    "wn_s1": "A ordem das línguas é agora inglês, ucraniano e o restante por ordem alfabética.",
+    "wn_s1": "A ordem dos idiomas corresponde agora ao MarkIt: inglês, ucraniano e, em seguida, a mesma ordem de script ao estilo do Google utilizada no MarkIt.",
     "wn_s2": "O polaco já não está acima dos outros idiomas.",
     "wn_s3": "O idioma selecionado ainda recebe o gradiente da aplicação e a lista é aberta na mesma.",
     "wn_settings": "Janela e libertação",
     "wn_f1": "O aviso de grupo cheio desapareceu e não foi adicionada nenhuma mensagem de quadro vazio.",
     "wn_f2": "O editor da barra de ferramentas abre mais para que grupos maiores sejam mais fáceis de organizar.",
-    "wn_f3": "A versão 0.1.24 é publicada no feed de lançamento público do atualizador integrado."
+    "wn_f3": "A versão 0.1.25 é publicada no feed de lançamento público do atualizador integrado."
   },
   "crh": {
     "wn_player": "Алетлер панели ве идаре этюв элементлери .",
@@ -383,13 +383,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Группадаки дёгмелер ерлешмегенде, башкъа бир сырагъа сарыла.",
     "wn_p3": "Плеерде дёгмелер башта кичиле, сонъра сарыла; ич бир дёгме гизли дегиль.",
     "wn_subtitles": "Тиль джедвели .",
-    "wn_s1": "Тиль тертиби шимди инглиз, украин, сонъра къалгъанлары элифбе тертибинде.",
+    "wn_s1": "Тиль тертиби энди MarkIt-ке келише: инглиз, украин, сонъра MarkIt-те къулланылгъан айны Google услюбиндеки скрипт тертиби.",
     "wn_s2": "Поляк тили энди башкъа тиллерден юксек бекленильмей.",
     "wn_s3": "Сечильген тиль даа уйдурма градиентини ала, ве онынъ устюнде джедвел ачыла.",
     "wn_settings": "Пенджере ве чыкъарув .",
     "wn_f1": "Группанынъ толу хабери ёкъ, ве бош тахта хабери къошулмады.",
     "wn_f2": "Алетлер панелининъ муаррири кениш ачыла, шунынъ ичюн буюк группаларны ерлештирмек къолай.",
-    "wn_f3": "0.1.24 версиясы ичине къоюлгъан янъыландырыджы ичюн джемаат чыкъыш лентасында дердж этиле."
+    "wn_f3": "0.1.25 версиясы ичине къоюлгъан янъыландырыджы ичюн джемаат чыкъыш лентасында дердж этиле."
   },
   "ro": {
     "wn_player": "Bara de instrumente și comenzi",
@@ -397,13 +397,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Nasturii dintr-un grup se înfășoară pe alt rând atunci când nu se potrivesc.",
     "wn_p3": "În player, butoanele se micșorează mai întâi și apoi se înfășoară; niciun buton nu este ascuns.",
     "wn_subtitles": "Lista de limbi",
-    "wn_s1": "Ordinea limbilor este acum engleză, ucraineană, apoi restul în ordine alfabetică.",
+    "wn_s1": "Ordinea limbii se potrivește acum cu MarkIt: engleză, ucraineană, apoi aceeași ordine de script în stil Google folosită în MarkIt.",
     "wn_s2": "Poloneza nu mai este fixată deasupra celorlalte limbi.",
     "wn_s3": "Limba selectată primește în continuare gradientul aplicației și lista se deschide pe ea.",
     "wn_settings": "Fereastră și eliberare",
     "wn_f1": "Avertismentul complet al grupului a dispărut și nu a fost adăugat niciun mesaj gol al forumului.",
     "wn_f2": "Editorul barei de instrumente se deschide mai larg, astfel încât grupurile mai mari sunt mai ușor de aranjat.",
-    "wn_f3": "Versiunea 0.1.24 este publicată în fluxul de lansare publică pentru actualizatorul încorporat."
+    "wn_f3": "Versiunea 0.1.25 este publicată în fluxul de lansare publică pentru actualizatorul încorporat."
   },
   "sq": {
     "wn_player": "Shiriti i veglave dhe kontrollet",
@@ -411,13 +411,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Butonat në një grup mbështillen në një rresht tjetër kur nuk përshtaten.",
     "wn_p3": "Në luajtës, butonat tkurren së pari dhe më pas mbështillen; asnjë buton nuk është i fshehur.",
     "wn_subtitles": "Lista e gjuhëve",
-    "wn_s1": "Renditja e gjuhës tani është anglisht, ukrainisht, pastaj pjesa tjetër sipas rendit alfabetik.",
+    "wn_s1": "Renditja e gjuhës tani përputhet me MarkIt: anglisht, ukrainisht, më pas i njëjti rendi i skriptit të stilit të Google i përdorur në MarkIt.",
     "wn_s2": "Polonishtja nuk është më e vendosur mbi gjuhët e tjera.",
     "wn_s3": "Gjuha e zgjedhur ende merr gradientin e aplikacionit dhe lista hapet në të.",
     "wn_settings": "Dritarja dhe lirimi",
     "wn_f1": "Paralajmërimi i plotë i grupit është zhdukur dhe nuk është shtuar asnjë mesazh bosh në tabelë.",
     "wn_f2": "Redaktori i shiritit të veglave hapet më gjerë, kështu që grupet më të mëdha janë më të lehta për t'u rregulluar.",
-    "wn_f3": "Versioni 0.1.24 publikohet në furnizimin publik për përditësuesin e integruar."
+    "wn_f3": "Versioni 0.1.25 publikohet në furnizimin publik për përditësuesin e integruar."
   },
   "sk": {
     "wn_player": "Panel s nástrojmi a ovládacie prvky",
@@ -425,13 +425,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Tlačidlá v skupine sa zabalia do iného radu, keď sa nezmestia.",
     "wn_p3": "V prehrávači sa tlačidlá najskôr zmenšia a potom zabalia; žiadne tlačidlo nie je skryté.",
     "wn_subtitles": "Zoznam jazykov",
-    "wn_s1": "Poradie jazykov je teraz angličtina, ukrajinčina a zvyšok v abecednom poradí.",
+    "wn_s1": "Poradie jazykov teraz zodpovedá MarkIt: angličtina, ukrajinčina, potom rovnaké poradie skriptov v štýle Google, aké sa používa v MarkIt.",
     "wn_s2": "Poľština už nie je postavená nad ostatné jazyky.",
     "wn_s3": "Vybraný jazyk stále získa gradient aplikácie a otvorí sa na ňom zoznam.",
     "wn_settings": "Okno a uvoľnenie",
     "wn_f1": "Upozornenie na plnú skupinu je preč a nebola pridaná žiadna prázdna správa na nástenke.",
     "wn_f2": "Editor panela s nástrojmi sa otvára širšie, takže väčšie skupiny sa dajú ľahšie usporiadať.",
-    "wn_f3": "Verzia 0.1.24 je zverejnená vo verejnom informačnom kanáli pre vstavaný aktualizátor."
+    "wn_f3": "Verzia 0.1.25 je zverejnená vo verejnom informačnom kanáli pre vstavaný aktualizátor."
   },
   "sl": {
     "wn_player": "Orodna vrstica in kontrolniki",
@@ -439,13 +439,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Gumbi v skupini se previjejo v drugo vrstico, ko se ne prilegajo.",
     "wn_p3": "V predvajalniku se gumbi najprej skrčijo in nato zavijejo; noben gumb ni skrit.",
     "wn_subtitles": "Seznam jezikov",
-    "wn_s1": "Vrstni red jezikov je zdaj angleščina, ukrajinščina, nato pa ostali po abecednem vrstnem redu.",
+    "wn_s1": "Jezikovni vrstni red se zdaj ujema z MarkIt: angleščina, ukrajinščina, nato isti vrstni red pisav v slogu Google, kot je uporabljen v MarkIt.",
     "wn_s2": "Poljščina ni več postavljena pred druge jezike.",
     "wn_s3": "Izbrani jezik še vedno dobi gradient aplikacije in na njem se odpre seznam.",
     "wn_settings": "Okno in sprostitev",
     "wn_f1": "Opozorilo o polni skupini ni več in ni bilo dodano nobeno prazno sporočilo na ploščo.",
     "wn_f2": "Urejevalnik orodne vrstice se odpre širše, tako da je lažje razporediti večje skupine.",
-    "wn_f3": "Različica 0.1.24 je objavljena v javnem viru za izdajo vgrajenega programa za posodabljanje."
+    "wn_f3": "Različica 0.1.25 je objavljena v javnem viru za izdajo vgrajenega programa za posodabljanje."
   },
   "fi": {
     "wn_player": "Työkalupalkki ja säätimet",
@@ -453,13 +453,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Ryhmän napit kietoutuvat toiseen riviin, kun ne eivät sovi.",
     "wn_p3": "Soittimessa painikkeet kutistuvat ensin ja sitten kietoutuvat; mikään painike ei ole piilotettu.",
     "wn_subtitles": "Kieliluettelo",
-    "wn_s1": "Kielijärjestys on nyt englanti, ukraina, sitten loput aakkosjärjestyksessä.",
+    "wn_s1": "Kielijärjestys vastaa nyt MarkIt:tä: englanti, ukraina, sitten sama Google-tyylinen kirjoitusjärjestys, jota käytetään MarkItissä.",
     "wn_s2": "Puola ei ole enää muiden kielten yläpuolella.",
     "wn_s3": "Valittu kieli saa edelleen sovelluksen gradientin, ja luettelo avautuu sille.",
     "wn_settings": "Ikkuna ja vapautus",
     "wn_f1": "Ryhmän täynnä -varoitus on kadonnut, eikä tyhjää taululle lisätty viestiä.",
     "wn_f2": "Työkalurivin editori avautuu leveämmin, jotta suurempia ryhmiä on helpompi järjestää.",
-    "wn_f3": "Versio 0.1.24 on julkaistu sisäänrakennetun päivityksen julkisessa julkaisusyötteessä."
+    "wn_f3": "Versio 0.1.25 on julkaistu sisäänrakennetun päivityksen julkisessa julkaisusyötteessä."
   },
   "sv": {
     "wn_player": "Verktygsfält och kontroller",
@@ -467,13 +467,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Knappar i en grupp lindas in på en annan rad när de inte passar.",
     "wn_p3": "I spelaren krymper knapparna först och lindas sedan; ingen knapp är dold.",
     "wn_subtitles": "Språklista",
-    "wn_s1": "Språkordningen är nu engelska, ukrainska, sedan resten i alfabetisk ordning.",
+    "wn_s1": "Språkordningen matchar nu MarkIt: engelska, ukrainska, sedan samma skriptordning i Google-stil som används i MarkIt.",
     "wn_s2": "Polska är inte längre fäst över de andra språken.",
     "wn_s3": "Det valda språket får fortfarande appgradienten och listan öppnas på det.",
     "wn_settings": "Fönster och släpp",
     "wn_f1": "Gruppens fullvarning är borta och inget meddelande om tomt bräda har lagts till.",
     "wn_f2": "Verktygsfältsredigeraren öppnas bredare så större grupper är lättare att ordna.",
-    "wn_f3": "Version 0.1.24 publiceras på det offentliga utgivningsflödet för den inbyggda uppdateringen."
+    "wn_f3": "Version 0.1.25 publiceras på det offentliga utgivningsflödet för den inbyggda uppdateringen."
   },
   "vi": {
     "wn_player": "Thanh công cụ và điều khiển",
@@ -481,13 +481,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Các nút trong một nhóm sẽ chuyển sang hàng khác khi chúng không vừa.",
     "wn_p3": "Trong trình phát, các nút co lại trước rồi mới quấn lại; không có nút nào bị ẩn.",
     "wn_subtitles": "Danh sách ngôn ngữ",
-    "wn_s1": "Thứ tự ngôn ngữ bây giờ là tiếng Anh, tiếng Ukraina, phần còn lại theo thứ tự bảng chữ cái.",
+    "wn_s1": "Thứ tự ngôn ngữ hiện khớp với MarkIt: tiếng Anh, tiếng Ukraina, sau đó là thứ tự tập lệnh kiểu Google tương tự được sử dụng trong MarkIt.",
     "wn_s2": "Tiếng Ba Lan không còn được xếp trên các ngôn ngữ khác nữa.",
     "wn_s3": "Ngôn ngữ đã chọn vẫn nhận được gradient ứng dụng và danh sách sẽ mở ra trên đó.",
     "wn_settings": "Cửa sổ và phát hành",
     "wn_f1": "Cảnh báo đầy đủ của nhóm đã biến mất và không có tin nhắn bảng trống nào được thêm vào.",
     "wn_f2": "Trình chỉnh sửa thanh công cụ mở rộng hơn để dễ dàng sắp xếp các nhóm lớn hơn.",
-    "wn_f3": "Phiên bản 0.1.24 được xuất bản trên nguồn cấp phát hành công khai dành cho trình cập nhật tích hợp."
+    "wn_f3": "Phiên bản 0.1.25 được xuất bản trên nguồn cấp dữ liệu phát hành công khai dành cho trình cập nhật tích hợp."
   },
   "tr": {
     "wn_player": "Araç çubuğu ve kontroller",
@@ -495,13 +495,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Bir gruptaki düğmeler sığmadıklarında başka bir sıraya sarılır.",
     "wn_p3": "Oynatıcıda düğmeler önce küçülür, sonra sarılır; hiçbir düğme gizli değil.",
     "wn_subtitles": "Dil listesi",
-    "wn_s1": "Dil sırası artık İngilizce, Ukraynaca ve geri kalanı alfabetik sıraya göredir.",
+    "wn_s1": "Dil sırası artık MarkIt ile eşleşiyor: İngilizce, Ukraynaca, ardından MarkIt'ta kullanılan Google stili komut dosyası sırasının aynısı.",
     "wn_s2": "Lehçe artık diğer dillerin üstünde yer almıyor.",
     "wn_s3": "Seçilen dil hâlâ uygulama degradesini alıyor ve liste onun üzerinde açılıyor.",
     "wn_settings": "Pencere ve serbest bırakma",
     "wn_f1": "Grup dolu uyarısı kaldırıldı ve boş mesaj panosu mesajı eklenmedi.",
     "wn_f2": "Araç çubuğu düzenleyicisi daha geniş açılır, böylece daha büyük grupların düzenlenmesi daha kolay olur.",
-    "wn_f3": "Sürüm 0.1.24, yerleşik güncelleyicinin genel yayın akışında yayınlandı."
+    "wn_f3": "Sürüm 0.1.25, yerleşik güncelleyicinin genel yayın akışında yayınlandı."
   },
   "el": {
     "wn_player": "Γραμμή εργαλείων και στοιχεία ελέγχου",
@@ -509,13 +509,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Τα κουμπιά σε μια ομάδα τυλίγονται σε μια άλλη σειρά όταν δεν ταιριάζουν.",
     "wn_p3": "Στη συσκευή αναπαραγωγής, τα κουμπιά συρρικνώνονται πρώτα και μετά τυλίγονται. κανένα κουμπί δεν είναι κρυφό.",
     "wn_subtitles": "Λίστα γλωσσών",
-    "wn_s1": "Η σειρά γλώσσας είναι πλέον αγγλικά, ουκρανικά και μετά τα υπόλοιπα με αλφαβητική σειρά.",
+    "wn_s1": "Η σειρά γλώσσας ταιριάζει πλέον με το MarkIt: Αγγλικά, Ουκρανικά και μετά η ίδια σειρά σεναρίου στυλ Google που χρησιμοποιείται στο MarkIt.",
     "wn_s2": "Τα πολωνικά δεν είναι πλέον καρφιτσωμένα πάνω από τις άλλες γλώσσες.",
     "wn_s3": "Η επιλεγμένη γλώσσα εξακολουθεί να λαμβάνει τη διαβάθμιση της εφαρμογής και η λίστα ανοίγει σε αυτήν.",
     "wn_settings": "Παράθυρο και απελευθέρωση",
     "wn_f1": "Η προειδοποίηση πλήρους ομάδας έχει φύγει και δεν προστέθηκε μήνυμα κενού πίνακα.",
     "wn_f2": "Το πρόγραμμα επεξεργασίας της γραμμής εργαλείων ανοίγει ευρύτερα, ώστε να είναι ευκολότερο να οργανωθούν μεγαλύτερες ομάδες.",
-    "wn_f3": "Η έκδοση 0.1.24 δημοσιεύεται στη ροή δημόσιας κυκλοφορίας για το ενσωματωμένο πρόγραμμα ενημέρωσης."
+    "wn_f3": "Η έκδοση 0.1.25 δημοσιεύεται στη ροή δημόσιας έκδοσης για το ενσωματωμένο πρόγραμμα ενημέρωσης."
   },
   "be": {
     "wn_player": "Панэль інструментаў і элементы кіравання",
@@ -523,13 +523,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Гузікі ў групе перамяшчаюцца ў іншы радок, калі яны не падыходзяць.",
     "wn_p3": "У плэеры кнопкі спачатку змяншаюцца, а потым згортваюцца; кнопка не схавана.",
     "wn_subtitles": "Спіс моў",
-    "wn_s1": "Парадак моў зараз наступны: англійская, украінская, потым астатнія ў алфавітным парадку.",
+    "wn_s1": "Парадак моў цяпер адпавядае MarkIt: англійская, украінская, затым той самы парадак сцэнарыяў у стылі Google, які выкарыстоўваецца ў MarkIt.",
     "wn_s2": "Польская мова больш не стаіць вышэй за іншыя мовы.",
     "wn_s3": "Выбраная мова па-ранейшаму атрымлівае градыент праграмы, і на ёй адкрываецца спіс.",
     "wn_settings": "Акно і выпуск",
     "wn_f1": "Папярэджанне аб поўным аб'ёме групы знікла, і пустыя паведамленні на форум не дададзены.",
     "wn_f2": "Рэдактар ​​панэлі інструментаў адкрываецца шырэй, таму большыя групы лягчэй арганізаваць.",
-    "wn_f3": "Версія 0.1.24 апублікавана на публічнай стужцы выпускаў убудаванай праграмы абнаўлення."
+    "wn_f3": "Версія 0.1.25 апублікаваная ў публічнай стужцы выпускаў убудаванай праграмы абнаўлення."
   },
   "bg": {
     "wn_player": "Лента с инструменти и контроли",
@@ -537,13 +537,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Бутоните в група се увиват в друг ред, когато не се побират.",
     "wn_p3": "В плейъра бутоните първо се свиват и след това се увиват; нито един бутон не е скрит.",
     "wn_subtitles": "Езиков списък",
-    "wn_s1": "Езиковият ред сега е английски, украински, след това останалите по азбучен ред.",
+    "wn_s1": "Редът на езика вече съответства на MarkIt: английски, украински, след това същия ред на скриптове в стила на Google, използван в MarkIt.",
     "wn_s2": "Полският вече не е поставен над останалите езици.",
     "wn_s3": "Избраният език все още получава градиента на приложението и списъкът се отваря върху него.",
     "wn_settings": "Прозорец и освобождаване",
     "wn_f1": "Предупреждението за пълна група е изчезнало и не е добавено празно съобщение в таблото.",
     "wn_f2": "Редакторът на лентата с инструменти се отваря по-широко, така че по-големите групи са по-лесни за подреждане.",
-    "wn_f3": "Версия 0.1.24 е публикувана в публичния канал за издаване на вградената програма за актуализиране."
+    "wn_f3": "Версия 0.1.25 е публикувана в публичния канал за издаване на вградения актуализатор."
   },
   "ky": {
     "wn_player": "Куралдар панели жана башкаруу элементтери",
@@ -551,13 +551,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Топтогу баскычтар туура келбеген учурда башка катарга оролот.",
     "wn_p3": "Оюнчуда баскычтар адегенде кичирейип, анан оролот; эч кандай баскыч жашырылган.",
     "wn_subtitles": "Тил тизмеси",
-    "wn_s1": "Тил тартиби азыр англис, украин, андан кийин алфавит тартибинде калган.",
+    "wn_s1": "Тил тартиби MarkIt'ке дал келет: англисче, украинча, анан MarkIt'те колдонулган ошол эле Google стилиндеги скрипт тартиби.",
     "wn_s2": "Поляк тили башка тилдерден жогору эмес.",
     "wn_s3": "Тандалган тил дагы эле колдонмонун градиентин алат жана анда тизме ачылат.",
     "wn_settings": "Терезе жана бошотуу",
     "wn_f1": "Топтун толук эскертүүсү жок болуп, эч кандай бош такта билдирүүсү кошулган жок.",
     "wn_f2": "Куралдар панелинин редактору кененирээк ачылат, андыктан чоңураак топторду иретке келтирүү оңой.",
-    "wn_f3": "0.1.24 версиясы орнотулган жаңырткыч үчүн коомдук релиз лентасында жарыяланган."
+    "wn_f3": "0.1.25 версиясы орнотулган жаңырткыч үчүн коомдук релиз лентасында жарыяланган."
   },
   "kk": {
     "wn_player": "Құралдар тақтасы және басқару элементтері",
@@ -565,13 +565,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Топтағы түймелер сәйкес келмеген кезде басқа жолға оралады.",
     "wn_p3": "Ойнатқышта түймелер алдымен кішірейеді, содан кейін оралады; ешбір түйме жасырылмаған.",
     "wn_subtitles": "Тілдер тізімі",
-    "wn_s1": "Тіл тәртібі енді ағылшын, украин, содан кейін қалғандары алфавиттік тәртіпте.",
+    "wn_s1": "Тіл реті енді MarkIt: ағылшын, украин тілдеріне, содан кейін MarkIt жүйесінде қолданылған Google стиліндегі сценарий ретіне сәйкес келеді.",
     "wn_s2": "Поляк тілі енді басқа тілдерден жоғары емес.",
     "wn_s3": "Таңдалған тіл әлі де қолданба градиентін алады және онда тізім ашылады.",
     "wn_settings": "Терезе және босату",
     "wn_f1": "Топтың толық ескертуі жойылды және бос тақта хабары қосылмаған.",
     "wn_f2": "Құралдар тақтасының өңдегіші кеңірек ашылады, сондықтан үлкенірек топтарды реттеу оңайырақ.",
-    "wn_f3": "0.1.24 нұсқасы кірістірілген жаңартушыға арналған жалпы шығарылым арнасында жарияланған."
+    "wn_f3": "0.1.25 нұсқасы кірістірілген жаңартушыға арналған жалпы шығарылым арнасында жарияланған."
   },
   "mk": {
     "wn_player": "Лента со алатки и контроли",
@@ -579,13 +579,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Копчињата во група се завиткуваат на друг ред кога не се вклопуваат.",
     "wn_p3": "Во плеерот, копчињата прво се собираат, а потоа се завиткуваат; ниедно копче не е скриено.",
     "wn_subtitles": "Список на јазици",
-    "wn_s1": "Редоследот на јазиците сега е англиски, украински, а потоа остатокот по азбучен ред.",
+    "wn_s1": "Редоследот на јазици сега се совпаѓа со MarkIt: англиски, украински, потоа истиот редослед на скрипти во стилот на Google што се користи во MarkIt.",
     "wn_s2": "Полскиот веќе не е закачен над другите јазици.",
     "wn_s3": "Избраниот јазик сè уште го добива градиентот на апликацијата и списокот се отвора на него.",
     "wn_settings": "Прозорец и ослободување",
     "wn_f1": "Целосното предупредување на групата исчезна и не беше додадена порака за празна табла.",
     "wn_f2": "Уредникот на лентата со алатки се отвора пошироко, така што поголемите групи полесно се организираат.",
-    "wn_f3": "Верзијата 0.1.24 е објавена на изворот за јавно објавување за вградениот ажурирач."
+    "wn_f3": "Верзијата 0.1.25 е објавена на изворот за јавно објавување за вградениот ажурирач."
   },
   "ka": {
     "wn_player": "ხელსაწყოების პანელი და კონტროლი",
@@ -593,13 +593,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "ჯგუფური ღილაკები სხვა მწკრივზე ხვდება, როცა არ ჯდება.",
     "wn_p3": "პლეერში ღილაკები ჯერ იკუმშება და შემდეგ იხვევა; არცერთი ღილაკი არ არის დამალული.",
     "wn_subtitles": "ენების სია",
-    "wn_s1": "ენების თანმიმდევრობა ახლა არის ინგლისური, უკრაინული, შემდეგ დანარჩენი ანბანური თანმიმდევრობით.",
+    "wn_s1": "ენის შეკვეთა ახლა ემთხვევა MarkIt-ს: ინგლისური, უკრაინული, შემდეგ იგივე Google სტილის სკრიპტის თანმიმდევრობა, რომელიც გამოიყენება MarkIt-ში.",
     "wn_s2": "პოლონური აღარ არის მიმაგრებული სხვა ენებზე ზემოთ.",
     "wn_s3": "არჩეული ენა კვლავ იღებს აპის გრადიენტს და სია იხსნება მასზე.",
     "wn_settings": "ფანჯარა და გამოშვება",
     "wn_f1": "ჯგუფის სრული გაფრთხილება გაქრა და ცარიელი დაფაზე შეტყობინება არ დამატებულა.",
     "wn_f2": "ხელსაწყოთა ზოლის რედაქტორი იხსნება უფრო ფართოდ, ამიტომ უფრო დიდი ჯგუფების მოწყობა უფრო ადვილია.",
-    "wn_f3": "ვერსია 0.1.24 გამოქვეყნებულია ჩაშენებული განახლების საჯარო გამოშვების არხზე."
+    "wn_f3": "ვერსია 0.1.25 გამოქვეყნებულია ჩაშენებული განახლების საჯარო გამოშვების არხზე."
   },
   "hy": {
     "wn_player": "Գործիքադարակ և վերահսկում",
@@ -607,13 +607,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "Խմբի կոճակները փաթաթվում են մեկ այլ շարքի վրա, երբ դրանք չեն տեղավորվում:",
     "wn_p3": "Նվագարկիչում կոճակները նախ փոքրանում են, այնուհետև փաթաթվում; ոչ մի կոճակ թաքնված չէ:",
     "wn_subtitles": "Լեզուների ցանկ",
-    "wn_s1": "Լեզվի դասավորությունն այժմ անգլերենն է, ուկրաիներենը, հետո մնացածը այբբենական կարգով:",
+    "wn_s1": "Լեզուների հերթականությունը այժմ համընկնում է MarkIt-ի հետ՝ անգլերեն, ուկրաիներեն, ապա նույն Google ոճի սկրիպտների հերթականությունը, որն օգտագործվում է MarkIt-ում:",
     "wn_s2": "Լեհերենն այլևս ամրացված չէ մյուս լեզուների վերևում:",
     "wn_s3": "Ընտրված լեզուն դեռ ստանում է հավելվածի գրադիենտը, և ցանկը բացվում է դրա վրա:",
     "wn_settings": "Պատուհան և թողարկում",
     "wn_f1": "Խմբի ամբողջական նախազգուշացումը վերացել է, և տախտակի դատարկ հաղորդագրություն չի ավելացվել:",
     "wn_f2": "Գործիքադարակի խմբագրիչը բացվում է ավելի լայն, այնպես որ ավելի մեծ խմբերը ավելի հեշտ է կազմակերպվում:",
-    "wn_f3": "0.1.24 տարբերակը հրապարակված է ներկառուցված թարմացնողի հանրային թողարկման հոսքում:"
+    "wn_f3": "0.1.25 տարբերակը հրապարակված է ներկառուցված թարմացնողի հանրային թողարկման հոսքում:"
   },
   "he": {
     "wn_player": "סרגל כלים ופקדים",
@@ -621,13 +621,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "כפתורים בקבוצה עוטפים על שורה אחרת כשהם לא מתאימים.",
     "wn_p3": "בנגן, הכפתורים מתכווצים תחילה ואז עוטפים; שום כפתור לא מוסתר.",
     "wn_subtitles": "רשימת שפות",
-    "wn_s1": "סדר השפה הוא כעת אנגלית, אוקראינית, ואז השאר בסדר אלפביתי.",
+    "wn_s1": "סדר השפה תואם כעת ל-MarkIt: אנגלית, אוקראינית, ולאחר מכן אותו סדר סקריפט בסגנון Google המשמש ב-MarkIt.",
     "wn_s2": "הפולנית כבר לא מוצמדת מעל שאר השפות.",
     "wn_s3": "השפה שנבחרה עדיין מקבלת את שיפוע האפליקציה, והרשימה נפתחת בה.",
     "wn_settings": "חלון ושחרור",
     "wn_f1": "האזהרה המלאה של הקבוצה נעלמה, ולא נוספה הודעת לוח ריקה.",
     "wn_f2": "עורך סרגל הכלים נפתח רחב יותר כך שקל יותר לסדר קבוצות גדולות יותר.",
-    "wn_f3": "גרסה 0.1.24 מתפרסמת בפיד השחרור הציבורי עבור העדכון המובנה."
+    "wn_f3": "גרסה 0.1.25 מתפרסמת בפיד השחרור הציבורי עבור העדכון המובנה."
   },
   "ur": {
     "wn_player": "ٹول بار اور کنٹرولز",
@@ -635,13 +635,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "ایک گروپ میں بٹن جب فٹ نہیں ہوتے ہیں تو دوسری قطار میں لپیٹ دیتے ہیں۔",
     "wn_p3": "پلیئر میں، بٹن پہلے سکڑتے ہیں اور پھر لپیٹتے ہیں۔ کوئی بٹن پوشیدہ نہیں ہے۔",
     "wn_subtitles": "زبان کی فہرست",
-    "wn_s1": "زبان کی ترتیب اب انگریزی، یوکرینی، پھر باقی حروف تہجی کی ترتیب میں ہے۔",
+    "wn_s1": "زبان کی ترتیب اب MarkIt سے مماثل ہے: انگریزی، یوکرائنی، پھر وہی گوگل اسٹائل اسکرپٹ آرڈر جو MarkIt میں استعمال ہوتا ہے۔",
     "wn_s2": "پولش اب دوسری زبانوں کے اوپر پن نہیں ہے۔",
     "wn_s3": "منتخب کردہ زبان کو اب بھی ایپ گریڈینٹ ملتا ہے، اور اس پر فہرست کھل جاتی ہے۔",
     "wn_settings": "ونڈو اور رہائی",
     "wn_f1": "گروپ کی مکمل وارننگ ختم ہو گئی ہے، اور کوئی خالی بورڈ پیغام شامل نہیں کیا گیا۔",
     "wn_f2": "ٹول بار ایڈیٹر وسیع تر کھلتا ہے تاکہ بڑے گروپس کو ترتیب دینا آسان ہو۔",
-    "wn_f3": "ورژن 0.1.24 بلٹ ان اپڈیٹر کے لیے پبلک ریلیز فیڈ پر شائع کیا گیا ہے۔"
+    "wn_f3": "ورژن 0.1.25 بلٹ ان اپڈیٹر کے لیے پبلک ریلیز فیڈ پر شائع کیا گیا ہے۔"
   },
   "ar": {
     "wn_player": "شريط الأدوات والضوابط",
@@ -649,13 +649,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "تلتف الأزرار الموجودة في مجموعة على صف آخر عندما لا تكون مناسبة.",
     "wn_p3": "في المشغل، تتقلص الأزرار أولاً ثم تلتف؛ لا يوجد زر مخفي.",
     "wn_subtitles": "قائمة اللغة",
-    "wn_s1": "ترتيب اللغات الآن هو الإنجليزية، والأوكرانية، ثم الباقي حسب الترتيب الأبجدي.",
+    "wn_s1": "يتطابق ترتيب اللغة الآن مع MarkIt: الإنجليزية، والأوكرانية، ثم نفس ترتيب البرنامج النصي لنمط Google المستخدم في MarkIt.",
     "wn_s2": "لم تعد اللغة البولندية مثبتة فوق اللغات الأخرى.",
     "wn_s3": "لا تزال اللغة المحددة تحصل على تدرج التطبيق، ويتم فتح القائمة عليها.",
     "wn_settings": "النافذة والإفراج",
     "wn_f1": "اختفى التحذير الكامل للمجموعة، ولم تتم إضافة أي رسالة فارغة على اللوحة.",
     "wn_f2": "يتم فتح محرر شريط الأدوات على نطاق أوسع بحيث يسهل ترتيب المجموعات الأكبر.",
-    "wn_f3": "يتم نشر الإصدار 0.1.24 في موجز الإصدار العام للمُحدِّث المضمن."
+    "wn_f3": "يتم نشر الإصدار 0.1.25 في موجز الإصدار العام للمُحدِّث المضمن."
   },
   "fa": {
     "wn_player": "نوار ابزار و کنترل ها",
@@ -663,13 +663,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "دکمه ها در یک گروه زمانی که جا نمی شوند روی ردیف دیگری قرار می گیرند.",
     "wn_p3": "در پخش کننده، دکمه ها ابتدا کوچک می شوند و سپس بسته می شوند. هیچ دکمه ای پنهان نیست",
     "wn_subtitles": "لیست زبان",
-    "wn_s1": "ترتیب زبان اکنون انگلیسی، اوکراینی و سپس بقیه به ترتیب حروف الفبا است.",
+    "wn_s1": "ترتیب زبان اکنون با MarkIt مطابقت دارد: انگلیسی، اوکراینی، سپس همان ترتیب اسکریپت سبک Google مورد استفاده در MarkIt.",
     "wn_s2": "لهستانی دیگر بالای زبان های دیگر سنجاق نمی شود.",
     "wn_s3": "زبان انتخاب شده همچنان شیب برنامه را دریافت می کند و لیست روی آن باز می شود.",
     "wn_settings": "پنجره و رها کنید",
     "wn_f1": "اخطار کامل گروه از بین رفته است و هیچ پیام تابلو خالی اضافه نشده است.",
     "wn_f2": "ویرایشگر نوار ابزار وسیع‌تر باز می‌شود تا گروه‌های بزرگ‌تر مرتب شوند.",
-    "wn_f3": "نسخه 0.1.24 در فید انتشار عمومی برای به روز رسانی داخلی منتشر شده است."
+    "wn_f3": "نسخه 0.1.25 در فید انتشار عمومی برای به روز رسانی داخلی منتشر شده است."
   },
   "bn": {
     "wn_player": "টুলবার এবং নিয়ন্ত্রণ",
@@ -677,13 +677,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "একটি গ্রুপের বোতামগুলি অন্য সারিতে মোড়ানো হয় যখন তারা ফিট না হয়।",
     "wn_p3": "প্লেয়ারে, বোতামগুলি প্রথমে সঙ্কুচিত হয় এবং তারপরে মোড়ানো হয়; কোন বোতাম লুকানো আছে.",
     "wn_subtitles": "ভাষার তালিকা",
-    "wn_s1": "ভাষার ক্রম এখন ইংরেজি, ইউক্রেনীয়, তারপর বাকিটা বর্ণানুক্রমিক।",
+    "wn_s1": "ভাষার ক্রম এখন MarkIt-এ মেলে: ইংরেজি, ইউক্রেনীয়, তারপর একই Google শৈলী স্ক্রিপ্ট অর্ডার MarkIt-এ ব্যবহৃত হয়।",
     "wn_s2": "পোলিশ আর অন্যান্য ভাষার উপরে পিন করা হয় না।",
     "wn_s3": "নির্বাচিত ভাষাটি এখনও অ্যাপ গ্রেডিয়েন্ট পায় এবং তালিকাটি এতে খোলে।",
     "wn_settings": "উইন্ডো এবং মুক্তি",
     "wn_f1": "গ্রুপ সম্পূর্ণ সতর্কতা চলে গেছে, এবং কোন খালি বোর্ড বার্তা যোগ করা হয়নি।",
     "wn_f2": "টুলবার সম্পাদকটি প্রশস্তভাবে খোলে তাই বৃহত্তর গোষ্ঠীগুলিকে সাজানো সহজ হয়৷",
-    "wn_f3": "সংস্করণ 0.1.24 বিল্ট-ইন আপডেটারের জন্য পাবলিক রিলিজ ফিডে প্রকাশিত হয়েছে।"
+    "wn_f3": "সংস্করণ 0.1.25 বিল্ট-ইন আপডেটারের জন্য পাবলিক রিলিজ ফিডে প্রকাশিত হয়েছে।"
   },
   "hi": {
     "wn_player": "टूलबार और नियंत्रण",
@@ -691,13 +691,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "एक समूह में बटन फिट नहीं होने पर दूसरी पंक्ति में लपेट दिए जाते हैं।",
     "wn_p3": "प्लेयर में, बटन पहले सिकुड़ते हैं और फिर लपेट जाते हैं; कोई बटन छिपा नहीं है.",
     "wn_subtitles": "भाषा सूची",
-    "wn_s1": "भाषा क्रम अब अंग्रेजी, यूक्रेनी, फिर बाकी वर्णमाला क्रम में है।",
+    "wn_s1": "भाषा क्रम अब MarkIt से मेल खाता है: अंग्रेजी, यूक्रेनी, फिर वही Google शैली स्क्रिप्ट क्रम जो MarkIt में उपयोग किया जाता है।",
     "wn_s2": "पोलिश को अब अन्य भाषाओं से ऊपर नहीं रखा गया है।",
     "wn_s3": "चयनित भाषा को अभी भी ऐप ग्रेडिएंट मिलता है, और सूची उस पर खुलती है।",
     "wn_settings": "विंडो और रिलीज",
     "wn_f1": "समूह की पूर्ण चेतावनी समाप्त हो गई है, और कोई खाली बोर्ड संदेश नहीं जोड़ा गया है।",
     "wn_f2": "टूलबार संपादक व्यापक रूप से खुलता है इसलिए बड़े समूहों को व्यवस्थित करना आसान होता है।",
-    "wn_f3": "संस्करण 0.1.24 अंतर्निहित अद्यतनकर्ता के लिए सार्वजनिक रिलीज़ फ़ीड पर प्रकाशित किया गया है।"
+    "wn_f3": "संस्करण 0.1.25 अंतर्निहित अद्यतनकर्ता के लिए सार्वजनिक रिलीज़ फ़ीड पर प्रकाशित किया गया है।"
   },
   "ta": {
     "wn_player": "கருவிப்பட்டி மற்றும் கட்டுப்பாடுகள்",
@@ -705,13 +705,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "ஒரு குழுவில் உள்ள பொத்தான்கள் பொருந்தாத போது மற்றொரு வரிசையில் மடிக்கப்படும்.",
     "wn_p3": "பிளேயரில், பொத்தான்கள் முதலில் சுருங்கி பின்னர் மடிக்கப்படும்; எந்த பொத்தானும் மறைக்கப்படவில்லை.",
     "wn_subtitles": "மொழி பட்டியல்",
-    "wn_s1": "மொழி வரிசை இப்போது ஆங்கிலம், உக்ரேனியம், பின்னர் மீதமுள்ளவை அகர வரிசைப்படி.",
+    "wn_s1": "மொழி வரிசை இப்போது MarkIt உடன் பொருந்துகிறது: ஆங்கிலம், உக்ரேனியன், பின்னர் MarkIt இல் பயன்படுத்தப்படும் அதே Google பாணி ஸ்கிரிப்ட் வரிசை.",
     "wn_s2": "போலந்து மொழியானது மற்ற மொழிகளுக்கு மேல் பொருத்தப்படவில்லை.",
     "wn_s3": "தேர்ந்தெடுக்கப்பட்ட மொழி இன்னும் பயன்பாட்டு சாய்வு பெறுகிறது, மேலும் அதில் பட்டியல் திறக்கும்.",
     "wn_settings": "சாளரம் மற்றும் வெளியீடு",
     "wn_f1": "குழுவின் முழு எச்சரிக்கையும் போய்விட்டது மற்றும் வெற்று போர்டு செய்தி எதுவும் சேர்க்கப்படவில்லை.",
     "wn_f2": "கருவிப்பட்டி எடிட்டர் அகலமாக திறக்கிறது, எனவே பெரிய குழுக்களை எளிதாக ஏற்பாடு செய்யலாம்.",
-    "wn_f3": "உள்ளமைக்கப்பட்ட அப்டேட்டருக்கான பொது வெளியீட்டு ஊட்டத்தில் பதிப்பு 0.1.24 வெளியிடப்பட்டது."
+    "wn_f3": "உள்ளமைக்கப்பட்ட அப்டேட்டருக்கான பொது வெளியீட்டு ஊட்டத்தில் பதிப்பு 0.1.25 வெளியிடப்பட்டது."
   },
   "te": {
     "wn_player": "టూల్ బార్ మరియు నియంత్రణలు",
@@ -719,13 +719,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "సమూహంలోని బటన్‌లు సరిపోనప్పుడు మరొక అడ్డు వరుసలో చుట్టబడతాయి.",
     "wn_p3": "ప్లేయర్‌లో, బటన్‌లు ముందుగా కుదించబడి, ఆపై చుట్టబడతాయి; బటన్ దాచబడలేదు.",
     "wn_subtitles": "భాష జాబితా",
-    "wn_s1": "భాషా క్రమం ఇప్పుడు ఇంగ్లీష్, ఉక్రేనియన్, ఆపై మిగిలినవి అక్షర క్రమంలో.",
+    "wn_s1": "భాషా క్రమం ఇప్పుడు MarkItతో సరిపోతుంది: ఇంగ్లీష్, ఉక్రేనియన్, ఆపై MarkItలో ఉపయోగించిన అదే Google శైలి స్క్రిప్ట్ ఆర్డర్.",
     "wn_s2": "పోలిష్ ఇకపై ఇతర భాషల కంటే పిన్ చేయబడదు.",
     "wn_s3": "ఎంచుకున్న భాష ఇప్పటికీ యాప్ గ్రేడియంట్‌ను పొందుతుంది మరియు దానిపై జాబితా తెరవబడుతుంది.",
     "wn_settings": "విండో మరియు విడుదల",
     "wn_f1": "సమూహ పూర్తి హెచ్చరిక పోయింది మరియు ఖాళీ బోర్డు సందేశం జోడించబడలేదు.",
     "wn_f2": "టూల్‌బార్ ఎడిటర్ విస్తృతంగా తెరవబడుతుంది కాబట్టి పెద్ద సమూహాలను ఏర్పాటు చేయడం సులభం అవుతుంది.",
-    "wn_f3": "అంతర్నిర్మిత అప్‌డేటర్ కోసం పబ్లిక్ రిలీజ్ ఫీడ్‌లో వెర్షన్ 0.1.24 ప్రచురించబడింది."
+    "wn_f3": "అంతర్నిర్మిత అప్‌డేటర్ కోసం పబ్లిక్ రిలీజ్ ఫీడ్‌లో వెర్షన్ 0.1.25 ప్రచురించబడింది."
   },
   "th": {
     "wn_player": "แถบเครื่องมือและการควบคุม",
@@ -733,13 +733,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "กระดุมในกลุ่มจะพันเข้ากับอีกแถวหนึ่งเมื่อไม่พอดี",
     "wn_p3": "ในเครื่องเล่น ปุ่มจะย่อก่อนแล้วจึงปิด ไม่มีปุ่มใดถูกซ่อนอยู่",
     "wn_subtitles": "รายการภาษา",
-    "wn_s1": "ลำดับภาษาตอนนี้เป็นภาษาอังกฤษ ยูเครน และส่วนที่เหลือตามลำดับตัวอักษร",
+    "wn_s1": "ขณะนี้ลำดับภาษาตรงกับ MarkIt: อังกฤษ, ยูเครน และลำดับสคริปต์สไตล์ Google แบบเดียวกับที่ใช้ใน MarkIt",
     "wn_s2": "ภาษาโปแลนด์ไม่ได้ถูกตรึงไว้เหนือภาษาอื่นอีกต่อไป",
     "wn_s3": "ภาษาที่เลือกยังคงได้รับการไล่ระดับสีของแอป และรายการจะเปิดขึ้น",
     "wn_settings": "หน้าต่างและปล่อย",
     "wn_f1": "คำเตือนแบบเต็มของกลุ่มหายไปแล้ว และไม่มีข้อความในบอร์ดว่างเพิ่ม",
     "wn_f2": "เครื่องมือแก้ไขแถบเครื่องมือจะเปิดกว้างขึ้น เพื่อให้จัดกลุ่มใหญ่ขึ้นได้ง่ายขึ้น",
-    "wn_f3": "เวอร์ชัน 0.1.24 ได้รับการเผยแพร่บนฟีดเผยแพร่สาธารณะสำหรับตัวอัปเดตในตัว"
+    "wn_f3": "เวอร์ชัน 0.1.25 ได้รับการเผยแพร่บนฟีดเผยแพร่สาธารณะสำหรับตัวอัปเดตในตัว"
   },
   "ko": {
     "wn_player": "도구 모음 및 컨트롤",
@@ -747,13 +747,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "그룹의 버튼이 맞지 않으면 다른 행으로 줄 바꿈됩니다.",
     "wn_p3": "플레이어에서 버튼은 먼저 축소된 다음 래핑됩니다. 버튼이 숨겨져 있지 않습니다.",
     "wn_subtitles": "언어 목록",
-    "wn_s1": "언어 순서는 이제 영어, 우크라이나어, 나머지는 알파벳 순서입니다.",
+    "wn_s1": "이제 언어 순서는 MarkIt과 일치합니다(영어, 우크라이나어, MarkIt에서 사용되는 것과 동일한 Google 스타일 스크립트 순서).",
     "wn_s2": "폴란드어는 더 이상 다른 언어 위에 고정되지 않습니다.",
     "wn_s3": "선택한 언어는 여전히 앱 그라데이션을 가져오고 목록이 열립니다.",
     "wn_settings": "창 및 릴리스",
     "wn_f1": "그룹 가득참 경고가 사라지고, 빈 게시판 메시지가 추가되지 않았습니다.",
     "wn_f2": "도구 모음 편집기가 더 넓게 열리므로 더 큰 그룹을 더 쉽게 정렬할 수 있습니다.",
-    "wn_f3": "버전 0.1.24는 내장 업데이트 프로그램의 공개 릴리스 피드에 게시되었습니다."
+    "wn_f3": "버전 0.1.25는 내장 업데이트 프로그램의 공개 릴리스 피드에 게시되었습니다."
   },
   "zh-Hans": {
     "wn_player": "工具栏和控件",
@@ -761,13 +761,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "当一组按钮不适合时，它们会换行到另一行。",
     "wn_p3": "在播放器中，按钮先收缩，然后换行；没有按钮被隐藏。",
     "wn_subtitles": "语言列表",
-    "wn_s1": "语言顺序现在是英语、乌克兰语，然后其余按字母顺序排列。",
+    "wn_s1": "语言顺序现在与 MarkIt 匹配：英语、乌克兰语，然后是 MarkIt 中使用的相同 Google 样式脚本顺序。",
     "wn_s2": "波兰语不再凌驾于其他语言之上。",
     "wn_s3": "所选语言仍会获得应用程序渐变，并且列表将在其上打开。",
     "wn_settings": "窗口和释放",
     "wn_f1": "群满警告消失了，也没有添加空板消息。",
     "wn_f2": "工具栏编辑器打开得更宽，因此更大的组更容易排列。",
-    "wn_f3": "版本 0.1.24 发布在内置更新程序的公共发布源上。"
+    "wn_f3": "版本 0.1.25 发布在内置更新程序的公共发布源上。"
   },
   "zh-Hant": {
     "wn_player": "工具列和控件",
@@ -775,13 +775,13 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "當一組按鈕不適合時，它們會換行到另一行。",
     "wn_p3": "在播放器中，按鈕先收縮，然後換行；沒有按鈕被隱藏。",
     "wn_subtitles": "語言列表",
-    "wn_s1": "語言順序現在是英語、烏克蘭語，然後其餘按字母順序排列。",
+    "wn_s1": "語言順序現在與 MarkIt 匹配：英語、烏克蘭語，然後是 MarkIt 中使用的相同 Google 樣式腳本順序。",
     "wn_s2": "波蘭語不再凌駕於其他語言之上。",
     "wn_s3": "所選語言仍會獲得應用程式漸變，並且清單將在其上開啟。",
     "wn_settings": "視窗和釋放",
     "wn_f1": "群滿警告消失了，也沒有增加空板訊息。",
     "wn_f2": "工具列編輯器打開得更寬，因此更大的群組更容易排列。",
-    "wn_f3": "版本 0.1.24 發佈在內建更新程式的公共發布來源上。"
+    "wn_f3": "版本 0.1.25 發佈在內建更新程式的公共發布來源上。"
   },
   "ja": {
     "wn_player": "ツールバーとコントロール",
@@ -789,12 +789,12 @@ window.__REYNA_WN_I18N = {
     "wn_p2": "グループ内のボタンが収まらない場合、ボタンは別の行に折り返されます。",
     "wn_p3": "プレーヤーでは、ボタンは最初に縮小し、次に折り返されます。ボタンは隠されていません。",
     "wn_subtitles": "言語リスト",
-    "wn_s1": "言語の順序は英語、ウクライナ語になり、残りはアルファベット順になります。",
+    "wn_s1": "言語の順序が MarkIt と一致するようになりました。英語、ウクライナ語、次に MarkIt で使用されているのと同じ Google スタイルのスクリプトの順序です。",
     "wn_s2": "ポーランド語は他の言語より上位に固定されることはなくなりました。",
     "wn_s3": "選択した言語でもアプリのグラデーションが取得され、その言語でリストが開きます。",
     "wn_settings": "ウィンドウとリリース",
     "wn_f1": "グループがいっぱいであるという警告はなくなり、空のボード メッセージは追加されませんでした。",
     "wn_f2": "ツールバー エディターがより広く開くため、大きなグループを簡単に配置できます。",
-    "wn_f3": "バージョン 0.1.24 は、組み込みアップデータの公開リリース フィードで公開されています。"
+    "wn_f3": "バージョン 0.1.25 は、組み込みアップデータの公開リリース フィードで公開されています。"
   }
 };
