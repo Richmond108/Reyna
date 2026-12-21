@@ -49,7 +49,7 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const escAttr = (s) => esc(s).replace(/`/g, '&#96;');
-  const APP_VERSION_FALLBACK = '0.1.23';
+  const APP_VERSION_FALLBACK = '0.1.24';
   let APP_VERSION = '';
   async function loadAppVersion() {
     try {
@@ -36811,6 +36811,10 @@
   Object.assign(I18N.uk, {"about_version":"0.1.22","whats_sub":"Reyna 0.1.22","whats_date":"v0.1.22 · 21 грудня 2026","wn_player":"Плеєр","wn_subtitles":"Деталі інтерфейсу","wn_settings":"Вікно й оновлення","wn_p1":"Плашка «Продовжено з…» тепер плавно ховається, коли зникає інтерфейс плеєра.","wn_p2":"Логотип вирівняно по центру, без старого зсуву вбік.","wn_p3":"Вікно налаштувань більше не малює тонку лінію по зовнішньому краю.","wn_s1":"Перевірка оновлень тепер читає публічний реліз, тому Reyna оновлюється без GitHub токена.","wn_s2":"Вікно налаштувань зберігає заокруглені кути й тінь, але без рамки.","wn_s3":"Це перша публічна збірка з відкритого репозиторію.","wn_f1":"Прибирання перед публікацією прибрало внутрішні дослідницькі скріншоти з репозиторію.","wn_f2":"Метадані версії зведені на 0.1.22 у файлах пакета, збірки та інсталятора.","wn_f3":"Інсталятор і маніфест оновлень доступні анонімно з GitHub Releases."});
   Object.assign(I18N.en, {"about_version":"0.1.23","whats_sub":"Reyna 0.1.23","whats_date":"v0.1.23 · 21 December 2026","wn_player":"Player and controls","wn_p1":"Control styles are now just Clean and Glass; the Rounded option is gone.","wn_p2":"Switching to Glass no longer changes the volume block in the Control board preview.","wn_p3":"Back from a video to Home returns to a normal window instead of leaving it fullscreen.","wn_subtitles":"Language and interface","wn_s1":"The selected language is highlighted with the app gradient in the language list.","wn_s2":"The list opens scrolled to the current language, and the mouse wheel over the language button switches languages.","wn_s3":"Long names such as Chinese Traditional fit inside the language button. English, Ukrainian and Polish stay on top, followed by the rest in alphabetical order.","wn_settings":"Settings window","wn_f1":"The Settings window has a visible semi-transparent border again and fills the whole screen cleanly when maximized.","wn_f2":"The middle window button now maximizes and restores Settings properly, and segmented controls keep their highlight after resizing.","wn_f3":"What's New now appears in all interface languages, and screen flashing on clicks is reduced."});
   Object.assign(I18N.uk, {"about_version":"0.1.23","whats_sub":"Reyna 0.1.23","whats_date":"v0.1.23 · 21 грудня 2026","wn_player":"Плеєр і керування","wn_p1":"Стилів керування тепер лише два: Чистий і Скло. Округлий прибрано.","wn_p2":"Перемикання на Скло більше не змінює блок гучності в перегляді дошки керування.","wn_p3":"Повернення з відео на головну повертає звичайне вікно, а не лишає повний екран.","wn_subtitles":"Мова та інтерфейс","wn_s1":"Вибрана мова в списку підсвічується градієнтом застосунку.","wn_s2":"Список відкривається одразу на поточній мові, а колесо миші над кнопкою мови перемикає мови.","wn_s3":"Довгі назви, як китайська традиційна, вміщаються в кнопці. Англійська, українська й польська лишаються зверху, далі решта за абеткою.","wn_settings":"Вікно налаштувань","wn_f1":"Вікно налаштувань знову має помітну напівпрозору рамку й чисто заповнює весь екран у розгорнутому стані.","wn_f2":"Середня кнопка вікна тепер правильно розгортає й повертає налаштування, а сегментовані кнопки не втрачають підсвітку після зміни розміру.","wn_f3":"«Що нового» тепер показується всіма мовами інтерфейсу, а блимання екрана при натисканнях зменшено."});
+  Object.assign(I18N.en, {"about_version":"0.1.24","whats_sub":"Reyna 0.1.24","whats_date":"v0.1.24 · 21 December 2026","wn_player":"Toolbar and controls","wn_p1":"The toolbar editor is wider and the five button group limit is gone.","wn_p2":"Buttons in a group wrap onto another row when they do not fit.","wn_p3":"In the player, buttons shrink first and then wrap; no button is hidden.","wn_subtitles":"Language list","wn_s1":"Language order is now English, Ukrainian, then the rest in alphabetical order.","wn_s2":"Polish is no longer pinned above the other languages.","wn_s3":"The selected language still gets the app gradient, and the list opens on it.","wn_settings":"Window and release","wn_f1":"The group full warning is gone, and no empty board message was added.","wn_f2":"The toolbar editor opens wider so larger groups are easier to arrange.","wn_f3":"Version 0.1.24 is published on the public release feed for the built-in updater."});
+  Object.assign(I18N.uk, {"about_version":"0.1.24","whats_sub":"Reyna 0.1.24","whats_date":"v0.1.24 · 21 грудня 2026","wn_player":"Дошка та керування","wn_p1":"Вікно дошки стало ширшим, а обмеження у групі зникло.","wn_p2":"Кнопки у групі переносяться на наступний рядок, коли не влазять.","wn_p3":"У плеєрі кнопки спершу трохи зменшуються, а далі переносяться; жодна кнопка не ховається.","wn_subtitles":"Список мов","wn_s1":"Мови йдуть у такому порядку: англійська, українська, далі решта за абеткою.","wn_s2":"Польська більше не стоїть окремо зверху.","wn_s3":"Вибрана мова має градієнт у застосунку, а список одразу відкривається на ній.","wn_settings":"Вікно та випуск","wn_f1":"Попередження про заповнену групу зникло, а порожнього напису про дошку не додано.","wn_f2":"Вікно дошки відкривається ширшим, тому великі групи легше впорядкувати.","wn_f3":"Версія 0.1.24 опублікована у публічному каналі оновлень для вбудованого застосунку."});
+  Object.assign(I18N.pl, {"about_version":"0.1.24","whats_sub":"Reyna 0.1.24","whats_date":"v0.1.24 · 21 grudnia 2026","wn_player":"Pasek narzędzi i sterowanie","wn_p1":"Okno edytora paska jest szersze, a limit pięciu przycisków w grupie zniknął.","wn_p2":"Przyciski w grupie zawijają na kolejny wiersz, gdy się nie mieszczą.","wn_p3":"W odtwarzaczu przyciski najpierw się zmniejszają, a potem zawijają; żaden przycisk nie jest ukryty.","wn_subtitles":"Lista języków","wn_s1":"Kolejność języków to teraz angielski, ukraiński, a potem reszta alfabetycznie.","wn_s2":"Polski nie jest już przypięty nad innymi językami.","wn_s3":"Wybrany język nadal ma gradient aplikacji, a lista otwiera się na nim.","wn_settings":"Okno i wydanie","wn_f1":"Ostrzeżenie o pełnej grupie zniknęło, a pusty komunikat o pasku nie został dodany.","wn_f2":"Edytor paska otwiera się szerzej, więc większe grupy łatwiej ułożyć.","wn_f3":"Wersja 0.1.24 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
+  if (window.__REYNA_WN_I18N) Object.keys(window.__REYNA_WN_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_WN_I18N[lang]); });
   Object.assign(I18N.pl, {"about_version":"0.1.23","whats_sub":"Reyna 0.1.23","whats_date":"v0.1.23 · 21 grudnia 2026","wn_player":"Odtwarzacz i sterowanie","wn_p1":"Są teraz tylko dwa style sterowania: Czysty i Szkło. Opcję Okrągły usunięto.","wn_p2":"Przełączenie na Szkło nie zmienia już bloku głośności w podglądzie panelu sterowania.","wn_p3":"Powrót z wideo do ekranu głównego przywraca zwykłe okno zamiast zostawiać pełny ekran.","wn_subtitles":"Język i interfejs","wn_s1":"Wybrany język jest podświetlany gradientem aplikacji na liście języków.","wn_s2":"Lista otwiera się od razu na bieżącym języku, a kółko myszy nad przyciskiem języka przełącza języki.","wn_s3":"Długie nazwy, np. chiński tradycyjny, mieszczą się w przycisku. Angielski, ukraiński i polski są na górze, reszta alfabetycznie.","wn_settings":"Okno ustawień","wn_f1":"Okno ustawień znów ma widoczną półprzezroczystą ramkę i czysto wypełnia cały ekran po zmaksymalizowaniu.","wn_f2":"Środkowy przycisk okna poprawnie maksymalizuje i przywraca ustawienia, a przyciski segmentowe zachowują podświetlenie po zmianie rozmiaru.","wn_f3":"Okno „Co nowego” jest teraz dostępne we wszystkich językach interfejsu, a migotanie ekranu przy kliknięciach jest ograniczone."});
   if (window.__REYNA_WN_I18N) Object.keys(window.__REYNA_WN_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_WN_I18N[lang]); });
   Object.assign(I18N.pl, {"about_version":"0.1.22","whats_sub":"Reyna 0.1.22","whats_date":"v0.1.22 · 21 grudnia 2026","wn_player":"Odtwarzacz","wn_subtitles":"Szczegóły interfejsu","wn_settings":"Okno i aktualizacje","wn_p1":"Powiadomienie o wznowieniu odtwarzania znika teraz razem z interfejsem odtwarzacza.","wn_p2":"Znak logo jest wyśrodkowany bez starego przesunięcia w bok.","wn_p3":"Okno ustawień nie rysuje już cienkiej linii na zewnętrznej krawędzi.","wn_s1":"Sprawdzanie aktualizacji korzysta z publicznego kanału wydań, więc Reyna aktualizuje się bez tokena GitHub.","wn_s2":"Okno ustawień zachowuje zaokrąglone rogi i cień, ale bez ramki.","wn_s3":"To pierwsze publiczne wydanie z otwartego repozytorium.","wn_f1":"Porządki przed publikacją usunęły wewnętrzne zrzuty badawcze z repozytorium.","wn_f2":"Metadane wersji są spójne z 0.1.22 w plikach pakietu, kompilacji i instalatora.","wn_f3":"Instalator i manifest aktualizacji można pobrać anonimowo z GitHub Releases."});
@@ -36927,7 +36931,7 @@
   function langEntry(code) {
     return LANGS.find((l) => l.code === code) || null;
   }
-  const LANG_PRIORITY = ['en', 'uk', 'pl'];
+  const LANG_PRIORITY = ['en', 'uk'];
   function orderedLangEntries(includeDisabled) {
     const pool = includeDisabled ? LANGS.slice() : LANGS.filter((l) => ENABLED_LANGS.includes(l.code));
     const head = LANG_PRIORITY.map((c) => pool.find((l) => l.code === c)).filter(Boolean);
@@ -40689,7 +40693,6 @@
     openModal(html);
   }
 
-  const TB_CLUSTER_MAX = 5;
   const TB_ALL = ['queue', 'tracks', 'volume', 'skipback', 'prev', 'play', 'next', 'skipfwd', 'cc', 'speed', 'snapshot', 'originalsize', 'copyframe', 'record', 'mini-player', 'loop', 'media-info', 'tools', 'settings', 'openfile', 'more', 'fullscreen'];
   const TB_DEFAULT_LAYOUT = { left: ['queue', 'tracks', 'volume'], center: ['skipback', 'prev', 'play', 'next', 'skipfwd'], right: ['cc', 'speed', 'snapshot', 'more', 'fullscreen'] };
   const TB_MINIMAL_LAYOUT = { left: ['volume'], center: ['skipback', 'play', 'skipfwd'], right: ['cc', 'more', 'fullscreen'] };
@@ -40722,7 +40725,6 @@
       });
     });
     if (!seen.size) return tbCloneLayout(TB_DEFAULT_LAYOUT);
-    ['left', 'center', 'right'].forEach((side) => { out[side] = out[side].slice(0, TB_CLUSTER_MAX); });
     return out;
   }
   function tbCustomLayout() {
@@ -40795,7 +40797,12 @@
     });
     if (clusters.left) TB_ALL.filter((id) => !inLayout.has(id)).forEach((id) => { const el = tbBarEl(id); if (el) clusters.left.appendChild(el); });
     const pvRoot = $('#playerView');
-    if (pvRoot) pvRoot.classList.remove('tb-compact', 'tb-minimal');
+    if (pvRoot) {
+      pvRoot.classList.remove('tb-compact', 'tb-minimal', 'tb-dense', 'tb-denser');
+      const maxCount = Math.max(layout.left.length, layout.center.length, layout.right.length);
+      pvRoot.classList.toggle('tb-dense', maxCount >= 6);
+      pvRoot.classList.toggle('tb-denser', maxCount >= 9);
+    }
     updatePrevNextState();
   }
   function tbSpeedPreviewHtml(cls) {
@@ -40909,10 +40916,6 @@
         return true;
       }
       if (!draft[toSide]) return false;
-      if (toSide !== from && draft[toSide].length >= TB_CLUSTER_MAX) {
-        toast(esc(t('ct_cluster_full')));
-        return false;
-      }
       if (fromList && fromIdx >= 0) fromList.splice(fromIdx, 1);
       let at = typeof index === 'number' ? index : draft[toSide].length;
       if (from === toSide && fromIdx >= 0 && fromIdx < at) at--;
@@ -40931,9 +40934,12 @@
       let caret = zone.querySelector('.ct-caret');
       if (!caret) { caret = document.createElement('span'); caret.className = 'ct-caret'; caret.setAttribute('aria-hidden', 'true'); zone.appendChild(caret); }
       const chips = $$('.ct-chip', zone);
-      let x = 4;
-      if (index < chips.length) x = chips[index].offsetLeft - 5;
-      else if (chips.length) { const last = chips[chips.length - 1]; x = last.offsetLeft + last.offsetWidth + 1; }
+      let x = 4, y = 4;
+      if (index < chips.length) { x = chips[index].offsetLeft - 5; y = chips[index].offsetTop; }
+      else if (chips.length) { const last = chips[chips.length - 1]; x = last.offsetLeft + last.offsetWidth + 1; y = last.offsetTop; }
+      caret.style.setProperty('top', Math.max(2, y) + 'px', 'important');
+      caret.style.setProperty('height', '36px', 'important');
+      caret.style.setProperty('transform', 'none', 'important');
       caret.style.left = Math.max(2, x) + 'px';
     };
     const dropTargetAt = (x, y) => {
@@ -40951,7 +40957,18 @@
       const side = zone.id === 'ctZoneLeft' ? 'left' : zone.id === 'ctZoneCenter' ? 'center' : 'right';
       const chips = $$('.ct-chip', zone);
       let idx = chips.length;
-      for (let i = 0; i < chips.length; i++) { const r = chips[i].getBoundingClientRect(); if (x < r.left + r.width / 2) { idx = i; break; } }
+      if (chips.length) {
+        let best = 0, bestD = Infinity;
+        for (let i = 0; i < chips.length; i++) {
+          const r = chips[i].getBoundingClientRect();
+          const d = Math.hypot(x - (r.left + r.width / 2), (y - (r.top + r.height / 2)) * 2.2);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        const br = chips[best].getBoundingClientRect();
+        const rtl = document.documentElement.dir === 'rtl';
+        const after = rtl ? x < br.left + br.width / 2 : x >= br.left + br.width / 2;
+        idx = after ? best + 1 : best;
+      }
       return { side, idx, zone };
     };
     renderDraft();

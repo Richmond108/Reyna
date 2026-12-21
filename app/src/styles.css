@@ -3128,3 +3128,25 @@ html.settings-window.is-maximized body { background: #07060D !important; }
 .settings-window #settingsView {
   border: 1px solid rgb(255 255 255 / .22) !important;
 }
+
+/* ---------- 0.1.24 toolbar editor and unlimited groups ---------- */
+.ct-dlg { width: min(1040px, calc(100vw - 24px)) !important; }
+.ct-dlg .ct-editbar { height: auto !important; min-height: 58px !important; padding: 6px 8px !important; align-items: center; }
+.ct-dlg .ct-zone { flex-wrap: wrap !important; row-gap: 4px !important; align-content: center; }
+.ct-dlg .ct-zone.c { max-width: 400px !important; }
+.ct-dlg .ct-zone .ct-caret { top: auto; }
+
+/* Player groups shrink first, then wrap; no button is hidden. */
+.player .controls { height: auto !important; min-height: 64px; align-items: center; }
+.player .controls .cluster { flex-wrap: wrap; row-gap: 4px; align-content: center; }
+.player.tb-dense .controls .bare-btn,
+.player.tb-dense .controls .vol-btn { width: 34px !important; height: 34px !important; }
+.player.tb-dense .controls .cluster { gap: 2px; }
+.player.tb-dense .controls .play-btn { width: 56px !important; height: 56px !important; }
+.player.tb-dense .controls .vol { height: 38px; }
+.player.tb-dense .controls .speed-ctl { height: 36px; }
+.player.tb-denser .controls .bare-btn,
+.player.tb-denser .controls .vol-btn { width: 30px !important; height: 30px !important; }
+.player.tb-denser .controls .play-btn { width: 50px !important; height: 50px !important; }
+.player.tb-denser .controls .vol { height: 34px; }
+.player.tb-denser .controls .speed-ctl { height: 32px; }
