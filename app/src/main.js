@@ -49,6 +49,16 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const escAttr = (s) => esc(s).replace(/`/g, '&#96;');
+  const APP_VERSION_FALLBACK = '0.1.21';
+  let APP_VERSION = '';
+  async function loadAppVersion() {
+    try {
+      const v = await invoke('app_version');
+      if (typeof v === 'string' && v.trim()) { APP_VERSION = v.trim(); return; }
+    } catch {}
+    APP_VERSION = APP_VERSION_FALLBACK;
+  }
+  const appVersionLabel = () => 'v' + (APP_VERSION || APP_VERSION_FALLBACK);
 
   // ---------------------------------------------------------------- i18n
   const I18N = {
@@ -36797,9 +36807,9 @@
       "kbd_jl_other": "پرش به عقب یا جلو {n} ثانیه."
     };
 
-  Object.assign(I18N.en, {"about_version":"0.1.20","whats_sub":"Reyna 0.1.20","whats_date":"v0.1.20 · 21 December 2026","wn_player":"Player","wn_subtitles":"Languages and settings","wn_settings":"Updates and Glass","wn_p1":"The app now speaks 60 languages, including right-to-left Arabic, Hebrew, Urdu and Persian with a mirrored interface.","wn_p2":"The preferred subtitle language picker has a search field, and every script uses fonts that display real glyphs.","wn_p3":"A third player control style, Glass, joins Clean and Bubbly: dark glass plates, a light rim and an opaque seek capsule.","wn_s1":"Escape closes dialogs from input fields, and the window remembers normal size after fullscreen or maximize.","wn_s2":"mpv restarts after a crash, the IPC writer no longer stalls, and update plus mpv events are throttled for less CPU work.","wn_s3":"Library thumbnails load lazily and failures are cached; the queue, sliders and release checks were cleaned up.","wn_f1":"Updates now come from the public GitHub Releases manifest; no access token is stored in the app.","wn_f2":"latest.json is published as a release asset and every release tag points to the matching source commit.","wn_f3":"Single-instance handoff, file overwrite protection, resize handles and reduced-motion animations are fixed."});
-  Object.assign(I18N.uk, {"about_version":"0.1.20","whats_sub":"Reyna 0.1.20","whats_date":"v0.1.20 · 21 грудня 2026","wn_player":"Програвач","wn_subtitles":"Мови й налаштування","wn_settings":"Оновлення й «Скло»","wn_p1":"Застосунок тепер знає 60 мов, зокрема арабську, іврит, урду й перську з дзеркальним інтерфейсом.","wn_p2":"У виборі бажаної мови субтитрів є пошук, а кожна писемність має шрифти зі справжніми гліфами.","wn_p3":"Третій стиль керування «Скло» приєднався до «Чистого» й «Округлого»: темні плитки, світлий обідок і непрозора капсула шкали.","wn_s1":"Escape закриває діалоги з полів вводу, а вікно памʼятає звичайний розмір після повного екрана чи розгортання.","wn_s2":"mpv перезапускається після збою, потік IPC більше не застигає, а події mpv й оновлення тротляться.","wn_s3":"Мініатюри бібліотеки вантажаться ліниво, невдачі кешуються; чергу, повзунки й перевірки релізу причесано.","wn_f1":"Оновлення тепер беруться з публічного маніфесту GitHub Releases, токена в застосунку немає.","wn_f2":"latest.json публікується файлом релізу, а кожен тег вказує на правильний коміт коду.","wn_f3":"Виправлено один екземпляр, захист початкового файлу, краї розтягування вікна й анімації reduced motion."});
-  Object.assign(I18N.pl, {"about_version":"0.1.20","whats_sub":"Reyna 0.1.20","whats_date":"v0.1.20 · 21 grudnia 2026","wn_player":"Odtwarzacz","wn_subtitles":"Języki i ustawienia","wn_settings":"Aktualizacje i Szkło","wn_p1":"Aplikacja mówi teraz 60 językami, w tym po arabsku, hebrajsku, urdu i persku z lustrzanym interfejsem.","wn_p2":"Wybór preferowanego języka napisów ma pole wyszukiwania, a każdy alfabet ma czcionki z prawdziwymi glifami.","wn_p3":"Trzeci styl sterowania Szkło dołącza do Czystego i Bąbelków: ciemne płytki, jasna krawędź i nieprzezroczysta kapsuła paska.","wn_s1":"Escape zamyka okna dialogowe z pól tekstowych, a okno pamięta normalny rozmiar po pełnym ekranie lub maksymalizacji.","wn_s2":"mpv wraca po awarii, wątek IPC już się nie zawiesza, a zdarzenia mpv i aktualizacji są ograniczane.","wn_s3":"Miniatury biblioteki ładują się leniwie, błędy są w cache; kolejka, suwaki i testy wydania zostały uporządkowane.","wn_f1":"Aktualizacje pochodzą z publicznego manifestu GitHub Releases; aplikacja nie przechowuje tokenu dostępu.","wn_f2":"latest.json jest publikowany jako zasób wydania, a każdy tag wskazuje na właściwy commit kodu.","wn_f3":"Naprawiono pojedynczą instancję, ochronę pliku źródłowego, uchwyty zmiany rozmiaru i animacje reduced motion."});
+  Object.assign(I18N.en, {"about_version":"0.1.21","whats_sub":"Reyna 0.1.21","whats_date":"v0.1.21 · 21 December 2026","wn_player":"About and Licences","wn_subtitles":"Version and credits","wn_settings":"Correct details","wn_p1":"About now reads the real app version at runtime, so every language shows 0.1.21 instead of old 0.1.19 text.","wn_p2":"The Licences window lists Reyna, mpv, FFmpeg 7.0.2 and yt-dlp with matching source links.","wn_p3":"Removed the false Inter and Phosphor entries and the stale Media Player name from Licences.","wn_s1":"About and What's new no longer depend on hardcoded locale version and build strings.","wn_s2":"The Application row and copyright line now name Reyna and Richard.","wn_s3":"FFmpeg source now points to FFmpeg and the gyan.dev build page.","wn_f1":"Added a small backend command that returns the compiled package version.","wn_f2":"Version docs and installer metadata are aligned on 0.1.21.","wn_f3":"Licence rows stay compact and all source buttons remain available."});
+  Object.assign(I18N.uk, {"about_version":"0.1.21","whats_sub":"Reyna 0.1.21","whats_date":"v0.1.21 · 21 грудня 2026","wn_player":"Про застосунок і ліцензії","wn_subtitles":"Версія й кредити","wn_settings":"Точні дані","wn_p1":"Екран «Про застосунок» тепер бере справжню версію під час запуску, тому всі мови показують 0.1.21, а не старе 0.1.19.","wn_p2":"Вікно ліцензій показує Reyna, mpv, FFmpeg 7.0.2 і yt-dlp із правильними посиланнями на джерела.","wn_p3":"Прибрано хибні рядки Inter і Phosphor та стару назву Media Player з ліцензій.","wn_s1":"Екран «Про застосунок» і «Що нового» більше не залежать від зашитих у перекладах версій і дат збірки.","wn_s2":"Рядок застосунку та рядок авторського права тепер називають Reyna і Richard.","wn_s3":"Джерело FFmpeg тепер веде на FFmpeg і сторінку збірки gyan.dev.","wn_f1":"Додано невелику команду бекенду, яка повертає скомпільовану версію пакета.","wn_f2":"Документація версії та метадані інсталятора зведені на 0.1.21.","wn_f3":"Рядки ліцензій лишилися компактними, а кнопки джерел працюють."});
+  Object.assign(I18N.pl, {"about_version":"0.1.21","whats_sub":"Reyna 0.1.21","whats_date":"v0.1.21 · 21 grudnia 2026","wn_player":"O aplikacji i licencje","wn_subtitles":"Wersja i autorzy","wn_settings":"Poprawne dane","wn_p1":"Okno O aplikacji pobiera teraz prawdziwą wersję w czasie działania, więc każdy język pokazuje 0.1.21 zamiast starego 0.1.19.","wn_p2":"Okno licencji pokazuje Reyna, mpv, FFmpeg 7.0.2 i yt-dlp z właściwymi linkami do źródeł.","wn_p3":"Usunięto fałszywe wpisy Inter i Phosphor oraz starą nazwę Media Player z licencji.","wn_s1":"O aplikacji i Nowości nie zależą już od zaszytych w tłumaczeniach wersji i dat kompilacji.","wn_s2":"Wiersz aplikacji i praw autorskich nazywa teraz Reyna i Richard.","wn_s3":"Źródło FFmpeg prowadzi teraz do FFmpeg i strony kompilacji gyan.dev.","wn_f1":"Dodano małą komendę backendu zwracającą wersję pakietu z kompilacji.","wn_f2":"Dokumentacja wersji i metadane instalatora są zgodne z 0.1.21.","wn_f3":"Wiersze licencji są kompaktowe, a przyciski źródeł nadal działają."});
 
   Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates' });
   Object.assign(I18N.uk, { style_glass: 'Скло', style_glass_d2: 'Темні скляні плитки' });
@@ -40651,7 +40661,7 @@
     const html = `<section class="wn-dlg" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
       <header class="wn-bar"><span class="wn-title" id="wnTitle">${esc(t('whats_title'))}</span><button class="wn-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
       <div class="wn-body">
-        <div class="wn-date">${esc(t('whats_date'))}</div>
+        <div class="wn-date">${esc('Reyna ' + appVersionLabel())}</div>
         ${sections.map(([titleKey, items]) => `<div class="wn-section"><h3 class="wn-sec-title">${esc(t(titleKey))}</h3><ul class="wn-list">${items.map((k) => `<li>${esc(t(k))}</li>`).join('')}</ul></div>`).join('')}
       </div>
       <footer class="wn-foot"><button class="wn-close" type="button" data-close-modal>${esc(t('close'))}</button></footer>
@@ -41494,24 +41504,24 @@
     </section>`;
     openModal(html);
   }
+  const FFMPEG_VERSION = '7.0.2';
+  const APP_COPYRIGHT = 'Copyright © 2026 Richard';
   const LIC_TEXTS = {
-    app: { titleKey: 'lic_app_title', licence: 'GPL-3.0-or-later', copyKey: 'lic_copyright_app', textKey: 'lic_gpl_notice' },
-    mpv: { title: 'mpv 0.42.x', licence: 'GPL-3.0-or-later', copyKey: 'lic_copyright_mpv', textKey: 'lic_gpl_notice' },
-    ffmpeg: { titleKey: 'lic_ffmpeg_title', licence: 'GPL-3.0-or-later', copyKey: 'lic_copyright_ffmpeg', textKey: 'lic_gpl_notice' },
-    inter: { title: 'Inter', licence: 'SIL OFL 1.1', textKey: 'lic_text_inter' },
-    phosphor: { title: 'Phosphor Icons', licence: 'MIT', textKey: 'lic_text_phosphor' },
+    app: { title: 'Reyna', licence: 'GPL-3.0-or-later', copy: APP_COPYRIGHT, textKey: 'lic_gpl_notice' },
+    mpv: { title: 'mpv 0.42.0', licence: 'GPL-3.0-or-later', copyKey: 'lic_copyright_mpv', textKey: 'lic_gpl_notice' },
+    ffmpeg: { title: 'FFmpeg ' + FFMPEG_VERSION, licence: 'GPL-3.0-or-later', copyKey: 'lic_copyright_ffmpeg', textKey: 'lic_gpl_notice' },
     ytdlp: { title: 'yt-dlp', licence: 'Unlicense / GPL-3.0', copyKey: 'lic_copyright_ytdlp', textKey: 'lic_text_ytdlp' },
     whisper: { title: 'whisper.cpp', licence: 'MIT', copyKey: 'lic_copyright_whisper', textKey: 'lic_text_whisper' },
   };
   const LIC_SOURCES = {
-    app: { titleKey: 'lic_app_title', roleKey: 'lic_source_app', urls: [] },
-    mpv: { title: 'mpv 0.42.x', roleKey: 'lic_source_mpv', urls: ['https://github.com/mpv-player/mpv', 'https://github.com/shinchiro/mpv-winbuild-cmake'] },
-    ffmpeg: { titleKey: 'lic_ffmpeg_title', roleKey: 'lic_source_ffmpeg', urls: ['https://github.com/FFmpeg/FFmpeg', 'https://github.com/BtbN/FFmpeg-Builds'] },
+    app: { title: 'Reyna', role: 'Reyna source code, licence files and release builds on GitHub:', urls: ['https://github.com/Richmond108/Reyna'] },
+    mpv: { title: 'mpv 0.42.0', roleKey: 'lic_source_mpv', urls: ['https://github.com/mpv-player/mpv', 'https://github.com/shinchiro/mpv-winbuild-cmake'] },
+    ffmpeg: { title: 'FFmpeg ' + FFMPEG_VERSION, roleKey: 'lic_source_ffmpeg', urls: ['https://github.com/FFmpeg/FFmpeg', 'https://www.gyan.dev/ffmpeg/builds/'] },
     ytdlp: { title: 'yt-dlp', roleKey: 'lic_source_ytdlp', urls: ['https://github.com/yt-dlp/yt-dlp'] },
     whisper: { title: 'whisper.cpp', roleKey: 'lic_source_whisper', urls: ['https://github.com/ggml-org/whisper.cpp'] },
   };
   function showLicences() {
-    const row = (id, name, ver, licence, descKey, hasSource) => `<div class="lic-row${id === 'inter' ? ' gap-lg' : ''}">
+    const row = (id, name, ver, licence, descKey, hasSource) => `<div class="lic-row">
       <div class="lic-top"><span class="lic-name">${esc(name)}</span>${ver ? `<span class="lic-ver">${esc(ver)}</span>` : ''}<span class="lic-tag">${esc(licence)}</span></div>
       <p class="lic-desc">${esc(t(descKey))}</p>
       <div class="lic-actions">
@@ -41523,15 +41533,13 @@
       <header class="lic-head"><div><h2 class="lic-title" id="licTitle">${esc(t('lic_title'))}</h2><p class="lic-sub" id="licSub">${esc(t('lic_sub'))}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
       <div class="lic-body" tabindex="0">
         <div class="lic-group"><div class="lic-sec">${esc(t('lic_application'))}</div>
-          ${row('app', t('lic_app_title'), '', 'GPL-3.0-or-later', 'lic_app_desc', true)}
+          ${row('app', 'Reyna', '', 'GPL-3.0-or-later', 'lic_app_desc', true)}
         </div>
         <div class="lic-group"><div class="lic-sec">${esc(t('lic_third'))}</div>
-          ${row('mpv', 'mpv', '0.42.x', 'GPL-3.0-or-later', 'lic_mpv_desc', true)}
-          ${row('ffmpeg', 'FFmpeg', t('lic_ffmpeg_ver'), 'GPL-3.0-or-later', 'lic_ffmpeg_desc', true)}
+          ${row('mpv', 'mpv', '0.42.0', 'GPL-3.0-or-later', 'lic_mpv_desc', true)}
+          ${row('ffmpeg', 'FFmpeg', FFMPEG_VERSION, 'GPL-3.0-or-later', 'lic_ffmpeg_desc', true)}
           ${row('ytdlp', 'yt-dlp', '2026.12.12', 'Unlicense / GPL-3.0', 'lic_ytdlp_desc', true)}
           ${row('whisper', 'whisper.cpp', 'b5907', 'MIT', 'lic_whisper_desc', true)}
-          ${row('inter', 'Inter', '', 'SIL OFL 1.1', 'lic_inter_desc', false)}
-          ${row('phosphor', 'Phosphor Icons', '', 'MIT', 'lic_phosphor_desc', false)}
         </div>
       </div>
       <footer class="lic-foot"><span class="lic-esc"><kbd>Esc</kbd><span>${esc(t('esc_close'))}</span></span><button class="lic-close-btn" type="button" data-close-modal>${esc(t('close'))}</button></footer>
@@ -41545,11 +41553,13 @@
     let bodyHtml = '';
     if (isSource) {
       const urls = meta.urls || [];
-      bodyHtml = `<p class="lic-detail-role">${esc(t(meta.roleKey))}</p>` + (urls.length
+      const roleText = meta.role ? meta.role : (meta.roleKey ? t(meta.roleKey) : '');
+      bodyHtml = `<p class="lic-detail-role">${esc(roleText)}</p>` + (urls.length
         ? `<div class="lic-links-list">${urls.map((u) => `<div class="lic-url-row"><a class="lic-url" href="${escAttr(u)}" target="_blank" rel="noopener">${esc(u)}</a><button class="lic-copy-link" type="button" data-copy-url="${escAttr(u)}">${esc(t('lic_copy_link'))}</button></div>`).join('')}</div>`
         : '');
     } else {
-      const text = meta.copyKey ? t(meta.copyKey) + '\n\n' + t(meta.textKey) : t(meta.textKey);
+      const copyText = meta.copy !== undefined ? meta.copy : (meta.copyKey ? t(meta.copyKey) : '');
+      const text = copyText ? copyText + '\n\n' + t(meta.textKey) : t(meta.textKey);
       bodyHtml = `<div class="lic-text" tabindex="0">${esc(text)}</div>`;
     }
     const html = `<section class="lic-modal lic-detail" role="dialog" aria-modal="true" aria-labelledby="licTitle">
@@ -42014,7 +42024,7 @@
           <div class="acol">
             <section class="card appcard">
               <div class="app-top"><div class="app-mark"><svg class="ic"><use href="#i-logo"/></svg></div><div class="app-name">Reyna</div></div>
-              <div class="app-ver"><span class="vname">${esc(t('about_version'))}</span><span> · </span><span>${esc(t('about_build'))}</span></div>
+              <div class="app-ver"><span class="vname">${esc(appVersionLabel())}</span></div>
             </section>
             <section class="card upcard">
               <h2 class="row-title">${esc(t('about_updates'))}</h2>
@@ -42028,7 +42038,7 @@
               <h2 class="row-title">${esc(t('about_licences'))}</h2>
               <div class="licrow"><div><div class="row-title">Reyna</div><p class="helper">${esc(t('about_nw'))}</p></div><button class="btn-soft" data-sact="licences">${esc(t('about_view'))}</button></div>
               <div class="licrow"><div><div class="row-title">${esc(t('about_third'))}</div><p class="helper">${esc(t('about_third_desc'))}</p></div><button class="btn-soft" data-sact="licences">${esc(t('about_view_licences'))}</button></div>
-              <div class="licrow"><div><div class="row-title">${esc(t('whats_new_btn2'))}</div><p class="helper">${esc(t('about_version'))} · ${esc(t('about_build'))}</p></div><button class="btn-soft" data-sact="whatsnew">${esc(t('about_changes_view'))}</button></div>
+              <div class="licrow"><div><div class="row-title">${esc(t('whats_new_btn2'))}</div><p class="helper">${esc(appVersionLabel())}</p></div><button class="btn-soft" data-sact="whatsnew">${esc(t('about_changes_view'))}</button></div>
             </section>
           </div>
         </div>`;
@@ -42759,6 +42769,7 @@
   async function initSettingsWindow() {
     document.documentElement.classList.add('settings-window');
     document.body.classList.add('settings-window');
+    await loadAppVersion();
     applyTheme();
     applyControlsOpacity();
     applyUiScale();
@@ -42814,6 +42825,7 @@
     }
   }
   async function init() {
+    await loadAppVersion();
     await loadSettingsFile();
     if (!hadSavedProfiles) {
       const mine0 = activeProfile();

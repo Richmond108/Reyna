@@ -944,6 +944,11 @@ fn default_snapshot_dir() -> String {
 }
 
 #[tauri::command(async)]
+fn app_version() -> String {
+    env!("CARGO_PKG_VERSION").to_string()
+}
+
+#[tauri::command(async)]
 fn open_in_explorer(path: String) -> Result<(), String> {
     media::open_in_explorer(&path)
 }
@@ -1233,6 +1238,7 @@ pub fn run() {
             media_probe,
             media_thumb,
             default_snapshot_dir,
+            app_version,
             open_in_explorer,
             startup_files,
             load_settings_file,
