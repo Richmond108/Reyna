@@ -54,7 +54,7 @@
     ],
     "fileAssociations": [
       {
-        "ext": ["mp4", "mkv", "avi", "mov", "wmv", "webm", "m4v", "flv", "mpg", "mpeg", "ts", "m2ts", "mts", "3gp", "ogv"],
+        "ext": ["mp4", "mkv", "avi", "mov", "wmv", "webm", "gif", "m4v", "flv", "mpg", "mpeg", "ts", "m2ts", "mts", "3gp", "ogv"],
         "name": "Reyna video",
         "description": "Video file",
         "role": "Viewer"

@@ -444,7 +444,7 @@
     about_checking: 'Checking for updates...',
     about_found: 'New version {v} is available',
     about_install: 'Update',
-    about_downloading: 'Downloading update...',
+    about_downloading: 'Downloading',
     about_error: 'Could not check for updates',
     about_uptodate_title: 'You are up to date',
     about_checked_now: 'Checked just now',
@@ -752,7 +752,7 @@
     about_checking: 'Перевірка оновлень...',
     about_found: 'Є нова відміна {v}',
     about_install: 'Оновити',
-    about_downloading: 'Загрузка оновлення...',
+    about_downloading: 'Завантаження',
     about_error: 'Не вдалося перевірити оновлення',
     about_uptodate_title: 'Ви маєте останню відміну',
     about_checked_now: 'Щойно перевірено',
@@ -1350,7 +1350,7 @@
   "about_checking": "Sprawdzanie aktualizacji...",
   "about_found": "Dostępna jest nowa wersja {v}",
   "about_install": "Zaktualizuj",
-  "about_downloading": "Pobieranie...",
+  "about_downloading": "Pobieranie",
   "about_error": "Nie udało się sprawdzić aktualizacji",
   "about_uptodate_title": "Masz aktualną wersję",
   "about_checked_now": "Sprawdzono przed chwilą",
@@ -37842,9 +37842,9 @@
   Object.assign(I18N.uk, {"about_version":"0.1.31","whats_sub":"Reyna 0.1.31","whats_date":"v0.1.31 · 21 грудня 2026","wn_player":"Аудіо, YouTube і загрузка","wn_p1":"Натискання на квадрат обкладинки тепер ставить аудіо на паузу й відновлює, а права кнопка миші на аудіоекрані відкриває те саме меню, що й на відео.","wn_p2":"Потоки YouTube тепер ідуть у сумісному форматі H.264 1080p, тож картинка лишається стабільною, поки звук продовжується.","wn_p3":"Посилання тепер показують велике коло загрузки по центру з написом «Відкриваю посилання...», поки YouTube його розпізнає.","wn_subtitles":"Дошка й Настройки","wn_s1":"Редактор дошки має сталу широку ширину під вісім кнопок з кожного боку, а центральна група лишається точно по центру.","wn_s2":"Заголовок вікна налаштувань тепер відповідає вибраній мові, а не завжди «Reyna Settings».","wn_s3":"Недоступні дії затемнені й не натискаються: запис для віддалених посилань, а також субтитри, кадри, колір і знімок для аудіо.","wn_settings":"Випуск","wn_f1":"Версія 0.1.31 опублікована в публічній стрічці оновлень для вбудованого оновлювача.","wn_f2":"Усі 60 мов інтерфейсу отримали новий текст «Що нового».","wn_f3":"Активна обліковка, теми й власне розташування дошки зберігаються."});
   Object.assign(I18N.pl, {"about_version":"0.1.31","whats_sub":"Reyna 0.1.31","whats_date":"v0.1.31 · 21 grudnia 2026","wn_player":"Dźwięk, YouTube i wczytywanie","wn_p1":"Kliknięcie kwadratu okładki wstrzymuje i wznawia dźwięk, a prawy przycisk na ekranie audio otwiera to samo menu co na wideo.","wn_p2":"Filmy z YouTube używają teraz zgodnego formatu H.264 1080p, więc obraz pozostaje stabilny, gdy dźwięk gra dalej.","wn_p3":"Linki pokazują teraz duże kółko wczytywania na środku z podpisem „Otwieranie linku...”, gdy YouTube rozpoznaje film.","wn_subtitles":"Panel i ustawienia","wn_s1":"Edytor panelu ma stałą szeroką szerokość na osiem przycisków z każdej strony, a środkowa grupa zawsze zostaje dokładnie na środku.","wn_s2":"Tytuł okna ustawień zależy teraz od wybranego języka, zamiast zawsze brzmieć „Reyna Settings”.","wn_s3":"Niedostępne działania są przyciemnione i nie można ich wybrać: nagrywanie dla linków zdalnych oraz napisy, kadry, kolor i zrzut dla audio.","wn_settings":"Wydanie","wn_f1":"Wersja 0.1.31 jest opublikowana w publicznym kanale aktualizacji dla wbudowanego aktualizatora.","wn_f2":"Wszystkie 60 języków interfejsu otrzymały nowy tekst „Co nowego”.","wn_f3":"Aktywny profil, motywy i własny układ panelu zostają zachowane."});
 
-  Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates' });
-  Object.assign(I18N.uk, { style_glass: 'Скло', style_glass_d2: 'Темні скляні плитки' });
-  Object.assign(I18N.pl, { style_glass: 'Szkło', style_glass_d2: 'Ciemne szklane płytki' });
+  Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates', clear_video_confirm: 'Clear video? Files on disk are not touched.', clear_music_confirm: 'Clear music? Files on disk are not touched.' });
+  Object.assign(I18N.uk, { style_glass: 'Скло', style_glass_d2: 'Темні скляні плитки', clear_video_confirm: 'Очистити відео? Файли на диску не зміняться.', clear_music_confirm: 'Очистити музику? Файли на диску не зміняться.' });
+  Object.assign(I18N.pl, { style_glass: 'Szkło', style_glass_d2: 'Ciemne szklane płytki', clear_video_confirm: 'Wyczyścić wideo? Pliki na dysku nie zostaną zmienione.', clear_music_confirm: 'Wyczyścić muzykę? Pliki na dysku nie zostaną zmienione.' });
   const QUALITY_AUDIO_I18N = {"en":"Audio only","uk":"Лише звук","pl":"Tylko dźwięk","az":"Yalnız audio","id":"Hanya audio","ms":"Audio sahaja","cs":"Pouze zvuk","cy":"Sain yn unig","da":"Kun lyd","de":"Nur Ton","et":"Ainult heli","es":"Solo audio","fil":"Audio lang","fr":"Audio uniquement","ga":"Fuaim amháin","gd":"Fuaim a-mhàin","hr":"Samo zvuk","is":"Aðeins hljóð","it":"Solo audio","sw":"Sauti pekee","ku":"Tenê deng","lv":"Tikai skaņa","lt":"Tik garsas","hu":"Csak hang","mt":"Awdjo biss","nl":"Alleen audio","nb":"Bare lyd","uz":"Faqat audio","pt-BR":"Somente áudio","pt-PT":"Só áudio","crh":"Tek davuş","ro":"Doar audio","sq":"Vetëm audio","sk":"Len zvuk","sl":"Samo zvok","fi":"Vain ääni","sv":"Endast ljud","vi":"Chỉ âm thanh","tr":"Yalnızca ses","el":"Μόνο ήχος","be":"Толькі гук","bg":"Само звук","ky":"Факат аудио","kk":"Тек дыбыс","mk":"Само звук","ka":"მხოლოდ ხმა","hy":"Միայն ձայն","he":"שמע בלבד","ur":"صرف آواز","ar":"صوت فقط","fa":"فقط صدا","bn":"শুধু অডিও","hi":"केवल ऑडियो","ta":"ஒலி மட்டும்","te":"ఆడియో మాత్రమే","th":"เฉพาะเสียง","ko":"오디오만","zh-Hans":"仅音频","zh-Hant":"僅音訊","ja":"音声のみ"};
   Object.keys(QUALITY_AUDIO_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].quality_audio_only = QUALITY_AUDIO_I18N[lang]; });
 
@@ -37879,7 +37879,8 @@
     if (cmd === 'media_probe') return { duration: 0, width: 0, height: 0, videoCodec: '', audioCodec: '', fps: 0, bitrate: 0, size: 0, container: '' };
     if (cmd === 'mpv_get_info') return { data: {} };
     if (cmd === 'mpv_get_tracks') return [];
-    if (cmd === 'recording_path') return 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mkv';
+    if (cmd === 'recording_path') return 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
+    if (cmd === 'finalize_recording') return (args && args.recording) || 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
     if (cmd === 'tool_gif') return 'C:\\Users\\Richard\\Desktop\\sample.gif';
     return {};
   }
@@ -38419,22 +38420,44 @@
     recentList = [path].concat(recentList.filter((p) => p !== path)).slice(0, 24);
     saveRecent();
   }
+  function itemFromPathFallback(path, duration, name) {
+    const clean = String(path || '');
+    return {
+      path: clean,
+      name: name || baseName(clean) || clean,
+      kind: kindOf(clean),
+      size: 0,
+      folder: clean.replace(/[\\/][^\\/]+$/, ''),
+      duration: duration || 0,
+      width: 0,
+      height: 0,
+    };
+  }
   function recentItems() {
-    const byPath = new Map(library.map((i) => [i.path, i]));
-    return recentList.map((p) => byPath.get(p)).filter(Boolean);
+    return recentList.map((p) => library.find((i) => i.path === p) || itemFromPathFallback(p, 0));
   }
   const saveAll = () => { saveSettings(); saveLibrary(); saveResume(); };
   const isRemotePath = (p) => typeof p === 'string' && /^https?:/i.test(p);
   async function pruneMissingFiles() {
     if (PREVIEW) return false;
-    const localItems = library.filter((it) => it && typeof it.path === 'string' && !isRemotePath(it.path));
-    if (!localItems.length) return false;
+    const checkPaths = new Set();
+    library.forEach((it) => { if (it && typeof it.path === 'string' && !isRemotePath(it.path)) checkPaths.add(it.path); });
+    recentList.forEach((p) => { if (typeof p === 'string' && !isRemotePath(p)) checkPaths.add(p); });
+    Object.keys(resumeMap).forEach((key) => {
+      const entry = resumeMap[key];
+      const p = entry && entry.path ? entry.path : key;
+      if (typeof p === 'string' && !isRemotePath(p)) checkPaths.add(p);
+    });
+    const paths = Array.from(checkPaths);
+    if (!paths.length) return false;
     let flags;
-    try { flags = await invoke('paths_exist', { paths: localItems.map((it) => it.path) }); } catch { return false; }
-    if (!Array.isArray(flags) || flags.length !== localItems.length) return false;
+    try { flags = await invoke('paths_exist', { paths }); } catch { return false; }
+    if (!Array.isArray(flags) || flags.length !== paths.length) return false;
     const missing = new Set();
-    localItems.forEach((it, i) => { if (!flags[i]) missing.add(it.path); });
+    paths.forEach((p, i) => { if (!flags[i]) missing.add(p); });
     if (!missing.size) return false;
+    const beforeLib = library.length;
+    const beforeRecent = recentList.length;
     library = library.filter((it) => !(it && missing.has(it.path)));
     let changedResume = false;
     Object.keys(resumeMap).forEach((key) => {
@@ -38443,6 +38466,8 @@
       if (missing.has(p)) { delete resumeMap[key]; changedResume = true; }
     });
     recentList = recentList.filter((p) => !missing.has(p));
+    const changed = library.length !== beforeLib || recentList.length !== beforeRecent || changedResume;
+    if (!changed) return false;
     saveLibrary();
     if (changedResume) saveResume();
     saveRecent();
@@ -38480,7 +38505,7 @@
   function kindOf(path) {
     const m = /\.([a-z0-9]+)$/i.exec(path || '');
     const ext = m ? m[1].toLowerCase() : '';
-    const video = ['mp4','mkv','avi','mov','wmv','webm','m4v','flv','mpg','mpeg','ts','m2ts','mts','3gp','ogv','vob','asf','rmvb','divx'];
+    const video = ['mp4','mkv','avi','mov','wmv','webm','gif','m4v','flv','mpg','mpeg','ts','m2ts','mts','3gp','ogv','vob','asf','rmvb','divx'];
     const audio = ['mp3','flac','wav','aac','m4a','ogg','opus','wma','ape','mka','alac','aiff','aif','wv','tta','dsf'];
     return video.includes(ext) ? 'video' : audio.includes(ext) ? 'audio' : 'video';
   }
@@ -38856,6 +38881,7 @@
       const v = uiScale();
       document.documentElement.style.zoom = v === 100 ? '' : String(v / 100);
       document.documentElement.setAttribute('data-uiscale', String(v));
+      requestAnimationFrame(() => refreshHomeIndicatorsInstant());
     } catch {}
   }
   function applyControlsOpacity() {
@@ -38966,11 +38992,58 @@
       : currentTab === 'music' ? all.filter((i) => i.kind === 'audio') : all;
     return list.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
   }
+  function resumeItem(r) {
+    return library.find((i) => i.path === r.path) || itemFromPathFallback(r.path, r.duration, r.name);
+  }
   function continueList() {
-    const byPath = new Map(library.map((i) => [i.path, i]));
     return Object.values(resumeMap)
-      .filter((r) => byPath.has(r.path) && r.position > 4 && (!r.duration || r.position < r.duration - 10))
+      .filter((r) => r && r.path && r.position > 4 && (!r.duration || r.position < r.duration - 10))
       .sort((a, b) => (b.updated || 0) - (a.updated || 0));
+  }
+  let homeIndicatorsReady = false;
+  function positionHomeIndicators() {
+    const nav = $('#tabs');
+    if (nav) {
+      const ind = nav.querySelector(':scope > .tabs-ind');
+      const active = nav.querySelector('.tab.is-active');
+      if (ind) {
+        if (!active || active.offsetWidth <= 0) ind.style.opacity = '0';
+        else {
+          ind.style.width = active.offsetWidth + 'px';
+          ind.style.height = active.offsetHeight + 'px';
+          ind.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+          ind.style.opacity = '1';
+        }
+      }
+    }
+    const box = $('#viewToggle');
+    if (box) {
+      const ind = box.querySelector(':scope > .vt-ind');
+      const active = box.querySelector('.vt.is-on');
+      const shown = active && active.offsetWidth > 0 && box.offsetParent !== null;
+      if (ind) {
+        if (!shown) ind.style.opacity = '0';
+        else {
+          ind.style.width = active.offsetWidth + 'px';
+          ind.style.height = active.offsetHeight + 'px';
+          ind.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+          ind.style.opacity = '1';
+        }
+      }
+    }
+  }
+  function primeHomeIndicators() {
+    if (homeIndicatorsReady) return;
+    homeIndicatorsReady = true;
+    requestAnimationFrame(() => {
+      $$('#tabs > .tabs-ind, #viewToggle > .vt-ind').forEach((n) => n.classList.remove('no-anim'));
+    });
+  }
+  function refreshHomeIndicatorsInstant() {
+    const nodes = $$('#tabs > .tabs-ind, #viewToggle > .vt-ind');
+    nodes.forEach((n) => n.classList.add('no-anim'));
+    positionHomeIndicators();
+    requestAnimationFrame(() => nodes.forEach((n) => n.classList.remove('no-anim')));
   }
   function renderHome() {
     applyStaticI18n();
@@ -39015,14 +39088,15 @@
       renderLibrary(items);
     }
     $$('#viewToggle .vt').forEach((b) => b.classList.toggle('is-on', b.dataset.view === (settings.libraryView || 'list')));
+    positionHomeIndicators();
+    primeHomeIndicators();
   }
   function renderContinue(list) {
-    const byPath = new Map(library.map((i) => [i.path, i]));
     const wrap = $('#continueCards');
     clearLazyNodes(wrap);
     unindexThumbNodes(wrap);
     wrap.innerHTML = list.map((r) => {
-      const item = byPath.get(r.path);
+      const item = resumeItem(r);
       const key = thumbKey(r.path, item);
       const thumb = thumbCache.get(key);
       const total = r.duration || item.duration || 0;
@@ -39075,7 +39149,7 @@
     const key = thumbKey(item.path, item);
     const thumb = thumbCache.get(key);
     return `<div class="row" data-play="${escAttr(item.path)}" role="button" tabindex="0"${lazyRowAttrs(item)}>
-      <div class="rthumb"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></div>
+      <div class="rthumb"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}><button class="row-x" type="button" data-row-remove="${escAttr(item.path)}" title="${escAttr(t('remove_library'))}" aria-label="${escAttr(t('remove_library'))}"><svg class="ic"><use href="#i-close"/></svg></button></div>
       <div class="rt"><div class="n">${esc(stemOf(item.name))}</div><div class="m" data-dur-path="${escAttr(item.path)}">${esc(itemMeta(item))}</div></div>
       <span class="rdur" data-dur-path="${escAttr(item.path)}">${item.duration ? fmtTime(item.duration) : ''}</span>
       <span class="rbtns">
@@ -39111,6 +39185,11 @@
     const first = idx.querySelector('button');
     if (first) first.classList.add('is-on');
   }
+  function removeFromLibrary(path) {
+    library = library.filter((i) => i && i.path !== path);
+    saveLibrary();
+    renderHome();
+  }
   function showHomeMenu(path, x, y) {
     closeHomeMenu();
     const item = library.find((i) => i.path === path);
@@ -39143,7 +39222,14 @@
     node.style.visibility = '';
     libMenuNode = node;
   }
-  function closeHomeMenu() { if (libMenuNode) { libMenuNode.remove(); libMenuNode = null; } }
+  function closeHomeMenu() {
+    if (!libMenuNode) return;
+    const node = libMenuNode;
+    libMenuNode = null;
+    if (!node.isConnected) return;
+    node.classList.add('is-closing');
+    setTimeout(() => node.remove(), 160);
+  }
   function handleHomeMenuAction(a, path) {
     if (!path) return;
     if (a === 'play') { playPath(path); return; }
@@ -39297,7 +39383,7 @@
     speed: 1, tracks: [], sid: null, aid: null, vid: null,
     queue: [], qIndex: -1, loop: 'off', shuffle: false, loading: false, ended: false, qSearch: '', qSortDir: 'asc', dropAfter: false,
     idleTimer: null, lastSave: 0, saveTimer: null, dragSrc: -1, dropTarget: -1, isFs: false,
-    view: null, videoW: 0, videoH: 0, recording: null, seeking: false, seekHoldUntil: 0,
+    view: null, videoW: 0, videoH: 0, recording: null, recordingSource: null, seeking: false, seekHoldUntil: 0,
   };
   let audioOnlyPath = null;
   function queueEntry(item) {
@@ -39384,6 +39470,7 @@
   function hasSubs() { return P.tracks.some((tr) => tr.type === 'sub'); }
 
   function resumeSavedFor(item) {
+    if (isGifPath(item.path)) return null;
     const r = resumeMap[item.path];
     if (!r) return null;
     const dur = r.duration || item.duration || 0;
@@ -39461,7 +39548,8 @@
     playQueueIndex(index);
   }
   function playPath(path, explicitStart, opts) {
-    const item = library.find((i) => i.path === path) || libItem(path);
+    let item = library.find((i) => i.path === path);
+    if (!item) { item = libItem(path); saveLibrary(); }
     audioOnlyPath = opts && opts.audioOnly ? path : null;
     if (P.queue.length === 0 || !P.queue.some((q) => q.path === path)) {
       P.queue = [queueEntry(item)];
@@ -39597,6 +39685,7 @@
     }
     if (P.active) invoke('mpv_stop').catch(() => {});
     P.recording = null;
+    P.recordingSource = null;
     updateRecordingUi();
     clearTimeout(P.idleTimer);
     if (winMode !== 'normal') await restoreWindowMode();
@@ -39630,6 +39719,7 @@
     $('#pMeta').textContent = parts.join(' · ');
     const isAudio = P.file.kind === 'audio' || audioOnlyPath === P.file.path;
     $('#playerView').classList.toggle('audio-mode', isAudio);
+    $('#playerView').classList.toggle('is-gif', !isAudio && mediaIsGif(P.file));
     const ao = $('#audioOnly');
     if (ao) ao.hidden = true;
     if (isAudio) renderAudioOnly();
@@ -39857,6 +39947,7 @@
     P.paused = true;
     updatePlayIcon();
     if (P.file) { delete resumeMap[P.file.path]; saveResume(); }
+    if (mediaIsGif(P.file)) { doPlay(P.file, 0); return; }
     if (P.loop === 'one') { doPlay(P.file, 0); return; }
     let next = P.qIndex + 1;
     if (next >= P.queue.length) {
@@ -39879,7 +39970,7 @@
     saveProgress(false);
   }
   function saveProgress(force) {
-    if (!P.file || !P.duration || P.duration <= 0) return;
+    if (!P.file || mediaIsGif(P.file) || !P.duration || P.duration <= 0) return;
     if (force ? false : !(P.time > 5)) return;
     if (P.time <= 5) return;
     if (P.time >= P.duration - 12) return;
@@ -40026,7 +40117,7 @@
       });
       node.innerHTML = `<div class="qg-head">${head}<span>${esc(t('compress_quality'))}</span></div>${rows}`;
     } else {
-      node.innerHTML = `<button class="qg-row" type="button" data-qact="quality"><span class="q-hd qg-ic">HD</span><span>${esc(t('compress_quality'))}</span><span class="qg-val">${esc(urlQualityLabel(cur))}</span><span class="qg-chev">›</span></button><div class="qg-sep"></div><button class="qg-row" type="button" data-qact="settings"><svg class="ic qg-ic"><use href="#i-gear"/></svg><span>${esc(t('settings'))}</span></button>`;
+      node.innerHTML = `<button class="qg-row" type="button" data-qact="quality"><svg class="ic qg-ic"><use href="#i-quality"/></svg><span>${esc(t('compress_quality'))}</span><span class="qg-val">${esc(urlQualityLabel(cur))}</span><span class="qg-chev">›</span></button><div class="qg-sep"></div><button class="qg-row" type="button" data-qact="settings"><svg class="ic qg-ic"><use href="#i-gear"/></svg><span>${esc(t('settings'))}</span></button>`;
     }
     node.classList.toggle('qlist', qualityPopMode === 'quality');
     const anchor = node._anchor;
@@ -40245,22 +40336,23 @@
     const audioNow = mediaIsAudio(P.file);
     const remoteNow = mediaIsRemote(P.file);
     const ytNow = mediaIsYouTube(P.file);
+    const gifNow = !audioNow && mediaIsGif(P.file);
     const qLabel = urlQualityLabel((P.file && P.file.quality) || settings.urlQuality);
-    const canRecord = !!P.file && (!remoteNow || !!P.recording);
+    const canRecord = !!P.file && !audioNow && !gifNow && (!remoteNow || !!P.recording);
     const canFrame = !!P.file && !audioNow;
     const mi = (icon, label, act, cls = '', key = '', disabled = false) => `<button class="menu-item${disabled ? ' is-disabled' : ''}" type="button" data-act="${act}" ${disabled ? 'disabled aria-disabled="true"' : ''}><svg class="mi-ic${cls ? ' ' + cls : ''}"><use href="#${icon}"/></svg><span>${esc(label)}</span>${key ? `<span class="mi-key">${esc(key)}</span>` : ''}</button>`;
     node.innerHTML = `
       ${mi(pausedNow ? 'i-play' : 'i-pause', pausedNow ? t('play') : t('pause'), 'ctx-play', '', 'Space')}
       ${mi('i-prev', t('previous'), 'ctx-prev', '', 'Shift + P', !canStepQueue(-1))}
       ${mi('i-next', t('next'), 'ctx-next', '', 'Shift + N', !canStepQueue(1))}
-      ${ytNow ? `<button class="menu-item" type="button" data-act="ctx-quality"><span class="mi-hd">HD</span><span>${esc(t('compress_quality') + ': ' + qLabel)}</span></button>` : ''}
+      ${ytNow ? `<button class="menu-item" type="button" data-act="ctx-quality"><svg class="mi-ic"><use href="#i-quality"/></svg><span>${esc(t('compress_quality') + ': ' + qLabel)}</span></button>` : ''}
       <div class="menu-sep"></div>
       ${mi(P.recording ? 'i-stop' : 'i-record', P.recording ? t('record_stop') : t('record_start'), 'ctx-record', 'rec', '', !canRecord)}
       ${mi(P.isFs ? 'i-fs-exit' : 'i-fullscreen', P.isFs ? t('restore_window') : t('fullscreen'), 'ctx-fs', '', 'F')}
+      ${mi('i-spot-in', t('original_size'), 'ctx-orig', '', '', audioNow)}
       <div class="menu-sep"></div>
       ${mi('i-volume', t('tracks'), 'ctx-tracks', '', 'T')}
-      ${mi('i-cc', t('subtitles'), 'ctx-cc', '', 'C', audioNow)}
-      ${mi('i-spot-in', t('original_size'), 'ctx-orig', '', '', audioNow)}
+      ${mi('i-cc', t('subtitles'), 'ctx-cc', '', 'C', audioNow || gifNow)}
       ${mi('i-sliders', t('extras_menu'), 'ctx-tools')}
       ${mi('i-gear', t('settings'), 'ctx-settings')}
       <div class="menu-sep"></div>
@@ -40300,7 +40392,7 @@
     wakeUi();
   }
   function skipBy(sec) {
-    if (!P.file || !P.duration) return;
+    if (!P.file || mediaIsGif() || !P.duration) return;
     const target = Math.max(0, Math.min(P.duration - 0.2, P.time + sec));
     P.time = target;
     updateTimes(); updateSeek();
@@ -40835,6 +40927,13 @@
     const it = item || P.file;
     return !!(it && (it.isUrl || /^https?:/i.test(it.path || '')));
   }
+  function isGifPath(path) {
+    return /\.gif$/i.test(String(path || '').split(/[?#]/)[0]);
+  }
+  function mediaIsGif(item) {
+    const it = item || P.file;
+    return !!(it && isGifPath(it.path || it.name));
+  }
   function isAudioMode() {
     return !!(P.file && mediaIsAudio(P.file) && $('#playerView').classList.contains('audio-mode'));
   }
@@ -41094,7 +41193,7 @@
       return tSec;
     };
     bar.addEventListener('pointerdown', (e) => {
-      if (!P.duration || e.button !== 0) return;
+      if (mediaIsGif() || !P.duration || e.button !== 0) return;
       drag = true;
       P.seeking = true; P.seekHoldUntil = 0;
       bar.classList.add('is-drag');
@@ -41121,7 +41220,7 @@
     bar.addEventListener('pointercancel', () => { drag = false; P.seeking = false; P.seekHoldUntil = Date.now() + 200; bar.classList.remove('is-drag'); updateTimes(); updateSeek(); });
     bar.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      if (!P.duration) return;
+      if (mediaIsGif() || !P.duration) return;
       e.preventDefault(); e.stopPropagation();
       skipBy(e.key === 'ArrowRight' ? 5 : -5);
     });
@@ -42080,6 +42179,7 @@
   }
   function updateToolbarAvailability() {
     const audioNow = mediaIsAudio();
+    const gifNow = !audioNow && mediaIsGif();
     const remoteNow = mediaIsRemote();
     const setDisabled = (id, off) => {
       const el = tbBarEl(id);
@@ -42089,8 +42189,21 @@
       if (off) el.setAttribute('aria-disabled', 'true');
       else el.removeAttribute('aria-disabled');
     };
-    ['cc', 'snapshot', 'originalsize', 'copyframe'].forEach((id) => setDisabled(id, audioNow));
-    setDisabled('record', remoteNow && !P.recording);
+    setDisabled('cc', audioNow || gifNow);
+    ['snapshot', 'originalsize', 'copyframe'].forEach((id) => setDisabled(id, audioNow));
+    setDisabled('record', audioNow || gifNow || (remoteNow && !P.recording));
+    setDisabled('skipback', gifNow);
+    setDisabled('skipfwd', gifNow);
+    const setMiniDisabled = (id, off) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.disabled = !!off;
+      el.classList.toggle('is-disabled', !!off);
+      if (off) el.setAttribute('aria-disabled', 'true');
+      else el.removeAttribute('aria-disabled');
+    };
+    setMiniDisabled('miniBack', gifNow);
+    setMiniDisabled('miniFwd', gifNow);
   }
   function applyToolbarCustomization() {
     const layout = tbNormalizeLayout(tbProfileLayout(settings.toolbarPreset || 'default'));
@@ -42931,19 +43044,26 @@
     }
   }
   async function toggleRecording() {
-    if (!P.file) return;
+    if (!P.file || mediaIsGif() || mediaIsAudio()) return;
     try {
       if (P.recording) {
         await invoke('mpv_set_prop', { name: 'stream-record', value: '' });
         const done = P.recording;
+        const original = P.recordingSource;
+        let finalPath = done;
+        try {
+          finalPath = await invoke('finalize_recording', { recording: done, original }) || done;
+        } catch {}
         P.recording = null;
+        P.recordingSource = null;
         updateRecordingUi();
-        showSavedFileToast(t('record_done'), done);
+        showSavedFileToast(t('record_done'), finalPath);
       } else {
         const stem = stemOf(P.file.name || 'stream');
         const path = await invoke('recording_path', { stem });
         await invoke('mpv_set_prop', { name: 'stream-record', value: path });
         P.recording = path;
+        P.recordingSource = mediaIsRemote(P.file) ? null : P.file.path;
         updateRecordingUi();
         showSavedFileToast(t('record_started'), path, 'i-record');
       }
@@ -43262,7 +43382,7 @@
       if (icon) icon.setAttribute('href', '#i-refresh');
       btn.disabled = true;
       btn.dataset.sact = 'update-install';
-      btn.innerHTML = `<svg class="ic spin"><use href="#i-refresh"/></svg><span>${esc(t('about_downloading'))}</span>`;
+      btn.innerHTML = `<svg class="ic dl-ic"><use href="#i-download"/></svg><span>${esc(t('about_downloading'))}</span>`;
     } else if (st === 'error') {
       stateEl.textContent = t('about_error');
       checkEl.textContent = updaterState.error || '';
@@ -43999,6 +44119,7 @@
     });
   }  // ---------------------------------------------------------------- home + window + keys
   function bindHome() {
+    window.addEventListener('resize', refreshHomeIndicatorsInstant);
     $('#tabs').addEventListener('click', (e) => {
       const b = e.target.closest('.tab');
       if (!b) return;
@@ -44032,7 +44153,17 @@
       });
     }
     $('#clearLibrary').addEventListener('click', () => {
-      showConfirm(t('lib_clear_confirm'), t('clear'), () => { library = []; resumeMap = {}; saveLibrary(); saveResume(); resetMediaState(); renderHome(); });
+      const key = currentTab === 'music' ? 'clear_music_confirm' : currentTab === 'video' ? 'clear_video_confirm' : '';
+      const lang = (settings && settings.language) || 'en';
+      const dict = I18N[lang];
+      const title = currentTab === 'home' ? t('lib_clear_confirm') : (dict && dict[key] ? t(key) : t('clear') + '?');
+      showConfirm(title, t('clear'), () => {
+        if (currentTab === 'music') library = library.filter((i) => i.kind !== 'audio');
+        else if (currentTab === 'video') library = library.filter((i) => i.kind === 'audio');
+        else library = [];
+        saveLibrary();
+        renderHome();
+      });
     });
     $('#viewToggle').addEventListener('click', (e) => {
       const b = e.target.closest('.vt');
@@ -44048,6 +44179,12 @@
       if (card) playPath(card.dataset.cardPlay);
     });
     $('#libraryList').addEventListener('click', (e) => {
+      const rowRemove = e.target.closest('[data-row-remove]');
+      if (rowRemove) {
+        e.stopPropagation();
+        removeFromLibrary(rowRemove.dataset.rowRemove);
+        return;
+      }
       const rowPlay = e.target.closest('[data-row-play]');
       if (rowPlay) {
         e.stopPropagation();
@@ -44275,7 +44412,7 @@
         else toggleCC();
         wakeUi(); return;
       }
-      if (e.key >= '0' && e.key <= '9' && P.duration) {
+      if (e.key >= '0' && e.key <= '9' && P.duration && !mediaIsGif()) {
         e.preventDefault();
         const pos = (parseInt(e.key, 10) / 10) * P.duration;
         P.time = pos; updateTimes(); updateSeek();

@@ -791,8 +791,87 @@ pub fn recording_path(stem: String) -> Result<String, String> {
         .collect();
     let clean = clean.trim().trim_matches('.').to_string();
     let clean = if clean.is_empty() { "stream".to_string() } else { clean.chars().take(80).collect() };
-    let out = unique_file(&dir, &clean, "_record", ".mkv");
+    let out = unique_file(&dir, &clean, "_record", ".mp4");
     Ok(out.to_string_lossy().to_string())
+}
+
+/// Copy source metadata (except date fields) into a finished MP4 recording.
+/// Streams are copied without re-encoding; the temp file replaces the original on success.
+#[tauri::command(async)]
+pub async fn finalize_recording(
+    app: AppHandle,
+    recording: String,
+    original: Option<String>,
+) -> Result<String, String> {
+    offload("recording metadata", move || -> Result<String, String> {
+        let rec = PathBuf::from(&recording);
+        if !rec.is_file() {
+            return Err(format!("recording file does not exist: {recording}"));
+        }
+        let orig = original
+            .as_deref()
+            .map(PathBuf::from)
+            .filter(|p| p.is_file());
+        let Some(orig) = orig else {
+            return Ok(recording);
+        };
+        let ffmpeg = resolve_ffmpeg(&app)?;
+        let parent = rec
+            .parent()
+            .map(|p| p.to_path_buf())
+            .unwrap_or_else(|| PathBuf::from("."));
+        let stem = rec
+            .file_stem()
+            .map(|s| s.to_string_lossy().to_string())
+            .unwrap_or_else(|| "recording".to_string());
+        let tmp = unique_file(&parent, &stem, "_meta", ".mp4");
+        let mut cmd = Command::new(&ffmpeg);
+        cmd.args(["-y", "-hide_banner", "-loglevel", "error", "-i"])
+            .arg(&rec)
+            .arg("-i")
+            .arg(&orig)
+            .args([
+                "-map",
+                "0",
+                "-map_metadata",
+                "1",
+                "-c",
+                "copy",
+                "-movflags",
+                "+faststart",
+                "-metadata",
+                "date=",
+                "-metadata",
+                "creation_time=",
+            ])
+            .arg(&tmp)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::piped());
+        hide_window(&mut cmd);
+        let out = cmd
+            .output()
+            .map_err(|e| format!("cannot start ffmpeg: {e}"))?;
+        if !out.status.success() {
+            let _ = std::fs::remove_file(&tmp);
+            let detail = String::from_utf8_lossy(&out.stderr).trim().to_string();
+            return Err(if detail.is_empty() {
+                "ffmpeg metadata copy failed".to_string()
+            } else {
+                detail
+            });
+        }
+        let backup = unique_file(&parent, &stem, "_orig", ".mp4");
+        std::fs::rename(&rec, &backup).map_err(|e| format!("cannot replace recording: {e}"))?;
+        if let Err(e) = std::fs::rename(&tmp, &rec) {
+            let _ = std::fs::rename(&backup, &rec);
+            let _ = std::fs::remove_file(&tmp);
+            return Err(format!("cannot replace recording: {e}"));
+        }
+        let _ = std::fs::remove_file(&backup);
+        Ok(rec.to_string_lossy().to_string())
+    })
+    .await
 }
 
 #[tauri::command]

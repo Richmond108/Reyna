@@ -15,7 +15,7 @@ use tauri::{AppHandle, Manager};
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 pub const VIDEO_EXTS: &[&str] = &[
-    "mp4", "mkv", "avi", "mov", "wmv", "webm", "m4v", "flv", "mpg", "mpeg", "ts", "m2ts",
+    "mp4", "mkv", "avi", "mov", "wmv", "webm", "gif", "m4v", "flv", "mpg", "mpeg", "ts", "m2ts",
     "mts", "3gp", "ogv", "vob", "asf", "rmvb", "divx",
 ];
 pub const AUDIO_EXTS: &[&str] = &[
@@ -156,7 +156,7 @@ mod win {
     }
 
     pub fn open_media(hwnd: isize) -> Result<Vec<String>, String> {
-        let filter = "All media\0*.mp4;*.mkv;*.avi;*.mov;*.wmv;*.webm;*.m4v;*.flv;*.mpg;*.mpeg;*.ts;*.m2ts;*.mts;*.3gp;*.ogv;*.vob;*.asf;*.rmvb;*.divx;*.mp3;*.flac;*.wav;*.aac;*.m4a;*.ogg;*.opus;*.wma;*.ape;*.mka;*.alac;*.aiff;*.aif\0Video files\0*.mp4;*.mkv;*.avi;*.mov;*.wmv;*.webm;*.m4v;*.flv;*.mpg;*.mpeg;*.ts;*.m2ts;*.mts;*.3gp;*.ogv\0Audio files\0*.mp3;*.flac;*.wav;*.aac;*.m4a;*.ogg;*.opus;*.wma;*.ape;*.mka\0All files\0*.*\0";
+        let filter = "All media\0*.mp4;*.mkv;*.avi;*.mov;*.wmv;*.webm;*.gif;*.m4v;*.flv;*.mpg;*.mpeg;*.ts;*.m2ts;*.mts;*.3gp;*.ogv;*.vob;*.asf;*.rmvb;*.divx;*.mp3;*.flac;*.wav;*.aac;*.m4a;*.ogg;*.opus;*.wma;*.ape;*.mka;*.alac;*.aiff;*.aif\0Video files\0*.mp4;*.mkv;*.avi;*.mov;*.wmv;*.webm;*.gif;*.m4v;*.flv;*.mpg;*.mpeg;*.ts;*.m2ts;*.mts;*.3gp;*.ogv\0Audio files\0*.mp3;*.flac;*.wav;*.aac;*.m4a;*.ogg;*.opus;*.wma;*.ape;*.mka\0All files\0*.*\0";
         let filter_w: Vec<u16> = filter.encode_utf16().collect();
         let title = wide("Open media");
         let mut buf = vec![0u16; 65535];

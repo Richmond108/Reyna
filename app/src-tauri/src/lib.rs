@@ -1379,7 +1379,8 @@ pub fn run() {
             tools::tool_mp3,
             tools::tool_transcribe,
             tools::tool_cancel,
-            tools::recording_path
+            tools::recording_path,
+            tools::finalize_recording
         ])
         .build(tauri::generate_context!())
         .expect("error while building the Tauri application")
