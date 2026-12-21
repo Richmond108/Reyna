@@ -95,7 +95,7 @@ Sidecars are unmodified separate executables (not linked); notices and checksums
 
 ## 5. Exact commands run (and results)
 
-All from `E:\MediaPlayer\app` unless noted. Output logs were written under `C:\Users\girid\AppData\Local\Temp\opencode\`.
+All from `E:\MediaPlayer\app` unless noted. Output logs were written under `C:\Users\<user>\AppData\Local\Temp\opencode\`.
 
 1. Environment probes: `node --version`, `npm --version`, `rustc --version`, `cargo --version`, `git --version`, `rustup show active-toolchain`, `where.exe 7z`, `tar --version`, `npx tauri info`. All OK.
 2. Downloads:
