@@ -756,6 +756,6 @@ VERY IMPORTANT RULE: after finishing any batch of work, run a second full check 
 [ ] Run full app verification after all restore items: live click pause, right click menu, settings screens, subtitles, mini player, PiP, audio only, tray, new window | НЕ ЗРОБЛЕНО
 ## 21.12.2026, запит Річарда (0.1.22)
 
-1388. [ ] Плашка «Продовжено з ...» має ховатися разом з інтерфейсом плеєра, коли той переходить у ui-idle | НЕ ЗРОБЛЕНО
-1389. [ ] Автооновлення без токена в застосунку: відкрити репозиторій або публічний ReynaReleases, перевірити latest.json і випустити 0.1.22 | НЕ ЗРОБЛЕНО
-1390. [ ] Перевірити MarkIt на вбудований GitHub токен (знайдено read-only у src/updater.js, повідомити Річарда) | НЕ ЗРОБЛЕНО
+1388. [x] Плашка «Продовжено з ...» має ховатися разом з інтерфейсом плеєра, коли той переходить у ui-idle | ЗРОБЛЕНО
+1389. [x] Автооновлення без токена в застосунку: відкрити репозиторій або публічний ReynaReleases, перевірити latest.json і випустити 0.1.22 | ЗРОБЛЕНО
+1390. [x] Перевірити MarkIt на вбудований GitHub токен (знайдено лише читання у src/updater.js, повідомити Річарда) | ЗРОБЛЕНО
