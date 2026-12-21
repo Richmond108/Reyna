@@ -49,7 +49,7 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const escAttr = (s) => esc(s).replace(/`/g, '&#96;');
-  const APP_VERSION_FALLBACK = '0.1.28';
+  const APP_VERSION_FALLBACK = '0.1.29';
   let APP_VERSION = '';
   async function loadAppVersion() {
     try {
@@ -136,7 +136,7 @@
       ct_left_cluster: 'Left cluster', ct_center_cluster: 'Middle', ct_right_cluster: 'Right cluster', ct_drag_reorder: 'Drag to reorder',
       ct_center_locked: 'Center, locked', ct_locked_every: 'Locked in every preset',
       ct_available: 'Available buttons', ct_drag_add: 'Drag onto a cluster to add',
-      ct_reset_default: 'Reset to Default', ct_cancel: 'Cancel', ct_done: 'Done',
+      ct_reset_default: 'Reset', ct_cancel: 'Cancel', ct_done: 'Done',
       ct_cluster_full: 'This group is full (up to 5 buttons). Move one out first.',
       tb_queue: 'Queue', tb_tracks: 'Tracks', tb_volume: 'Volume', tb_speed: 'Speed', tb_snapshot: 'Snapshot', tb_skipback: 'Back', tb_skipfwd: 'Forward', tb_cc: 'Subtitles', tb_record: 'Record', kbd_copyframe: 'Copy snapshot.',
       tb_bookmark: 'Bookmark', tb_mini_player: 'Mini player', tb_pip: 'Picture in picture',
@@ -303,7 +303,7 @@
       remember_label: 'Пам’ятати розмір і розміщення вікна', remember_desc: 'Відкривається того самого розміру й у тому самому розміщенні.',
       minitop_label: 'Тримати малограй поверх інших вікон', minitop_desc: 'Малограй лишається поверх інших вікон і тоді, коли ви перемикаєте застосунки.',
       saved_auto: 'Збережено', theme_heading: 'Тло',
-      theme_arc: 'Бузок', theme_arc_d: '',
+      theme_arc: 'Бузковий', theme_arc_d: '',
       theme_orchid: 'Рум’яний', theme_orchid_d: '',
       theme_cobalt: 'Небесний', theme_cobalt_d: '',
       theme_ion: 'Сливовий', theme_ion_d: '', opacity_heading: 'Прозорість',
@@ -317,7 +317,7 @@
       ct_left_cluster: 'Лівий кластер', ct_right_cluster: 'Правий кластер', ct_drag_reorder: 'Перетягніть для порядку',
       ct_center_locked: 'Середина, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
       ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у кластер, щоб додати',
-      ct_reset_default: 'Скинути до стандарту', ct_cancel: 'Скасувати', ct_done: 'Готово',
+      ct_reset_default: 'Скинути', ct_cancel: 'Скасувати', ct_done: 'Готово',
       ct_cluster_full: 'Група заповнена (до 5 кнопок). Спершу приберіть одну.',
       tb_queue: 'Черед', tb_tracks: 'Доріжки', tb_volume: 'Гучність', tb_speed: 'Бистрота', tb_snapshot: 'Знімок', tb_skipback: 'Назад', tb_skipfwd: 'Уперед', tb_cc: 'Підписи', tb_record: 'Запис', kbd_copyframe: 'Копіювати знімок.',
       tb_bookmark: 'Закладка', tb_mini_player: 'Малограй', tb_pip: 'Картинка в картинці',
@@ -325,7 +325,7 @@
       control_style_desc: 'Прості значки або матові плашки.', style_clean_d2: 'Прості білі значки',
       style_bubbly_d2: 'Матові круглі плашки', shortcuts_open: 'Скорочення клавіш',
       about_updates: 'Оновлення', about_uptodate: 'Ви маєте останню відміну', about_checked: 'Щойно перевірено',
-      about_check: 'Перевірити оновлення', about_check_desc: 'Завантажує та встановлює з GitHub Releases.',
+      about_check: 'Перевірити оновлення', about_check_desc: 'Загружає та встановлює з GitHub Releases.',
       about_licences: 'Ліцензії', about_view: 'Переглянути ліцензію', about_third: 'Ліцензії третіх сторін',
       about_third_desc: 'Відкриті компоненти, включені до Reyna.', about_view_licences: 'Переглянути ліцензії', about_nw: 'GPL 3.0 · без гарантій',
       mini_player: 'Малограй', pip: 'Картинка в картинці', restore_window: 'Відновити вікно',
@@ -384,7 +384,7 @@
       lic_source_ffmpeg: 'Вихідний код і скрипти збірки для Windows:',
       lic_copy_link: 'Копіювати посилання', lic_link_copied: 'Посилання скопійовано в буфер обміну',      copy_frame: 'Копіювати знімок', save_frame: 'Зберегти знімок', frame_copied: 'Знімок скопійовано в буфер обміну',
       search_queue: 'Пошук у череді', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череду',
-      subtitles_hidden: 'Субтитри приховано', load_subtitle: 'Завантажити субтитри', delay: 'Затримка',
+      subtitles_hidden: 'Субтитри приховано', load_subtitle: 'Загрузити субтитри', delay: 'Затримка',
       off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Фонове відтворення', default_label: 'Типово',
       sort_queue: 'Сортувати черед', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Сортовано від А до Я', sort_za: 'Сортовано від Я до А',
       sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Повернути',
@@ -617,7 +617,7 @@
     remember_label: 'Пам’ятати розмір і розміщення вікна', remember_desc: 'Відкривається того самого розміру й у тому самому розміщенні.',
     minitop_label: 'Тримати малограй поверх інших вікон', minitop_desc: 'Малограй лишається поверх інших вікон і тоді, коли ви перемикаєте додатки.',
     saved_auto: 'Збережено', theme_heading: 'Тло',
-    theme_arc: 'Бузок', theme_arc_d: '',
+    theme_arc: 'Бузковий', theme_arc_d: '',
     theme_orchid: 'Рум’яний', theme_orchid_d: '',
     theme_cobalt: 'Небесний', theme_cobalt_d: '',
     theme_ion: 'Сливовий', theme_ion_d: '', opacity_heading: 'Прозорість',
@@ -631,7 +631,7 @@
     ct_left_cluster: 'Лівий бік', ct_center_cluster: 'Середина', ct_right_cluster: 'Правий бік', ct_drag_reorder: 'Перетягніть, щоб змінити порядок',
     ct_center_locked: 'Середина, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
     ct_available: 'Доступні кнопки', ct_drag_add: 'Перетягніть у бік, щоб додати',
-    ct_reset_default: 'Скинути до звичайного', ct_cancel: 'Відмінити', ct_done: 'Готово',
+    ct_reset_default: 'Скинути', ct_cancel: 'Відмінити', ct_done: 'Готово',
     ct_cluster_full: 'Група заповнена (до 5 кнопок). Спершу приберіть одну.',
     tb_queue: 'Черед', tb_tracks: 'Доріжки', tb_volume: 'Гучність', tb_speed: 'Бистрота', tb_snapshot: 'Знімок', tb_skipback: 'Назад', tb_skipfwd: 'Уперед', tb_cc: 'Підписи', tb_record: 'Запис', kbd_copyframe: 'Копіювати знімок.',
     tb_bookmark: 'Закладка', tb_mini_player: 'Малограй', tb_pip: 'Зображення в зображенні',
@@ -639,7 +639,7 @@
     control_style_desc: 'Прості значки або тьмяні плашки.', style_clean_d2: 'Прості білі значки',
     style_bubbly_d2: 'Тьмяні круглі плашки', shortcuts_open: 'Скорочення клавіш',
     about_updates: 'Оновлення', about_uptodate: 'Ви маєте останню відміну', about_checked: 'Щойно перевірено',
-    about_check: 'Перевірити оновлення', about_check_desc: 'Завантажує та встановлює з GitHub Releases.',
+    about_check: 'Перевірити оновлення', about_check_desc: 'Загружає та встановлює з GitHub Releases.',
     about_licences: 'Ліцензії', about_view: 'Переглянути ліцензію', about_third: 'Інші складники',
     about_third_desc: 'Відкриті складники Reyna.', about_view_licences: 'Переглянути ліцензії', about_nw: 'GPL 3.0 · без гарантій',
     mini_player: 'Малограй', pip: 'Зображення в зображенні', restore_window: 'Відновити вікно',
@@ -700,7 +700,7 @@
     lic_copy_link: 'Копіювати посилання', lic_link_copied: 'Посилання скопійовано в кишеньку',
     copy_frame: 'Копіювати знімок', save_frame: 'Зберегти знімок', frame_copied: 'Знімок скопійовано в кишеньку',
     search_queue: 'Пошук', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череду',
-    subtitles_hidden: 'Підписи приховано', load_subtitle: 'Завантажити підписи', delay: 'Затримка',
+    subtitles_hidden: 'Підписи приховано', load_subtitle: 'Загрузити підписи', delay: 'Затримка',
     off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Тлове відтворення', default_label: 'Звичайно',
     sort_queue: 'Упорядкувати черед', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Упорядковано від А до Я', sort_za: 'Упорядковано від Я до А',
     sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Повернути',
@@ -749,7 +749,7 @@
     about_checking: 'Перевірка оновлень...',
     about_found: 'Є нова відміна {v}',
     about_install: 'Оновити',
-    about_downloading: 'Завантаження...',
+    about_downloading: 'Загрузка...',
     about_error: 'Не вдалося перевірити оновлення',
     about_uptodate_title: 'Ви маєте останню відміну',
     about_checked_now: 'Щойно перевірено',
@@ -805,13 +805,13 @@
     transcribe_language: 'Мова',
     transcribe_auto: 'Визначити',
     transcribe_model: 'Модель',
-    transcribe_model_base: 'Звичайна (прудка, завантаження 141 МБ)',
-    transcribe_model_small: 'Мала (краща, завантаження 465 МБ)',
+    transcribe_model_base: 'Звичайна (прудка, загрузка 141 МБ)',
+    transcribe_model_small: 'Мала (краща, загрузка 465 МБ)',
     transcribe_model_state: 'Модель загружається під час першого використання.',
     transcribe_start: 'Розпізнати',
     transcribe_running: 'Розпізнавання...',
     transcribe_done: 'Письмо збережено',
-    transcribe_no_engine: 'Немає рушія мовлення. Він завантажиться під час першого використання.',
+    transcribe_no_engine: 'Немає рушія мовлення. Його треба загрузити під час першого використання.',
     display_title: 'Розмір',
     display_zoom: 'Збільшення',
     display_aspect: 'Домірність',
@@ -850,7 +850,7 @@
     whats_date: 'v0.1.19 · 20 грудня 2026',
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і знаряддя',
     wn_p1: '«Назад» у настройках тепер повертає головне вікно на передній план, а під час зміни розміру вікно має суцільне темне тло й більше не стає прозорим.',
-    wn_p2: 'Кнопка оновлення не втрачає насиченості й не стає прозорою, поки триває завантаження, а напис «Збережено» в настройках тепер плавно згасає.',
+    wn_p2: 'Кнопка оновлення не втрачає насиченості й не стає прозорою, поки триває загрузка, а напис «Збережено» в настройках тепер плавно згасає.',
     wn_p3: 'Кнопки очищення на головній тепер маленькі й охайні, стоять поруч із числом біля заголовка розділу, а трикутник гри в квадратних позначках посунуто на один чи два пікселі праворуч.',
     wn_s1: 'У вигляді додано два тла: «М’ята» й «Луг», шість карток тем у два охайні ряди.',
     wn_s2: 'У «Найменшому» наборі дошки замість попереднього й наступного працюють «Назад» і «Уперед» на крок стрибка.',
@@ -870,11 +870,11 @@
   });
   Object.assign(I18N.uk, {
     profile_label: 'Обліковка', profile_desc: 'Управління, тло, підписи та відтворення', profile_default: 'Звичайна', profile_mine: 'Моя обліковка',
-    profile_new: 'Нова', profile_export: 'Зберегти', profile_import: 'Завантажити', profile_reset: 'Скинути', profile_delete: 'Видалити',
+    profile_new: 'Нова', profile_export: 'Зберегти', profile_import: 'Загрузити', profile_reset: 'Скинути', profile_delete: 'Видалити',
     profile_name_title: 'Ім’я обліковки', profile_name_edit: 'Змінити ім’я', profile_name_ph: 'Наприклад, Вечірня', profile_name_desc: 'Ім’я зберігається в обліковці та її файлі.',
     profile_name_empty: 'Введіть ім’я обліковки.', profile_name_reserved: 'Це ім’я зарезервоване.', profile_exists: 'Обліковка з таким ім’ям уже є.',
     profile_created: 'Обліковку збережено', profile_imported: 'Обліковку імпортовано', profile_exported: 'Обліковку збережено у файл', profile_bad_file: 'Це не обліковка Reyna', profile_reset_done: 'Обліковку скинуто', profile_deleted: 'Обліковку видалено', profile_renamed: 'Обліковку перейменовано',
-    profile_reset_confirm: 'Скинути цю обліковку до стандарту? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.', theme_mint: 'М’ята', theme_mint_d: 'Прохолодна м’ята й аква', theme_emerald: 'Луг', theme_emerald_d: 'Глибокий зелений луг і лайм', about_changes_view: 'Переглянути зміни'
+    profile_reset_confirm: 'Скинути цю обліковку до стандарту? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.', theme_mint: 'М’ятний', theme_mint_d: 'Прохолодна м’ята й аква', theme_emerald: 'Луговий', theme_emerald_d: 'Глибокий зелений луг і лайм', about_changes_view: 'Переглянути зміни'
   });
 
   I18N.pl = {
@@ -1070,7 +1070,7 @@
   "ct_locked_every": "Zablokowane w każdym zestawie",
   "ct_available": "Dostępne przyciski",
   "ct_drag_add": "Przeciągnij na grupę, aby dodać",
-  "ct_reset_default": "Przywróć domyślne",
+  "ct_reset_default": "Resetuj",
   "ct_cancel": "Anuluj",
   "ct_done": "Gotowe",
   "ct_cluster_full": "Ta grupa jest pełna (do 5 przycisków). Najpierw przenieś jeden poza nią.",
@@ -36816,7 +36816,7 @@
   Object.assign(I18N.en, {"about_version":"0.1.25","whats_sub":"Reyna 0.1.25","whats_date":"v0.1.25 · 21 December 2026","wn_player":"Toolbar and controls","wn_p1":"The toolbar editor is now wider, and the five button group limit is gone.","wn_p2":"Buttons in a group wrap onto a second row whenever they do not fit.","wn_p3":"In the player, buttons shrink a little first and then wrap, so no button is hidden.","wn_subtitles":"Language list","wn_s1":"Language order now matches MarkIt: English, Ukrainian, then the same Google style script order used in MarkIt.","wn_s2":"Polish now sits in its normal place instead of being pinned above the other languages.","wn_s3":"The selected language keeps the app gradient, and the list opens on it.","wn_settings":"Window and release","wn_f1":"The old group full warning is gone, with no empty board message added.","wn_f2":"The toolbar editor opens wider, so bigger groups are easier to arrange.","wn_f3":"Version 0.1.25 is published on the public release feed for the built-in updater."});
   Object.assign(I18N.uk, {"about_version":"0.1.25","whats_sub":"Reyna 0.1.25","whats_date":"v0.1.25 · 21 грудня 2026","wn_player":"Дошка та керування","wn_p1":"Вікно дошки стало ширшим, а обмеження у групі більше немає.","wn_p2":"Кнопки у групі переносяться на другий рядок, якщо не влазять.","wn_p3":"У плеєрі кнопки спершу трохи зменшуються, а далі переносяться на другий рядок; жодна кнопка не ховається.","wn_subtitles":"Список мов","wn_s1":"Порядок мов тепер такий самий, як у MarkIt: англійська, українська, далі той самий порядок груп письма, що й у MarkIt.","wn_s2":"Польська більше не стоїть окремо над іншими мовами.","wn_s3":"Вибрана мова так само має градієнт у застосунку, а список одразу відкривається на ній.","wn_settings":"Вікно та випуск","wn_f1":"Попередження про заповнену групу більше немає, а порожнього напису про дошку не додано.","wn_f2":"Вікно дошки відкривається ширшим, тому великі групи впорядковувати легше.","wn_f3":"Версія 0.1.25 опублікована у публічному каналі оновлень для вбудованого застосунку."});
   Object.assign(I18N.en, {"about_version":"0.1.26","whats_sub":"Reyna 0.1.26","whats_date":"v0.1.26 · 21 December 2026","wn_player":"Fullscreen and player","wn_p1":"Fullscreen now exits properly when you press the button or double-click the top bar again.","wn_p2":"Leaving fullscreen no longer snaps back into fullscreen after the window resize.","wn_p3":"The center play circle in Glass style is slimmer with a thinner ring.","wn_subtitles":"Window and updates","wn_s1":"Double-clicking the Home top bar no longer flashes black during the fullscreen change.","wn_s2":"Ukrainian update text now reads that Reyna downloads and installs from GitHub Releases.","wn_s3":"The Ukrainian downloading label now says Завантаження instead of the old wording.","wn_settings":"Wording and polish","wn_f1":"Other Ukrainian download labels now use proper Ukrainian wording too.","wn_f2":"The update action keeps working from the public release feed.","wn_f3":"Version 0.1.26 is published on the public release feed for the built-in updater."});
-  Object.assign(I18N.uk, {"about_version":"0.1.26","whats_sub":"Reyna 0.1.26","whats_date":"v0.1.26 · 21 грудня 2026","wn_player":"Повний екран і плеєр","wn_p1":"Повний екран тепер нормально вимикається кнопкою або повторним подвійним кліком по верхній смузі.","wn_p2":"Після виходу з повного екрана вікно більше не стрибає назад у повний екран.","wn_p3":"Центральний круг відтворення у стилі Скло став меншим, а обідок тоншим.","wn_subtitles":"Вікно й оновлення","wn_s1":"Подвійний клік по верхній смузі головного меню більше не блимає чорним.","wn_s2":"Опис оновлень в українському інтерфейсі тепер каже, що Reyna завантажує та встановлює з GitHub Releases.","wn_s3":"Напис завантаження тепер «Завантаження» замість старого.","wn_settings":"Тексти й дрібниці","wn_f1":"Інші українські написи завантаження теж переведені правильно.","wn_f2":"Оновлення й далі працює через публічний канал випусків.","wn_f3":"Версія 0.1.26 опублікована у публічному каналі оновлень для вбудованого застосунку."});
+  Object.assign(I18N.uk, {"about_version":"0.1.26","whats_sub":"Reyna 0.1.26","whats_date":"v0.1.26 · 21 грудня 2026","wn_player":"Повний екран і плеєр","wn_p1":"Повний екран тепер нормально вимикається кнопкою або повторним подвійним кліком по верхній смузі.","wn_p2":"Після виходу з повного екрана вікно більше не стрибає назад у повний екран.","wn_p3":"Центральний круг відтворення у стилі Скло став меншим, а обідок тоншим.","wn_subtitles":"Вікно й оновлення","wn_s1":"Подвійний клік по верхній смузі головного меню більше не блимає чорним.","wn_s2":"Опис оновлень в українському інтерфейсі тепер каже, що Reyna загружає та встановлює з GitHub Releases.","wn_s3":"Напис загрузки тепер «Загрузка» замість старого.","wn_settings":"Тексти й дрібниці","wn_f1":"Інші українські написи загрузки теж переведені правильно.","wn_f2":"Оновлення й далі працює через публічний канал випусків.","wn_f3":"Версія 0.1.26 опублікована у публічному каналі оновлень для вбудованого застосунку."});
   Object.assign(I18N.en, {"about_version":"0.1.27","whats_sub":"Reyna 0.1.27","whats_date":"v0.1.27 · 21 December 2026","wn_player":"Window and fullscreen","wn_p1":"Double-clicking the Home top bar now maximizes and restores the window with a smooth animation instead of flashing into fullscreen.","wn_p2":"The Home maximize button uses the same smooth maximize and restore.","wn_p3":"Fullscreen in the player still exits properly when you press the button or double-click again.","wn_subtitles":"Themes","wn_s1":"Theme order is now Plum, Lilac, Sky, Mallow, Mint and Meadow.","wn_s2":"Cornflower was renamed Sky, and Orchid was renamed Mallow so no two themes start with the same letter.","wn_s3":"The new order keeps cool themes together and puts the pink theme between blue and mint.","wn_settings":"Polish","wn_f1":"Fullscreen transitions no longer snap back after resizing.","wn_f2":"The dark flash on Home double-click is gone because Home now maximizes with the normal window animation.","wn_f3":"Version 0.1.27 is published on the public release feed for the built-in updater."});
   Object.assign(I18N.uk, {"about_version":"0.1.27","whats_sub":"Reyna 0.1.27","whats_date":"v0.1.27 · 21 грудня 2026","wn_player":"Вікно та повний екран","wn_p1":"Подвійний клік по верхній смузі головного меню тепер плавно розгортає й повертає вікно, а не блимає повним екраном.","wn_p2":"Кнопка розгортання на головному меню теж плавно розгортає й повертає вікно.","wn_p3":"Повний екран у плеєрі так само нормально вимикається кнопкою або повторним подвійним кліком.","wn_subtitles":"Теми","wn_s1":"Порядок тем тепер такий: Сливовий, Бузок, Небесний, Мальва, М’ята, Луг.","wn_s2":"Синявець перейменовано на Небесний, а Зозулинець на Мальву, щоб теми не починалися з однакової літери.","wn_s3":"Новий порядок тримає холодні теми разом, а рожеву ставить між синьою та м’ятою.","wn_settings":"Дрібниці","wn_f1":"Перехід у повний екран більше не стрибає назад після зміни розміру.","wn_f2":"Чорне блимання на головному меню зникло, бо тепер меню розгортається звичайною анімацією вікна.","wn_f3":"Версія 0.1.27 опублікована у публічному каналі оновлень для вбудованого застосунку."});
   Object.assign(I18N.pl, {"about_version":"0.1.27","whats_sub":"Reyna 0.1.27","whats_date":"v0.1.27 · 21 grudnia 2026","wn_player":"Okno i pełny ekran","wn_p1":"Dwuklik na górnym pasku ekranu głównego płynnie maksymalizuje i przywraca okno zamiast migać pełnym ekranem.","wn_p2":"Przycisk maksymalizacji na ekranie głównym też płynnie maksymalizuje i przywraca okno.","wn_p3":"Pełny ekran w odtwarzaczu nadal poprawnie się wyłącza przyciskiem lub ponownym dwuklikiem.","wn_subtitles":"Motywy","wn_s1":"Kolejność motywów to teraz Śliwka, Liliowy, Niebo, Ślaz, Mięta i Łąka.","wn_s2":"Chaber przemianowano na Niebo, a Orchideę na Ślaz, żeby żadne dwa motywy nie zaczynały się tą samą literą.","wn_s3":"Nowa kolejność trzyma chłodne motywy razem, a różowy stawia między niebieskim i miętowym.","wn_settings":"Drobiazgi","wn_f1":"Przejście do pełnego ekranu nie wraca już po zmianie rozmiaru.","wn_f2":"Ciemne mignięcie na ekranie głównym zniknęło, bo menu maksymalizuje się teraz zwykłą animacją okna.","wn_f3":"Wersja 0.1.27 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
@@ -36841,6 +36841,10 @@
   Object.assign(I18N.pl, {"about_version":"0.1.28","whats_sub":"Reyna 0.1.28","whats_date":"v0.1.28 · 21 grudnia 2026","wn_player":"Nowe motywy","wn_p1":"Dodano trzy nowe motywy: Złoty, Malina arktyczna i Szkarłatny.","wn_p2":"Różowy motyw nazywa się teraz Rumiany i ma cieplejszą różową paletę.","wn_p3":"Karty motywów stoją teraz w siatce 3 na 3, razem dziewięć motywów.","wn_subtitles":"Kolejność motywów","wn_s1":"Kolejność motywów: Śliwka, Liliowy, Niebo, Rumiany, Szkarłatny, Malina arktyczna, Złoty, Mięta, Łąka.","wn_s2":"Chaber stał się Niebem, a Orchidea stała się Rumianym.","wn_s3":"Nazwy motywów są dostępne we wszystkich 60 językach interfejsu.","wn_settings":"Wydanie","wn_f1":"Złoty ma ciepłe żółte akcenty na ciemnym oliwkowym tle.","wn_f2":"Malina arktyczna ma bursztynowo-pomarańczowe barwy, a Szkarłatny ciemny winno-czerwony.","wn_f3":"Wersja 0.1.28 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
   if (window.__REYNA_WN_I18N) Object.keys(window.__REYNA_WN_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_WN_I18N[lang]); });
   if (window.__REYNA_THEME_I18N) Object.keys(window.__REYNA_THEME_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_THEME_I18N[lang]); });
+
+  Object.assign(I18N.en, {"about_version":"0.1.29","whats_sub":"Reyna 0.1.29","whats_date":"v0.1.29 · 21 December 2026","wn_player":"Controls and board","wn_p1":"The More button is gone from the control board and the settings gear now sits there by default.","wn_p2":"Each side of the custom board is limited to eight buttons, so the bar no longer gets squeezed or clipped.","wn_p3":"The board preview in Settings now matches Clean or Glass, and the Reset button resets the board to the smallest preset.","wn_subtitles":"Fullscreen and home","wn_s1":"Fullscreen now uses the native Windows maximize animation instead of a second custom fullscreen.","wn_s2":"Resizing and maximizing no longer flash black or leave the player behind the window.","wn_s3":"The empty Video and Music tabs now match the plain empty library layout, without the glass pill.","wn_settings":"Release","wn_f1":"Settings borders and focus outlines now use one solid colour, and the scrollbar no longer appears as a bright stripe.","wn_f2":"The volume control now sits evenly with the other buttons, glass controls share the same height, and the play button has no extra ring.","wn_f3":"Version 0.1.29 is published on the public release feed for the built-in updater."});
+  Object.assign(I18N.uk, {"about_version":"0.1.29","whats_sub":"Reyna 0.1.29","whats_date":"v0.1.29 · 21 грудня 2026","wn_player":"Дошка та керування","wn_p1":"Кнопки «Ще» на дошці більше немає, а на її місці за замовчуванням стоїть шестірня налаштувань.","wn_p2":"Кожна сторона власної дошки має не більше восьми кнопок, тому панель більше не стискається й не обрізається.","wn_p3":"Перегляд дошки в настройках тепер показує справжній стиль «Чистий» або «Скло», а кнопка «Скинути» повертає найменший набір.","wn_subtitles":"Весь екран і головне меню","wn_s1":"Весь екран тепер працює через звичайне розгортання вікна Windows, без другого власного повного екрана.","wn_s2":"Під час зміни розміру й розгортання більше немає чорного блимання та відставання плеєра.","wn_s3":"Порожні вкладки «Відео» й «Музика» тепер мають такий самий охайний вигляд, як порожня збірка, без скляної пігулки.","wn_settings":"Випуск","wn_f1":"Обводки й фокус у настройках тепер одного кольору, а смуга прокрутки більше не виглядає яскравою плямою.","wn_f2":"Гучність стоїть рівно з іншими кнопками, скляні кнопки однакової висоти, а круг гри не має зайвого обідка.","wn_f3":"Версія 0.1.29 опублікована у публічному каналі оновлень для вбудованого застосунку."});
+  Object.assign(I18N.pl, {"about_version":"0.1.29","whats_sub":"Reyna 0.1.29","whats_date":"v0.1.29 · 21 grudnia 2026","wn_player":"Panel i sterowanie","wn_p1":"Przycisk Więcej zniknął z panelu, a na jego miejscu domyślnie stoi zębatka ustawień.","wn_p2":"Każda strona własnego panelu mieści najwyżej osiem przycisków, więc pasek nie jest już ściskany ani przycinany.","wn_p3":"Podgląd panelu w ustawieniach pokazuje teraz prawdziwy styl Czysty albo Szkło, a przycisk Resetuj przywraca najmniejszy zestaw.","wn_subtitles":"Pełny ekran i ekran główny","wn_s1":"Pełny ekran działa teraz przez zwykłe maksymalizowanie okna Windows, bez drugiego własnego trybu pełnoekranowego.","wn_s2":"Zmiana rozmiaru i maksymalizowanie nie migają już czernią i nie zostawiają odtwarzacza z tyłu okna.","wn_s3":"Puste karty Wideo i Muzyka wyglądają teraz tak samo czysto jak pusta biblioteka, bez szklanej pigułki.","wn_settings":"Wydanie","wn_f1":"Obramowania i obrys fokusu w ustawieniach mają teraz jeden kolor, a pasek przewijania nie wygląda jak jasny pas.","wn_f2":"Głośność stoi równo z innymi przyciskami, szklane przyciski mają tę samą wysokość, a przycisk odtwarzania nie ma dodatkowego pierścienia.","wn_f3":"Wersja 0.1.29 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
 
   Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates' });
   Object.assign(I18N.uk, { style_glass: 'Скло', style_glass_d2: 'Темні скляні плитки' });
@@ -38443,6 +38447,7 @@
     updateSkipLabels();
     applyControlStyle();
     scheduleIdle();
+    requestAnimationFrame(() => { syncFullscreenState(); fitToolbarClusters(); });
   }
   let winMode = 'normal';
   let savedNormalBounds = null;
@@ -38489,26 +38494,15 @@
     try { if (typeof appWindow.center === 'function') await appWindow.center(); } catch {}
   }
   async function exitFullscreenForWindowChange() {
-    if (appWindow && typeof appWindow.isFullscreen === 'function') {
-      try {
-        const real = await appWindow.isFullscreen();
-        if (!!real !== !!P.isFs) { P.isFs = !!real; applyFullscreenUi(); }
-      } catch {}
-    }
-    if (!P.isFs) return true;
+    let maxed = false;
+    try {
+      if (appWindow && typeof appWindow.isMaximized === 'function') maxed = !!(await appWindow.isMaximized());
+    } catch { maxed = !!mainWindowMaximized; }
+    if (!maxed && !P.isFs) return true;
     await toggleFullscreen(false);
-    if (appWindow && typeof appWindow.isFullscreen === 'function') {
-      const deadline = Date.now() + 900;
-      while (Date.now() < deadline) {
-        let real = false;
-        try { real = !!(await appWindow.isFullscreen()); } catch { real = false; }
-        if (!real) break;
-        await new Promise((r) => setTimeout(r, 30));
-      }
-    }
     await new Promise((r) => setTimeout(r, 180));
     await syncFullscreenState();
-    return !P.isFs;
+    return true;
   }
   async function enterMiniPlayer() {
     if (!P.active || !P.file) return;
@@ -38556,7 +38550,6 @@
     saveProgress(true);
     let wasFull = !!P.isFs;
     let wasMax = false;
-    try { if (appWindow && typeof appWindow.isFullscreen === 'function') wasFull = wasFull || !!(await appWindow.isFullscreen()); } catch {}
     try { if (appWindow && typeof appWindow.isMaximized === 'function') wasMax = !!(await appWindow.isMaximized()); } catch {}
     if (winMode === 'normal') {
       setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
@@ -39976,7 +39969,8 @@
       if (e.shiftKey) { toggleCC(); return; }
       togglePopover('ccMenu', e.currentTarget, renderCCMenu);
     });
-    $('#moreBtn').addEventListener('click', (e) => { e.stopPropagation(); togglePopover('moreMenu', e.currentTarget, renderMoreMenu); });
+    const moreBtn = $('#moreBtn');
+    if (moreBtn) moreBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePopover('moreMenu', e.currentTarget, renderMoreMenu); });
     $('#snapshotBtn').addEventListener('click', takeSnapshot);
     $('#fullscreenBtn').addEventListener('click', () => toggleFullscreen());
     $('#volBtn').addEventListener('click', toggleMuted);
@@ -40260,18 +40254,31 @@
       }
     });
   }
-  let fullscreenGuardUntil = 0;
+  let mainWindowMaximized = false;
   async function toggleFullscreen(force) {
-    const next = force === undefined ? !P.isFs : !!force;
-    if (next === P.isFs) return;
-    fullscreenGuardUntil = Date.now() + 1200;
-    P.isFs = next;
+    if (!appWindow) return;
+    let maxed = !!mainWindowMaximized;
+    try {
+      if (typeof appWindow.isMaximized === 'function') maxed = !!(await appWindow.isMaximized());
+    } catch {}
+    const next = force === undefined ? !maxed : !!force;
+    if (next === maxed) {
+      mainWindowMaximized = maxed;
+      P.isFs = maxed && currentMode === 'player';
+      applyFullscreenUi();
+      return;
+    }
+    try {
+      if (next) await appWindow.maximize();
+      else await appWindow.unmaximize();
+    } catch {}
+    mainWindowMaximized = next;
+    P.isFs = next && currentMode === 'player';
     applyFullscreenUi();
-    try { if (appWindow) await appWindow.setFullscreen(next); } catch {}
-    fullscreenGuardUntil = Math.max(fullscreenGuardUntil, Date.now() + 500);
     closePopovers();
     setTimeout(repositionOpenPopovers, 60);
-    setTimeout(syncFullscreenState, 180);
+    requestAnimationFrame(fitToolbarClusters);
+    setTimeout(() => { syncFullscreenState(); fitToolbarClusters(); }, 90);
     wakeUi();
   }
   function applyFullscreenUi() {
@@ -40281,7 +40288,7 @@
     if (use) use.setAttribute('href', P.isFs ? '#i-fs-exit' : '#i-fullscreen');
     const btn = $('#fullscreenBtn');
     if (btn) btn.title = t(P.isFs ? 'exit_fullscreen' : 'fullscreen');
-    $$('#app [data-win="max"] use').forEach((u) => u.setAttribute('href', P.isFs ? '#i-restore' : '#i-max'));
+    $$('#app [data-win="max"] use').forEach((u) => u.setAttribute('href', (P.isFs || mainWindowMaximized) ? '#i-restore' : '#i-max'));
   }
   async function syncFullscreenState() {
     if (!appWindow) return;
@@ -40292,13 +40299,14 @@
         document.documentElement.classList.toggle('is-maximized', !!maxed);
         return;
       }
-      if (typeof appWindow.isFullscreen !== 'function') return;
-      const real = await appWindow.isFullscreen();
-      if (!!real !== !!P.isFs) { P.isFs = !!real; applyFullscreenUi(); }
+      let maxed = !!mainWindowMaximized;
       if (typeof appWindow.isMaximized === 'function') {
-        const maxed = await appWindow.isMaximized().catch(() => false);
-        $$('#homeView [data-win="max"] use').forEach((u) => u.setAttribute('href', (maxed || !!P.isFs) ? '#i-restore' : '#i-max'));
+        try { maxed = !!(await appWindow.isMaximized()); } catch {}
       }
+      mainWindowMaximized = maxed;
+      const fsNow = maxed && currentMode === 'player' && winMode === 'normal';
+      if (fsNow !== !!P.isFs) { P.isFs = fsNow; applyFullscreenUi(); }
+      $$('#homeView [data-win="max"] use, #playerView [data-win="max"] use').forEach((u) => u.setAttribute('href', (mainWindowMaximized || !!P.isFs) ? '#i-restore' : '#i-max'));
     } catch {}
   }
   async function toggleChromeFullscreen() {
@@ -40314,15 +40322,16 @@
         return;
       }
     } catch {}
-    if (currentMode === 'home') {
-      try { await appWindow.toggleMaximize(); } catch {}
-      try {
-        const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
-        $$('#homeView [data-win="max"] use').forEach((u) => u.setAttribute('href', maxed ? '#i-restore' : '#i-max'));
-      } catch {}
+    if (currentMode === 'player') {
+      await toggleFullscreen();
       return;
     }
-    await toggleFullscreen();
+    try {
+      await appWindow.toggleMaximize();
+      const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => !mainWindowMaximized) : !mainWindowMaximized;
+      mainWindowMaximized = !!maxed;
+      applyFullscreenUi();
+    } catch {}
   }
   // ---------------------------------------------------------------- modals
   function openModal(html) {
@@ -40731,12 +40740,13 @@
     openModal(html);
   }
 
-  const TB_ALL = ['queue', 'tracks', 'volume', 'skipback', 'prev', 'play', 'next', 'skipfwd', 'cc', 'speed', 'snapshot', 'originalsize', 'copyframe', 'record', 'mini-player', 'loop', 'media-info', 'tools', 'settings', 'openfile', 'more', 'fullscreen'];
-  const TB_DEFAULT_LAYOUT = { left: ['queue', 'tracks', 'volume'], center: ['skipback', 'prev', 'play', 'next', 'skipfwd'], right: ['cc', 'speed', 'snapshot', 'more', 'fullscreen'] };
-  const TB_MINIMAL_LAYOUT = { left: ['volume'], center: ['skipback', 'play', 'skipfwd'], right: ['cc', 'more', 'fullscreen'] };
-  const TB_LABEL_KEYS = { queue: 'tb_queue', tracks: 'tb_tracks', volume: 'tb_volume', skipback: 'tb_skipback', prev: 'previous', play: 'play', next: 'next', skipfwd: 'tb_skipfwd', cc: 'tb_cc', speed: 'tb_speed', snapshot: 'tb_snapshot', originalsize: 'original_size', copyframe: 'copy_frame', record: 'tb_record', 'mini-player': 'tb_mini_player', loop: 'tb_loop', 'media-info': 'tb_media_info', tools: 'extras_menu', settings: 'settings', openfile: 'open_file', more: 'tb_more', fullscreen: 'tb_fullscreen' };
-  const TB_ICON = { queue: 'i-queue', tracks: 'i-tracks', volume: 'i-volume', skipback: 'i-skipback', prev: 'i-prev', play: 'i-play', next: 'i-next', skipfwd: 'i-skipfwd', cc: 'i-cc', snapshot: 'i-camera', originalsize: 'i-spot-in', copyframe: 'i-copy', record: 'i-record', 'mini-player': 'i-mini', loop: 'i-loop', 'media-info': 'i-info', tools: 'i-sliders', settings: 'i-gear', openfile: 'i-open-file', more: 'i-more', fullscreen: 'i-fullscreen' };
-  const TB_EXISTING = { queue: '#queueBtn', tracks: '#tracksBtn', volume: '#volCtl', skipback: '#skipBackBtn', prev: '#prevBtn', play: '#playBtn', next: '#nextBtn', skipfwd: '#skipFwdBtn', cc: '#ccBtn', speed: '.speed-ctl', snapshot: '#snapshotBtn', more: '#moreBtn', fullscreen: '#fullscreenBtn' };
+  const TB_MAX_SIDE = 8;
+  const TB_ALL = ['queue', 'tracks', 'volume', 'skipback', 'prev', 'play', 'next', 'skipfwd', 'cc', 'speed', 'snapshot', 'originalsize', 'copyframe', 'record', 'mini-player', 'loop', 'media-info', 'tools', 'settings', 'openfile', 'fullscreen'];
+  const TB_DEFAULT_LAYOUT = { left: ['queue', 'tracks', 'volume'], center: ['skipback', 'prev', 'play', 'next', 'skipfwd'], right: ['cc', 'speed', 'snapshot', 'settings', 'fullscreen'] };
+  const TB_MINIMAL_LAYOUT = { left: ['volume'], center: ['skipback', 'play', 'skipfwd'], right: ['cc', 'settings', 'fullscreen'] };
+  const TB_LABEL_KEYS = { queue: 'tb_queue', tracks: 'tb_tracks', volume: 'tb_volume', skipback: 'tb_skipback', prev: 'previous', play: 'play', next: 'next', skipfwd: 'tb_skipfwd', cc: 'tb_cc', speed: 'tb_speed', snapshot: 'tb_snapshot', originalsize: 'original_size', copyframe: 'copy_frame', record: 'tb_record', 'mini-player': 'tb_mini_player', loop: 'tb_loop', 'media-info': 'tb_media_info', tools: 'extras_menu', settings: 'settings', openfile: 'open_file', fullscreen: 'tb_fullscreen' };
+  const TB_ICON = { queue: 'i-queue', tracks: 'i-tracks', volume: 'i-volume', skipback: 'i-skipback', prev: 'i-prev', play: 'i-play', next: 'i-next', skipfwd: 'i-skipfwd', cc: 'i-cc', snapshot: 'i-camera', originalsize: 'i-spot-in', copyframe: 'i-copy', record: 'i-record', 'mini-player': 'i-mini', loop: 'i-loop', 'media-info': 'i-info', tools: 'i-sliders', settings: 'i-gear', openfile: 'i-open-file', fullscreen: 'i-fullscreen' };
+  const TB_EXISTING = { queue: '#queueBtn', tracks: '#tracksBtn', volume: '#volCtl', skipback: '#skipBackBtn', prev: '#prevBtn', play: '#playBtn', next: '#nextBtn', skipfwd: '#skipFwdBtn', cc: '#ccBtn', speed: '.speed-ctl', snapshot: '#snapshotBtn', fullscreen: '#fullscreenBtn' };
   function tbLabel(id) { return t(TB_LABEL_KEYS[id] || id); }
   function tbCloneLayout(layout) {
     return { left: (layout && layout.left ? layout.left : []).slice(), center: (layout && layout.center ? layout.center : []).slice(), right: (layout && layout.right ? layout.right : []).slice() };
@@ -40749,15 +40759,16 @@
       src = {
         left: [...(Array.isArray(raw.left) ? raw.left : []), 'volume'],
         center: TB_DEFAULT_LAYOUT.center.slice(),
-        right: ['cc', ...(Array.isArray(raw.right) ? raw.right : []), 'more', 'fullscreen'],
+        right: ['cc', ...(Array.isArray(raw.right) ? raw.right : []), 'settings', 'fullscreen'],
       };
     }
     const out = { left: [], center: [], right: [] };
     const seen = new Set();
     ['left', 'center', 'right'].forEach((side) => {
       const list = Array.isArray(src[side]) ? src[side] : [];
-      list.forEach((id) => {
-        if (!TB_ALL.includes(id) || seen.has(id)) return;
+      list.forEach((rawId) => {
+        const id = rawId === 'more' ? 'settings' : rawId;
+        if (!TB_ALL.includes(id) || seen.has(id) || out[side].length >= TB_MAX_SIDE) return;
         seen.add(id);
         out[side].push(id);
       });
@@ -40781,7 +40792,7 @@
   function tbPresetLayout(preset) { return tbProfileLayout(preset); }
   function updateToolbarLabels() {
     const setLbl = (sel, key) => { const n = document.querySelector(sel); if (!n) return; const lbl = t(key); n.title = lbl; n.setAttribute('aria-label', lbl); };
-    setLbl('#queueBtn', 'playqueue'); setLbl('#tracksBtn', 'tracks'); setLbl('#volCtl', 'tb_volume'); setLbl('#snapshotBtn', 'snapshot'); setLbl('#moreBtn', 'more'); setLbl('#fullscreenBtn', P.isFs ? 'exit_fullscreen' : 'fullscreen'); setLbl('#ccBtn', 'subtitles');
+    setLbl('#queueBtn', 'playqueue'); setLbl('#tracksBtn', 'tracks'); setLbl('#volCtl', 'tb_volume'); setLbl('#snapshotBtn', 'snapshot'); setLbl('#fullscreenBtn', P.isFs ? 'exit_fullscreen' : 'fullscreen'); setLbl('#ccBtn', 'subtitles');
     const spd = document.querySelector('.speed-ctl'); if (spd) { spd.title = t('tb_speed'); }
     $$('[data-tb-item]').forEach((n) => { const lbl = tbLabel(n.dataset.tbItem); n.title = lbl; n.setAttribute('aria-label', lbl); });
   }
@@ -40842,6 +40853,67 @@
       pvRoot.classList.toggle('tb-denser', maxCount >= 9);
     }
     updatePrevNextState();
+    requestAnimationFrame(fitToolbarClusters);
+  }
+  function fitItemRow(cluster, origin) {
+    cluster.style.transform = '';
+    cluster.style.transformOrigin = origin;
+    const cs = getComputedStyle(cluster);
+    const gap = parseFloat(cs.columnGap) || parseFloat(cs.gap) || 0;
+    const items = Array.from(cluster.children).filter((el) => !el.classList.contains('tb-off') && !el.hidden);
+    if (!items.length) return;
+    let natural = 0;
+    items.forEach((el, idx) => {
+      const r = el.getBoundingClientRect();
+      const ms = getComputedStyle(el);
+      natural += r.width + (parseFloat(ms.marginLeft) || 0) + (parseFloat(ms.marginRight) || 0);
+      if (idx < items.length - 1) natural += gap;
+    });
+    const avail = cluster.clientWidth;
+    if (avail > 0 && natural > avail + 1) {
+      const scale = Math.max(0.45, avail / natural);
+      cluster.style.transform = `scale(${scale})`;
+    }
+  }
+  function fitToolbarClusters() {
+    const rtl = document.documentElement.dir === 'rtl';
+    const originFor = (side) => side === 'left' ? (rtl ? 'right center' : 'left center') : side === 'right' ? (rtl ? 'left center' : 'right center') : 'center center';
+    const controls = document.querySelector('#playerView .controls');
+    if (controls) {
+      Array.from(controls.querySelectorAll(':scope > .cluster')).forEach((cluster) => {
+        const side = cluster.classList.contains('right') ? 'right' : cluster.classList.contains('left') ? 'left' : 'center';
+        fitItemRow(cluster, originFor(side));
+      });
+    }
+    const stage = document.querySelector('#tbStage');
+    if (stage) {
+      const bar = stage.querySelector('.pbar');
+      if (bar) {
+        bar.style.removeProperty('transform');
+        bar.style.transformOrigin = 'center center';
+        const cs = getComputedStyle(bar);
+        const barGap = parseFloat(cs.columnGap) || parseFloat(cs.gap) || 0;
+        const widths = Array.from(bar.querySelectorAll(':scope > .pcl')).map((cluster) => {
+          const ccs = getComputedStyle(cluster);
+          const gap = parseFloat(ccs.columnGap) || parseFloat(ccs.gap) || 0;
+          const items = Array.from(cluster.children);
+          let sum = 0;
+          items.forEach((el, idx) => {
+            const r = el.getBoundingClientRect();
+            const ms = getComputedStyle(el);
+            sum += r.width + (parseFloat(ms.marginLeft) || 0) + (parseFloat(ms.marginRight) || 0);
+            if (idx < items.length - 1) sum += gap;
+          });
+          return sum;
+        });
+        const [lw = 0, cw = 0, rw = 0] = widths;
+        const needed = Math.max(lw, rw) * 2 + cw + barGap * 2;
+        const avail = bar.clientWidth;
+        if (needed > avail + 1 && avail > 0) {
+          bar.style.setProperty('transform', `scale(${Math.max(0.35, avail / needed)})`, 'important');
+        }
+      }
+    }
   }
   function tbSpeedPreviewHtml(cls) {
     return `<span class="${cls} spd-ctl"><svg class="spd-ic"><use href="#i-chev2"/></svg><span>1×</span><svg class="spd-ic up"><use href="#i-chev2"/></svg></span>`;
@@ -40954,6 +41026,10 @@
         return true;
       }
       if (!draft[toSide]) return false;
+      if (fromList !== draft[toSide] && draft[toSide].length >= TB_MAX_SIDE) {
+        flashBoardLimit();
+        return false;
+      }
       if (fromList && fromIdx >= 0) fromList.splice(fromIdx, 1);
       let at = typeof index === 'number' ? index : draft[toSide].length;
       if (from === toSide && fromIdx >= 0 && fromIdx < at) at--;
@@ -40962,6 +41038,16 @@
       if (JSON.stringify(draft) !== before) markCustom();
       renderDraft();
       return true;
+    };
+    let boardLimitTimer = 0;
+    const flashBoardLimit = () => {
+      const bar = modal.querySelector('#ctBar');
+      if (!bar) return;
+      bar.classList.remove('ct-limit');
+      void bar.offsetWidth;
+      bar.classList.add('ct-limit');
+      clearTimeout(boardLimitTimer);
+      boardLimitTimer = setTimeout(() => bar.classList.remove('ct-limit'), 700);
     };
     const cleanupDrag = () => {
       $$('.ct-caret', modal).forEach((n) => n.remove());
@@ -41110,9 +41196,8 @@
     });
     const resetBtn = modal.querySelector('#ctReset');
     if (resetBtn) resetBtn.addEventListener('click', () => {
-      activeProfile = 'default';
-      draft = tbCloneLayout(TB_DEFAULT_LAYOUT);
-      initialDraft = JSON.stringify(draft);
+      draft = tbCloneLayout(TB_MINIMAL_LAYOUT);
+      activeProfile = 'custom';
       renderDraft();
     });
     const doneBtn = modal.querySelector('#ctDone');
@@ -41727,10 +41812,10 @@
     const btn = updateToastNode.querySelector('.t-btn');
     if (updaterState.status === 'found') {
       if (label) label.textContent = t('update_toast_title') + ': ' + updaterState.version;
-      if (btn) { btn.textContent = t('update_toast_action'); btn.disabled = false; }
+      if (btn) { btn.textContent = t('update_toast_action'); btn.disabled = false; btn.hidden = false; }
     } else if (updaterState.status === 'downloading') {
       if (label) label.textContent = t('about_downloading') + ' ' + (updaterState.progress || 0) + '%';
-      if (btn) { btn.textContent = t('about_install'); btn.disabled = true; }
+      if (btn) { btn.disabled = true; btn.hidden = true; }
     }
   }
   function updateHeadButton() {
@@ -42024,7 +42109,7 @@
         <div class="cstack">
           <section class="card ccard">
             <div class="ccard-head"><h2 class="row-title">${esc(t('toolbar_label'))}</h2></div>
-            <div class="stage" id="tbStage">${tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'))}</div>
+            <div class="stage stage-${settings.controlStyle === 'glass' ? 'glass' : 'clean'}" id="tbStage">${tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'))}</div>
             <div class="preset-row">
               <span class="preset-label">${esc(t('preset_label'))}</span>
               <div class="sseg c3">${['default', 'minimal', 'custom'].map((v) => `<button class="sseg-btn ${settings.toolbarPreset === v ? 'is-on' : ''}" data-sact="preset" data-val="${v}">${esc(t('preset_' + v))}</button>`).join('')}<span class="seg-ind" aria-hidden="true"></span></div>
@@ -42046,12 +42131,12 @@
         ['ion', 'theme_ion', 'theme_ion_d', '#070613', '#111026', '#1B193C', '#F5F5F7', '#A9A9B4', '#5DCCFF', '#9390FF', '#FF7BCB'],
         ['arc', 'theme_arc', 'theme_arc_d', '#0A0614', '#130D22', '#1D1533', '#F7F3FF', '#B9AFD0', '#7F9BFF', '#B882FF', '#FF72C2'],
         ['cobalt', 'theme_cobalt', 'theme_cobalt_d', '#050B1A', '#0B152A', '#12213F', '#F2F7FF', '#A9BAD9', '#56C8FF', '#8A96FF', '#E77FD8'],
-        ['orchid', 'theme_orchid', 'theme_orchid_d', '#10060A', '#1C0B13', '#2E1220', '#FFF5F8', '#D1B0BE', '#FFA3C7', '#FF7BA8', '#D98BFF'],
         ['crimson', 'theme_crimson', '', '#100407', '#1B060B', '#2C0A12', '#FFF4F5', '#D3A7AE', '#FF8FA3', '#E6395A', '#9E1B3B'],
         ['cloudberry', 'theme_cloudberry', '', '#100805', '#1B0E07', '#2B160B', '#FFF6EE', '#D3B49C', '#FFD166', '#FF9F43', '#FF6F61'],
         ['gold', 'theme_gold', '', '#0B0902', '#151004', '#221906', '#FFF9E8', '#C7B58C', '#FFE07A', '#F5C84C', '#FF9F43'],
-        ['mint', 'theme_mint', 'theme_mint_d', '#04100C', '#091C16', '#0F2E23', '#F2FFF9', '#9EC9BB', '#3DDC97', '#5FE0D0', '#7AD8FF'],
+        ['orchid', 'theme_orchid', 'theme_orchid_d', '#10060A', '#1C0B13', '#2E1220', '#FFF5F8', '#D1B0BE', '#FFA3C7', '#FF7BA8', '#D98BFF'],
         ['emerald', 'theme_emerald', 'theme_emerald_d', '#04110B', '#081A13', '#0D2B1F', '#F4FFF8', '#A8CDB9', '#34D399', '#6EE7B7', '#BEF264'],
+        ['mint', 'theme_mint', 'theme_mint_d', '#04100C', '#091C16', '#0F2E23', '#F2FFF9', '#9EC9BB', '#3DDC97', '#5FE0D0', '#7AD8FF'],
       ];
       const opRow = (key, act, titleKey, descKey, min) => {
         const val = settings[key];
@@ -42124,6 +42209,7 @@
     body.innerHTML = html;
     updateProfileUi();
     initSegIndicators(body);
+    if (page === 'controls') requestAnimationFrame(fitToolbarClusters);
     if (pageChanged) { body.classList.remove('page-in'); void body.offsetWidth; body.classList.add('page-in'); }
     if (page === 'about') { updateAboutUi(); if (IS_SETTINGS_WINDOW && updaterState.status === 'idle') checkForUpdates(false); }
     applySettingsWindowSize(page);
@@ -42258,7 +42344,9 @@
   function refreshToolbarStage() {
     const stage = document.querySelector('#tbStage');
     if (!stage) return;
+    stage.className = 'stage stage-' + (settings.controlStyle === 'glass' ? 'glass' : 'clean');
     stage.innerHTML = tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'));
+    requestAnimationFrame(fitToolbarClusters);
   }
   function bindSettings() {
     $('#sBack').addEventListener('click', closeSettings);
@@ -42442,6 +42530,7 @@
       else if (a === 'style') {
         settings.controlStyle = b.dataset.val === 'glass' ? 'glass' : 'clean'; saveSettings(); applyControlStyle();
         $$('.ctl-tile[data-sact="style"]').forEach((n) => n.classList.toggle('sel', n === b));
+        refreshToolbarStage();
         showSaved();
       }
       else if (a === 'theme') {
@@ -42820,7 +42909,7 @@
       if (libMenuNode && !e.target.closest('.ctx-menu')) closeHomeMenu();
       if (!$('#langMenu').hidden && !e.target.closest('.lang-menu') && !e.target.closest('#langBtn')) closeLangMenu();
       if (!e.target.closest('#qItemMenu') && !e.target.closest('[data-qmore]')) closeQueueItemMenu();
-      if (P.active && !e.target.closest('.popover, .ctx-menu, #tracksBtn, #speedBtn, #ccBtn, #moreBtn, #aoMoreBtn, #queueBtn, #queuePanel, .toast')) closePopovers();
+      if (P.active && !e.target.closest('.popover, .ctx-menu, #tracksBtn, #speedBtn, #ccBtn, #aoMoreBtn, #queueBtn, #queuePanel, .toast')) closePopovers();
     });
     const flushSliderPersists = () => {
       try { settingsPersist.flush(); } catch {}
@@ -42971,6 +43060,7 @@
     let resizeIdleTimer = 0, moveIdleTimer = 0;
     const beginResizeFx = () => {
       document.documentElement.classList.add('is-resizing');
+      requestAnimationFrame(fitToolbarClusters);
       clearTimeout(resizeIdleTimer);
       resizeIdleTimer = setTimeout(() => {
         document.documentElement.classList.remove('is-resizing');
@@ -42980,6 +43070,7 @@
         saveWindowBounds();
         syncFullscreenState();
         refreshSegIndicators();
+        fitToolbarClusters();
       }, 140);
     };
     const finishMoveFx = () => {

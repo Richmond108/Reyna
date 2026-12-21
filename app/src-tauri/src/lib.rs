@@ -654,6 +654,7 @@ async fn install_update(app: AppHandle) -> Result<(), String> {
         .header("User-Agent", "reyna-updater")
         .map_err(|e| e.to_string())?
         .timeout(std::time::Duration::from_secs(600))
+        .on_before_exit(|| write_update_relaunch_flag())
         .build()
         .map_err(|e| e.to_string())?;
     let update = updater
@@ -666,7 +667,7 @@ async fn install_update(app: AppHandle) -> Result<(), String> {
     let progress_chunk = Arc::clone(&progress);
     let progress_finish = Arc::clone(&progress);
     let emit_finish = app.clone();
-    update
+    let installed = update
         .download_and_install(
             move |chunk, total| {
                 if let Ok(mut state) = progress_chunk.lock() {
@@ -679,8 +680,11 @@ async fn install_update(app: AppHandle) -> Result<(), String> {
                 }
             },
         )
-        .await
-        .map_err(|e| e.to_string())?;
+        .await;
+    if let Err(err) = installed {
+        let _ = take_update_relaunch_flag();
+        return Err(err.to_string());
+    }
     Ok(())
 }
 
@@ -954,13 +958,22 @@ fn open_in_explorer(path: String) -> Result<(), String> {
 }
 
 /// Paths passed on the command line (file association / Open with / drag on exe).
-#[tauri::command(async)]
-fn startup_files() -> Vec<String> {
+fn startup_files_raw() -> Vec<String> {
     std::env::args()
         .skip(1)
         .filter(|a| !a.starts_with('-'))
         .filter(|a| std::path::Path::new(a).is_file())
         .collect()
+}
+
+#[tauri::command(async)]
+fn startup_files() -> Vec<String> {
+    // After an in-app update the installer reopens the app with the old
+    // command line. Consume that marker once so every update lands on Home.
+    if take_update_relaunch_flag() {
+        return Vec::new();
+    }
+    startup_files_raw()
 }
 
 /// Named-mutex single-instance guard. Must be called unconditionally near the
@@ -1077,6 +1090,34 @@ fn settings_file_path() -> Result<PathBuf, String> {
     Ok(PathBuf::from(appdata).join("Reyna").join("settings.json"))
 }
 
+/// One-shot marker written just before the updater launches its installer.
+/// Its presence tells the relaunched app to ignore inherited file arguments
+/// and open the Home screen.
+fn update_relaunch_flag_path() -> Result<PathBuf, String> {
+    Ok(settings_file_path()?.with_file_name("update-relaunch.flag"))
+}
+
+fn write_update_relaunch_flag() {
+    if let Ok(path) = update_relaunch_flag_path() {
+        if let Some(parent) = path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let _ = std::fs::write(&path, b"1");
+    }
+}
+
+fn take_update_relaunch_flag() -> bool {
+    let Ok(path) = update_relaunch_flag_path() else {
+        return false;
+    };
+    if path.is_file() {
+        let _ = std::fs::remove_file(&path);
+        true
+    } else {
+        false
+    }
+}
+
 /// Return the stored settings JSON string, or null when no file exists yet.
 #[tauri::command(async)]
 fn load_settings_file() -> Result<Option<String>, String> {
@@ -1110,7 +1151,7 @@ pub fn run() {
         // file args claims it; the handle stays alive for the process lifetime.
         let another_instance = another_instance_is_running();
         let explicit_new_window = std::env::args().any(|a| a == "--new-window");
-        let files = startup_files();
+        let files = startup_files_raw();
         if !explicit_new_window && another_instance {
             forward_files_to_running_instance(&files);
             focus_running_window();
