@@ -787,8 +787,6 @@ impl MpvController {
             "--no-osc".into(),
             "--osd-level=0".into(),
             "--ytdl=yes".into(),
-            // Prefer H.264/AAC MP4 for YouTube and similar sites. The 4K VP9/AV1
-            // stream can freeze the embedded video while audio keeps playing.
             "--ytdl-format=bestvideo[height<=?1080][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?1080]+bestaudio/best[height<=?1080]/best".into(),
             "--input-default-bindings=no".into(),
             "--input-builtin-bindings=no".into(),

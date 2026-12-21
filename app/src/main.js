@@ -409,9 +409,9 @@
       view_up_next: 'Переглянути «Далі»', nothing_up_next: 'Далі нічого немає',
       nothing_up_next_h: 'Додайте доріжки зі збірки, щоб слухати далі.', keep_on_top: 'Тримати поверх вікон',
       pause: 'Призупинити', remove: 'Прибрати',
-      skip_back_title: 'Назад на {n} с', skip_fwd_title: 'Уперед на {n} с',
+      skip_back_title: 'Назад на {n} сек.', skip_fwd_title: 'Уперед на {n} сек.',
       mpv_disconnected: 'Зв’язок із mpv втрачено', track_external: 'зовнішня',
-      osd_speed: 'Бистрота {v}', osd_volume: 'Гучність: {v}%', sec_short: '{n} с',
+      osd_speed: 'Бистрота {v}', osd_volume: 'Гучність: {v}%', sec_short: '{n} сек.',
       dur_hm: '{h} год {m} хв', dur_m: '{m} хв',
       now: 'Зараз', now_playing: 'Зараз відтворюється', sub_style_locked: 'стиль заблоковано',
       sub_colour_white: 'Білий', sub_colour_cream: 'Кремовий', sub_colour_yellow: 'М’яко-жовтий',
@@ -464,7 +464,7 @@
     extra_mp3: 'Extract audio to MP3',
     extra_transcribe: 'Text from video',
     extra_display: 'Size and frame',
-    extra_gif: 'Video to GIF', extra_gif_desc: 'A short silent clip as a GIF.',
+    extra_gif: 'Video to GIF', extra_gif_desc: "Short, silent, endless loop.",
     gif_duration: 'Duration', gif_width: 'Width', gif_fps: 'Frame rate',
     gif_hint: 'Silent, loops forever.', gif_start: 'Make GIF', gif_range: 'Choose 0.5 to 20 seconds.',
     extra_record: 'Record',
@@ -728,9 +728,9 @@
     view_up_next: 'Переглянути «Далі»', nothing_up_next: 'Далі нічого немає',
     nothing_up_next_h: 'Додайте доріжки зі збірки, щоб слухати далі.', keep_on_top: 'Тримати поверх вікон',
     pause: 'Призупинити', remove: 'Прибрати',
-    skip_back_title: 'Назад на {n} с', skip_fwd_title: 'Уперед на {n} с',
+    skip_back_title: 'Назад на {n} сек.', skip_fwd_title: 'Уперед на {n} сек.',
     mpv_disconnected: 'Зв’язок із mpv втрачено', track_external: 'зовнішня',
-    osd_speed: 'Бистрота {v}', osd_volume: 'Гучність: {v}%', osd_muted: 'Звук вимкнено', sec_short: '{n} с',
+    osd_speed: 'Бистрота {v}', osd_volume: 'Гучність: {v}%', osd_muted: 'Звук вимкнено', sec_short: '{n} сек.',
     dur_hm: '{h} год {m} хв', dur_m: '{m} хв',
     now: 'Зараз', now_playing: 'Зараз відтворюється', sub_style_locked: 'стиль заблоковано',
     sub_colour_white: 'Білий', sub_colour_cream: 'Вершковий', sub_colour_yellow: 'Золотий',
@@ -772,7 +772,7 @@
     extra_mp3: 'Витягти звук MP3',
     extra_transcribe: 'Письмо з відео',
     extra_display: 'Розмір',
-    extra_gif: 'GIF із відео', extra_gif_desc: 'Короткий беззвучний уривок як GIF.',
+    extra_gif: 'GIF із відео', extra_gif_desc: "Коротке, беззвучне та нескінченне коло.",
     gif_duration: 'Тривалість', gif_width: 'Ширина', gif_fps: 'Частота',
     gif_hint: 'Без звуку, нескінченне коло.', gif_start: 'Зробити GIF', gif_range: 'Виберіть від 0.5 до 20 секунд.',
     extra_record: 'Запис', extra_compress_desc: 'Зменшує розмір файлу.', extra_mp3_desc: 'Звукова доріжка окремо.', extra_transcribe_desc: 'Розпізнає мовлення та зберігає письмо.', extra_display_desc: 'Змінити розмір, домірність або ж обрізати краї.',
@@ -1502,7 +1502,7 @@
 
   "extra_gif": "Wideo do GIF",
 
-  "extra_gif_desc": "Krótki, cichy klip jako GIF.",
+  "extra_gif_desc": "Krótka, cicha, nieskończona pętla.",
 
   "gif_duration": "Czas trwania",
 
@@ -2203,7 +2203,7 @@
 
       "extra_gif": "Video ke GIF",
 
-      "extra_gif_desc": "Klip pendek tanpa suara sebagai GIF.",
+      "extra_gif_desc": "Pendek, tanpa suara, berulang tanpa henti.",
 
       "gif_duration": "Durasi",
 
@@ -2834,7 +2834,7 @@
 
       "extra_gif": "Video zu GIF",
 
-      "extra_gif_desc": "Ein kurzer Clip ohne Ton als GIF.",
+      "extra_gif_desc": "Kurz, ohne Ton, endlose Schleife.",
 
       "gif_duration": "Dauer",
 
@@ -3475,7 +3475,7 @@
 
       "extra_gif": "Video a GIF",
 
-      "extra_gif_desc": "Un clip corto sin sonido como GIF.",
+      "extra_gif_desc": "Corto, sin sonido, en bucle infinito.",
 
       "gif_duration": "Duración",
 
@@ -4113,7 +4113,7 @@
 
       "extra_gif": "Vidéo en GIF",
 
-      "extra_gif_desc": "Un court clip muet au format GIF.",
+      "extra_gif_desc": "Court, muet, en boucle infinie.",
 
       "gif_duration": "Durée",
 
@@ -4751,7 +4751,7 @@
 
       "extra_gif": "Video in GIF",
 
-      "extra_gif_desc": "Una breve clip senza audio come GIF.",
+      "extra_gif_desc": "Breve, senza audio, in loop infinito.",
 
       "gif_duration": "Durata",
 
@@ -5389,7 +5389,7 @@
 
       "extra_gif": "Vídeo para GIF",
 
-      "extra_gif_desc": "Um clipe curto sem som como GIF.",
+      "extra_gif_desc": "Curto, sem som, em loop infinito.",
 
       "gif_duration": "Duração",
 
@@ -6020,7 +6020,7 @@
 
       "extra_gif": "Video GIF'e dönüştür",
 
-      "extra_gif_desc": "Kısa, sessiz bir klip GIF olarak.",
+      "extra_gif_desc": "Kısa, sessiz, sonsuz döngü.",
 
       "gif_duration": "Süre",
 
@@ -6637,7 +6637,7 @@
 
       "extra_gif": "동영상을 GIF로",
 
-      "extra_gif_desc": "GIF로 만든 짧은 무음 클립.",
+      "extra_gif_desc": "짧고 무음, 무한 반복.",
 
       "gif_duration": "길이",
 
@@ -7264,7 +7264,7 @@
 
       "extra_gif": "视频转 GIF",
 
-      "extra_gif_desc": "将短片转为无声 GIF。",
+      "extra_gif_desc": "简短、无声、无限循环。",
 
       "gif_duration": "时长",
 
@@ -7889,7 +7889,7 @@
 
       "extra_gif": "動画を GIF に",
 
-      "extra_gif_desc": "短い無音クリップを GIF に。",
+      "extra_gif_desc": "短く、無音、ずっとループ。",
 
       "gif_duration": "長さ",
 
@@ -8522,7 +8522,7 @@
 
       "extra_gif": "Video naar GIF",
 
-      "extra_gif_desc": "Een korte stille clip als GIF.",
+      "extra_gif_desc": "Kort, stil, loopt eindeloos.",
 
       "gif_duration": "Duur",
 
@@ -9160,7 +9160,7 @@
 
       "extra_gif": "Vídeo para GIF",
 
-      "extra_gif_desc": "Um clipe curto sem som como GIF.",
+      "extra_gif_desc": "Curto, sem som, em repetição infinita.",
 
       "gif_duration": "Duração",
 
@@ -9791,7 +9791,7 @@
 
       "extra_gif": "Video till GIF",
 
-      "extra_gif_desc": "Ett kort tyst klipp som GIF.",
+      "extra_gif_desc": "Kort, tyst, loopar för alltid.",
 
       "gif_duration": "Längd",
 
@@ -10424,7 +10424,7 @@
 
       "extra_gif": "Video til GIF",
 
-      "extra_gif_desc": "Et kort stille klipp som GIF.",
+      "extra_gif_desc": "Kort, stille, går i evig løkke.",
 
       "gif_duration": "Varighet",
 
@@ -11055,7 +11055,7 @@
 
       "extra_gif": "Video til GIF",
 
-      "extra_gif_desc": "Et kort lydløst klip som GIF.",
+      "extra_gif_desc": "Kort, lydløs, uendelig gentagelse.",
 
       "gif_duration": "Varighed",
 
@@ -11686,7 +11686,7 @@
 
       "extra_gif": "Video GIF:iksi",
 
-      "extra_gif_desc": "Lyhyt äänetön klippi GIF:nä.",
+      "extra_gif_desc": "Lyhyt, äänetön, toistuu loputtomasti.",
 
       "gif_duration": "Kesto",
 
@@ -12331,7 +12331,7 @@
 
       "extra_gif": "Video na GIF",
 
-      "extra_gif_desc": "Krátký tichý klip jako GIF.",
+      "extra_gif_desc": "Krátká, tichá, nekonečná smyčka.",
 
       "gif_duration": "Délka",
 
@@ -12969,7 +12969,7 @@
 
       "extra_gif": "Video în GIF",
 
-      "extra_gif_desc": "Un clip scurt fără sunet ca GIF.",
+      "extra_gif_desc": "Scurt, fără sunet, buclă infinită.",
 
       "gif_duration": "Durată",
 
@@ -13602,7 +13602,7 @@
 
       "extra_gif": "Videóból GIF",
 
-      "extra_gif_desc": "Rövid, hangtalan klip GIF-ként.",
+      "extra_gif_desc": "Rövid, hangtalan, végtelen ciklus.",
 
       "gif_duration": "Időtartam",
 
@@ -14233,7 +14233,7 @@
 
       "extra_gif": "Βίντεο σε GIF",
 
-      "extra_gif_desc": "Ένα σύντομο βίντεο χωρίς ήχο ως GIF.",
+      "extra_gif_desc": "Σύντομο, χωρίς ήχο, σε ατέρμονη επανάληψη.",
 
       "gif_duration": "Διάρκεια",
 
@@ -14866,7 +14866,7 @@
 
       "extra_gif": "Videodan GIF",
 
-      "extra_gif_desc": "Qısa, səssiz klip GIF kimi.",
+      "extra_gif_desc": "Qısa, səssiz, sonsuz təkrar.",
 
       "gif_duration": "Müddət",
 
@@ -15490,7 +15490,7 @@
 
       "extra_gif": "Video ke GIF",
 
-      "extra_gif_desc": "Klip pendek tanpa bunyi sebagai GIF.",
+      "extra_gif_desc": "Pendek, tanpa bunyi, berulang tanpa henti.",
 
       "gif_duration": "Tempoh",
 
@@ -16149,7 +16149,7 @@
 
       "extra_gif": "Fideo i GIF",
 
-      "extra_gif_desc": "Clipl byr heb sain fel GIF.",
+      "extra_gif_desc": "Byr, heb sain, yn ailadrodd am byth.",
 
       "gif_duration": "Hyd",
 
@@ -16780,7 +16780,7 @@
 
       "extra_gif": "Videost GIF",
 
-      "extra_gif_desc": "Lühike hääletu klipp GIF-ina.",
+      "extra_gif_desc": "Lühike, hääletu, lõputu kordus.",
 
       "gif_duration": "Kestus",
 
@@ -17411,7 +17411,7 @@
 
       "extra_gif": "Video sa GIF",
 
-      "extra_gif_desc": "Maikling tahimik na clip bilang GIF.",
+      "extra_gif_desc": "Maikli, tahimik, paulit-ulit nang walang hanggan.",
 
       "gif_duration": "Tagal",
 
@@ -18063,7 +18063,7 @@
 
       "extra_gif": "Físeán go GIF",
 
-      "extra_gif_desc": "Gearrthóg bheag chiúin mar GIF.",
+      "extra_gif_desc": "Gearr, ciúin, lúbann go deo.",
 
       "gif_duration": "Fad",
 
@@ -18708,7 +18708,7 @@
 
       "extra_gif": "Bhidio gu GIF",
 
-      "extra_gif_desc": "Cliob beag sàmhach mar GIF.",
+      "extra_gif_desc": "Goirid, sàmhach, lùb gu sìorraidh.",
 
       "gif_duration": "Fad",
 
@@ -19346,7 +19346,7 @@
 
       "extra_gif": "Video u GIF",
 
-      "extra_gif_desc": "Kratak tihi isječak kao GIF.",
+      "extra_gif_desc": "Kratka, tiha, neprekidna petlja.",
 
       "gif_duration": "Trajanje",
 
@@ -19979,7 +19979,7 @@
 
       "extra_gif": "Myndband í GIF",
 
-      "extra_gif_desc": "Stutt hljóðlaust myndband sem GIF.",
+      "extra_gif_desc": "Stutt, hljóðlaust, spilast endalaust.",
 
       "gif_duration": "Lengd",
 
@@ -20610,7 +20610,7 @@
 
       "extra_gif": "Video kuwa GIF",
 
-      "extra_gif_desc": "Klip fupi isiyo na sauti kama GIF.",
+      "extra_gif_desc": "Fupi, isiyo na sauti, inajirudia milele.",
 
       "gif_duration": "Muda",
 
@@ -21241,7 +21241,7 @@
 
       "extra_gif": "Vîdyo bi GIF",
 
-      "extra_gif_desc": "Klîpek kurt a bêdeng wek GIF.",
+      "extra_gif_desc": "Kurt, bêdeng, heta hetayê dubare dibe.",
 
       "gif_duration": "Dirêjahî",
 
@@ -21879,7 +21879,7 @@
 
       "extra_gif": "Video uz GIF",
 
-      "extra_gif_desc": "Īss klips bez skaņas kā GIF.",
+      "extra_gif_desc": "Īsa, klusa, bezgalīga cilpa.",
 
       "gif_duration": "Ilgums",
 
@@ -22528,7 +22528,7 @@
 
       "extra_gif": "Vaizdo įrašas į GIF",
 
-      "extra_gif_desc": "Trumpas be garso įrašas kaip GIF.",
+      "extra_gif_desc": "Trumpas, be garso, kartojasi be galo.",
 
       "gif_duration": "Trukmė",
 
@@ -23180,7 +23180,7 @@
 
       "extra_gif": "Vidjow għal GIF",
 
-      "extra_gif_desc": "Klipp qasir mingħajr ħoss bħala GIF.",
+      "extra_gif_desc": "Qasir, mingħajr ħoss, jirrepeti bla tmiem.",
 
       "gif_duration": "Tul",
 
@@ -23813,7 +23813,7 @@
 
       "extra_gif": "Videodan GIF",
 
-      "extra_gif_desc": "Ovozsiz qisqa klip GIF sifatida.",
+      "extra_gif_desc": "Qisqa, ovozsiz, cheksiz takrorlanadi.",
 
       "gif_duration": "Davomiylik",
 
@@ -24462,7 +24462,7 @@
 
       "extra_gif": "Videodan GIF",
 
-      "extra_gif_desc": "Sessiz qısqa klip GIF olaraq.",
+      "extra_gif_desc": "Qısqa, sessiz, sonsuz tekrarlana.",
 
       "gif_duration": "Devamlılıq",
 
@@ -25093,7 +25093,7 @@
 
       "extra_gif": "Video në GIF",
 
-      "extra_gif_desc": "Klip i shkurtër pa zë si GIF.",
+      "extra_gif_desc": "I shkurtër, pa zë, përsëritet pafundësisht.",
 
       "gif_duration": "Kohëzgjatja",
 
@@ -25742,7 +25742,7 @@
 
       "extra_gif": "Video na GIF",
 
-      "extra_gif_desc": "Krátky nemý klip ako GIF.",
+      "extra_gif_desc": "Krátky, bez zvuku, opakuje sa donekonečna.",
 
       "gif_duration": "Trvanie",
 
@@ -26387,7 +26387,7 @@
 
       "extra_gif": "Video v GIF",
 
-      "extra_gif_desc": "Kratek posnetek brez zvoka kot GIF.",
+      "extra_gif_desc": "Kratek, brez zvoka, predvaja se v nedogled.",
 
       "gif_duration": "Trajanje",
 
@@ -27012,7 +27012,7 @@
 
       "extra_gif": "Video thành GIF",
 
-      "extra_gif_desc": "Đoạn ngắn không tiếng dạng GIF.",
+      "extra_gif_desc": "Ngắn, không tiếng, lặp vô hạn.",
 
       "gif_duration": "Thời lượng",
 
@@ -27657,7 +27657,7 @@
 
       "extra_gif": "Відэа ў GIF",
 
-      "extra_gif_desc": "Кароткі кліп без гуку як GIF.",
+      "extra_gif_desc": "Кароткі, без гуку, паўтараецца бясконца.",
 
       "gif_duration": "Працягласць",
 
@@ -28290,7 +28290,7 @@
 
       "extra_gif": "Видео в GIF",
 
-      "extra_gif_desc": "Кратък клип без звук като GIF.",
+      "extra_gif_desc": "Кратък, без звук, повтаря се безкрайно.",
 
       "gif_duration": "Продължителност",
 
@@ -28921,7 +28921,7 @@
 
       "extra_gif": "Видео GIFке",
 
-      "extra_gif_desc": "Үнсүз кыска клип GIF катарында.",
+      "extra_gif_desc": "Кыска, үнсүз, чексиз кайталанат.",
 
       "gif_duration": "Узактыгы",
 
@@ -29554,7 +29554,7 @@
 
       "extra_gif": "Видеодан GIF",
 
-      "extra_gif_desc": "Дыбыссыз қысқа клип GIF ретінде.",
+      "extra_gif_desc": "Қысқа, дыбыссыз, шексіз қайталанады.",
 
       "gif_duration": "Ұзақтығы",
 
@@ -30187,7 +30187,7 @@
 
       "extra_gif": "Видео во GIF",
 
-      "extra_gif_desc": "Краток клип без звук како GIF.",
+      "extra_gif_desc": "Краток, без звук, се повторува бесконечно.",
 
       "gif_duration": "Времетраење",
 
@@ -30818,7 +30818,7 @@
 
       "extra_gif": "ვიდეო GIF-ად",
 
-      "extra_gif_desc": "მოკლე უხმო კლიპი GIF-ის სახით.",
+      "extra_gif_desc": "მოკლე, უხმო, უსასრულოდ მეორდება.",
 
       "gif_duration": "ხანგრძლივობა",
 
@@ -31449,7 +31449,7 @@
 
       "extra_gif": "Վիդեոյից GIF",
 
-      "extra_gif_desc": "Կարճ անձայն տեսահոլովակ՝ GIF-ի տեսքով։",
+      "extra_gif_desc": "Կարճ, անձայն, անվերջ կրկնություն։",
 
       "gif_duration": "Տևողություն",
 
@@ -32080,7 +32080,7 @@
 
       "extra_gif": "ভিডিও থেকে GIF",
 
-      "extra_gif_desc": "নীরব ছোট ক্লিপ GIF হিসেবে।",
+      "extra_gif_desc": "ছোট, নীরব, অসীম লুপ।",
 
       "gif_duration": "সময়কাল",
 
@@ -32711,7 +32711,7 @@
 
       "extra_gif": "वीडियो से GIF",
 
-      "extra_gif_desc": "बिना आवाज़ की छोटी क्लिप GIF के रूप में।",
+      "extra_gif_desc": "छोटा, बिना आवाज़, अनंत लूप।",
 
       "gif_duration": "अवधि",
 
@@ -33342,7 +33342,7 @@
 
       "extra_gif": "வீடியோவிலிருந்து GIF",
 
-      "extra_gif_desc": "ஒலியில்லாத குறுகிய கிளிப் GIF ஆக.",
+      "extra_gif_desc": "குறுகிய, ஒலியற்ற, முடிவில்லா லூப்.",
 
       "gif_duration": "கால அளவு",
 
@@ -33973,7 +33973,7 @@
 
       "extra_gif": "వీడియో నుండి GIF",
 
-      "extra_gif_desc": "నిశ్శబ్ద చిన్న క్లిప్ GIF గా.",
+      "extra_gif_desc": "చిన్న, నిశ్శబ్ద, అనంత లూప్.",
 
       "gif_duration": "వ్యవధి",
 
@@ -34597,7 +34597,7 @@
 
       "extra_gif": "วิดีโอเป็น GIF",
 
-      "extra_gif_desc": "คลิปสั้นแบบไม่มีเสียงเป็น GIF",
+      "extra_gif_desc": "สั้น ไม่มีเสียง เล่นวนไม่รู้จบ",
 
       "gif_duration": "ระยะเวลา",
 
@@ -35224,7 +35224,7 @@
 
       "extra_gif": "影片轉 GIF",
 
-      "extra_gif_desc": "無聲短片，輸出為 GIF。",
+      "extra_gif_desc": "簡短、無聲、無限循環。",
 
       "gif_duration": "時長",
 
@@ -35883,7 +35883,7 @@
 
       "extra_gif": "فيديو إلى GIF",
 
-      "extra_gif_desc": "مقطع قصير صامت بصيغة GIF.",
+      "extra_gif_desc": "قصير، صامت، حلقة لا نهائية.",
 
       "gif_duration": "المدة",
 
@@ -36521,7 +36521,7 @@
 
       "extra_gif": "וידאו ל-GIF",
 
-      "extra_gif_desc": "קליפ קצר ללא קול בתור GIF.",
+      "extra_gif_desc": "קצר, ללא קול, בלולאה אינסופית.",
 
       "gif_duration": "משך",
 
@@ -37152,7 +37152,7 @@
 
       "extra_gif": "ویڈیو سے GIF",
 
-      "extra_gif_desc": "بغیر آواز کی مختصر کلپ GIF کے طور پر۔",
+      "extra_gif_desc": "مختصر، بغیر آواز، لامتناہی لوپ۔",
 
       "gif_duration": "دورانیہ",
 
@@ -37783,7 +37783,7 @@
 
       "extra_gif": "ویدیو به GIF",
 
-      "extra_gif_desc": "کلیپ کوتاه بی‌صدا به صورت GIF.",
+      "extra_gif_desc": "کوتاه، بی‌صدا، حلقه بی‌پایان.",
 
       "gif_duration": "مدت",
 
@@ -37845,6 +37845,8 @@
   Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates' });
   Object.assign(I18N.uk, { style_glass: 'Скло', style_glass_d2: 'Темні скляні плитки' });
   Object.assign(I18N.pl, { style_glass: 'Szkło', style_glass_d2: 'Ciemne szklane płytki' });
+  const QUALITY_AUDIO_I18N = {"en":"Audio only","uk":"Лише звук","pl":"Tylko dźwięk","az":"Yalnız audio","id":"Hanya audio","ms":"Audio sahaja","cs":"Pouze zvuk","cy":"Sain yn unig","da":"Kun lyd","de":"Nur Ton","et":"Ainult heli","es":"Solo audio","fil":"Audio lang","fr":"Audio uniquement","ga":"Fuaim amháin","gd":"Fuaim a-mhàin","hr":"Samo zvuk","is":"Aðeins hljóð","it":"Solo audio","sw":"Sauti pekee","ku":"Tenê deng","lv":"Tikai skaņa","lt":"Tik garsas","hu":"Csak hang","mt":"Awdjo biss","nl":"Alleen audio","nb":"Bare lyd","uz":"Faqat audio","pt-BR":"Somente áudio","pt-PT":"Só áudio","crh":"Tek davuş","ro":"Doar audio","sq":"Vetëm audio","sk":"Len zvuk","sl":"Samo zvok","fi":"Vain ääni","sv":"Endast ljud","vi":"Chỉ âm thanh","tr":"Yalnızca ses","el":"Μόνο ήχος","be":"Толькі гук","bg":"Само звук","ky":"Факат аудио","kk":"Тек дыбыс","mk":"Само звук","ka":"მხოლოდ ხმა","hy":"Միայն ձայն","he":"שמע בלבד","ur":"صرف آواز","ar":"صوت فقط","fa":"فقط صدا","bn":"শুধু অডিও","hi":"केवल ऑडियो","ta":"ஒலி மட்டும்","te":"ఆడియో మాత్రమే","th":"เฉพาะเสียง","ko":"오디오만","zh-Hans":"仅音频","zh-Hant":"僅音訊","ja":"音声のみ"};
+  Object.keys(QUALITY_AUDIO_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].quality_audio_only = QUALITY_AUDIO_I18N[lang]; });
 
   function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
@@ -37877,6 +37879,8 @@
     if (cmd === 'media_probe') return { duration: 0, width: 0, height: 0, videoCodec: '', audioCodec: '', fps: 0, bitrate: 0, size: 0, container: '' };
     if (cmd === 'mpv_get_info') return { data: {} };
     if (cmd === 'mpv_get_tracks') return [];
+    if (cmd === 'recording_path') return 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mkv';
+    if (cmd === 'tool_gif') return 'C:\\Users\\Richard\\Desktop\\sample.gif';
     return {};
   }
 
@@ -37967,10 +37971,12 @@
     get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
   };
-  const DEFAULT_SETTINGS = { language: 'en', resume: 'always', skipStep: 10, quitWhenQueueEnds: false, snapshotDir: '', controlStyle: 'clean', theme: 'ion', uiScale: 100, libraryView: 'list', openFiles: 'same', closeToTray: false, rememberWindow: true, keepMiniOnTop: true, controlsOpacity: 100, miniOpacity: 100, spotlightPreferred: false, toolbarPreset: 'default', toolbarHidden: [], toolbarLayout: null, subLang: 'original', subAuto: 'foreign', subSidecar: true };
+  const DEFAULT_SETTINGS = { language: 'en', resume: 'always', skipStep: 10, quitWhenQueueEnds: false, snapshotDir: '', controlStyle: 'clean', theme: 'ion', uiScale: 100, libraryView: 'list', openFiles: 'same', closeToTray: false, rememberWindow: true, keepMiniOnTop: true, controlsOpacity: 100, miniOpacity: 100, spotlightPreferred: false, toolbarPreset: 'default', toolbarHidden: [], toolbarLayout: null, urlQuality: '1080', subLang: 'original', subAuto: 'foreign', subSidecar: true };
+  const URL_QUALITY_VALUES = ['4k', '1440', '1080', '720', '480', '360', 'audio'];
   let settings = Object.assign({}, DEFAULT_SETTINGS, store.get('reyna.settings', {}));
   function normalizeSettings() {
     settings.language = normalizeLang(settings.language);
+    if (!URL_QUALITY_VALUES.includes(settings.urlQuality)) settings.urlQuality = '1080';
     if (settings.subLang == null || settings.subLang === '' || settings.subLang === 'any') settings.subLang = 'original';
     if (!settings.subAuto) settings.subAuto = 'foreign';
     if (typeof settings.subSidecar !== 'boolean') settings.subSidecar = true;
@@ -38796,31 +38802,41 @@
     library.push(item);
     return item;
   }
+  function dismissToast(node) {
+    if (!node || !node.isConnected || node.classList.contains('is-out')) return;
+    node.classList.add('is-out');
+    setTimeout(() => node.remove(), 190);
+  }
+  function pruneToasts(root) {
+    if (!root) return;
+    const live = Array.from(root.children).filter((n) => !n.classList.contains('is-out'));
+    for (let i = 0; i < live.length - 3; i++) dismissToast(live[i]);
+  }
   function toast(html, ms = 3200) {
     const root = $('#toastRoot');
     const node = el('div', 'toast', html);
     root.appendChild(node);
-    while (root.children.length > 3) root.removeChild(root.firstChild);
-    setTimeout(() => node.remove(), ms);
+    pruneToasts(root);
+    setTimeout(() => dismissToast(node), ms);
     return node;
   }
   let undoToastNode = null, undoTimer = null;
   function showUndoToast(label, onUndo) {
-    if (undoToastNode) undoToastNode.remove();
+    if (undoToastNode) dismissToast(undoToastNode);
     clearTimeout(undoTimer);
     const node = el('div', 'toast', `<span class="t-label">${esc(label)}</span><button class="t-btn" type="button">${esc(t('undo'))}</button>`);
     const btn = node.querySelector('.t-btn');
     btn.addEventListener('click', () => {
-      node.remove();
+      dismissToast(node);
       if (undoToastNode === node) undoToastNode = null;
       clearTimeout(undoTimer);
       try { onUndo(); } catch {}
     });
     const root = $('#toastRoot');
     root.appendChild(node);
-    while (root.children.length > 3) root.removeChild(root.firstChild);
+    pruneToasts(root);
     undoToastNode = node;
-    undoTimer = setTimeout(() => { node.remove(); if (undoToastNode === node) undoToastNode = null; }, 5000);
+    undoTimer = setTimeout(() => { dismissToast(node); if (undoToastNode === node) undoToastNode = null; }, 5000);
     return node;
   }
   // ---------------------------------------------------------------- views and language
@@ -39287,6 +39303,8 @@
   function queueEntry(item) {
     const entry = { path: item.path, name: item.name, kind: item.kind || kindOf(item.path), duration: item.duration || 0, size: item.size || 0 };
     if (item.mtime !== undefined && item.mtime !== null) entry.mtime = item.mtime;
+    if (item.isUrl) entry.isUrl = true;
+    if (item.quality && URL_QUALITY_VALUES.includes(item.quality)) entry.quality = item.quality;
     return entry;
   }
   const LANG_NAMES = { eng: 'English', en: 'English', ukr: 'Українська', uk: 'Українська', pol: 'Polski', deu: 'Deutsch', ger: 'Deutsch', fra: 'Français', fre: 'Français', spa: 'Español', ita: 'Italiano', por: 'Português', jpn: '日本語', kor: '한국어', zho: '中文', chi: '中文', ara: 'العربية', tur: 'Türkçe', nld: 'Nederlands', dut: 'Nederlands', ces: 'Čeština', cze: 'Čeština', swe: 'Svenska', rus: 'русский' };
@@ -39382,12 +39400,14 @@
     await doPlay(item, saved.position);
     showResumeNotice(saved.position);
   }
-  async function doPlay(item, startAt) {
+  async function doPlay(item, startAt, opts) {
     if (currentMode !== 'player') enterPlayer();
+    const pausedStart = !!(opts && opts.paused);
     P.file = item;
     pushRecent(item.path);
     P.ended = false;
     P.loading = true;
+    P.paused = pausedStart;
     const isRemote = /^https?:/i.test(item.path || '');
     P.time = startAt || 0;
     P.duration = item.duration || 0;
@@ -39408,7 +39428,8 @@
     closePopovers();
     try {
       await invoke('mpv_start');
-      await invoke('mpv_load', { file: item.path, start: startAt && startAt > 4 ? startAt : null, paused: false });
+      const quality = isYouTubeUrl(item.path) ? normalizeUrlQuality(item.quality || settings.urlQuality) : null;
+      await invoke('mpv_load', { file: item.path, start: startAt && startAt > 4 ? startAt : null, paused: pausedStart, quality });
       await invoke('mpv_set_speed', { speed: P.speed || 1 });
       resetSubStyleIpcCache();
       applySubStyle();
@@ -39427,6 +39448,7 @@
     const entry = P.queue[idx];
     let item = library.find((i) => i.path === entry.path);
     if (!item) { item = libItem(entry.path, entry.name); saveLibrary(); }
+    if (entry.isUrl) { item.isUrl = true; if (entry.quality) item.quality = entry.quality; }
     if (!$('#queuePanel').hidden) renderQueue();
     await playItem(item, explicitStart);
   }
@@ -39562,6 +39584,7 @@
   }
   async function leavePlayer() {
     dismissResumeNotice();
+    closePopovers();
     P.loading = false;
     hidePlayerSpinner(true);
     saveProgress(true);
@@ -39573,6 +39596,8 @@
       if (customWindowSize) { customWindowSize = false; await resetWindowToNormalBounds(); }
     }
     if (P.active) invoke('mpv_stop').catch(() => {});
+    P.recording = null;
+    updateRecordingUi();
     clearTimeout(P.idleTimer);
     if (winMode !== 'normal') await restoreWindowMode();
     if (wasFull || P.isFs) await toggleFullscreen(false);
@@ -39609,6 +39634,7 @@
     if (ao) ao.hidden = true;
     if (isAudio) renderAudioOnly();
     updateToolbarAvailability();
+    updateRecordingUi();
     document.title = name + ' · Reyna';
   }
   function updatePlayIcon() {
@@ -39868,12 +39894,26 @@
   const CHECK = '<svg class="mi-check"><use href="#i-check"/></svg>';
   const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 3, 4];
   let osdTimer = null;
+  let osdOutTimer = 0;
+  function hideOsd() {
+    const node = $('#pOsd');
+    if (!node || node.hidden) return;
+    node.classList.add('is-out');
+    clearTimeout(osdOutTimer);
+    osdOutTimer = setTimeout(() => {
+      node.hidden = true;
+      node.classList.remove('is-out');
+      osdOutTimer = 0;
+    }, 170);
+  }
   function osd(text) {
     const node = $('#pOsd');
     node.textContent = text;
+    clearTimeout(osdOutTimer);
+    node.classList.remove('is-out');
     node.hidden = false;
     clearTimeout(osdTimer);
-    osdTimer = setTimeout(() => { node.hidden = true; }, 1200);
+    osdTimer = setTimeout(hideOsd, 1200);
   }
   let playerSpinnerTimer = 0;
   function showPlayerSpinner(label, delay = 0) {
@@ -39902,7 +39942,7 @@
     playerSpinnerTimer = setTimeout(() => { node.hidden = true; node.classList.remove('is-out'); }, 170);
   }
   function anyOverlayOpen() {
-    return !$('#queuePanel').hidden || !$('#tracksPop').hidden || !$('#speedMenu').hidden || !$('#ccMenu').hidden || !$('#moreMenu').hidden || !$('#ctxMenu').hidden || !$('#qItemMenu').hidden || !$('#snapMenu').hidden || $('#modalRoot').children.length > 0;
+    return !$('#queuePanel').hidden || !$('#tracksPop').hidden || !$('#speedMenu').hidden || !$('#ccMenu').hidden || !$('#moreMenu').hidden || !$('#ctxMenu').hidden || !$('#qItemMenu').hidden || !$('#snapMenu').hidden || !$('#qualityPop').hidden || $('#modalRoot').children.length > 0;
   }
   function wakeUi() {
     const pv = $('#playerView');
@@ -39932,8 +39972,8 @@
     }, 140);
   }
   function closePopovers(exceptId) {
-    ['tracksPop', 'speedMenu', 'ccMenu', 'moreMenu', 'ctxMenu', 'qItemMenu', 'snapMenu'].forEach((id) => {
-      if (id !== exceptId) { const n = document.getElementById(id); if (n) closePopoverNode(n, id === 'ctxMenu' || id === 'qItemMenu' || id === 'snapMenu' || id === 'moreMenu' || id === 'speedMenu'); }
+    ['tracksPop', 'speedMenu', 'ccMenu', 'moreMenu', 'ctxMenu', 'qItemMenu', 'snapMenu', 'qualityPop'].forEach((id) => {
+      if (id !== exceptId) { const n = document.getElementById(id); if (n) closePopoverNode(n); }
     });
   }
   function uiK() { return uiScale() / 100; }
@@ -39960,13 +40000,73 @@
     node.style.top = Math.max(10, top) + 'px';
   }
   function repositionOpenPopovers() {
-    ['tracksPop', 'speedMenu', 'ccMenu', 'moreMenu', 'snapMenu'].forEach((id) => {
+    ['tracksPop', 'speedMenu', 'ccMenu', 'moreMenu', 'snapMenu', 'qualityPop'].forEach((id) => {
       const node = document.getElementById(id);
       if (!node || node.hidden) return;
       if (id === 'tracksPop') return;
       const anchor = node._anchor || (node.dataset.anchorId ? document.getElementById(node.dataset.anchorId) : null);
       if (anchor && anchor.isConnected) placePop(node, anchor);
     });
+  }
+  let qualityPopMode = 'menu';
+  let qualityPopOrigin = 'gear';
+  function renderQualityPopover() {
+    const node = $('#qualityPop');
+    if (!node) return;
+    const cur = normalizeUrlQuality(P.file && P.file.quality ? P.file.quality : settings.urlQuality);
+    if (qualityPopMode === 'quality') {
+      const head = qualityPopOrigin === 'gear'
+        ? `<button class="qg-back" type="button" data-qact="back" aria-label="${escAttr(t('back'))}">‹</button>`
+        : '';
+      let rows = '';
+      URL_QUALITY_VALUES.forEach((v) => {
+        if (v === 'audio') rows += '<div class="qg-sep"></div>';
+        const on = v === cur;
+        rows += `<button class="qg-row${on ? ' is-on' : ''}" type="button" data-qact="pick" data-qval="${v}"><span>${esc(urlQualityLabel(v))}</span>${on ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>`;
+      });
+      node.innerHTML = `<div class="qg-head">${head}<span>${esc(t('compress_quality'))}</span></div>${rows}`;
+    } else {
+      node.innerHTML = `<button class="qg-row" type="button" data-qact="quality"><span class="q-hd qg-ic">HD</span><span>${esc(t('compress_quality'))}</span><span class="qg-val">${esc(urlQualityLabel(cur))}</span><span class="qg-chev">›</span></button><div class="qg-sep"></div><button class="qg-row" type="button" data-qact="settings"><svg class="ic qg-ic"><use href="#i-gear"/></svg><span>${esc(t('settings'))}</span></button>`;
+    }
+    node.classList.toggle('qlist', qualityPopMode === 'quality');
+    const anchor = node._anchor;
+    if (!node.hidden && anchor && anchor.isConnected) placePop(node, anchor);
+  }
+  function toggleQualityPopover(anchor) {
+    const node = $('#qualityPop');
+    if (!node || !anchor) return;
+    if (!node.hidden && !node.classList.contains('is-closing') && node._anchor === anchor) { closePopoverNode(node); wakeUi(); return; }
+    closePopovers('qualityPop');
+    qualityPopMode = 'menu';
+    qualityPopOrigin = 'gear';
+    node._anchor = anchor;
+    node.dataset.anchorId = anchor.id || '';
+    renderQualityPopover();
+    openPopoverNode(node);
+    placePop(node, anchor);
+    wakeUi();
+  }
+  function openQualityPopoverAt(x, y) {
+    const node = $('#qualityPop');
+    if (!node) return;
+    closePopovers('qualityPop');
+    qualityPopMode = 'quality';
+    qualityPopOrigin = 'ctx';
+    node._anchor = null;
+    delete node.dataset.anchorId;
+    renderQualityPopover();
+    openPopoverNode(node);
+    const k = uiK(), view = layoutView();
+    node.style.right = 'auto';
+    node.style.left = Math.max(8, Math.min(x / k, view.w - node.offsetWidth - 8)) + 'px';
+    node.style.top = Math.max(8, Math.min(y / k, view.h - node.offsetHeight - 8)) + 'px';
+    wakeUi();
+  }
+  function handleQualityPopAction(act, val) {
+    if (act === 'quality') { qualityPopMode = 'quality'; renderQualityPopover(); wakeUi(); return; }
+    if (act === 'back') { qualityPopMode = 'menu'; renderQualityPopover(); wakeUi(); return; }
+    if (act === 'settings') { closePopovers(); openSettings('general'); return; }
+    if (act === 'pick') { closePopovers(); changeUrlQuality(val); }
   }
   function togglePopover(id, anchor, renderFn) {
     const node = document.getElementById(id);
@@ -40133,8 +40233,10 @@
       <button class="menu-item" data-act="more-tools"><svg class="mi-ic"><use href="#i-sliders"/></svg><span>${esc(t('extras_menu'))}</span></button>
       <button class="menu-item" data-act="more-settings"><svg class="mi-ic"><use href="#i-gear"/></svg><span>${esc(t('settings'))}</span></button>`;
   }
+  let ctxMenuPoint = { x: 0, y: 0 };
   function showContextMenu(x, y) {
     closePopovers('ctxMenu');
+    ctxMenuPoint = { x, y };
     const node = $('#ctxMenu');
     const k = uiK();
     const view = layoutView();
@@ -40142,6 +40244,8 @@
     const pausedNow = P.paused || P.ended;
     const audioNow = mediaIsAudio(P.file);
     const remoteNow = mediaIsRemote(P.file);
+    const ytNow = mediaIsYouTube(P.file);
+    const qLabel = urlQualityLabel((P.file && P.file.quality) || settings.urlQuality);
     const canRecord = !!P.file && (!remoteNow || !!P.recording);
     const canFrame = !!P.file && !audioNow;
     const mi = (icon, label, act, cls = '', key = '', disabled = false) => `<button class="menu-item${disabled ? ' is-disabled' : ''}" type="button" data-act="${act}" ${disabled ? 'disabled aria-disabled="true"' : ''}><svg class="mi-ic${cls ? ' ' + cls : ''}"><use href="#${icon}"/></svg><span>${esc(label)}</span>${key ? `<span class="mi-key">${esc(key)}</span>` : ''}</button>`;
@@ -40149,8 +40253,9 @@
       ${mi(pausedNow ? 'i-play' : 'i-pause', pausedNow ? t('play') : t('pause'), 'ctx-play', '', 'Space')}
       ${mi('i-prev', t('previous'), 'ctx-prev', '', 'Shift + P', !canStepQueue(-1))}
       ${mi('i-next', t('next'), 'ctx-next', '', 'Shift + N', !canStepQueue(1))}
+      ${ytNow ? `<button class="menu-item" type="button" data-act="ctx-quality"><span class="mi-hd">HD</span><span>${esc(t('compress_quality') + ': ' + qLabel)}</span></button>` : ''}
       <div class="menu-sep"></div>
-      ${mi('i-record', P.recording ? t('record_stop') : t('record_start'), 'ctx-record', 'rec', '', !canRecord)}
+      ${mi(P.recording ? 'i-stop' : 'i-record', P.recording ? t('record_stop') : t('record_start'), 'ctx-record', 'rec', '', !canRecord)}
       ${mi(P.isFs ? 'i-fs-exit' : 'i-fullscreen', P.isFs ? t('restore_window') : t('fullscreen'), 'ctx-fs', '', 'F')}
       <div class="menu-sep"></div>
       ${mi('i-volume', t('tracks'), 'ctx-tracks', '', 'T')}
@@ -40159,7 +40264,7 @@
       ${mi('i-sliders', t('extras_menu'), 'ctx-tools')}
       ${mi('i-gear', t('settings'), 'ctx-settings')}
       <div class="menu-sep"></div>
-      <button class="menu-item" type="button" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span><span class="mi-key">R</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
+      <button class="menu-item${loopOn ? ' is-on' : ''}" type="button" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span><svg class="mi-check"><use href="#i-check"/></svg><span class="mi-key">R</span></button>
       ${mi('i-copy', t('copy_frame'), 'ctx-copy', '', 'Ctrl + C', !canFrame)}
       ${mi('i-camera', t('save_frame'), 'ctx-snap', '', 'Ctrl + S', !canFrame)}
       <div class="menu-sep"></div>
@@ -40175,6 +40280,7 @@
     node.style.right = 'auto';
     node.style.top = Math.max(8, Math.min(y / k - Math.min(h, 80), view.h - h - 8)) + 'px';
     if (parseFloat(node.style.top) < 8) node.style.top = '8px';
+    openPopoverNode(node);
     wakeUi();
   }
   function stopPlayback() {
@@ -40264,11 +40370,8 @@
   async function copyFrame() {
     if (!P.file) return;
     try {
-      const out = await invoke('mpv_snapshot', { dir: settings.snapshotDir, stem: stemOf(P.file.name) });
-      if (out) {
-        await invoke('copy_image_to_clipboard', { path: out });
-        osd(t('frame_copied'));
-      }
+      await invoke('copy_frame_to_clipboard');
+      osd(t('frame_copied'));
     } catch (e) { toast(esc(String(e))); }
   }
   async function takeSnapshot() {
@@ -40284,11 +40387,11 @@
     const target = folder || path;
     const node = el('div', 'toast file-toast', `<svg class="ic t-ic"><use href="#${iconId || 'i-checkcircle'}"/></svg><span class="t-label">${esc(label)}</span><span class="t-path" title="${escAttr(path)}">${esc(target)}</span><button class="t-btn">${esc(t('open_folder_small'))}</button>`);
     const btn = node.querySelector('.t-btn');
-    btn.addEventListener('click', () => { invoke('open_in_explorer', { path: target }).then(() => node.remove()).catch((err) => { toast(esc(String(err))); }); });
+    btn.addEventListener('click', () => { invoke('open_in_explorer', { path: target }).then(() => dismissToast(node)).catch((err) => { toast(esc(String(err))); }); });
     const root = $('#toastRoot');
     root.appendChild(node);
-    while (root.children.length > 3) root.removeChild(root.firstChild);
-    setTimeout(() => node.remove(), 5600);
+    pruneToasts(root);
+    setTimeout(() => dismissToast(node), 5600);
   }
   function showSnapshotToast(path) { showSavedFileToast(t('snapshot_saved'), path); }
   async function showMediaInfo(sourceItem) {
@@ -40374,6 +40477,7 @@
       </header>
       <nav class="mi-tabs" role="tablist" aria-label="${escAttr(t('media_info'))}">
         ${tabs.map(([id, key], i) => `<button type="button" class="mi-tab ${i === 0 ? 'active' : ''}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-mi-tab="${id}">${esc(t(key))}</button>`).join('')}
+        <span class="mi-tab-ind" aria-hidden="true"></span>
       </nav>
       <div class="mi-content">
         ${tabs.map(([id, key, body], i) => `<div class="mi-tabpanel" data-mi-panel="${id}" ${i === 0 ? '' : 'hidden'}>${body}</div>`).join('')}
@@ -40381,6 +40485,67 @@
       <footer class="mi-foot"><span class="mi-esc"><kbd>Esc</kbd><span>${esc(t('esc_close'))}</span></span><button type="button" class="mi-copy" data-copy-details><svg class="ic"><use href="#i-copy"/></svg>${esc(t('copy_details'))}</button></footer>
     </section>`;
     openModal(html, 'info');
+    initMiTabs($('#modalRoot'));
+  }
+  function updateMiTabIndicator(root) {
+    const nav = (root || document).querySelector('.mi-tabs');
+    if (!nav) return;
+    const ind = nav.querySelector(':scope > .mi-tab-ind');
+    const active = nav.querySelector('.mi-tab.active');
+    if (!ind || !active) { if (ind) ind.style.opacity = '0'; return; }
+    const inset = 14;
+    ind.style.opacity = '1';
+    ind.style.width = Math.max(0, active.offsetWidth - inset * 2) + 'px';
+    ind.style.transform = `translateX(${active.offsetLeft + inset}px)`;
+  }
+  function initMiTabs(root) {
+    const nav = (root || document).querySelector('.mi-tabs');
+    if (!nav) return;
+    const ind = nav.querySelector(':scope > .mi-tab-ind');
+    if (!ind) return;
+    ind.classList.add('no-anim');
+    updateMiTabIndicator(root);
+    requestAnimationFrame(() => requestAnimationFrame(() => ind.classList.remove('no-anim')));
+  }
+  function switchMediaInfoTab(root, tab) {
+    const id = tab.dataset.miTab;
+    const nav = tab.closest('.mi-tabs');
+    if (!nav || tab.classList.contains('active')) return;
+    const content = root.querySelector('.mi-content');
+    const from = content ? content.getBoundingClientRect().height : 0;
+    $$('[data-mi-tab]', root).forEach((b) => {
+      const on = b.dataset.miTab === id;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('[data-mi-panel]', root).forEach((p) => {
+      const on = p.dataset.miPanel === id;
+      p.hidden = !on;
+      p.classList.toggle('is-in', on);
+    });
+    updateMiTabIndicator(root);
+    if (!content) return;
+    content.style.height = '';
+    const to = content.getBoundingClientRect().height;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clearTimeout(content._miHeightTimer);
+    content.classList.remove('is-anim');
+    if (reduce || Math.abs(to - from) < 0.5) {
+      content.style.height = '';
+      content.style.overflowY = '';
+      return;
+    }
+    content.style.height = from + 'px';
+    content.style.overflowY = 'hidden';
+    void content.offsetHeight;
+    content.classList.add('is-anim');
+    content.style.height = to + 'px';
+    content._miHeightTimer = setTimeout(() => {
+      if (!content.isConnected) return;
+      content.classList.remove('is-anim');
+      content.style.height = '';
+      content.style.overflowY = '';
+    }, 300);
   }  // ---------------------------------------------------------------- queue
   function fmtDurationLong(sec) {
     sec = Math.round(sec || 0);
@@ -40529,12 +40694,12 @@
   function openQueueItemMenu(idx, anchor) {
     const node = $('#qItemMenu');
     if (!node) return;
-    if (!node.hidden && node.dataset.idx === String(idx)) { node.hidden = true; return; }
+    if (!node.hidden && !node.classList.contains('is-closing') && node.dataset.idx === String(idx)) { closePopoverNode(node); return; }
     node.dataset.idx = String(idx);
     node.innerHTML = `
       <button class="menu-item" type="button" data-act="qmenu-play" data-idx="${idx}"><svg class="mi-ic"><use href="#i-play"/></svg><span>${esc(t('play'))}</span></button>
       <button class="menu-item" type="button" data-act="qmenu-remove" data-idx="${idx}"><svg class="mi-ic"><use href="#i-trash"/></svg><span>${esc(t('queue_remove'))}</span></button>`;
-    node.hidden = false;
+    openPopoverNode(node);
     node._anchor = anchor;
     const k = uiK();
     const view = layoutView();
@@ -40553,7 +40718,7 @@
   }
   function closeQueueItemMenu() {
     const node = $('#qItemMenu');
-    if (node) node.hidden = true;
+    if (node) closePopoverNode(node);
   }
   function reorderQueue(from, idx, after) {
     const arr = P.queue;
@@ -40617,10 +40782,26 @@
     renderQueue();
     osd(t(P.loop === 'one' ? 'loop_one' : P.loop === 'all' ? 'loop_all' : 'loop_off'));
   }
+  let queueCloseTimer = 0;
   function toggleQueue(force) {
     const panel = $('#queuePanel');
-    const show = force !== undefined ? force : panel.hidden;
-    if (show) { renderQueue(); panel.hidden = false; scheduleLazyFallback(); } else panel.hidden = true;
+    if (!panel) return;
+    const closing = panel.classList.contains('is-closing');
+    const show = force !== undefined ? force : (panel.hidden || closing);
+    clearTimeout(queueCloseTimer);
+    if (show) {
+      panel.classList.remove('is-closing');
+      renderQueue();
+      panel.hidden = false;
+      scheduleLazyFallback();
+    } else if (!panel.hidden && !closing) {
+      panel.classList.add('is-closing');
+      queueCloseTimer = setTimeout(() => {
+        panel.hidden = true;
+        panel.classList.remove('is-closing');
+        queueCloseTimer = 0;
+      }, 180);
+    }
     wakeUi();
   }
   function repositionQueueItemMenu() {
@@ -40974,10 +41155,11 @@
   function toggleSnapMenu(anchor) {
     const node = $('#snapMenu');
     if (!node) return;
-    if (!node.hidden) { node.hidden = true; return; }
+    if (!node.hidden && !node.classList.contains('is-closing')) { closePopoverNode(node); return; }
     closePopovers('snapMenu');
     renderSnapMenu();
-    node.hidden = false;
+    openPopoverNode(node);
+    node._anchor = anchor;
     placePop(node, anchor);
     wakeUi();
   }
@@ -41200,6 +41382,8 @@
       subStyleSubset(presets[name] || presets.balanced);
     };
     pv.addEventListener('click', (e) => {
+      const qactBtn = e.target.closest('[data-qact]');
+      if (qactBtn) { e.stopPropagation(); handleQualityPopAction(qactBtn.dataset.qact, qactBtn.dataset.qval); return; }
       const aactBtn = e.target.closest('[data-aact]');
       if (aactBtn) { handleAudioAction(aactBtn.dataset.aact); return; }
       const act = e.target.closest('[data-act]');
@@ -41284,6 +41468,7 @@
         case 'ctx-stop': closePopovers(); stopPlayback(); break;
         case 'ctx-prev': closePopovers(); nextTrack(-1); break;
         case 'ctx-next': closePopovers(); nextTrack(1); break;
+        case 'ctx-quality': closePopovers(); if (mediaIsYouTube(P.file)) openQualityPopoverAt(ctxMenuPoint.x + 12, ctxMenuPoint.y + 12); break;
         case 'ctx-record': closePopovers(); if (P.file && (!mediaIsRemote(P.file) || P.recording)) toggleRecording(); break;
         case 'ctx-fs': closePopovers(); toggleFullscreen(); break;
         case 'ctx-tracks': closePopovers(); { const b = $('#tracksBtn'); if (b) b.click(); } break;
@@ -41674,13 +41859,10 @@
       }
       const tab = e.target.closest('[data-mi-tab]');
       if (tab) {
-        const id = tab.dataset.miTab;
-        $$('#modalRoot [data-mi-tab]').forEach((b) => {
-          const on = b.dataset.miTab === id;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        $$('#modalRoot [data-mi-panel]').forEach((p) => { p.hidden = p.dataset.miPanel !== id; });
+        const root = $('#modalRoot');
+        const activePanel = root.querySelector('[data-mi-panel]:not([hidden])');
+        if (activePanel) activePanel.classList.remove('is-in');
+        switchMediaInfoTab(root, tab);
         return;
       }
       if (e.target.closest('[data-copy-details]')) {
@@ -41879,7 +42061,7 @@
       else if (id === 'copyframe') copyFrame();
       else if (id === 'record') toggleRecording();
       else if (id === 'tools') showToolsDialog();
-      else if (id === 'settings') openSettings('general');
+      else if (id === 'settings') { if (mediaIsYouTube(P.file)) toggleQualityPopover(btn); else openSettings('general'); }
       else if (id === 'openfile') openFileDialog();
       else if (id === 'loop') {
         P.loop = P.loop === 'off' ? 'all' : 'off';
@@ -42387,16 +42569,45 @@
     if (/^https?:/i.test(P.file.path)) return null;
     return P.file;
   }
+  function isYouTubeUrl(url) {
+    try {
+      const u = new URL(String(url || ''));
+      if (!/^https?:$/i.test(u.protocol)) return false;
+      return /(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i.test(u.hostname);
+    } catch { return false; }
+  }
+  function mediaIsYouTube(item) { const it = item || P.file; return !!(it && isYouTubeUrl(it.path)); }
+  function normalizeUrlQuality(q) { return URL_QUALITY_VALUES.includes(q) ? q : '1080'; }
+  function urlQualityLabel(q) {
+    const v = normalizeUrlQuality(q);
+    if (v === '4k') return '4K';
+    if (v === 'audio') return t('quality_audio_only');
+    return v + 'p';
+  }
+  function urlQualityOptions() { return URL_QUALITY_VALUES.map((v) => [v, urlQualityLabel(v)]); }
   function urlTitle(url) {
     try { const u = new URL(url); const last = u.pathname.split('/').filter(Boolean).pop() || u.hostname; return decodeURIComponent(last).slice(0, 80); } catch { return url.slice(0, 80); }
   }
-  async function playUrl(url) {
+  async function playUrl(url, quality) {
     const item = { path: url, name: urlTitle(url), kind: 'video', duration: 0, folder: '', isUrl: true };
+    if (isYouTubeUrl(url)) item.quality = normalizeUrlQuality(quality || settings.urlQuality);
     audioOnlyPath = null;
     P.queue = [queueEntry(item)];
     P.qIndex = 0;
     renderQueue();
     await playItem(item, 0);
+  }
+  async function changeUrlQuality(q) {
+    if (!P.file || !mediaIsYouTube(P.file)) return;
+    const next = normalizeUrlQuality(q);
+    settings.urlQuality = next;
+    saveSettings();
+    P.file.quality = next;
+    const idx = P.queue.findIndex((e) => e.path === P.file.path);
+    if (idx >= 0) { P.queue[idx].quality = next; P.queue[idx].isUrl = true; }
+    const pos = Number(P.time) || 0;
+    const wasPaused = !!P.paused;
+    await doPlay(P.file, pos, { paused: wasPaused });
   }
   function showToolsDialog() {
     const local = currentLocalFile();
@@ -42416,23 +42627,35 @@
     swapModal(html);
   }
   function showUrlDialog() {
+    const qOptions = urlQualityOptions();
+    const qVal = normalizeUrlQuality(settings.urlQuality);
     const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="urlTitle2">
       <header class="tools-head"><div><h2 id="urlTitle2">${esc(t('url_title'))}</h2><p class="helper">${esc(t('url_desc'))}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
-      <div class="tool-body"><input class="fld-input" id="urlInput" type="url" placeholder="${escAttr(t('url_placeholder'))}" autocomplete="off" spellcheck="false"><div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button><button class="btn primary" type="button" data-url-open>${esc(t('url_open'))}</button></div></div>
+      <div class="tool-body"><input class="fld-input" id="urlInput" type="url" placeholder="${escAttr(t('url_placeholder'))}" autocomplete="off" spellcheck="false"><div class="url-qrow" id="urlQualityRow" hidden><span class="url-qlab">${esc(t('compress_quality'))}</span>${pickHtml('urlQualityPick', qOptions, qVal)}</div><div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button><button class="btn primary" type="button" data-url-open>${esc(t('url_open'))}</button></div></div>
     </section>`;
     swapModal(html);
     const input = $('#urlInput');
+    const qrow = $('#urlQualityRow');
+    const syncQualityRow = () => { if (qrow) qrow.hidden = !(input && isYouTubeUrl(input.value.trim())); };
     if (input) {
       setTimeout(() => input.focus(), 30);
+      input.addEventListener('input', syncQualityRow);
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitUrlDialog(); } });
+      syncQualityRow();
     }
   }
   function submitUrlDialog() {
     const input = $('#urlInput');
     const url = input ? input.value.trim() : '';
     if (!/^https?:\/\/\S+$/i.test(url)) { toast(esc(t('url_failed'))); return; }
+    let q = null;
+    if (isYouTubeUrl(url)) {
+      q = normalizeUrlQuality(toolPickValue('urlQualityPick'));
+      settings.urlQuality = q;
+      saveSettings();
+    }
     closeModalImmediate();
-    playUrl(url).catch((err) => toast(esc(t('url_failed') + ': ' + String(err || ''))));
+    playUrl(url, q).catch((err) => toast(esc(t('url_failed') + ': ' + String(err || ''))));
   }
   function showTrimDialog() {
     const file = currentLocalFile();
@@ -42644,10 +42867,7 @@
           <div class="tool-lab">${esc(t('display_crop'))}${pickHtml('dispCrop', [['off', t('display_crop_auto')], ...CROP_OPTIONS], v.crop, '', 'data-disp="crop"')}</div>
           <div class="tool-lab">${esc(t('display_3d'))}${pickHtml('dispStereo', [['off', t('display_3d_off')], ['anaglyph', t('display_3d_anaglyph')]], v.stereo, '', 'data-disp="stereo"')}</div>
         </div>
-        <div class="tool-toggles">
-          <button class="btn secondary" type="button" data-disp-reset>${esc(t('display_reset'))}</button>
-        </div>
-        <div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button></div>
+        <div class="tool-actions disp-actions"><button class="btn secondary disp-reset" type="button" data-disp-reset>${esc(t('ct_reset_default'))}</button><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button></div>
       </div>
     </section>`;
     swapModal(html);
@@ -42693,6 +42913,23 @@
       if (out) { await invoke('set_wallpaper', { path: out }); toast(esc(t('wallpaper_set'))); }
     } catch (e) { toast(esc(String(e))); }
   }
+  function updateRecordingUi() {
+    const on = !!P.recording;
+    const pill = $('#pRecPill');
+    if (pill) {
+      pill.classList.toggle('is-on', on);
+      pill.setAttribute('aria-hidden', on ? 'false' : 'true');
+    }
+    const recBtn = document.querySelector('#playerView .controls [data-tb-item="record"]');
+    if (recBtn) {
+      const use = recBtn.querySelector('use');
+      if (use) use.setAttribute('href', on ? '#i-stop' : '#i-record');
+      recBtn.classList.toggle('is-recording', on);
+      const label = t(on ? 'record_stop' : 'record_start');
+      recBtn.title = label;
+      recBtn.setAttribute('aria-label', label);
+    }
+  }
   async function toggleRecording() {
     if (!P.file) return;
     try {
@@ -42700,12 +42937,14 @@
         await invoke('mpv_set_prop', { name: 'stream-record', value: '' });
         const done = P.recording;
         P.recording = null;
+        updateRecordingUi();
         showSavedFileToast(t('record_done'), done);
       } else {
         const stem = stemOf(P.file.name || 'stream');
         const path = await invoke('recording_path', { stem });
         await invoke('mpv_set_prop', { name: 'stream-record', value: path });
         P.recording = path;
+        updateRecordingUi();
         showSavedFileToast(t('record_started'), path, 'i-record');
       }
     } catch (e) { toast(esc(String(e))); }
@@ -42721,7 +42960,7 @@
     if (job.running) {
       body = `<div class="job-bar ${job.percent > 0 ? '' : 'is-indeterminate'}"><i id="jobBar" style="width:${pct}%"></i></div><div class="job-row"><span id="jobStatus">${esc(job.statusText || t(job.titleKey))}</span><span id="jobPct">${job.percent > 0 ? pct + '%' : ''}</span></div><div class="tool-actions"><button class="btn secondary" type="button" data-job-cancel>${esc(t('job_cancel'))}</button></div>`;
     } else if (job.result) {
-      body = `<div class="job-path" title="${escAttr(job.result)}">${esc(job.result)}</div><div class="tool-actions"><button class="btn secondary" type="button" data-job-open>${esc(t('open_folder_small'))}</button><button class="btn primary" type="button" data-close-modal>${esc(t('close'))}</button></div>`;
+      body = `<div class="job-ok"><svg class="ic"><use href="#i-checkcircle"/></svg><span>${esc(t('ct_done'))}</span></div><div class="job-path" title="${escAttr(job.result)}">${esc(job.result)}</div><div class="tool-actions"><button class="btn secondary" type="button" data-job-open>${esc(t('open_folder_small'))}</button><button class="btn primary" type="button" data-close-modal>${esc(t('close'))}</button></div>`;
     } else {
       body = `<div class="job-error">${esc(job.error || t('job_failed'))}</div><div class="tool-actions"><button class="btn primary" type="button" data-close-modal>${esc(t('close'))}</button></div>`;
     }
@@ -43070,14 +43309,14 @@
   }
   function showUpdateToast(version) {
     if (!document.getElementById('toastRoot')) return;
-    if (updateToastNode) updateToastNode.remove();
+    if (updateToastNode) dismissToast(updateToastNode);
     const node = el('div', 'toast update-toast', `<span class="t-label">${esc(t('update_toast_title'))}: ${esc(version)}</span><button class="t-btn" type="button">${esc(t('update_toast_action'))}</button>`);
     const btn = node.querySelector('.t-btn');
     btn.addEventListener('click', () => installAvailableUpdate());
     $('#toastRoot').appendChild(node);
-    while ($('#toastRoot').children.length > 3) $('#toastRoot').removeChild($('#toastRoot').firstChild);
+    pruneToasts($('#toastRoot'));
     updateToastNode = node;
-    setTimeout(() => { if (updateToastNode === node) { node.remove(); updateToastNode = null; } }, 25000);
+    setTimeout(() => { if (updateToastNode === node) { dismissToast(node); updateToastNode = null; } }, 25000);
   }
   async function installAvailableUpdate() {
     if (PREVIEW || updaterState.status === 'downloading') return;
@@ -43391,6 +43630,7 @@
   }
   function refreshSegIndicators(root) {
     $$('.sseg, .sp-seg, .seg', root || document).forEach((seg) => updateSegIndicator(seg));
+    updateMiTabIndicator($('#modalRoot'));
   }
   function closeLangMenu() {
     const m = $('#langMenu');

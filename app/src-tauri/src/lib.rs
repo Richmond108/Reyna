@@ -179,18 +179,33 @@ fn mpv_start(
     Ok(status)
 }
 
+fn ytdl_format_for(quality: Option<&str>) -> &'static str {
+    match quality {
+        Some("4k") => "bestvideo[height<=?2160][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?2160]+bestaudio/best[height<=?2160]/best",
+        Some("1440") => "bestvideo[height<=?1440][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?1440]+bestaudio/best[height<=?1440]/best",
+        Some("720") => "bestvideo[height<=?720][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?720]+bestaudio/best[height<=?720]/best",
+        Some("480") => "bestvideo[height<=?480][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?480]+bestaudio/best[height<=?480]/best",
+        Some("360") => "bestvideo[height<=?360][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?360]+bestaudio/best[height<=?360]/best",
+        Some("audio") => "bestaudio[acodec^=mp4a]/bestaudio/best",
+        _ => "bestvideo[height<=?1080][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?1080]+bestaudio/best[height<=?1080]/best",
+    }
+}
+
 #[tauri::command(async)]
 fn mpv_load(
     state: State<'_, AppState>,
     file: String,
     start: Option<f64>,
     paused: Option<bool>,
+    quality: Option<String>,
 ) -> Result<Value, String> {
     let is_url = file.starts_with("http://") || file.starts_with("https://");
     if !is_url && !std::path::Path::new(&file).is_file() {
         return Err(format!("file does not exist: {file}"));
     }
+    let ytdl_fmt = ytdl_format_for(quality.as_deref());
     with_mpv(&state, |controller| {
+        let _ = controller.command_strs(&["set_property", "ytdl-format", ytdl_fmt]);
         let mut command = vec![
             serde_json::Value::String("loadfile".into()),
             serde_json::Value::String(file),
@@ -913,6 +928,31 @@ fn mpv_snapshot(state: State<'_, AppState>, dir: String, stem: String) -> Result
     Ok(value.as_str().map(|s| s.to_string()).unwrap_or(out_str))
 }
 
+/// Capture the current frame to a temporary file, copy it to the clipboard, then delete it.
+#[tauri::command(async)]
+async fn copy_frame_to_clipboard(state: State<'_, AppState>) -> Result<(), String> {
+    let dir = std::env::temp_dir().join("reyna-clipboard");
+    std::fs::create_dir_all(&dir).map_err(|e| format!("cannot create temporary folder: {e}"))?;
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let out = dir.join(format!("frame_{}_{nanos}.png", std::process::id()));
+    let out_str = out.to_string_lossy().to_string();
+    with_mpv(&state, |c| {
+        let reply = c.request(serde_json::json!(["screenshot-to-file", out_str, "video"]))?;
+        if let Some(err) = reply.get("error").and_then(Value::as_str) {
+            if err != "success" {
+                return Err(format!("snapshot failed: {err}"));
+            }
+        }
+        Ok(Value::Null)
+    })?;
+    let result = copy_image_to_clipboard(out_str).await;
+    let _ = std::fs::remove_file(&out);
+    result
+}
+
 #[tauri::command]
 async fn dialog_open_media(window: WebviewWindow) -> Result<Vec<String>, String> {
     let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
@@ -1302,6 +1342,7 @@ pub fn run() {
             set_close_to_tray,
             open_new_instance,
             copy_image_to_clipboard,
+            copy_frame_to_clipboard,
             quit_app,
             mpv_stop,
             mpv_get_info,
