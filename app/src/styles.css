@@ -3097,3 +3097,34 @@ html[dir="rtl"] .pip-return { right: auto; left: 8px; }
 html[dir="rtl"] .pip-progress { direction: rtl; }
 html[dir="rtl"] .pip-progress i { margin-left: auto; margin-right: 0; }
 html[dir="rtl"] .pip-bar { direction: rtl; }
+
+/* ---------- 21.12.2026 fixes (0.1.23 batch) ---------- */
+/* Selected language gets the app gradient, not only a tick. */
+.lang-opt.is-on,
+.lang-opt.is-on:hover:not(:disabled) {
+  background-color: transparent;
+  background-image: var(--grad-play);
+  color: var(--ink);
+}
+.lang-opt.is-on .eng { color: rgb(7 6 19 / .72); }
+.lang-opt.is-on .lcheck { color: var(--ink); }
+
+/* Keep long language names inside the Settings language button. */
+.grow .select { overflow: hidden; }
+.grow .select > span:not(.flag) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.grow .select .lang-second { flex: 0 1 auto; }
+.grow .select .chev { flex: none; }
+.brand-name { direction: ltr; unicode-bidi: isolate; }
+
+/* Settings window when maximized fills the whole area with no rounded gap. */
+html.settings-window.is-maximized #settingsView { border-radius: 0 !important; box-shadow: none !important; }
+html.settings-window.is-maximized,
+html.settings-window.is-maximized body { background: #07060D !important; }
+
+/* No whole-surface fade flashes while navigating Settings. */
+.settings-window #settingsView,
+.settings-window .settings,
+.settings .s-body.page-in { animation: none !important; }
+.settings-window #settingsView {
+  border: 1px solid rgb(255 255 255 / .22) !important;
+}

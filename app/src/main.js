@@ -49,7 +49,7 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const escAttr = (s) => esc(s).replace(/`/g, '&#96;');
-  const APP_VERSION_FALLBACK = '0.1.22';
+  const APP_VERSION_FALLBACK = '0.1.23';
   let APP_VERSION = '';
   async function loadAppVersion() {
     try {
@@ -36809,6 +36809,10 @@
 
   Object.assign(I18N.en, {"about_version":"0.1.22","whats_sub":"Reyna 0.1.22","whats_date":"v0.1.22 · 21 December 2026","wn_player":"Player overlay","wn_subtitles":"Interface details","wn_settings":"Window and updates","wn_p1":"The resumed playback notice now fades out when the player interface hides, instead of staying on screen.","wn_p2":"The logo mark is centred without the old sideways nudge.","wn_p3":"The settings window no longer draws the thin line around its outer edge.","wn_s1":"Update checks now use the public release feed, so Reyna updates without any GitHub token.","wn_s2":"The settings window keeps its rounded corners and shadow while the border line is gone.","wn_s3":"This release is the first public build from the open repository.","wn_f1":"Repository cleanup removed internal research screenshots before the source became public.","wn_f2":"Version metadata matches 0.1.22 in package, build and installer files.","wn_f3":"The installer and update manifest are downloadable anonymously from GitHub Releases."});
   Object.assign(I18N.uk, {"about_version":"0.1.22","whats_sub":"Reyna 0.1.22","whats_date":"v0.1.22 · 21 грудня 2026","wn_player":"Плеєр","wn_subtitles":"Деталі інтерфейсу","wn_settings":"Вікно й оновлення","wn_p1":"Плашка «Продовжено з…» тепер плавно ховається, коли зникає інтерфейс плеєра.","wn_p2":"Логотип вирівняно по центру, без старого зсуву вбік.","wn_p3":"Вікно налаштувань більше не малює тонку лінію по зовнішньому краю.","wn_s1":"Перевірка оновлень тепер читає публічний реліз, тому Reyna оновлюється без GitHub токена.","wn_s2":"Вікно налаштувань зберігає заокруглені кути й тінь, але без рамки.","wn_s3":"Це перша публічна збірка з відкритого репозиторію.","wn_f1":"Прибирання перед публікацією прибрало внутрішні дослідницькі скріншоти з репозиторію.","wn_f2":"Метадані версії зведені на 0.1.22 у файлах пакета, збірки та інсталятора.","wn_f3":"Інсталятор і маніфест оновлень доступні анонімно з GitHub Releases."});
+  Object.assign(I18N.en, {"about_version":"0.1.23","whats_sub":"Reyna 0.1.23","whats_date":"v0.1.23 · 21 December 2026","wn_player":"Player and controls","wn_p1":"Control styles are now just Clean and Glass; the Rounded option is gone.","wn_p2":"Switching to Glass no longer changes the volume block in the Control board preview.","wn_p3":"Back from a video to Home returns to a normal window instead of leaving it fullscreen.","wn_subtitles":"Language and interface","wn_s1":"The selected language is highlighted with the app gradient in the language list.","wn_s2":"The list opens scrolled to the current language, and the mouse wheel over the language button switches languages.","wn_s3":"Long names such as Chinese Traditional fit inside the language button. English, Ukrainian and Polish stay on top, followed by the rest in alphabetical order.","wn_settings":"Settings window","wn_f1":"The Settings window has a visible semi-transparent border again and fills the whole screen cleanly when maximized.","wn_f2":"The middle window button now maximizes and restores Settings properly, and segmented controls keep their highlight after resizing.","wn_f3":"What's New now appears in all interface languages, and screen flashing on clicks is reduced."});
+  Object.assign(I18N.uk, {"about_version":"0.1.23","whats_sub":"Reyna 0.1.23","whats_date":"v0.1.23 · 21 грудня 2026","wn_player":"Плеєр і керування","wn_p1":"Стилів керування тепер лише два: Чистий і Скло. Округлий прибрано.","wn_p2":"Перемикання на Скло більше не змінює блок гучності в перегляді дошки керування.","wn_p3":"Повернення з відео на головну повертає звичайне вікно, а не лишає повний екран.","wn_subtitles":"Мова та інтерфейс","wn_s1":"Вибрана мова в списку підсвічується градієнтом застосунку.","wn_s2":"Список відкривається одразу на поточній мові, а колесо миші над кнопкою мови перемикає мови.","wn_s3":"Довгі назви, як китайська традиційна, вміщаються в кнопці. Англійська, українська й польська лишаються зверху, далі решта за абеткою.","wn_settings":"Вікно налаштувань","wn_f1":"Вікно налаштувань знову має помітну напівпрозору рамку й чисто заповнює весь екран у розгорнутому стані.","wn_f2":"Середня кнопка вікна тепер правильно розгортає й повертає налаштування, а сегментовані кнопки не втрачають підсвітку після зміни розміру.","wn_f3":"«Що нового» тепер показується всіма мовами інтерфейсу, а блимання екрана при натисканнях зменшено."});
+  Object.assign(I18N.pl, {"about_version":"0.1.23","whats_sub":"Reyna 0.1.23","whats_date":"v0.1.23 · 21 grudnia 2026","wn_player":"Odtwarzacz i sterowanie","wn_p1":"Są teraz tylko dwa style sterowania: Czysty i Szkło. Opcję Okrągły usunięto.","wn_p2":"Przełączenie na Szkło nie zmienia już bloku głośności w podglądzie panelu sterowania.","wn_p3":"Powrót z wideo do ekranu głównego przywraca zwykłe okno zamiast zostawiać pełny ekran.","wn_subtitles":"Język i interfejs","wn_s1":"Wybrany język jest podświetlany gradientem aplikacji na liście języków.","wn_s2":"Lista otwiera się od razu na bieżącym języku, a kółko myszy nad przyciskiem języka przełącza języki.","wn_s3":"Długie nazwy, np. chiński tradycyjny, mieszczą się w przycisku. Angielski, ukraiński i polski są na górze, reszta alfabetycznie.","wn_settings":"Okno ustawień","wn_f1":"Okno ustawień znów ma widoczną półprzezroczystą ramkę i czysto wypełnia cały ekran po zmaksymalizowaniu.","wn_f2":"Środkowy przycisk okna poprawnie maksymalizuje i przywraca ustawienia, a przyciski segmentowe zachowują podświetlenie po zmianie rozmiaru.","wn_f3":"Okno „Co nowego” jest teraz dostępne we wszystkich językach interfejsu, a migotanie ekranu przy kliknięciach jest ograniczone."});
+  if (window.__REYNA_WN_I18N) Object.keys(window.__REYNA_WN_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_WN_I18N[lang]); });
   Object.assign(I18N.pl, {"about_version":"0.1.22","whats_sub":"Reyna 0.1.22","whats_date":"v0.1.22 · 21 grudnia 2026","wn_player":"Odtwarzacz","wn_subtitles":"Szczegóły interfejsu","wn_settings":"Okno i aktualizacje","wn_p1":"Powiadomienie o wznowieniu odtwarzania znika teraz razem z interfejsem odtwarzacza.","wn_p2":"Znak logo jest wyśrodkowany bez starego przesunięcia w bok.","wn_p3":"Okno ustawień nie rysuje już cienkiej linii na zewnętrznej krawędzi.","wn_s1":"Sprawdzanie aktualizacji korzysta z publicznego kanału wydań, więc Reyna aktualizuje się bez tokena GitHub.","wn_s2":"Okno ustawień zachowuje zaokrąglone rogi i cień, ale bez ramki.","wn_s3":"To pierwsze publiczne wydanie z otwartego repozytorium.","wn_f1":"Porządki przed publikacją usunęły wewnętrzne zrzuty badawcze z repozytorium.","wn_f2":"Metadane wersji są spójne z 0.1.22 w plikach pakietu, kompilacji i instalatora.","wn_f3":"Instalator i manifest aktualizacji można pobrać anonimowo z GitHub Releases."});
 
   Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates' });
@@ -36923,6 +36927,13 @@
   function langEntry(code) {
     return LANGS.find((l) => l.code === code) || null;
   }
+  const LANG_PRIORITY = ['en', 'uk', 'pl'];
+  function orderedLangEntries(includeDisabled) {
+    const pool = includeDisabled ? LANGS.slice() : LANGS.filter((l) => ENABLED_LANGS.includes(l.code));
+    const head = LANG_PRIORITY.map((c) => pool.find((l) => l.code === c)).filter(Boolean);
+    const rest = pool.filter((l) => !LANG_PRIORITY.includes(l.code)).sort((a, b) => a.eng.localeCompare(b.eng, 'en', { sensitivity: 'base' }));
+    return head.concat(rest);
+  }
 
   // ---------------------------------------------------------------- storage
   const store = {
@@ -36940,6 +36951,7 @@
     if (Number(settings.uiScale) !== 50 && ![75, 90, 100, 110, 125, 150].includes(Number(settings.uiScale))) settings.uiScale = 100;
     settings.uiScale = Number(settings.uiScale) || 100;
     if (settings.theme === 'violet') settings.theme = 'ion';
+    if (settings.controlStyle !== 'glass') settings.controlStyle = 'clean';
     if (settings.style_clean_d) delete settings.style_clean_d;
     if (!Array.isArray(settings.favorites)) settings.favorites = [];
     if (!['default', 'minimal', 'custom'].includes(settings.toolbarPreset)) settings.toolbarPreset = 'default';
@@ -38512,23 +38524,33 @@
     await syncFullscreenState();
     applyAudioLayout();
   }
-  function leavePlayer() {
+  async function leavePlayer() {
     dismissResumeNotice();
     saveProgress(true);
+    let wasFull = !!P.isFs;
+    let wasMax = false;
+    try { if (appWindow && typeof appWindow.isFullscreen === 'function') wasFull = wasFull || !!(await appWindow.isFullscreen()); } catch {}
+    try { if (appWindow && typeof appWindow.isMaximized === 'function') wasMax = !!(await appWindow.isMaximized()); } catch {}
     if (winMode === 'normal') {
       setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
-      if (customWindowSize) { customWindowSize = false; resetWindowToNormalBounds(); }
+      if (customWindowSize) { customWindowSize = false; await resetWindowToNormalBounds(); }
     }
     if (P.active) invoke('mpv_stop').catch(() => {});
     clearTimeout(P.idleTimer);
-    if (winMode !== 'normal') restoreWindowMode();
-    if (P.isFs) toggleFullscreen(false);
+    if (winMode !== 'normal') await restoreWindowMode();
+    if (wasFull || P.isFs) await toggleFullscreen(false);
+    if (wasFull || wasMax || customWindowSize) {
+      try { if (appWindow && typeof appWindow.unmaximize === 'function' && await appWindow.isMaximized()) await appWindow.unmaximize(); } catch {}
+      customWindowSize = false;
+      await resetWindowToNormalBounds();
+    }
     P.active = false;
     P.paused = true;
     P.file = null;
     setMode('home');
     document.title = 'Reyna';
     renderHome();
+    await syncFullscreenState();
     pruneMissingFiles().then((changed) => { if (changed && currentMode === 'home') renderHome(); });
   }
   function updatePlayerChrome() {
@@ -38666,7 +38688,6 @@
   }
   function applyControlStyle() {
     const pv = $('#playerView');
-    pv.classList.toggle('style-bubbly', settings.controlStyle === 'bubbly');
     pv.classList.toggle('style-glass', settings.controlStyle === 'glass');
   }
 
@@ -40238,6 +40259,7 @@
       if (IS_SETTINGS_WINDOW) {
         const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
         $$('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', maxed ? '#i-restore' : '#i-max'));
+        document.documentElement.classList.toggle('is-maximized', !!maxed);
         return;
       }
       if (typeof appWindow.isFullscreen !== 'function') return;
@@ -40249,14 +40271,12 @@
     if (!appWindow) return;
     try {
       if (IS_SETTINGS_WINDOW) {
-        if (typeof appWindow.toggleMaximize === 'function') await appWindow.toggleMaximize();
-        else {
-          const wasMax = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
-          if (wasMax) await appWindow.unmaximize();
-          else await appWindow.maximize();
-        }
-        const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
+        const wasMax = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
+        if (wasMax) await appWindow.unmaximize();
+        else await appWindow.maximize();
+        const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => !wasMax) : !wasMax;
         $$('#settingsView [data-win="max"] use').forEach((u) => u.setAttribute('href', maxed ? '#i-restore' : '#i-max'));
+        document.documentElement.classList.toggle('is-maximized', !!maxed);
         return;
       }
     } catch {}
@@ -41639,7 +41659,7 @@
       const s = `<svg class="tpi"><use href="#i-${n}"/></svg>`;
       return wrap ? `<span class="bub">${s}</span>` : s;
     };
-    const w = v === 'bubbly' || v === 'glass';
+    const w = v === 'glass';
     return ic('skipback', w) + ic('prev', w) + `<span class="tplay"><svg class="tpi"><use href="#i-play"/></svg></span>` + ic('next', w) + ic('skipfwd', w);
   }
   const UI_SCALES = [50, 75, 90, 100, 110, 125, 150];
@@ -41868,7 +41888,7 @@
       const uiLang = normalizeLang(settings.language);
       let preferredSub = settings.subLang || 'original';
       if (preferredSub === 'any') preferredSub = 'original';
-      const subLangOpts = [['original', t('subs_lang_original')]].concat(ENABLED_LANGS.map((c) => langEntry(c)).filter(Boolean).map((l) => [l.code, l.native]));
+      const subLangOpts = [['original', t('subs_lang_original')]].concat(orderedLangEntries(false).map((l) => [l.code, l.native]));
       const subLangCurrent = (subLangOpts.find(([v]) => v === preferredSub) || subLangOpts[0])[1];
       const subFlag = (v) => {
         const l = langEntry(v);
@@ -41943,13 +41963,13 @@
           </div>
         </div>`;
     } else if (page === 'controls') {
-      const styles = [['clean', 'style_clean', 'style_clean_d2'], ['bubbly', 'style_bubbly', 'style_bubbly_d2'], ['glass', 'style_glass', 'style_glass_d2']];
+      const styles = [['clean', 'style_clean', 'style_clean_d2'], ['glass', 'style_glass', 'style_glass_d2']];
       if (extra) extra.innerHTML = `<button class="hrow-btn" type="button" data-sact="shortcuts"><svg class="ic"><use href="#i-kbd"/></svg><span>${esc(t('shortcuts_open'))}</span></button>`;
       html = `
         <div class="cstack">
           <section class="card ccard">
             <div class="ccard-head"><h2 class="row-title">${esc(t('toolbar_label'))}</h2></div>
-            <div class="stage ${settings.controlStyle === 'bubbly' ? 'stage-bubbly' : settings.controlStyle === 'glass' ? 'stage-glass' : ''}" id="tbStage">${tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'))}</div>
+            <div class="stage" id="tbStage">${tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'))}</div>
             <div class="preset-row">
               <span class="preset-label">${esc(t('preset_label'))}</span>
               <div class="sseg c3">${['default', 'minimal', 'custom'].map((v) => `<button class="sseg-btn ${settings.toolbarPreset === v ? 'is-on' : ''}" data-sact="preset" data-val="${v}">${esc(t('preset_' + v))}</button>`).join('')}<span class="seg-ind" aria-hidden="true"></span></div>
@@ -41961,7 +41981,7 @@
             <div class="ctl-tiles">
               ${styles.map(([v, l, d]) => `<button class="ctl-tile ${settings.controlStyle === v ? 'sel' : ''}" type="button" data-sact="style" data-val="${v}">
                 <div class="tfoot"><span class="radio"><i></i></span><div class="ttx"><div class="tname">${esc(t(l))}</div><div class="tdesc">${esc(t(d))}</div></div></div>
-                <div class="tpv ${v === 'bubbly' ? 'bubbly' : v === 'glass' ? 'glass' : 'clean'}"><div class="tctrl">${previewControls(v)}</div></div>
+                <div class="tpv ${v === 'glass' ? 'glass' : 'clean'}"><div class="tctrl">${previewControls(v)}</div></div>
               </button>`).join('')}
             </div>
           </section>
@@ -42073,6 +42093,9 @@
     ind.style.width = active.offsetWidth + 'px';
     ind.style.transform = `translateX(${x}px)`;
   }
+  function refreshSegIndicators(root) {
+    $$('.sseg, .sp-seg, .seg', root || document).forEach((seg) => updateSegIndicator(seg));
+  }
   function closeLangMenu() {
     const m = $('#langMenu');
     if (!m) return;
@@ -42087,7 +42110,7 @@
     const list = $('#langList');
     if (!list) return;
     const q = (query || '').toLowerCase().trim();
-    const ordered = ENABLED_LANGS.map((c) => LANGS.find((l) => l.code === c)).filter(Boolean).concat(LANGS.filter((l) => !ENABLED_LANGS.includes(l.code)));
+    const ordered = orderedLangEntries(false).concat(LANGS.filter((l) => !ENABLED_LANGS.includes(l.code)).sort((a, b) => a.eng.localeCompare(b.eng, 'en', { sensitivity: 'base' })));
     const langs = ordered.filter((l) => !q || l.native.toLowerCase().includes(q) || l.eng.toLowerCase().includes(q) || l.code.includes(q));
     if (!langs.length) { list.innerHTML = `<div class="lang-empty">${esc(t('none'))}</div>`; return; }
     list.innerHTML = langs.map((l) => {
@@ -42117,8 +42140,34 @@
     menu.hidden = false;
     renderLangList('');
     positionLangMenu(menu, anchor);
+    requestAnimationFrame(() => {
+      const list = $('#langList');
+      const cur = list && list.querySelector('.lang-opt.is-on');
+      if (!list || !cur) return;
+      const lr = list.getBoundingClientRect();
+      const cr = cur.getBoundingClientRect();
+      list.scrollTop += (cr.top - lr.top) - Math.max(0, (lr.height - cr.height) / 2);
+    });
     const input = $('#langSearch');
     if (input) setTimeout(() => input.focus(), 0);
+  }
+  let langWheelAt = 0;
+  function cycleLanguage(dir) {
+    const list = orderedLangEntries(false);
+    if (list.length < 2) return;
+    const now = Date.now();
+    if (now - langWheelAt < 120) return;
+    langWheelAt = now;
+    const idx = Math.max(0, list.findIndex((l) => l.code === normalizeLang(settings.language)));
+    const next = list[(idx + (dir > 0 ? 1 : -1) + list.length) % list.length];
+    if (!next || next.code === settings.language) return;
+    settings.language = next.code;
+    saveSettings();
+    closeLangMenu();
+    applyLanguage();
+    showSaved();
+    const btn = $('#langBtn');
+    if (btn) { try { btn.focus({ preventScroll: true }); } catch {} }
   }
   function activateSegBtn(btn) {
     const seg = btn && btn.closest('.sseg');
@@ -42152,8 +42201,6 @@
     const stage = document.querySelector('#tbStage');
     if (!stage) return;
     stage.innerHTML = tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'));
-    stage.classList.toggle('stage-bubbly', settings.controlStyle === 'bubbly');
-    stage.classList.toggle('stage-glass', settings.controlStyle === 'glass');
   }
   function bindSettings() {
     $('#sBack').addEventListener('click', closeSettings);
@@ -42184,6 +42231,11 @@
         if (first) { e.preventDefault(); first.click(); }
       }
     });
+    host.addEventListener('wheel', (e) => {
+      if (!e.target.closest('#langBtn') || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      cycleLanguage(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
     host.addEventListener('click', async (e) => {
       if (e.target.closest('#langBtn')) { const lm = $('#langMenu'); if (lm && !lm.hidden) { closeLangMenu(); return; } openLangMenu(e.target.closest('#langBtn')); return; }
       if (!e.target.closest('.pb-pick')) $$('.pb-pick-menu').forEach((m) => { if (!m.hidden) { m.hidden = true; const pb = m.closest('.pb-pick')?.querySelector('.pb-pick-btn'); if (pb) pb.setAttribute('aria-expanded', 'false'); } });
@@ -42330,9 +42382,8 @@
       else if (a === 'preset') { settings.toolbarPreset = b.dataset.val; saveSettings(); applyToolbarCustomization(); activateSegBtn(b); refreshToolbarStage(); showSaved(); }
       else if (a === 'customize-toolbar') { showCustomizeToolbar(); }
       else if (a === 'style') {
-        settings.controlStyle = b.dataset.val; saveSettings(); applyControlStyle();
+        settings.controlStyle = b.dataset.val === 'glass' ? 'glass' : 'clean'; saveSettings(); applyControlStyle();
         $$('.ctl-tile[data-sact="style"]').forEach((n) => n.classList.toggle('sel', n === b));
-        const stage = $('#tbStage'); if (stage) { stage.classList.toggle('stage-bubbly', settings.controlStyle === 'bubbly'); stage.classList.toggle('stage-glass', settings.controlStyle === 'glass'); }
         showSaved();
       }
       else if (a === 'theme') {
@@ -42784,6 +42835,7 @@
     bindDocument();
     setupUpdaterEvents();
     renderSettings(QUERY.get('page') || 'general');
+    syncFullscreenState();
     const settingsView = $('#settingsView');
     const replaySettingsEnter = () => {
       if (!settingsView) return;
@@ -42794,8 +42846,9 @@
     let settingsResizeSync = 0;
     window.addEventListener('resize', () => {
       closeLangMenu(); repositionSettingsMenus();
+      requestAnimationFrame(() => refreshSegIndicators());
       clearTimeout(settingsResizeSync);
-      settingsResizeSync = setTimeout(syncFullscreenState, 120);
+      settingsResizeSync = setTimeout(() => { syncFullscreenState(); refreshSegIndicators(); }, 120);
     });
     try {
       await listen('settings-page', (evt) => {
@@ -42868,6 +42921,7 @@
         repositionQueueItemMenu();
         saveWindowBounds();
         syncFullscreenState();
+        refreshSegIndicators();
         if (!IS_SETTINGS_WINDOW && appWindow && typeof appWindow.isMaximized === 'function') {
           appWindow.isMaximized().then((m) => { if (m && !P.isFs) toggleFullscreen(true); }).catch(() => {});
         }
