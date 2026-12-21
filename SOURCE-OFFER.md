@@ -4,8 +4,7 @@
 shipped with it
 **Effective date:** 21 December 2026
 **Repository:** https://github.com/Richmond108/Reyna
-**Snapshot commit:** `abc8f443e35a0a505e5790a45465bfd340634a55` (branch `main`
-and `development` at 0.1.20; release tag `v0.1.20`)
+**Snapshot:** release tag `v0.1.20` (branch `main` and `development` at 0.1.20)
 
 This document is Reyna's written offer and pointer sheet for the
 **Corresponding Source** of Reyna and of the GPL-licensed programs distributed
@@ -25,12 +24,10 @@ it explains where the source is and how to request it.
 - **Licence:** GPL-3.0-or-later. Copyright (C) 2026 Richard *(placeholder
   holder; full legal name to be confirmed)*.
 - **Corresponding Source:** the complete source tree of the Reyna repository at
-  release tag `v0.1.20` / commit
-  `abc8f443e35a0a505e5790a45465bfd340634a55`:
+  release tag `v0.1.20`:
   - Git: `git clone https://github.com/Richmond108/Reyna.git` then
-    `git checkout v0.1.20` (or the commit above).
+    `git checkout v0.1.20`.
   - Archive: https://github.com/Richmond108/Reyna/archive/refs/tags/v0.1.20.tar.gz
-    (or `/archive/abc8f443e35a0a505e5790a45465bfd340634a55.tar.gz`).
 - **What is included:** the Tauri/Rust application source (`app/src-tauri`),
   the plain HTML/CSS/JS frontend (`app/src`), `package.json`,
   `package-lock.json`, `Cargo.toml`, `Cargo.lock`, build configuration
@@ -180,7 +177,7 @@ GPLv3 section 6 or any other licence.
   compilation and installation, and for an executable the source of linked
   libraries and the exact build configuration needed to generate and run it.
 - **Release checklist before public installer distribution:**
-  1. Publish the repository at tag `v0.1.20` (or ensure commit `abc8f44` is
+  1. Publish the repository at tag `v0.1.20` (or ensure the tagged commit is
      anonymously reachable).
   2. Attach to the release a source bundle containing: the Reyna source
      archive; mpv source + shinchiro `20261210` scripts + linked-library

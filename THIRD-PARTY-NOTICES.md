@@ -1,6 +1,6 @@
 # Reyna third-party notices
 
-**Applies to:** Reyna 0.1.20 (Alpha, Windows x64, commit `abc8f443e35a0a505e5790a45465bfd340634a55`)
+**Applies to:** Reyna 0.1.20 (Alpha, Windows x64, release tag `v0.1.20`)
 **Last updated:** 21 December 2026
 
 Reyna is free software licensed under **GPL-3.0-or-later** (see [LICENSE](LICENSE)).
@@ -42,7 +42,7 @@ libraries/assets. It replaces the stale 42-line stub previously kept at
 - **Work:** Reyna 0.1.20 (Windows x64 desktop video/audio player).
 - **Copyright:** Copyright (C) 2026 Richard *(placeholder holder; full legal name to be confirmed)*.
 - **Licence:** GPL-3.0-or-later — full text in [LICENSE](LICENSE) and [licenses/GPL-3.0.txt](licenses/GPL-3.0.txt).
-- **Corresponding Source:** https://github.com/Richmond108/Reyna at release tag `v0.1.20` (snapshot commit `abc8f443e35a0a505e5790a45465bfd340634a55`); see [SOURCE-OFFER.md](SOURCE-OFFER.md).
+- **Corresponding Source:** https://github.com/Richmond108/Reyna at release tag `v0.1.20`; see [SOURCE-OFFER.md](SOURCE-OFFER.md).
 - **No warranty:** Reyna is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; see GPLv3 §§15–16.
 - **First-party artwork:** logo, app icons and the original parts of the inline icon sprite are original project artwork, © 2026 Richard, GPL-3.0-or-later (see [docs/branding.md](docs/branding.md)).
 

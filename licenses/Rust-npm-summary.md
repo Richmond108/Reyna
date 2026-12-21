@@ -1,6 +1,6 @@
 # Rust and npm dependency licence summary (Windows build)
 
-**Snapshot:** Reyna `0.1.20`, commit `abc8f443e35a0a505e5790a45465bfd340634a55`
+**Snapshot:** Reyna `0.1.20`, release tag `v0.1.20`
 **Inputs:** `app/src-tauri/Cargo.lock` (v3), `app/package.json`,
 `app/package-lock.json` (v3)
 **Audit date:** 21 December 2026
