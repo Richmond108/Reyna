@@ -49,7 +49,7 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const escAttr = (s) => esc(s).replace(/`/g, '&#96;');
-  const APP_VERSION_FALLBACK = '0.1.25';
+  const APP_VERSION_FALLBACK = '0.1.26';
   let APP_VERSION = '';
   async function loadAppVersion() {
     try {
@@ -325,7 +325,7 @@
       control_style_desc: 'Прості значки або матові плашки.', style_clean_d2: 'Прості білі значки',
       style_bubbly_d2: 'Матові круглі плашки', shortcuts_open: 'Скорочення клавіш',
       about_updates: 'Оновлення', about_uptodate: 'Ви маєте останню відміну', about_checked: 'Щойно перевірено',
-      about_check: 'Перевірити оновлення', about_check_desc: 'Загрузка з GitHub Releases.',
+      about_check: 'Перевірити оновлення', about_check_desc: 'Завантажує та встановлює з GitHub Releases.',
       about_licences: 'Ліцензії', about_view: 'Переглянути ліцензію', about_third: 'Ліцензії третіх сторін',
       about_third_desc: 'Відкриті компоненти, включені до Reyna.', about_view_licences: 'Переглянути ліцензії', about_nw: 'GPL 3.0 · без гарантій',
       mini_player: 'Малограй', pip: 'Картинка в картинці', restore_window: 'Відновити вікно',
@@ -384,7 +384,7 @@
       lic_source_ffmpeg: 'Вихідний код і скрипти збірки для Windows:',
       lic_copy_link: 'Копіювати посилання', lic_link_copied: 'Посилання скопійовано в буфер обміну',      copy_frame: 'Копіювати знімок', save_frame: 'Зберегти знімок', frame_copied: 'Знімок скопійовано в буфер обміну',
       search_queue: 'Пошук у череді', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череду',
-      subtitles_hidden: 'Субтитри приховано', load_subtitle: 'Загрузити субтитри', delay: 'Затримка',
+      subtitles_hidden: 'Субтитри приховано', load_subtitle: 'Завантажити субтитри', delay: 'Затримка',
       off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Фонове відтворення', default_label: 'Типово',
       sort_queue: 'Сортувати черед', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Сортовано від А до Я', sort_za: 'Сортовано від Я до А',
       sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Повернути',
@@ -639,7 +639,7 @@
     control_style_desc: 'Прості значки або тьмяні плашки.', style_clean_d2: 'Прості білі значки',
     style_bubbly_d2: 'Тьмяні круглі плашки', shortcuts_open: 'Скорочення клавіш',
     about_updates: 'Оновлення', about_uptodate: 'Ви маєте останню відміну', about_checked: 'Щойно перевірено',
-    about_check: 'Перевірити оновлення', about_check_desc: 'Загружає й встановлює з GitHub Releases.',
+    about_check: 'Перевірити оновлення', about_check_desc: 'Завантажує та встановлює з GitHub Releases.',
     about_licences: 'Ліцензії', about_view: 'Переглянути ліцензію', about_third: 'Інші складники',
     about_third_desc: 'Відкриті складники Reyna.', about_view_licences: 'Переглянути ліцензії', about_nw: 'GPL 3.0 · без гарантій',
     mini_player: 'Малограй', pip: 'Зображення в зображенні', restore_window: 'Відновити вікно',
@@ -700,7 +700,7 @@
     lic_copy_link: 'Копіювати посилання', lic_link_copied: 'Посилання скопійовано в кишеньку',
     copy_frame: 'Копіювати знімок', save_frame: 'Зберегти знімок', frame_copied: 'Знімок скопійовано в кишеньку',
     search_queue: 'Пошук', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череду',
-    subtitles_hidden: 'Підписи приховано', load_subtitle: 'Загрузити підписи', delay: 'Затримка',
+    subtitles_hidden: 'Підписи приховано', load_subtitle: 'Завантажити підписи', delay: 'Затримка',
     off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Тлове відтворення', default_label: 'Звичайно',
     sort_queue: 'Упорядкувати черед', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Упорядковано від А до Я', sort_za: 'Упорядковано від Я до А',
     sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Повернути',
@@ -749,7 +749,7 @@
     about_checking: 'Перевірка оновлень...',
     about_found: 'Є нова відміна {v}',
     about_install: 'Оновити',
-    about_downloading: 'Загрузка...',
+    about_downloading: 'Завантаження...',
     about_error: 'Не вдалося перевірити оновлення',
     about_uptodate_title: 'Ви маєте останню відміну',
     about_checked_now: 'Щойно перевірено',
@@ -805,13 +805,13 @@
     transcribe_language: 'Мова',
     transcribe_auto: 'Визначити',
     transcribe_model: 'Модель',
-    transcribe_model_base: 'Звичайна (прудка, загрузка 141 МБ)',
-    transcribe_model_small: 'Мала (краща, загрузка 465 МБ)',
+    transcribe_model_base: 'Звичайна (прудка, завантаження 141 МБ)',
+    transcribe_model_small: 'Мала (краща, завантаження 465 МБ)',
     transcribe_model_state: 'Модель загружається під час першого використання.',
     transcribe_start: 'Розпізнати',
     transcribe_running: 'Розпізнавання...',
     transcribe_done: 'Письмо збережено',
-    transcribe_no_engine: 'Немає рушія мовлення. Він загрузиться під час першого використання.',
+    transcribe_no_engine: 'Немає рушія мовлення. Він завантажиться під час першого використання.',
     display_title: 'Розмір',
     display_zoom: 'Збільшення',
     display_aspect: 'Домірність',
@@ -870,7 +870,7 @@
   });
   Object.assign(I18N.uk, {
     profile_label: 'Обліковка', profile_desc: 'Управління, тло, підписи та відтворення', profile_default: 'Звичайна', profile_mine: 'Моя обліковка',
-    profile_new: 'Нова', profile_export: 'Зберегти', profile_import: 'Загрузити', profile_reset: 'Скинути', profile_delete: 'Видалити',
+    profile_new: 'Нова', profile_export: 'Зберегти', profile_import: 'Завантажити', profile_reset: 'Скинути', profile_delete: 'Видалити',
     profile_name_title: 'Ім’я обліковки', profile_name_edit: 'Змінити ім’я', profile_name_ph: 'Наприклад, Вечірня', profile_name_desc: 'Ім’я зберігається в обліковці та її файлі.',
     profile_name_empty: 'Введіть ім’я обліковки.', profile_name_reserved: 'Це ім’я зарезервоване.', profile_exists: 'Обліковка з таким ім’ям уже є.',
     profile_created: 'Обліковку збережено', profile_imported: 'Обліковку імпортовано', profile_exported: 'Обліковку збережено у файл', profile_bad_file: 'Це не обліковка Reyna', profile_reset_done: 'Обліковку скинуто', profile_deleted: 'Обліковку видалено', profile_renamed: 'Обліковку перейменовано',
@@ -36815,6 +36815,10 @@
   Object.assign(I18N.uk, {"about_version":"0.1.24","whats_sub":"Reyna 0.1.24","whats_date":"v0.1.24 · 21 грудня 2026","wn_player":"Дошка та керування","wn_p1":"Вікно дошки стало ширшим, а обмеження у групі зникло.","wn_p2":"Кнопки у групі переносяться на наступний рядок, коли не влазять.","wn_p3":"У плеєрі кнопки спершу трохи зменшуються, а далі переносяться; жодна кнопка не ховається.","wn_subtitles":"Список мов","wn_s1":"Мови йдуть у такому порядку: англійська, українська, далі решта за абеткою.","wn_s2":"Польська більше не стоїть окремо зверху.","wn_s3":"Вибрана мова має градієнт у застосунку, а список одразу відкривається на ній.","wn_settings":"Вікно та випуск","wn_f1":"Попередження про заповнену групу зникло, а порожнього напису про дошку не додано.","wn_f2":"Вікно дошки відкривається ширшим, тому великі групи легше впорядкувати.","wn_f3":"Версія 0.1.24 опублікована у публічному каналі оновлень для вбудованого застосунку."});
   Object.assign(I18N.en, {"about_version":"0.1.25","whats_sub":"Reyna 0.1.25","whats_date":"v0.1.25 · 21 December 2026","wn_player":"Toolbar and controls","wn_p1":"The toolbar editor is now wider, and the five button group limit is gone.","wn_p2":"Buttons in a group wrap onto a second row whenever they do not fit.","wn_p3":"In the player, buttons shrink a little first and then wrap, so no button is hidden.","wn_subtitles":"Language list","wn_s1":"Language order now matches MarkIt: English, Ukrainian, then the same Google style script order used in MarkIt.","wn_s2":"Polish now sits in its normal place instead of being pinned above the other languages.","wn_s3":"The selected language keeps the app gradient, and the list opens on it.","wn_settings":"Window and release","wn_f1":"The old group full warning is gone, with no empty board message added.","wn_f2":"The toolbar editor opens wider, so bigger groups are easier to arrange.","wn_f3":"Version 0.1.25 is published on the public release feed for the built-in updater."});
   Object.assign(I18N.uk, {"about_version":"0.1.25","whats_sub":"Reyna 0.1.25","whats_date":"v0.1.25 · 21 грудня 2026","wn_player":"Дошка та керування","wn_p1":"Вікно дошки стало ширшим, а обмеження у групі більше немає.","wn_p2":"Кнопки у групі переносяться на другий рядок, якщо не влазять.","wn_p3":"У плеєрі кнопки спершу трохи зменшуються, а далі переносяться на другий рядок; жодна кнопка не ховається.","wn_subtitles":"Список мов","wn_s1":"Порядок мов тепер такий самий, як у MarkIt: англійська, українська, далі той самий порядок груп письма, що й у MarkIt.","wn_s2":"Польська більше не стоїть окремо над іншими мовами.","wn_s3":"Вибрана мова так само має градієнт у застосунку, а список одразу відкривається на ній.","wn_settings":"Вікно та випуск","wn_f1":"Попередження про заповнену групу більше немає, а порожнього напису про дошку не додано.","wn_f2":"Вікно дошки відкривається ширшим, тому великі групи впорядковувати легше.","wn_f3":"Версія 0.1.25 опублікована у публічному каналі оновлень для вбудованого застосунку."});
+  Object.assign(I18N.en, {"about_version":"0.1.26","whats_sub":"Reyna 0.1.26","whats_date":"v0.1.26 · 21 December 2026","wn_player":"Fullscreen and player","wn_p1":"Fullscreen now exits properly when you press the button or double-click the top bar again.","wn_p2":"Leaving fullscreen no longer snaps back into fullscreen after the window resize.","wn_p3":"The center play circle in Glass style is slimmer with a thinner ring.","wn_subtitles":"Window and updates","wn_s1":"Double-clicking the Home top bar no longer flashes black during the fullscreen change.","wn_s2":"Ukrainian update text now reads that Reyna downloads and installs from GitHub Releases.","wn_s3":"The Ukrainian downloading label now says Завантаження instead of the old wording.","wn_settings":"Wording and polish","wn_f1":"Other Ukrainian download labels now use proper Ukrainian wording too.","wn_f2":"The update action keeps working from the public release feed.","wn_f3":"Version 0.1.26 is published on the public release feed for the built-in updater."});
+  Object.assign(I18N.uk, {"about_version":"0.1.26","whats_sub":"Reyna 0.1.26","whats_date":"v0.1.26 · 21 грудня 2026","wn_player":"Повний екран і плеєр","wn_p1":"Повний екран тепер нормально вимикається кнопкою або повторним подвійним кліком по верхній смузі.","wn_p2":"Після виходу з повного екрана вікно більше не стрибає назад у повний екран.","wn_p3":"Центральний круг відтворення у стилі Скло став меншим, а обідок тоншим.","wn_subtitles":"Вікно й оновлення","wn_s1":"Подвійний клік по верхній смузі головного меню більше не блимає чорним.","wn_s2":"Опис оновлень в українському інтерфейсі тепер каже, що Reyna завантажує та встановлює з GitHub Releases.","wn_s3":"Напис завантаження тепер «Завантаження» замість старого.","wn_settings":"Тексти й дрібниці","wn_f1":"Інші українські написи завантаження теж переведені правильно.","wn_f2":"Оновлення й далі працює через публічний канал випусків.","wn_f3":"Версія 0.1.26 опублікована у публічному каналі оновлень для вбудованого застосунку."});
+  Object.assign(I18N.pl, {"about_version":"0.1.26","whats_sub":"Reyna 0.1.26","whats_date":"v0.1.26 · 21 grudnia 2026","wn_player":"Pełny ekran i odtwarzacz","wn_p1":"Pełny ekran znów wyłącza się poprawnie przyciskiem lub ponownym dwuklikiem na górnym pasku.","wn_p2":"Po wyjściu z pełnego ekranu okno nie wraca już samoczynnie do pełnego ekranu.","wn_p3":"Środkowe koło odtwarzania w stylu Szkło jest teraz mniejsze, a obwódka cieńsza.","wn_subtitles":"Okno i aktualizacje","wn_s1":"Dwuklik na górnym pasku ekranu głównego nie miga już na czarno.","wn_s2":"Ukraiński opis aktualizacji mówi teraz, że Reyna pobiera i instaluje z GitHub Releases.","wn_s3":"Ukraiński napis pobierania to teraz „Завантаження” zamiast starego.","wn_settings":"Teksty i drobiazgi","wn_f1":"Pozostałe ukraińskie napisy pobierania też są już poprawne.","wn_f2":"Aktualizacja nadal działa przez publiczny kanał wydań.","wn_f3":"Wersja 0.1.26 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
+  if (window.__REYNA_WN_I18N) Object.keys(window.__REYNA_WN_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_WN_I18N[lang]); });
   Object.assign(I18N.pl, {"about_version":"0.1.25","whats_sub":"Reyna 0.1.25","whats_date":"v0.1.25 · 21 grudnia 2026","wn_player":"Pasek narzędzi i sterowanie","wn_p1":"Okno edytora paska jest teraz szersze, a limit pięciu przycisków w grupie zniknął.","wn_p2":"Przyciski w grupie zawijają na drugi wiersz, ilekroć się nie mieszczą.","wn_p3":"W odtwarzaczu przyciski najpierw trochę się zmniejszają, a potem zawijają, więc żaden przycisk nie jest ukryty.","wn_subtitles":"Lista języków","wn_s1":"Kolejność języków jest teraz taka jak w MarkIt: angielski, ukraiński, a potem ta sama kolejność grup pisma co w MarkIt.","wn_s2":"Polski nie jest już przypięty nad innymi językami, tylko stoi na swoim miejscu.","wn_s3":"Wybrany język zachowuje gradient aplikacji, a lista otwiera się na nim.","wn_settings":"Okno i wydanie","wn_f1":"Stare ostrzeżenie o pełnej grupie zniknęło, a pusty komunikat o pasku nie został dodany.","wn_f2":"Edytor paska otwiera się szerzej, więc większe grupy łatwiej ułożyć.","wn_f3":"Wersja 0.1.25 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
   if (window.__REYNA_WN_I18N) Object.keys(window.__REYNA_WN_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_WN_I18N[lang]); });
   Object.assign(I18N.pl, {"about_version":"0.1.24","whats_sub":"Reyna 0.1.24","whats_date":"v0.1.24 · 21 grudnia 2026","wn_player":"Pasek narzędzi i sterowanie","wn_p1":"Okno edytora paska jest szersze, a limit pięciu przycisków w grupie zniknął.","wn_p2":"Przyciski w grupie zawijają na kolejny wiersz, gdy się nie mieszczą.","wn_p3":"W odtwarzaczu przyciski najpierw się zmniejszają, a potem zawijają; żaden przycisk nie jest ukryty.","wn_subtitles":"Lista języków","wn_s1":"Kolejność języków to teraz angielski, ukraiński, a potem reszta alfabetycznie.","wn_s2":"Polski nie jest już przypięty nad innymi językami.","wn_s3":"Wybrany język nadal ma gradient aplikacji, a lista otwiera się na nim.","wn_settings":"Okno i wydanie","wn_f1":"Ostrzeżenie o pełnej grupie zniknęło, a pusty komunikat o pasku nie został dodany.","wn_f2":"Edytor paska otwiera się szerzej, więc większe grupy łatwiej ułożyć.","wn_f3":"Wersja 0.1.24 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
@@ -40241,12 +40245,15 @@
       }
     });
   }
+  let fullscreenGuardUntil = 0;
   async function toggleFullscreen(force) {
     const next = force === undefined ? !P.isFs : !!force;
     if (next === P.isFs) return;
+    fullscreenGuardUntil = Date.now() + 1200;
     P.isFs = next;
     applyFullscreenUi();
     try { if (appWindow) await appWindow.setFullscreen(next); } catch {}
+    fullscreenGuardUntil = Math.max(fullscreenGuardUntil, Date.now() + 500);
     closePopovers();
     setTimeout(repositionOpenPopovers, 60);
     setTimeout(syncFullscreenState, 180);
@@ -42943,8 +42950,8 @@
         saveWindowBounds();
         syncFullscreenState();
         refreshSegIndicators();
-        if (!IS_SETTINGS_WINDOW && appWindow && typeof appWindow.isMaximized === 'function') {
-          appWindow.isMaximized().then((m) => { if (m && !P.isFs) toggleFullscreen(true); }).catch(() => {});
+        if (!IS_SETTINGS_WINDOW && appWindow && typeof appWindow.isMaximized === 'function' && Date.now() > fullscreenGuardUntil) {
+          appWindow.isMaximized().then((m) => { if (m && !P.isFs && Date.now() > fullscreenGuardUntil) toggleFullscreen(true); }).catch(() => {});
         }
       }, 140);
     };

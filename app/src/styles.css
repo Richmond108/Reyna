@@ -3150,3 +3150,16 @@ html.settings-window.is-maximized body { background: #07060D !important; }
 .player.tb-denser .controls .play-btn { width: 50px !important; height: 50px !important; }
 .player.tb-denser .controls .vol { height: 34px; }
 .player.tb-denser .controls .speed-ctl { height: 32px; }
+/* Glass play circle: slimmer size and thinner ring. */
+.player.style-glass .play-btn {
+  width: 56px;
+  height: 56px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .42), inset 0 0 0 1px rgb(255 255 255 / .14), 0 0 0 1px rgb(0 0 0 / .48), 0 6px 18px rgb(0 0 0 / .36);
+}
+.player.style-glass .play-btn .ic { width: 25px; height: 25px; }
+
+/* No black flash while the window changes size in fullscreen or resize. */
+html.is-resizing:not(.settings-window),
+html.is-resizing:not(.settings-window) body {
+  background-color: #07060D !important;
+}
