@@ -752,7 +752,7 @@
     about_checking: 'Перевірка оновлень...',
     about_found: 'Є нова відміна {v}',
     about_install: 'Оновити',
-    about_downloading: 'Завантаження',
+    about_downloading: 'Загрузка',
     about_error: 'Не вдалося перевірити оновлення',
     about_uptodate_title: 'Ви маєте останню відміну',
     about_checked_now: 'Щойно перевірено',
@@ -38553,9 +38553,11 @@
   let lazyFallbackRaf = 0;
   const LAZY_ROOT_MARGIN = '320px 0px';
 
-  function thumbKey(path, item) {
+  function thumbKey(path, item, time) {
     const mt = item && item.mtime;
-    return mt === undefined || mt === null || mt === '' ? path : `${path}|${mt}`;
+    let key = mt === undefined || mt === null || mt === '' ? path : `${path}|${mt}`;
+    if (typeof time === 'number' && isFinite(time) && time > 0) key += `|t=${Math.floor(time)}`;
+    return key;
   }
   function isAudioItem(path, item) {
     return !!((item && item.kind === 'audio') || kindOf(path) === 'audio');
@@ -38633,21 +38635,23 @@
     }
     if (!nodes.size) durNodes.delete(item.path);
   }
-  function enqueueThumb(path, key, item) {
+  function enqueueThumb(path, key, item, time) {
     if (!path || !key || isAudioItem(path, item) || thumbCache.has(key) || thumbPending.has(key) || PREVIEW) return;
     thumbPending.add(key);
-    thumbQueue.push({ path, key });
+    const at = typeof time === 'number' && isFinite(time) && time > 0 ? Math.floor(time) : undefined;
+    thumbQueue.push({ path, key, time: at });
     pumpThumbs();
   }
-  function requestThumb(path, item) {
-    enqueueThumb(path, thumbKey(path, item), item);
+  function requestThumb(path, item, time) {
+    enqueueThumb(path, thumbKey(path, item, time), item, time);
   }
   function pumpThumbs() {
     while (thumbRunning < 2 && thumbQueue.length) {
       const job = thumbQueue.shift();
       const epoch = mediaEpoch;
       thumbRunning++;
-      invoke('media_thumb', { path: job.path }).then((data) => {
+      const args = job.time ? { path: job.path, time: job.time } : { path: job.path };
+      invoke('media_thumb', args).then((data) => {
         if (epoch !== mediaEpoch) return;
         thumbCache.set(job.key, data || null);
         if (data) applyThumb(job.key);
@@ -38717,9 +38721,12 @@
     const key = node.getAttribute('data-lazy-thumb');
     if (key) {
       const path = node.getAttribute('data-lazy-thumb-path') || key;
+      const timeAttr = node.getAttribute('data-lazy-thumb-time');
+      const time = timeAttr != null && timeAttr !== '' ? Number(timeAttr) : undefined;
       node.removeAttribute('data-lazy-thumb');
       node.removeAttribute('data-lazy-thumb-path');
-      enqueueThumb(path, key, null);
+      node.removeAttribute('data-lazy-thumb-time');
+      enqueueThumb(path, key, null, time);
     }
     const probePath = node.getAttribute('data-lazy-probe');
     if (probePath) {
@@ -38793,17 +38800,18 @@
     durNodes.clear();
     resetLazyObservers();
   }
-  function lazyThumbAttr(item) {
+  function lazyThumbAttr(item, time) {
     if (!item) return '';
     const path = item.path;
     if (isAudioItem(path, item)) return '';
-    const key = thumbKey(path, item);
+    const key = thumbKey(path, item, time);
     if (thumbCache.has(key)) return '';
-    return ` data-lazy-thumb="${escAttr(key)}" data-lazy-thumb-path="${escAttr(path)}"`;
+    const at = typeof time === 'number' && isFinite(time) && time > 0 ? Math.floor(time) : 0;
+    return ` data-lazy-thumb="${escAttr(key)}" data-lazy-thumb-path="${escAttr(path)}"${at ? ` data-lazy-thumb-time="${at}"` : ''}`;
   }
-  function lazyRowAttrs(item, withProbe = true) {
+  function lazyRowAttrs(item, withProbe = true, time) {
     if (!item) return '';
-    let attrs = lazyThumbAttr(item);
+    let attrs = lazyThumbAttr(item, time);
     if (withProbe && !item.duration && !probeDone.has(item.path) && !probeQueued.has(item.path)) attrs += ` data-lazy-probe="${escAttr(item.path)}"`;
     return attrs;
   }
@@ -39097,7 +39105,8 @@
     unindexThumbNodes(wrap);
     wrap.innerHTML = list.map((r) => {
       const item = resumeItem(r);
-      const key = thumbKey(r.path, item);
+      const seek = r.position > 1 ? Math.floor(r.position) : 0;
+      const key = thumbKey(r.path, item, seek);
       const thumb = thumbCache.get(key);
       const total = r.duration || item.duration || 0;
       const pct = total > 0 ? Math.min(100, Math.max(0, (r.position / total) * 100)) : 0;
@@ -39106,7 +39115,7 @@
       if (remaining) metaParts.push(t('min_left', { n: remaining }));
       const res = resLabel(item);
       if (res) metaParts.push(res);
-      return `<div class="card" data-card-play="${escAttr(r.path)}" role="button" tabindex="0"${lazyRowAttrs(item)}>
+      return `<div class="card" data-card-play="${escAttr(r.path)}" role="button" tabindex="0"${lazyRowAttrs(item, true, seek)}>
         <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img data-thumb-path="${escAttr(r.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
           <button class="card-x" data-card-x="${escAttr(r.path)}" title="${escAttr(t('remove'))}"><svg class="ic"><use href="#i-close"/></svg></button>
         </div>
@@ -39192,19 +39201,15 @@
   }
   function showHomeMenu(path, x, y) {
     closeHomeMenu();
-    const item = library.find((i) => i.path === path);
-    const fav = !!(item && Array.isArray(settings.favorites) && settings.favorites.includes(path));
+    const unseen = !!resumeMap[path];
     const node = el('div', 'ctx-menu', `
       <button class="menu-item" data-hm="play" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-play"/></svg><span>${esc(t('play'))}</span></button>
       <button class="menu-item" data-hm="play-audio" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-volume"/></svg><span>${esc(t('play_as_audio'))}</span></button>
       <button class="menu-item" data-hm="enqueue" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-queue"/></svg><span>${esc(t('enqueue'))}</span></button>
       <div class="menu-sep"></div>
-      <button class="menu-item${fav ? ' is-on' : ''}" data-hm="favorite" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-check"/></svg><span>${esc(t('add_favorite'))}</span><svg class="mi-check"><use href="#i-check"/></svg></button>
-      <button class="menu-item" data-hm="playlist" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-list"/></svg><span>${esc(t('add_playlist'))}</span></button>
-      <button class="menu-item" data-hm="video-playlist" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-grid"/></svg><span>${esc(t('add_video_playlist'))}</span></button>
-      <button class="menu-item" data-hm="unseen" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-refresh"/></svg><span>${esc(t('mark_unseen'))}</span></button>
-      <div class="menu-sep"></div>
+      ${unseen ? `<button class="menu-item" data-hm="unseen" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-refresh"/></svg><span>${esc(t('mark_unseen'))}</span></button>` : ''}
       <button class="menu-item" data-hm="folder" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-folder-open"/></svg><span>${esc(t('open_containing'))}</span></button>
+      <div class="menu-sep"></div>
       <button class="menu-item danger" data-hm="delete" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-trash"/></svg><span>${esc(t('delete_file'))}</span></button>
       <button class="menu-item" data-hm="info" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-info"/></svg><span>${esc(t('media_info'))}</span></button>
     `);
@@ -39240,24 +39245,6 @@
       P.queue.push(queueEntry(item));
       renderQueue();
       toast(esc(t('queued')));
-      return;
-    }
-    if (a === 'favorite') {
-      if (!Array.isArray(settings.favorites)) settings.favorites = [];
-      const i = settings.favorites.indexOf(path);
-      if (i >= 0) { settings.favorites.splice(i, 1); toast(esc(t('fav_removed'))); }
-      else { settings.favorites.push(path); toast(esc(t('fav_added'))); }
-      saveSettings();
-      return;
-    }
-    if (a === 'playlist' || a === 'video-playlist') {
-      if (!['default', 'minimal', 'custom'].includes(settings.toolbarPreset)) settings.toolbarPreset = 'default';
-    if (!settings.playlists || typeof settings.playlists !== 'object') settings.playlists = {};
-      const key = a === 'video-playlist' ? 'video' : 'playlist';
-      if (!Array.isArray(settings.playlists[key])) settings.playlists[key] = [];
-      if (!settings.playlists[key].includes(path)) settings.playlists[key].push(path);
-      saveSettings();
-      toast(esc(t(a === 'video-playlist' ? 'video_playlist_added' : 'playlist_added')));
       return;
     }
     if (a === 'unseen') {

@@ -7,6 +7,7 @@ use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::{Mutex, OnceLock};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde_json::json;
 use tauri::{AppHandle, Emitter, Manager};
@@ -795,8 +796,38 @@ pub fn recording_path(stem: String) -> Result<String, String> {
     Ok(out.to_string_lossy().to_string())
 }
 
-/// Copy source metadata (except date fields) into a finished MP4 recording.
-/// Streams are copied without re-encoding; the temp file replaces the original on success.
+fn iso_utc_from_secs(secs: u64) -> String {
+    let days = (secs / 86_400) as i64;
+    let rem = (secs % 86_400) as u64;
+    let hour = rem / 3_600;
+    let minute = (rem % 3_600) / 60;
+    let second = rem % 60;
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let mut year = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = doy - (153 * mp + 2) / 5 + 1;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    if month <= 2 {
+        year += 1;
+    }
+    format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}.000000Z")
+}
+
+fn iso_utc_now() -> String {
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    iso_utc_from_secs(secs)
+}
+
+/// Copy source metadata into a finished MP4 recording. Streams are copied
+/// without re-encoding; date fields become the recording time and comment is
+/// dropped. The temp file replaces the original on success.
 #[tauri::command(async)]
 pub async fn finalize_recording(
     app: AppHandle,
@@ -825,6 +856,8 @@ pub async fn finalize_recording(
             .map(|s| s.to_string_lossy().to_string())
             .unwrap_or_else(|| "recording".to_string());
         let tmp = unique_file(&parent, &stem, "_meta", ".mp4");
+        let stamped = iso_utc_now();
+        let stamped_day = stamped.get(..10).unwrap_or(&stamped).to_string();
         let mut cmd = Command::new(&ffmpeg);
         cmd.args(["-y", "-hide_banner", "-loglevel", "error", "-i"])
             .arg(&rec)
@@ -837,13 +870,16 @@ pub async fn finalize_recording(
                 "1",
                 "-c",
                 "copy",
+                "-copyinkf",
                 "-movflags",
                 "+faststart",
                 "-metadata",
-                "date=",
-                "-metadata",
-                "creation_time=",
             ])
+            .arg(format!("date={stamped_day}"))
+            .arg("-metadata")
+            .arg(format!("creation_time={stamped}"))
+            .arg("-metadata")
+            .arg("comment=")
             .arg(&tmp)
             .stdin(Stdio::null())
             .stdout(Stdio::null())
@@ -975,5 +1011,12 @@ mod path_safety_tests {
         assert!(reject_transcript_overwrite(&srt_src, &dir.join("TALK")).is_err());
 
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn utc_date_format_matches_known_times() {
+        assert_eq!(iso_utc_from_secs(0), "1970-01-01T00:00:00.000000Z");
+        assert_eq!(iso_utc_from_secs(1_700_000_000), "2023-11-14T22:13:20.000000Z");
+        assert_eq!(iso_utc_from_secs(1_709_164_800), "2024-02-29T00:00:00.000000Z");
     }
 }

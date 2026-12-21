@@ -1014,8 +1014,8 @@ async fn media_probe(app: AppHandle, path: String) -> Result<Value, String> {
 }
 
 #[tauri::command]
-async fn media_thumb(app: AppHandle, path: String) -> Result<Option<String>, String> {
-    offload("thumbnail", move || media::thumbnail(&app, &path)).await
+async fn media_thumb(app: AppHandle, path: String, time: Option<f64>) -> Result<Option<String>, String> {
+    offload("thumbnail", move || media::thumbnail(&app, &path, time)).await
 }
 
 #[tauri::command(async)]

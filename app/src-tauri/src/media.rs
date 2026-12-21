@@ -550,7 +550,7 @@ fn b64(data: &[u8]) -> String {
     out
 }
 
-pub fn thumbnail(app: &AppHandle, path: &str) -> Result<Option<String>, String> {
+pub fn thumbnail(app: &AppHandle, path: &str, time: Option<f64>) -> Result<Option<String>, String> {
     let p = Path::new(path);
     if !p.is_file() {
         return Ok(None);
@@ -574,10 +574,14 @@ pub fn thumbnail(app: &AppHandle, path: &str) -> Result<Option<String>, String> 
         .map(|d| d.as_secs())
         .unwrap_or(0);
     let size = meta.as_ref().map(|m| m.len()).unwrap_or(0);
+    let resume = time.filter(|t| t.is_finite() && *t > 0.0);
     let mut hasher = DefaultHasher::new();
     path.hash(&mut hasher);
     mtime.hash(&mut hasher);
     size.hash(&mut hasher);
+    if let Some(t) = resume {
+        ((t * 1000.0).round() as u64).hash(&mut hasher);
+    }
     let key = format!("{:016x}", hasher.finish());
     let out_path = cache_dir.join(format!("{key}.jpg"));
 
@@ -590,7 +594,16 @@ pub fn thumbnail(app: &AppHandle, path: &str) -> Result<Option<String>, String> 
             .unwrap_or(0);
         let job_dir = cache_dir.join(format!("job-{key}-{}-{stamp}-{seq}", std::process::id()));
         let mut made = false;
-        for seek in ["6", "1", "0"] {
+        let mut seeks: Vec<String> = Vec::new();
+        if let Some(t) = resume {
+            seeks.push(format!("{t:.3}"));
+        }
+        for s in ["6", "1", "0"] {
+            if !seeks.iter().any(|x| x == s) {
+                seeks.push(s.to_string());
+            }
+        }
+        for seek in seeks {
             let _ = std::fs::remove_dir_all(&job_dir);
             if std::fs::create_dir_all(&job_dir).is_err() {
                 break;
