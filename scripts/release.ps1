@@ -9,13 +9,22 @@ Run after a signed `npx tauri build`:
 
 What it does
   1. Refuses a dirty working tree.
-  2. Refuses missing build artifacts or signatures.
-  3. Reads the version from app\src-tauri\Cargo.toml.
-  4. Ensures GitHub release v<version> exists on the private repo and uploads
-     the signed NSIS installer plus its .sig.
-  5. Writes latest.json for platform windows-x86_64-nsis.
-  6. Commits latest.json to main and pushes it, then reads it back.
-  7. Returns to the starting branch.
+  2. Reads the version from app\src-tauri\Cargo.toml and refuses missing build
+     artifacts or signatures.
+  3. Fetches origin/main and verifies that origin/main's Cargo.toml (plus
+     tauri.conf.json and package.json) already carries this version, so tags and
+     releases never point at an old commit.
+  4. Builds latest.json in a temp folder with public download URLs:
+       https://github.com/<owner>/<repo>/releases/download/v<version>/<installer>
+     for platform keys windows-x86_64-nsis and windows-x86_64.
+  5. Creates (or safely reuses) the GitHub release for tag v<version> targeting
+     the verified origin/main commit. New releases are created as drafts; the
+     installer, its .sig, and latest.json are uploaded to the release, verified
+     present, and only then is the release published (draft=false, prerelease=false).
+  6. Does not commit or push anything. A stale tracked latest.json on main is
+     never touched.
+  7. -DryRun writes the manifest with the public URL offline and makes no GitHub
+     API calls.
 #>
 [CmdletBinding()]
 param(
@@ -31,19 +40,45 @@ $scratch = Join-Path $env:TEMP 'reyna-release'
 
 function Fail([string]$m) { Write-Output "FATAL: $m"; exit 1 }
 function Log([string]$m) { Write-Output $m }
-function Quiet-Git {
-  param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Rest)
+
+function Get-GitFile([string]$Spec) {
   $prev = $ErrorActionPreference
   $ErrorActionPreference = 'Continue'
-  try { & git -C $root @Rest 2>$null | Out-Null }
-  finally { $ErrorActionPreference = $prev }
+  try {
+    $lines = @(& git -C $root show $Spec 2>$null)
+    $code = $LASTEXITCODE
+  } finally { $ErrorActionPreference = $prev }
+  if ($code -ne 0) { return $null }
+  return ($lines -join "`n")
+}
+
+function Get-RemoteTagCommit([string]$Tag) {
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try {
+    $lines = @(& git -C $root ls-remote --tags origin "refs/tags/$Tag" "refs/tags/$Tag^{}" 2>$null)
+    $code = $LASTEXITCODE
+  } finally { $ErrorActionPreference = $prev }
+  if ($code -ne 0) { Fail "git ls-remote for tag $Tag failed" }
+  $direct = $null
+  $peeled = $null
+  foreach ($line in $lines) {
+    if ($line -match '^([0-9a-fA-F]{40})\s+(.+)$') {
+      $sha = $Matches[1]
+      $ref = $Matches[2].Trim()
+      if ($ref -eq "refs/tags/$Tag^{}") { $peeled = $sha }
+      elseif ($ref -eq "refs/tags/$Tag") { $direct = $sha }
+    }
+  }
+  if ($peeled) { return $peeled }
+  return $direct
 }
 
 $remoteUrl = (git -C $root remote get-url origin 2>$null)
 if ($LASTEXITCODE -ne 0 -or -not $remoteUrl) { Fail 'no origin remote' }
 if ($remoteUrl -match 'github\.com[:/]([^/]+)/([^/]+?)(\.git)?$') { $Repo = "$($Matches[1])/$($Matches[2])" }
 else { Fail "origin is not github.com: $remoteUrl" }
-Log "repo      : $Repo (private)"
+Log "repo      : $Repo"
 
 # 1. dirty tree refuses
 $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
@@ -85,6 +120,83 @@ if ($txt -notlike 'untrusted comment:*') { Fail "not a minisign signature: $sigP
 Log 'artifacts : NSIS installer and signature present'
 $nsisSig = $rawSig
 
+$tag = "v$version"
+$installerName = Split-Path -Leaf $nsis
+$sigName = Split-Path -Leaf $sigPath
+$publicUrl = "https://github.com/$Repo/releases/download/$tag/$installerName"
+$pubDate = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+function New-Manifest([string]$url) {
+  return [ordered]@{
+    version  = $version
+    notes    = $Notes
+    pub_date = $pubDate
+    platforms = [ordered]@{
+      'windows-x86_64-nsis' = [ordered]@{ signature = $nsisSig; url = $url }
+      'windows-x86_64'      = [ordered]@{ signature = $nsisSig; url = $url }
+    }
+  }
+}
+function Write-Manifest($m, $path) {
+  $dir = Split-Path -Parent $path
+  if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+  [IO.File]::WriteAllText($path, ($m | ConvertTo-Json -Compress -Depth 6), (New-Object System.Text.UTF8Encoding($false)))
+}
+
+if ($DryRun) {
+  if (-not $OutPath) { $OutPath = Join-Path $scratch 'latest.dryrun.json' }
+  Write-Manifest (New-Manifest $publicUrl) $OutPath
+  $parsed = Get-Content -LiteralPath $OutPath -Raw | ConvertFrom-Json
+  if ($parsed.version -ne $version) { Fail 'dry run manifest version mismatch' }
+  foreach ($key in @('windows-x86_64-nsis', 'windows-x86_64')) {
+    $u = $parsed.platforms.$key.url
+    if ($u -ne $publicUrl) { Fail "dry run manifest $key url mismatch: $u" }
+    if ($u -match 'api\.github\.com') { Fail "dry run manifest $key uses an api.github.com url" }
+  }
+  Log "dry run   : manifest written to $OutPath"
+  Log "           version=$($parsed.version) pub_date=$($parsed.pub_date)"
+  Log "           url=$publicUrl"
+  Log 'dry run   : offline, nothing was tagged, released, committed or pushed'
+  exit 0
+}
+
+# 4. fetch origin/main and verify it already contains this version
+$prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+& git -C $root fetch origin '+refs/heads/main:refs/remotes/origin/main' 2>$null | Out-Null
+$fetchCode = $LASTEXITCODE
+$ErrorActionPreference = $prev
+if ($fetchCode -ne 0) { Fail 'git fetch origin main failed' }
+$mainSha = [string](git -C $root rev-parse --verify 'origin/main^{commit}' 2>$null)
+$mainSha = $mainSha.Trim()
+if ($LASTEXITCODE -ne 0 -or $mainSha -notmatch '^[0-9a-fA-F]{40}$') { Fail 'origin/main not found' }
+Log "origin    : main at $mainSha"
+
+$remoteCargo = Get-GitFile 'origin/main:app/src-tauri/Cargo.toml'
+if ($null -eq $remoteCargo) { Fail 'cannot read app/src-tauri/Cargo.toml from origin/main' }
+if ($remoteCargo -notmatch '(?ms)^\[package\][^\[]*?^version\s*=\s*"([^"]+)"') { Fail 'no version in origin/main:app/src-tauri/Cargo.toml' }
+$mainCargoVersion = $Matches[1]
+if ($mainCargoVersion -ne $version) {
+  Fail "origin/main is not at version $version (app/src-tauri/Cargo.toml has $mainCargoVersion); merge development into main and push before releasing"
+}
+
+$remoteTauri = Get-GitFile 'origin/main:app/src-tauri/tauri.conf.json'
+if ($null -eq $remoteTauri) { Fail 'cannot read app/src-tauri/tauri.conf.json from origin/main' }
+try { $tauriConf = $remoteTauri | ConvertFrom-Json } catch { Fail 'invalid origin/main:app/src-tauri/tauri.conf.json' }
+$mainTauriVersion = [string]$tauriConf.version
+if (-not $mainTauriVersion) { Fail 'no version in origin/main:app/src-tauri/tauri.conf.json' }
+if ($mainTauriVersion -ne $version) {
+  Fail "origin/main is not at version $version (app/src-tauri/tauri.conf.json has $mainTauriVersion); merge development into main and push before releasing"
+}
+
+$remotePkg = Get-GitFile 'origin/main:app/package.json'
+if ($null -eq $remotePkg) { Fail 'cannot read app/package.json from origin/main' }
+try { $pkgConf = $remotePkg | ConvertFrom-Json } catch { Fail 'invalid origin/main:app/package.json' }
+$mainPkgVersion = [string]$pkgConf.version
+if (-not $mainPkgVersion) { Fail 'no version in origin/main:app/package.json' }
+if ($mainPkgVersion -ne $version) {
+  Fail "origin/main is not at version $version (app/package.json has $mainPkgVersion); merge development into main and push before releasing"
+}
+Log "verified  : origin/main carries $version in Cargo.toml, tauri.conf.json and package.json"
+
 function Get-Token {
   if ($env:GITHUB_TOKEN) { return $env:GITHUB_TOKEN }
   $q = "protocol=https`nhost=github.com`n`n"
@@ -106,62 +218,71 @@ function Invoke-Gh($Method, $Uri, $Headers, $Body, $InFile, $ContentType, $Allow
     Fail "$Method $Uri -> HTTP $sc"
   }
 }
-function Asset-Url($id) { "https://api.github.com/repos/$Repo/releases/assets/$id" }
-
-$pubDate = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
-function New-Manifest([string]$url) {
-  return [ordered]@{
-    version  = $version
-    notes    = $Notes
-    pub_date = $pubDate
-    platforms = [ordered]@{
-      'windows-x86_64-nsis' = [ordered]@{ signature = $nsisSig; url = $url }
-      'windows-x86_64'      = [ordered]@{ signature = $nsisSig; url = $url }
-    }
-  }
-}
-function Write-Manifest($m, $path) {
-  $dir = Split-Path -Parent $path
-  if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
-  [IO.File]::WriteAllText($path, ($m | ConvertTo-Json -Compress -Depth 6), (New-Object System.Text.UTF8Encoding($false)))
-}
-
-if ($DryRun) {
-  if (-not $OutPath) { $OutPath = Join-Path $scratch 'latest.dryrun.json' }
-  Write-Manifest (New-Manifest (Asset-Url 0)) $OutPath
-  $parsed = Get-Content -LiteralPath $OutPath -Raw | ConvertFrom-Json
-  if ($parsed.version -ne $version) { Fail 'dry run manifest version mismatch' }
-  Log "dry run   : manifest written to $OutPath"
-  Log "           version=$($parsed.version) pub_date=$($parsed.pub_date)"
-  Log 'dry run   : nothing was tagged, released, committed or pushed'
-  exit 0
-}
 
 $token = Get-Token
 if (-not $token) { Fail 'no github.com credential - set GITHUB_TOKEN' }
 $H = @{ Authorization = "Bearer $token"; Accept = 'application/vnd.github+json'; 'User-Agent' = "reyna-release/$version"; 'X-GitHub-Api-Version' = '2022-11-28' }
 
-Quiet-Git fetch origin main
-if ($LASTEXITCODE -ne 0) { Fail 'git fetch origin main failed' }
-$mainSha = (git -C $root rev-parse origin/main)
-if (-not $mainSha) { Fail 'origin/main not found' }
+function Assert-ReleaseTarget($Rel, [string]$Tag, [string]$MainSha) {
+  if ($Rel.tag_name -ne $Tag) { Fail "existing release id $($Rel.id) has tag '$($Rel.tag_name)', expected '$Tag'" }
+  $tc = [string]$Rel.target_commitish
+  $tagCommit = Get-RemoteTagCommit $Tag
+  if ($Rel.draft) {
+    if ($tc -match '^[0-9a-fA-F]{40}$') {
+      if ($tc -ne $MainSha) { Fail "existing draft release $Tag targets commit $tc, but verified origin/main is $MainSha; refusing to reuse it" }
+    } elseif ($tc -in @('main', 'refs/heads/main')) {
+      if ($tagCommit -and $tagCommit -ne $MainSha) { Fail "existing draft release $Tag has tag $Tag at $tagCommit, not verified origin/main $MainSha; refusing to reuse it" }
+    } else {
+      Fail "existing draft release $Tag has target '$tc'; expected verified origin/main $MainSha; refusing to reuse it"
+    }
+  } else {
+    if ($tc -match '^[0-9a-fA-F]{40}$' -and $tc -ne $MainSha) {
+      Fail "existing release $Tag targets commit $tc, but verified origin/main is $MainSha; refusing to reuse it"
+    }
+    if (-not $tagCommit) { Fail "existing release $Tag has no tag on origin; cannot verify its target commit" }
+    if ($tagCommit -ne $MainSha) {
+      Fail "existing release $Tag points at tag commit $tagCommit, but verified origin/main is $MainSha; refusing to reuse it"
+    }
+  }
+}
 
-$tag = "v$version"
-$rel = Invoke-Gh 'Get' "https://api.github.com/repos/$Repo/releases/tags/$tag" $H $null $null $null $true
+$list = Invoke-Gh 'Get' "https://api.github.com/repos/$Repo/releases?per_page=100" $H $null $null $null $false
+$allReleases = @($list.content | ConvertFrom-Json)
+$matching = @($allReleases | Where-Object { $_.tag_name -eq $tag })
 $release = $null
-if ($rel.ok) { $release = $rel.content | ConvertFrom-Json; Log "release   : $tag exists (id $($release.id))" }
-else {
-  $body = @{ tag_name = $tag; target_commitish = $mainSha; name = "Reyna $tag"; body = $Notes; draft = $false; prerelease = $false } | ConvertTo-Json
+if ($matching.Count -gt 0) {
+  $published = @($matching | Where-Object { -not $_.draft })
+  if ($published.Count -gt 0) { $release = $published[0] } else { $release = $matching[0] }
+  if ($matching.Count -gt 1) { Log "release   : warning - $($matching.Count) releases found for $tag; using id $($release.id)" }
+  Assert-ReleaseTarget $release $tag $mainSha
+  if (-not $release.draft -and $release.prerelease) { Fail "existing release $tag is a prerelease; refusing to reuse it" }
+  $state = 'draft'
+  if (-not $release.draft) { $state = 'published' }
+  Log "release   : reusing existing $state $tag (id $($release.id), target matches origin/main)"
+} else {
+  $existingTagCommit = Get-RemoteTagCommit $tag
+  if ($existingTagCommit) {
+    if ($existingTagCommit -ne $mainSha) {
+      Fail "tag $tag already exists on origin at $existingTagCommit, not at verified origin/main $mainSha; delete or fix that tag before releasing"
+    }
+    Log "tag       : $tag already exists at verified origin/main $mainSha"
+  }
+  $body = @{ tag_name = $tag; target_commitish = $mainSha; name = "Reyna $tag"; body = $Notes; draft = $true; prerelease = $false } | ConvertTo-Json
   $created = Invoke-Gh 'Post' "https://api.github.com/repos/$Repo/releases" $H $body $null $null $false
   $release = $created.content | ConvertFrom-Json
-  Log "release   : created $tag (id $($release.id))"
+  if (-not $release.id) { Fail "release creation for $tag returned no id" }
+  Log "release   : created draft $tag (id $($release.id), target $mainSha)"
 }
+
+$manifestPath = Join-Path $scratch 'latest.json'
+Write-Manifest (New-Manifest $publicUrl) $manifestPath
 
 $have = @{}
 foreach ($a in $release.assets) { $have[$a.name] = $a.id }
 $uploads = [ordered]@{
-  (Split-Path -Leaf $nsis)       = $nsis
-  (Split-Path -Leaf $sigPath)    = $sigPath
+  $installerName = $nsis
+  $sigName       = $sigPath
+  'latest.json'  = $manifestPath
 }
 foreach ($name in $uploads.Keys) {
   if ($have.ContainsKey($name)) {
@@ -172,71 +293,45 @@ foreach ($name in $uploads.Keys) {
   } else { Log "asset     : uploading $name ..." }
   $up = Invoke-Gh 'Post' "https://uploads.github.com/repos/$Repo/releases/$($release.id)/assets?name=$([uri]::EscapeDataString($name))" $H $null $uploads[$name] 'application/octet-stream' $false
   $a = $up.content | ConvertFrom-Json
+  if (-not $a.id -or $a.name -ne $name) { Fail "upload of $name did not return the expected asset" }
   $have[$name] = $a.id
 }
-$rel2 = Invoke-Gh 'Get' "https://api.github.com/repos/$Repo/releases/tags/$tag" $H $null $null $null $false
-$release = $rel2.content | ConvertFrom-Json
-$have = @{}
-foreach ($a in $release.assets) { $have[$a.name] = $a.id }
-$nsisName = Split-Path -Leaf $nsis
-if (-not $have.ContainsKey($nsisName)) { Fail "release $tag has no $nsisName" }
-$assetId = $have[$nsisName]
-Log "urls      : $(Asset-Url $assetId)"
 
-$origBranch = (git -C $root branch --show-current)
-$manifestPath = Join-Path $root 'latest.json'
-$swapped = $false
-try {
-  if ($origBranch -ne 'main') {
-    $hasLocalMain = (git -C $root rev-parse --verify --quiet refs/heads/main 2>$null)
-    if ($hasLocalMain) { Quiet-Git checkout main }
-    else { Quiet-Git checkout -b main origin/main }
-    if ($LASTEXITCODE -ne 0) { Fail 'could not switch to main' }
-    $swapped = $true
-    Quiet-Git pull --ff-only origin main
-    if ($LASTEXITCODE -ne 0) { Fail 'local main is not fast-forwardable with origin/main' }
-    Log 'branch    : on main'
+# 5. verify all three assets are present on the release before publishing
+$relCheck = Invoke-Gh 'Get' "https://api.github.com/repos/$Repo/releases/$($release.id)" $H $null $null $null $false
+$release = $relCheck.content | ConvertFrom-Json
+$present = @{}
+foreach ($a in $release.assets) { $present[$a.name] = $a }
+foreach ($name in $uploads.Keys) {
+  if (-not $present.ContainsKey($name)) { Fail "release $tag is missing uploaded asset $name" }
+  if ([int64]$present[$name].size -le 0) { Fail "asset $name on release $tag is empty" }
+  if ($present[$name].PSObject.Properties.Name -contains 'state' -and $present[$name].state -ne 'uploaded') {
+    Fail "asset $name on release $tag has state '$($present[$name].state)', expected 'uploaded'"
   }
-  $m = New-Manifest (Asset-Url $assetId)
-  Write-Manifest $m $manifestPath
-  Quiet-Git add -- latest.json
-  $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-  $staged = @(git -C $root status --porcelain -- latest.json 2>$null)
-  $ErrorActionPreference = $prev
-  if ($staged.Count -eq 0) { Fail 'latest.json produced no change to commit' }
-  Quiet-Git commit -m "chore: update latest.json for v$version" -- latest.json
-  if ($LASTEXITCODE -ne 0) { Fail 'commit of latest.json failed' }
-  Quiet-Git push origin main
-  if ($LASTEXITCODE -ne 0) { Fail 'push of latest.json to origin/main failed' }
-  Log "commit    : latest.json committed and pushed to main for v$version"
-} finally {
-  if ($swapped -and $origBranch -and $origBranch -ne 'main') {
-    Quiet-Git checkout $origBranch
-    $prev = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    & git -C $root ls-files --error-unmatch latest.json 2>$null | Out-Null
-    $tracked = ($LASTEXITCODE -eq 0)
-    $ErrorActionPreference = $prev
-    if (-not $tracked -and (Test-Path $manifestPath)) { Remove-Item -LiteralPath $manifestPath -Force }
-    Log "branch    : back on $origBranch"
-  }
+  Log "asset     : $name verified present ($($present[$name].size) bytes)"
 }
 
-$verify = Invoke-Gh 'Get' "https://api.github.com/repos/$Repo/contents/latest.json?ref=main" $H $null $null $null $false
-$raw = $verify.content
-if ($raw -is [string] -and $raw.TrimStart().StartsWith('{')) {
-  try {
-    $probe = $raw | ConvertFrom-Json
-    if ($probe -and $probe.content) { $raw = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($probe.content -replace '\s', ''))) }
-  } catch { }
+if ($release.draft) {
+  $pubBody = @{ draft = $false; prerelease = $false; make_latest = 'true' } | ConvertTo-Json
+  $pub = Invoke-Gh 'Patch' "https://api.github.com/repos/$Repo/releases/$($release.id)" $H $pubBody $null $null $false
+  $release = $pub.content | ConvertFrom-Json
+  Log "release   : published $tag (id $($release.id))"
 }
-if ($raw -is [string] -and $raw -match '^[A-Za-z0-9+/=\r\n]+$') {
-  try { $raw = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($raw -replace '\s', ''))) } catch { }
+
+# 6. final verification: published (not draft, not prerelease) with all assets
+$relFinal = Invoke-Gh 'Get' "https://api.github.com/repos/$Repo/releases/$($release.id)" $H $null $null $null $false
+$final = $relFinal.content | ConvertFrom-Json
+if ($final.tag_name -ne $tag) { Fail "release $tag has unexpected tag '$($final.tag_name)'" }
+if ($final.draft) { Fail "release $tag is still a draft after publishing" }
+if ($final.prerelease) { Fail "release $tag is marked as a prerelease" }
+$finalNames = @($final.assets | ForEach-Object { $_.name })
+foreach ($name in $uploads.Keys) {
+  if ($finalNames -notcontains $name) { Fail "published release $tag is missing asset $name" }
 }
-$back = $raw | ConvertFrom-Json
-if ($back.version -ne $version) { Fail "main holds latest.json for $($back.version), not $version" }
-Log "verified  : contents/latest.json?ref=main reads version $($back.version)"
+Log "verified  : release $tag is published (draft=false, prerelease=false) with installer, sig and latest.json"
 Log ''
-Log "RELEASED  : $Repo v$version"
-Log "manifest  : https://api.github.com/repos/$Repo/contents/latest.json?ref=main"
-Log "installer : $(Asset-Url $assetId)"
+Log "RELEASED  : $Repo $tag"
+Log "release   : https://github.com/$Repo/releases/tag/$tag"
+Log "manifest  : https://github.com/$Repo/releases/latest/download/latest.json"
+Log "installer : $publicUrl"
 exit 0

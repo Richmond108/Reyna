@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,11 +25,11 @@
   <div id="pipShell">
     <div class="pip-shade"></div>
     <div class="pip-bar">
-      <button class="pip-btn" id="pipBack10" type="button" title="Back 10 s"><svg viewBox="0 0 24 24"><path d="M11.5 5.6a7 7 0 1 1-6.7 9"/><path d="M11.5 5.6H5.4"/><path d="M8.2 2.4 5.4 5.6l2.8 3.2"/></svg></button>
-      <button class="pip-btn play" id="pipPlay" type="button" title="Play"><svg id="pipPlayIcon" viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12z"/></svg></button>
-      <button class="pip-btn" id="pipFwd10" type="button" title="Forward 10 s"><svg viewBox="0 0 24 24"><path d="M12.5 5.6a7 7 0 1 0 6.7 9"/><path d="M12.5 5.6h6.1"/><path d="M15.8 2.4l2.8 3.2-2.8 3.2"/></svg></button>
+      <button class="pip-btn" id="pipBack10" type="button" data-pip-label="skip_back_title" data-pip-n="10"><svg viewBox="0 0 24 24"><path d="M11.5 5.6a7 7 0 1 1-6.7 9"/><path d="M11.5 5.6H5.4"/><path d="M8.2 2.4 5.4 5.6l2.8 3.2"/></svg></button>
+      <button class="pip-btn play" id="pipPlay" type="button"><svg id="pipPlayIcon" viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12z"/></svg></button>
+      <button class="pip-btn" id="pipFwd10" type="button" data-pip-label="skip_fwd_title" data-pip-n="10"><svg viewBox="0 0 24 24"><path d="M12.5 5.6a7 7 0 1 0 6.7 9"/><path d="M12.5 5.6h6.1"/><path d="M15.8 2.4l2.8 3.2-2.8 3.2"/></svg></button>
     </div>
-    <button class="pip-btn pip-return" id="pipBack" type="button" title="Restore"><svg viewBox="0 0 24 24"><path d="M9.5 4.5v5h-5M19.5 9.5h-5v-5M14.5 19.5v-5h5M4.5 14.5h5v5"/></svg></button>
+    <button class="pip-btn pip-return" id="pipBack" type="button" data-pip-label="pip_restore"><svg viewBox="0 0 24 24"><path d="M9.5 4.5v5h-5M19.5 9.5h-5v-5M14.5 19.5v-5h5M4.5 14.5h5v5"/></svg></button>
     <div class="pip-progress" id="pipProgress"><i id="pipFill"></i></div>
   </div>
   <script src="pip.js"></script>

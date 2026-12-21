@@ -22,6 +22,18 @@ fn jobs() -> &'static Mutex<HashMap<String, u32>> {
     JOBS.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
+/// Run blocking work (process spawns, downloads, media encoding) on Tauri's
+/// blocking pool so Tokio async workers stay free for other commands.
+async fn offload<T, F>(label: &'static str, work: F) -> Result<T, String>
+where
+    T: Send + 'static,
+    F: FnOnce() -> Result<T, String> + Send + 'static,
+{
+    tauri::async_runtime::spawn_blocking(work)
+        .await
+        .map_err(|e| format!("{label} task failed: {e}"))?
+}
+
 fn emit_progress(app: &AppHandle, job_id: &str, percent: f64, text: &str) {
     let _ = app.emit(
         "tool-progress",
@@ -73,7 +85,92 @@ fn stem_and_parent(path: &Path) -> (PathBuf, String) {
     (parent, stem)
 }
 
-fn output_path(out_path: Option<String>, dir: &Path, stem: &str, suffix: &str, ext: &str) -> Result<PathBuf, String> {
+/// Normalize a path so two spellings of the same location compare equal:
+/// resolve symlinks, `.`/`..`, case and verbatim prefixes via `canonicalize`
+/// on the longest existing ancestor, then re-append any not-yet-existing
+/// trailing components.
+fn normalize_for_compare(path: &Path) -> PathBuf {
+    let abs = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        std::env::current_dir()
+            .map(|cwd| cwd.join(path))
+            .unwrap_or_else(|_| path.to_path_buf())
+    };
+    if let Ok(canon) = std::fs::canonicalize(&abs) {
+        return canon;
+    }
+    let comps: Vec<std::path::Component<'_>> = abs.components().collect();
+    let mut base: Option<PathBuf> = None;
+    let mut split = 0usize;
+    for k in (1..=comps.len()).rev() {
+        let mut prefix = PathBuf::new();
+        for comp in &comps[..k] {
+            prefix.push(comp.as_os_str());
+        }
+        if let Ok(canon) = std::fs::canonicalize(&prefix) {
+            base = Some(canon);
+            split = k;
+            break;
+        }
+    }
+    let Some(mut out) = base else {
+        return abs;
+    };
+    for comp in &comps[split..] {
+        match comp {
+            std::path::Component::CurDir => {}
+            std::path::Component::ParentDir => {
+                out.pop();
+            }
+            other => out.push(other.as_os_str()),
+        }
+    }
+    out
+}
+
+fn path_key(path: &Path) -> String {
+    let text = path.to_string_lossy().to_string();
+    #[cfg(windows)]
+    {
+        let mut s = text.replace('/', "\\");
+        if let Some(rest) = s.strip_prefix(r"\\?\UNC\") {
+            s = format!(r"\\{rest}");
+        } else if let Some(rest) = s.strip_prefix(r"\\?\") {
+            s = rest.to_string();
+        }
+        s.to_lowercase()
+    }
+    #[cfg(not(windows))]
+    {
+        text
+    }
+}
+
+fn paths_equal(a: &Path, b: &Path) -> bool {
+    path_key(&normalize_for_compare(a)) == path_key(&normalize_for_compare(b))
+}
+
+fn reject_source_overwrite(src: &Path, out: &Path) -> Result<(), String> {
+    if paths_equal(src, out) {
+        return Err(format!(
+            "output path would overwrite the source file: {}",
+            out.display()
+        ));
+    }
+    Ok(())
+}
+
+fn reject_transcript_overwrite(src: &Path, base_out: &Path) -> Result<(), String> {
+    // whisper-cli writes "<base>.srt" and "<base>.txt"; neither may replace the source.
+    let base = base_out.to_string_lossy();
+    for ext in [".srt", ".txt"] {
+        reject_source_overwrite(src, &PathBuf::from(format!("{base}{ext}")))?;
+    }
+    Ok(())
+}
+
+fn output_path(src: &Path, out_path: Option<String>, dir: &Path, stem: &str, suffix: &str, ext: &str) -> Result<PathBuf, String> {
     if let Some(raw) = out_path {
         let raw = raw.trim();
         if !raw.is_empty() {
@@ -82,6 +179,7 @@ fn output_path(out_path: Option<String>, dir: &Path, stem: &str, suffix: &str, e
             if p.extension().is_none() && !clean_ext.is_empty() {
                 p.set_extension(clean_ext);
             }
+            reject_source_overwrite(src, &p)?;
             if let Some(parent) = p.parent() {
                 if !parent.as_os_str().is_empty() {
                     std::fs::create_dir_all(parent).map_err(|e| format!("cannot create output folder: {e}"))?;
@@ -90,7 +188,9 @@ fn output_path(out_path: Option<String>, dir: &Path, stem: &str, suffix: &str, e
             return Ok(p);
         }
     }
-    Ok(unique_file(dir, stem, suffix, ext))
+    let out = unique_file(dir, stem, suffix, ext);
+    reject_source_overwrite(src, &out)?;
+    Ok(out)
 }
 
 fn unique_file(dir: &Path, stem: &str, suffix: &str, ext: &str) -> PathBuf {
@@ -250,8 +350,23 @@ fn check_source(path: &str) -> Result<PathBuf, String> {
 }
 
 /// Lossless stream copy cut, or a precise re-encode when lossless is false.
-#[tauri::command(async)]
-pub fn tool_trim(
+#[tauri::command]
+pub async fn tool_trim(
+    app: AppHandle,
+    path: String,
+    start: f64,
+    end: f64,
+    lossless: bool,
+    out_path: Option<String>,
+    job_id: String,
+) -> Result<String, String> {
+    offload("trim", move || {
+        tool_trim_blocking(app, path, start, end, lossless, out_path, job_id)
+    })
+    .await
+}
+
+fn tool_trim_blocking(
     app: AppHandle,
     path: String,
     start: f64,
@@ -267,7 +382,7 @@ pub fn tool_trim(
         return Err("the end time must be after the start time".into());
     }
     let (dir, stem) = stem_and_parent(&src);
-    let out = output_path(out_path, &dir, &stem, "_cut", if lossless { ".mkv" } else { ".mp4" })?;
+    let out = output_path(&src, out_path, &dir, &stem, "_cut", if lossless { ".mkv" } else { ".mp4" })?;
     let mut args: Vec<String> = vec![
         "-hide_banner".into(), "-y".into(), "-loglevel".into(), "error".into(),
         "-progress".into(), "pipe:1".into(), "-nostats".into(),
@@ -284,8 +399,23 @@ pub fn tool_trim(
     run_ffmpeg(&app, &job_id, &ffmpeg, &args, end - start, &out)
 }
 
-#[tauri::command(async)]
-pub fn tool_compress(
+#[tauri::command]
+pub async fn tool_compress(
+    app: AppHandle,
+    path: String,
+    quality: String,
+    fps: Option<u32>,
+    duration: Option<f64>,
+    out_path: Option<String>,
+    job_id: String,
+) -> Result<String, String> {
+    offload("compress", move || {
+        tool_compress_blocking(app, path, quality, fps, duration, out_path, job_id)
+    })
+    .await
+}
+
+fn tool_compress_blocking(
     app: AppHandle,
     path: String,
     quality: String,
@@ -297,7 +427,7 @@ pub fn tool_compress(
     let src = check_source(&path)?;
     let ffmpeg = resolve_ffmpeg(&app)?;
     let (dir, stem) = stem_and_parent(&src);
-    let out = output_path(out_path, &dir, &stem, "_compressed", ".mp4")?;
+    let out = output_path(&src, out_path, &dir, &stem, "_compressed", ".mp4")?;
     let crf = match quality.as_str() {
         "high" => "18",
         "small" => "28",
@@ -321,8 +451,22 @@ pub fn tool_compress(
     run_ffmpeg(&app, &job_id, &ffmpeg, &args, duration.unwrap_or(0.0), &out)
 }
 
-#[tauri::command(async)]
-pub fn tool_mp3(
+#[tauri::command]
+pub async fn tool_mp3(
+    app: AppHandle,
+    path: String,
+    quality: String,
+    duration: Option<f64>,
+    out_path: Option<String>,
+    job_id: String,
+) -> Result<String, String> {
+    offload("mp3", move || {
+        tool_mp3_blocking(app, path, quality, duration, out_path, job_id)
+    })
+    .await
+}
+
+fn tool_mp3_blocking(
     app: AppHandle,
     path: String,
     quality: String,
@@ -333,7 +477,7 @@ pub fn tool_mp3(
     let src = check_source(&path)?;
     let ffmpeg = resolve_ffmpeg(&app)?;
     let (dir, stem) = stem_and_parent(&src);
-    let out = output_path(out_path, &dir, &stem, "", ".mp3")?;
+    let out = output_path(&src, out_path, &dir, &stem, "", ".mp3")?;
     let mut args: Vec<String> = vec![
         "-hide_banner".into(), "-y".into(), "-loglevel".into(), "error".into(),
         "-progress".into(), "pipe:1".into(), "-nostats".into(),
@@ -433,8 +577,22 @@ fn ensure_model(app: &AppHandle, job_id: &str, model: &str) -> Result<PathBuf, S
     Ok(dest)
 }
 
-#[tauri::command(async)]
-pub fn tool_transcribe(
+#[tauri::command]
+pub async fn tool_transcribe(
+    app: AppHandle,
+    path: String,
+    language: String,
+    model: String,
+    out_path: Option<String>,
+    job_id: String,
+) -> Result<String, String> {
+    offload("transcribe", move || {
+        tool_transcribe_blocking(app, path, language, model, out_path, job_id)
+    })
+    .await
+}
+
+fn tool_transcribe_blocking(
     app: AppHandle,
     path: String,
     language: String,
@@ -444,6 +602,18 @@ pub fn tool_transcribe(
 ) -> Result<String, String> {
     let src = check_source(&path)?;
     let ffmpeg = resolve_ffmpeg(&app)?;
+    let (dir, stem) = stem_and_parent(&src);
+    let suffix = match language.as_str() { "uk" => "_uk", "en" => "_en", "pl" => "_pl", _ => "_transcript" };
+    let base_out = match out_path.filter(|p| !p.trim().is_empty()) {
+        Some(raw) => {
+            let p = PathBuf::from(raw.trim());
+            let parent = p.parent().map(|x| x.to_path_buf()).unwrap_or_else(|| dir.clone());
+            let name = p.file_stem().map(|x| x.to_string_lossy().to_string()).unwrap_or_else(|| format!("{stem}{suffix}"));
+            parent.join(name)
+        }
+        None => unique_file(&dir, &stem, suffix, ""),
+    };
+    reject_transcript_overwrite(&src, &base_out)?;
     let whisper = ensure_whisper(&app, &job_id)?;
     let model = if model == "small" { "small" } else { "base" };
     let model_path = ensure_model(&app, &job_id, model)?;
@@ -454,18 +624,9 @@ pub fn tool_transcribe(
         "-c:a".into(), "pcm_s16le".into(), wav.to_string_lossy().to_string(),
     ];
     run_ffmpeg(&app, &job_id, &ffmpeg, &args, 0.0, &wav)?;
-    let (dir, stem) = stem_and_parent(&src);
-    let suffix = match language.as_str() { "uk" => "_uk", "en" => "_en", "pl" => "_pl", _ => "_transcript" };
-    let base_out = match out_path.filter(|p| !p.trim().is_empty()) {
-        Some(raw) => {
-            let p = PathBuf::from(raw.trim());
-            let parent = p.parent().map(|x| x.to_path_buf()).unwrap_or_else(|| dir.clone());
-            let name = p.file_stem().map(|x| x.to_string_lossy().to_string()).unwrap_or_else(|| format!("{stem}{suffix}"));
-            if !parent.as_os_str().is_empty() { let _ = std::fs::create_dir_all(&parent); }
-            parent.join(name)
-        }
-        None => unique_file(&dir, &stem, suffix, ""),
-    };
+    if let Some(parent) = base_out.parent() {
+        if !parent.as_os_str().is_empty() { let _ = std::fs::create_dir_all(parent); }
+    }
     let out_base = base_out.to_string_lossy().to_string();
     let lang = match language.as_str() { "uk" => "uk", "en" => "en", "pl" => "pl", _ => "auto" };
     let wargs: Vec<String> = vec![
@@ -503,14 +664,106 @@ pub fn recording_path(stem: String) -> Result<String, String> {
     Ok(out.to_string_lossy().to_string())
 }
 
-#[tauri::command(async)]
-pub fn tool_cancel(job_id: String) -> Result<(), String> {
-    let pid = jobs().lock().ok().and_then(|mut map| map.remove(&job_id));
-    if let Some(pid) = pid {
-        let mut cmd = Command::new("taskkill.exe");
-        cmd.args(["/PID", &pid.to_string(), "/T", "/F"]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
-        hide_window(&mut cmd);
-        let _ = cmd.status();
+#[tauri::command]
+pub async fn tool_cancel(job_id: String) -> Result<(), String> {
+    offload("cancel", move || -> Result<(), String> {
+        let pid = jobs().lock().ok().and_then(|mut map| map.remove(&job_id));
+        if let Some(pid) = pid {
+            let mut cmd = Command::new("taskkill.exe");
+            cmd.args(["/PID", &pid.to_string(), "/T", "/F"]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+            hide_window(&mut cmd);
+            let _ = cmd.status();
+        }
+        Ok(())
+    })
+    .await
+}
+
+#[cfg(test)]
+mod path_safety_tests {
+    use super::*;
+
+    fn scratch_dir(tag: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "reyna-tools-test-{}-{}-{}",
+            std::process::id(),
+            tag,
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_nanos())
+                .unwrap_or(0)
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
     }
-    Ok(())
+
+    #[test]
+    fn output_path_rejects_same_file_with_other_spelling() {
+        let dir = scratch_dir("reject");
+        let src = dir.join("clip.mp4");
+        std::fs::write(&src, b"source").unwrap();
+
+        // Exact source path, and source path without extension (ext gets appended).
+        for raw in [src.to_string_lossy().to_string(), dir.join("clip").to_string_lossy().to_string()] {
+            let err = output_path(&src, Some(raw), &dir, "clip", "_cut", ".mp4").unwrap_err();
+            assert!(err.contains("source"), "unexpected error: {err}");
+        }
+        #[cfg(windows)]
+        {
+            let upper = src.to_string_lossy().to_uppercase();
+            assert!(output_path(&src, Some(upper), &dir, "clip", "_cut", ".mp4").is_err());
+        }
+        // Lexical `missing\..` collapse for a not-yet-existing intermediate folder.
+        let dotted = dir.join("missing").join("..").join("clip.mp4");
+        assert!(output_path(&src, Some(dotted.to_string_lossy().to_string()), &dir, "clip", "_cut", ".mp4").is_err());
+        assert_eq!(std::fs::read(&src).unwrap(), b"source");
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn output_path_allows_other_files_in_same_folder() {
+        let dir = scratch_dir("allow");
+        let src = dir.join("clip.mp4");
+        std::fs::write(&src, b"source").unwrap();
+
+        let sibling = dir.join("clip_cut.mkv");
+        assert_eq!(
+            output_path(&src, Some(sibling.to_string_lossy().to_string()), &dir, "clip", "_cut", ".mkv").unwrap(),
+            sibling
+        );
+        let near_name = dir.join("clip.mp4.bak");
+        assert_eq!(
+            output_path(&src, Some(near_name.to_string_lossy().to_string()), &dir, "clip", "_compressed", ".mp4").unwrap(),
+            near_name
+        );
+        let child = dir.join("exports").join("clip.mp4");
+        assert_eq!(
+            output_path(&src, Some(child.to_string_lossy().to_string()), &dir, "clip", "_compressed", ".mp4").unwrap(),
+            child
+        );
+        assert!(src.is_file());
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn transcript_outputs_cannot_replace_source() {
+        let dir = scratch_dir("transcribe");
+        let srt_src = dir.join("talk.srt");
+        let txt_src = dir.join("notes.txt");
+        let media_src = dir.join("talk.mp4");
+        for p in [&srt_src, &txt_src, &media_src] {
+            std::fs::write(p, b"x").unwrap();
+        }
+
+        assert!(reject_transcript_overwrite(&srt_src, &dir.join("talk")).is_err());
+        assert!(reject_transcript_overwrite(&txt_src, &dir.join("notes")).is_err());
+        assert!(reject_transcript_overwrite(&media_src, &dir.join("talk")).is_ok());
+        assert!(reject_transcript_overwrite(&srt_src, &dir.join("talk_uk")).is_ok());
+        #[cfg(windows)]
+        assert!(reject_transcript_overwrite(&srt_src, &dir.join("TALK")).is_err());
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

@@ -97,8 +97,8 @@
           <button class="btn secondary" id="openFolderBtn" type="button"><svg class="ic ic-s"><use href="#i-folder"/></svg><span data-i18n="open_folder">Open Folder</span></button>
           <button class="icon-ghost" id="toolsBtn" type="button" data-i18n-title="extras_menu" title="Tools"><svg class="ic"><use href="#i-sliders"/></svg></button>
           <button class="icon-ghost" id="settingsBtn" type="button" data-i18n-title="settings" title="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
-          <button class="update-btn up-head" id="upHead" type="button" hidden title="Update available" aria-label="Update available">
-            <span class="update-label" data-i18n="about_updates">Оновлення</span>
+          <button class="update-btn up-head" id="upHead" type="button" hidden title="Update available" aria-label="Update available" data-i18n-title="update_available" data-i18n-aria="update_available">
+            <span class="update-label" data-i18n="about_updates">Updates</span>
             <svg class="update-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0,-0.72)"><line x1="12" y1="3" x2="12" y2="19.5"/><polyline points="5.5,13 12,19.5 18.5,13"/></g></svg>
           </button>
           <div class="win-controls">
@@ -345,7 +345,7 @@
               <svg class="ic" viewBox="0 0 24 24"><path d="M12.2 5.2a8.4 8.4 0 1 1-8.4 8.4"/><path d="M12.2 5.2H4.2"/><path d="M8.2 1.7 4.2 5.2 8.2 8.7"/><text id="skipBackNum" x="12.2" y="16.1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.9" font-weight="700" fill="currentColor" stroke="none">10</text></svg>
             </button>
             <button class="bare-btn" id="prevBtn" type="button" data-i18n-title="previous" title="Previous"><svg class="ic"><use href="#i-prev"/></svg></button>
-            <button class="play-btn" id="playBtn" type="button" title="Play"><svg class="ic" id="playIcon"><use href="#i-play"/></svg></button>
+            <button class="play-btn" id="playBtn" type="button" title="Play" data-i18n-title="play"><svg class="ic" id="playIcon"><use href="#i-play"/></svg></button>
             <button class="bare-btn" id="nextBtn" type="button" data-i18n-title="next" title="Next"><svg class="ic"><use href="#i-next"/></svg></button>
             <button class="bare-btn skip-btn" id="skipFwdBtn" type="button" title="Forward 10 s">
               <svg class="ic" viewBox="0 0 24 24"><path d="M11.8 5.2a8.4 8.4 0 1 0 8.4 8.4"/><path d="M11.8 5.2H19.8"/><path d="M15.8 1.7 19.8 5.2 15.8 8.7"/><text id="skipFwdNum" x="11.8" y="16.1" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.9" font-weight="700" fill="currentColor" stroke="none">10</text></svg>
@@ -354,9 +354,9 @@
           <div class="cluster right">
             <button class="bare-btn cc-btn" id="ccBtn" type="button" hidden data-i18n-title="subtitles" title="Subtitles"><svg class="ic"><use href="#i-cc"/></svg><span class="cc-dot" id="ccDot"></span></button>
             <div class="speed-ctl" role="group" data-i18n-title="tb_speed" title="Speed">
-              <button class="speed-arrow" id="speedDown" type="button" aria-label="Slower"><svg class="ic"><use href="#i-chev2"/></svg></button>
+              <button class="speed-arrow" id="speedDown" type="button" aria-label="Slower" data-i18n-aria="speed_down"><svg class="ic"><use href="#i-chev2"/></svg></button>
               <button class="speed-btn" id="speedBtn" type="button" data-i18n-title="tb_speed" title="Speed">1×</button>
-              <button class="speed-arrow up" id="speedUp" type="button" aria-label="Faster"><svg class="ic"><use href="#i-chev2"/></svg></button>
+              <button class="speed-arrow up" id="speedUp" type="button" aria-label="Faster" data-i18n-aria="speed_up"><svg class="ic"><use href="#i-chev2"/></svg></button>
             </div>
             <button class="bare-btn" id="snapshotBtn" type="button" data-i18n-title="snapshot" title="Snapshot"><svg class="ic"><use href="#i-camera"/></svg></button>
             <button class="bare-btn" id="moreBtn" type="button" data-i18n-title="more" title="More"><svg class="ic"><use href="#i-more"/></svg></button>

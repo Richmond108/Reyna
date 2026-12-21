@@ -25,6 +25,18 @@ struct AppState {
     close_to_tray: AtomicBool,
 }
 
+/// Run blocking work (processes, shell calls, native dialogs, disk scans) on
+/// Tauri's blocking pool so Tokio async workers stay free for other commands.
+async fn offload<T, F>(label: &'static str, work: F) -> Result<T, String>
+where
+    T: Send + 'static,
+    F: FnOnce() -> Result<T, String> + Send + 'static,
+{
+    tauri::async_runtime::spawn_blocking(work)
+        .await
+        .map_err(|e| format!("{label} task failed: {e}"))?
+}
+
 /// Locate the bundled mpv.exe: explicit override, installed resource dir,
 /// executable-relative fallbacks, then the dev source tree.
 fn resolve_mpv_path(app: &AppHandle) -> Result<PathBuf, String> {
@@ -92,14 +104,25 @@ fn with_mpv<F>(state: &State<'_, AppState>, f: F) -> Result<Value, String>
 where
     F: FnOnce(&MpvController) -> Result<Value, String>,
 {
-    let controller = {
-        let guard = state
+    let (controller, stale) = {
+        let mut guard = state
             .mpv
             .lock()
             .map_err(|_| "mpv state lock poisoned".to_string())?;
-        guard.clone()
+        let controller = match guard.as_ref() {
+            Some(existing) if existing.is_alive() => Some(Arc::clone(existing)),
+            _ => None,
+        };
+        let stale = if controller.is_none() {
+            guard.take()
+        } else {
+            None
+        };
+        (controller, stale)
     };
-    let controller = controller.ok_or_else(|| "mpv sidecar is not running".to_string())?;
+    drop(stale);
+    let controller = controller
+        .ok_or_else(|| "mpv sidecar is not running".to_string())?;
     f(&controller)
 }
 
@@ -109,19 +132,50 @@ fn mpv_start(
     window: WebviewWindow,
     state: State<'_, AppState>,
 ) -> Result<Value, String> {
-    let mut guard = state
-        .mpv
-        .lock()
-        .map_err(|_| "mpv state lock poisoned".to_string())?;
-    if let Some(existing) = guard.as_ref() {
-        return Ok(existing.status_json());
-    }
+    // Take the lock only for a quick liveness check / slot update; spawning
+    // mpv and polling its IPC pipes must never block other mpv commands.
+    let stale = {
+        let mut guard = state
+            .mpv
+            .lock()
+            .map_err(|_| "mpv state lock poisoned".to_string())?;
+        match guard.as_ref() {
+            Some(existing) if existing.is_alive() => {
+                return Ok(existing.status_json());
+            }
+            _ => guard.take(),
+        }
+    };
+    drop(stale);
 
     let mpv_path = resolve_mpv_path(&app)?;
     let hwnd = window_hwnd_u32(&window)?;
     let controller = Arc::new(MpvController::spawn(&app, hwnd, &mpv_path)?);
-    let status = controller.status_json();
-    *guard = Some(controller);
+
+    // Re-check under a short lock in case another concurrent start won while
+    // this one was spawning. Drop any discarded controller outside the lock.
+    let (status, to_drop) = {
+        let mut guard = state
+            .mpv
+            .lock()
+            .map_err(|_| "mpv state lock poisoned".to_string())?;
+        let existing_alive = guard.as_ref().map_or(false, |c| c.is_alive());
+        if existing_alive {
+            let status = guard
+                .as_ref()
+                .map(|c| c.status_json())
+                .unwrap_or(Value::Null);
+            (status, Some(controller))
+        } else {
+            let replaced = guard.replace(controller);
+            let status = guard
+                .as_ref()
+                .map(|c| c.status_json())
+                .unwrap_or(Value::Null);
+            (status, replaced)
+        }
+    };
+    drop(to_drop);
     Ok(status)
 }
 
@@ -248,8 +302,12 @@ fn mpv_simple_command(state: State<'_, AppState>, command: String) -> Result<Val
     with_mpv(&state, |controller| controller.command_strs(&[command.as_str()]))
 }
 
-#[tauri::command(async)]
-fn copy_image_to_clipboard(path: String) -> Result<(), String> {
+#[tauri::command]
+async fn copy_image_to_clipboard(path: String) -> Result<(), String> {
+    offload("clipboard", move || copy_image_to_clipboard_blocking(path)).await
+}
+
+fn copy_image_to_clipboard_blocking(path: String) -> Result<(), String> {
     if !std::path::Path::new(&path).is_file() {
         return Err("image file does not exist".into());
     }
@@ -264,8 +322,10 @@ fn copy_image_to_clipboard(path: String) -> Result<(), String> {
         use std::os::windows::process::CommandExt;
         cmd.creation_flags(0x0800_0000);
     }
-    let status = cmd.output().map_err(|e| e.to_string())?;
-    if !status.status.success() {
+    // Bound the PowerShell helper; run_with_timeout kills it on timeout.
+    let output = media::run_with_timeout(&mut cmd, std::time::Duration::from_secs(15))
+        .ok_or_else(|| "clipboard copy failed or timed out".to_string())?;
+    if !output.status.success() {
         return Err("clipboard copy failed".into());
     }
     Ok(())
@@ -326,17 +386,20 @@ fn recycle_one_file(_path: &str) -> Result<(), String> {
     Err("The Recycle Bin is only available on Windows".to_string())
 }
 
-#[tauri::command(async)]
-fn delete_to_recycle_bin(path: String) -> Result<(), String> {
-    let target = std::path::Path::new(&path);
-    if !target.is_file() {
-        return Err(format!("file does not exist: {path}"));
-    }
-    recycle_one_file(&path)?;
-    if target.exists() {
-        return Err(format!("file is still present after recycle bin request: {path}"));
-    }
-    Ok(())
+#[tauri::command]
+async fn delete_to_recycle_bin(path: String) -> Result<(), String> {
+    offload("recycle", move || {
+        let target = std::path::Path::new(&path);
+        if !target.is_file() {
+            return Err(format!("file does not exist: {path}"));
+        }
+        recycle_one_file(&path)?;
+        if target.exists() {
+            return Err(format!("file is still present after recycle bin request: {path}"));
+        }
+        Ok(())
+    })
+    .await
 }
 
 #[cfg(windows)]
@@ -493,62 +556,14 @@ fn exit_pip(app: AppHandle) -> Result<(), String> {
 }
 
 /// Create or focus the separate Settings window and optionally switch page.
-/// Read-only GitHub token for the private Reyna repository update manifest.
-/// Stored base64, matching the MarkIt updater pattern; never printed.
-const GH_TOKEN_B64: &str = "REDACTED";
-
-fn decode_b64(input: &str) -> Vec<u8> {
-    fn val(c: u8) -> Option<u8> {
-        match c {
-            b'A'..=b'Z' => Some(c - b'A'),
-            b'a'..=b'z' => Some(c - b'a' + 26),
-            b'0'..=b'9' => Some(c - b'0' + 52),
-            b'+' => Some(62),
-            b'/' => Some(63),
-            _ => None,
-        }
-    }
-    let bytes: Vec<u8> = input.bytes().filter(|b| !b.is_ascii_whitespace() && *b != b'=').collect();
-    let mut out = Vec::with_capacity(bytes.len() * 3 / 4);
-    let mut chunk = [0u8; 4];
-    let mut n = 0;
-    for b in bytes {
-        if let Some(v) = val(b) {
-            chunk[n] = v;
-            n += 1;
-            if n == 4 {
-                out.push((chunk[0] << 2) | (chunk[1] >> 4));
-                out.push((chunk[1] << 4) | (chunk[2] >> 2));
-                out.push((chunk[2] << 6) | chunk[3]);
-                n = 0;
-            }
-        }
-    }
-    if n == 2 {
-        out.push((chunk[0] << 2) | (chunk[1] >> 4));
-    } else if n == 3 {
-        out.push((chunk[0] << 2) | (chunk[1] >> 4));
-        out.push((chunk[1] << 4) | (chunk[2] >> 2));
-    }
-    out
-}
-
-fn github_token() -> String {
-    String::from_utf8_lossy(&decode_b64(GH_TOKEN_B64)).to_string()
-}
 
 /// Check the main branch latest.json manifest for a newer signed build.
 #[tauri::command(async)]
 async fn check_update(app: AppHandle) -> Result<Option<Value>, String> {
     use tauri_plugin_updater::UpdaterExt;
-    let token = github_token();
     let updater = app
         .updater_builder()
         .target("windows-x86_64-nsis")
-        .header("Authorization", format!("Bearer {token}"))
-        .map_err(|e| e.to_string())?
-        .header("Accept", "application/vnd.github.raw")
-        .map_err(|e| e.to_string())?
         .header("User-Agent", "reyna-updater")
         .map_err(|e| e.to_string())?
         .timeout(std::time::Duration::from_secs(20))
@@ -565,38 +580,104 @@ async fn check_update(app: AppHandle) -> Result<Option<Value>, String> {
     }))
 }
 
+/// Minimum interval between throttled `update-progress` emissions; the updater
+/// invokes its chunk callback once per HTTP chunk (thousands for an installer).
+const UPDATE_PROGRESS_INTERVAL: std::time::Duration = std::time::Duration::from_millis(200);
+
+/// Accumulates downloaded update bytes and throttles progress events while
+/// keeping the existing `{ chunk, total }` payload shape (`chunk` remains the
+/// byte delta since the previous event, as the frontend accumulates it).
+struct UpdateProgress {
+    downloaded: u64,
+    emitted: u64,
+    total: Option<u64>,
+    last_emit: Option<std::time::Instant>,
+    last_percent: Option<u64>,
+}
+
+impl UpdateProgress {
+    fn new() -> Self {
+        Self {
+            downloaded: 0,
+            emitted: 0,
+            total: None,
+            last_emit: None,
+            last_percent: None,
+        }
+    }
+
+    fn record(&mut self, app: &AppHandle, chunk: usize, total: Option<u64>, force: bool) {
+        self.downloaded = self.downloaded.saturating_add(chunk as u64);
+        if total.is_some() {
+            self.total = total;
+        }
+        let percent = self
+            .total
+            .filter(|t| *t > 0)
+            .map(|t| (self.downloaded.saturating_mul(100) / t).min(100));
+        let interval_elapsed = self
+            .last_emit
+            .map_or(true, |last| last.elapsed() >= UPDATE_PROGRESS_INTERVAL);
+        let percent_changed = percent.is_some() && percent != self.last_percent;
+        if !force && !interval_elapsed && !percent_changed {
+            return;
+        }
+        let delta = self.downloaded.saturating_sub(self.emitted);
+        if !force && delta == 0 {
+            return;
+        }
+        let _ = app.emit(
+            "update-progress",
+            json!({ "chunk": delta, "total": self.total, "downloaded": self.downloaded }),
+        );
+        self.emitted = self.downloaded;
+        self.last_emit = Some(std::time::Instant::now());
+        self.last_percent = percent;
+    }
+
+    fn finish(&mut self, app: &AppHandle) {
+        // Flush bytes accumulated since the last throttled event so the UI
+        // reaches 100% before the installer takes over.
+        if self.downloaded > self.emitted {
+            self.record(app, 0, self.total, true);
+        }
+    }
+}
+
 /// Download and install the available signed update from GitHub.
 #[tauri::command(async)]
 async fn install_update(app: AppHandle) -> Result<(), String> {
     use tauri_plugin_updater::UpdaterExt;
-    let token = github_token();
     let updater = app
         .updater_builder()
         .target("windows-x86_64-nsis")
-        .header("Authorization", format!("Bearer {token}"))
-        .map_err(|e| e.to_string())?
-        .header("Accept", "application/vnd.github.raw")
-        .map_err(|e| e.to_string())?
         .header("User-Agent", "reyna-updater")
         .map_err(|e| e.to_string())?
         .timeout(std::time::Duration::from_secs(600))
         .build()
         .map_err(|e| e.to_string())?;
-    let mut update = updater
+    let update = updater
         .check()
         .await
         .map_err(|e| e.to_string())?
         .ok_or_else(|| "no update available".to_string())?;
-    // The manifest request needs the GitHub raw Accept header; the asset
-    // download sets application/octet-stream itself only when Accept is absent.
-    update.headers.remove("accept");
+    let progress = Arc::new(Mutex::new(UpdateProgress::new()));
     let emit_app = app.clone();
+    let progress_chunk = Arc::clone(&progress);
+    let progress_finish = Arc::clone(&progress);
+    let emit_finish = app.clone();
     update
         .download_and_install(
             move |chunk, total| {
-                let _ = emit_app.emit("update-progress", json!({ "chunk": chunk, "total": total }));
+                if let Ok(mut state) = progress_chunk.lock() {
+                    state.record(&emit_app, chunk, total, false);
+                }
             },
-            || {},
+            move || {
+                if let Ok(mut state) = progress_finish.lock() {
+                    state.finish(&emit_finish);
+                }
+            },
         )
         .await
         .map_err(|e| e.to_string())?;
@@ -742,35 +823,10 @@ fn mpv_get_info(state: State<'_, AppState>) -> Result<Value, String> {
         "paused-for-cache",
     ];
     with_mpv(&state, |controller| {
-        // Pipeline all property requests at once: mpv answers each one with a
-        // small delay, so querying 20 properties one after another was adding
-        // most of a second to file load and Media information.
-        let results: Vec<(&str, Result<Value, String>)> = std::thread::scope(|scope| {
-            let handles: Vec<_> = INFO_PROPS
-                .iter()
-                .map(|prop| {
-                    scope.spawn(move || {
-                        (
-                            *prop,
-                            controller.command_strs(&["get_property", prop]),
-                        )
-                    })
-                })
-                .collect();
-            handles
-                .into_iter()
-                .filter_map(|h| h.join().ok())
-                .collect()
-        });
-        let mut out = serde_json::Map::new();
-        for (prop, reply) in results {
-            if let Ok(reply) = reply {
-                if let Some(data) = reply.get("data") {
-                    out.insert(prop.to_string(), data.clone());
-                }
-            }
-        }
-        Ok(Value::Object(out))
+        // The IPC writer serializes requests, so query the properties on one
+        // thread (no per-property threads) and take each `data` value instead
+        // of cloning it into the result map.
+        Ok(controller.get_properties(INFO_PROPS))
     })
 }
 
@@ -817,48 +873,54 @@ fn mpv_snapshot(state: State<'_, AppState>, dir: String, stem: String) -> Result
     Ok(value.as_str().map(|s| s.to_string()).unwrap_or(out_str))
 }
 
-#[tauri::command(async)]
-fn dialog_open_media(window: WebviewWindow) -> Result<Vec<String>, String> {
+#[tauri::command]
+async fn dialog_open_media(window: WebviewWindow) -> Result<Vec<String>, String> {
     let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
-    media::open_file_dialog(hwnd)
+    drop(window);
+    offload("open dialog", move || media::open_file_dialog(hwnd)).await
 }
 
-#[tauri::command(async)]
-fn dialog_open_folder(window: WebviewWindow) -> Result<Option<String>, String> {
+#[tauri::command]
+async fn dialog_open_folder(window: WebviewWindow) -> Result<Option<String>, String> {
     let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
-    media::open_folder_dialog(hwnd)
+    drop(window);
+    offload("folder dialog", move || media::open_folder_dialog(hwnd)).await
 }
 
-#[tauri::command(async)]
-fn dialog_open_subtitle(window: WebviewWindow) -> Result<Vec<String>, String> {
+#[tauri::command]
+async fn dialog_open_subtitle(window: WebviewWindow) -> Result<Vec<String>, String> {
     let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
-    media::open_subtitle_dialog(hwnd)
+    drop(window);
+    offload("subtitle dialog", move || media::open_subtitle_dialog(hwnd)).await
 }
 
-#[tauri::command(async)]
-fn profile_export_dialog(window: WebviewWindow, json: String, suggested: String) -> Result<Option<String>, String> {
+#[tauri::command]
+async fn profile_export_dialog(window: WebviewWindow, json: String, suggested: String) -> Result<Option<String>, String> {
     if json.len() > 1_500_000 {
         return Err("profile is too large to export".into());
     }
     let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
-    media::save_profile_dialog(hwnd, &json, &suggested)
+    drop(window);
+    offload("profile export", move || media::save_profile_dialog(hwnd, &json, &suggested)).await
 }
 
-#[tauri::command(async)]
-fn profile_import_dialog(window: WebviewWindow) -> Result<Option<String>, String> {
+#[tauri::command]
+async fn profile_import_dialog(window: WebviewWindow) -> Result<Option<String>, String> {
     let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
-    media::open_profile_dialog(hwnd)
+    drop(window);
+    offload("profile import", move || media::open_profile_dialog(hwnd)).await
 }
 
-#[tauri::command(async)]
-fn pick_save_path(window: WebviewWindow, title: String, suggested: String, ext: String) -> Result<Option<String>, String> {
+#[tauri::command]
+async fn pick_save_path(window: WebviewWindow, title: String, suggested: String, ext: String) -> Result<Option<String>, String> {
     let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
-    media::pick_save_path_dialog(hwnd, &title, &suggested, &ext)
+    drop(window);
+    offload("save dialog", move || media::pick_save_path_dialog(hwnd, &title, &suggested, &ext)).await
 }
 
-#[tauri::command(async)]
-fn media_scan_folder(path: String) -> Result<Value, String> {
-    Ok(Value::Array(media::scan_folder(&path)?))
+#[tauri::command]
+async fn media_scan_folder(path: String) -> Result<Value, String> {
+    offload("folder scan", move || Ok(Value::Array(media::scan_folder(&path)?))).await
 }
 
 #[tauri::command(async)]
@@ -866,14 +928,14 @@ fn paths_exist(paths: Vec<String>) -> Vec<bool> {
     paths.iter().map(|p| std::path::Path::new(p).is_file()).collect()
 }
 
-#[tauri::command(async)]
-fn media_probe(app: AppHandle, path: String) -> Result<Value, String> {
-    media::probe(&app, &path)
+#[tauri::command]
+async fn media_probe(app: AppHandle, path: String) -> Result<Value, String> {
+    offload("probe", move || media::probe(&app, &path)).await
 }
 
-#[tauri::command(async)]
-fn media_thumb(app: AppHandle, path: String) -> Result<Option<String>, String> {
-    media::thumbnail(&app, &path)
+#[tauri::command]
+async fn media_thumb(app: AppHandle, path: String) -> Result<Option<String>, String> {
+    offload("thumbnail", move || media::thumbnail(&app, &path)).await
 }
 
 #[tauri::command(async)]
@@ -896,19 +958,22 @@ fn startup_files() -> Vec<String> {
         .collect()
 }
 
-/// Named-mutex single-instance guard. Launching the exe again (file association,
-/// Open with) focuses the running window and exits; `--new-window` opts out.
+/// Named-mutex single-instance guard. Must be called unconditionally near the
+/// start of `run()` so the first instance owns the mutex for its whole
+/// lifetime; later launches get `ERROR_ALREADY_EXISTS` and hand off instead of
+/// starting a second app. `--new-window` opts out of this check.
 #[cfg(windows)]
 fn another_instance_is_running() -> bool {
     use windows_sys::Win32::Foundation::{GetLastError, ERROR_ALREADY_EXISTS};
     use windows_sys::Win32::System::Threading::CreateMutexW;
     let name: Vec<u16> = "Local\\ReynaSingleInstance\0".encode_utf16().collect();
-    // The handle is intentionally never closed: the mutex lives as long as the process.
     let handle = unsafe { CreateMutexW(std::ptr::null(), 0, name.as_ptr()) };
+    let last_error = unsafe { GetLastError() };
     if handle.is_null() {
         return false;
     }
-    unsafe { GetLastError() == ERROR_ALREADY_EXISTS }
+    // The handle is intentionally never closed: the mutex lives as long as the process.
+    last_error == ERROR_ALREADY_EXISTS
 }
 
 #[cfg(windows)]
@@ -1036,9 +1101,12 @@ fn save_settings_file(json: String) -> Result<(), String> {
 pub fn run() {
     #[cfg(windows)]
     {
+        // Always create/open the mutex first so even a normal launch with no
+        // file args claims it; the handle stays alive for the process lifetime.
+        let another_instance = another_instance_is_running();
         let explicit_new_window = std::env::args().any(|a| a == "--new-window");
         let files = startup_files();
-        if !explicit_new_window && !files.is_empty() && another_instance_is_running() {
+        if !explicit_new_window && another_instance {
             forward_files_to_running_instance(&files);
             focus_running_window();
             std::process::exit(0);

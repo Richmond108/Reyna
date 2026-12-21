@@ -458,8 +458,13 @@ html[data-mode="player"] body { background: transparent; }
 .lang-search input::placeholder { color: #74747f; }
 .lang-empty { padding: 18px 10px; text-align: center; font-size: 12px; color: var(--muted); }
 
-@media (prefers-reduced-motion: reduce) {
-  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ============ SETTINGS MOCKUP PARITY ============ */
@@ -1154,7 +1159,7 @@ html[data-theme="ion"] { --accent: #9390FF; --accent2: #5DCCFF; --grad-play: lin
 }
 
 /* ============ MINI PLAYER UI ============ */
-.player.mini-mode { opacity: var(--mini-op, 1); background: transparent; }
+.player.mini-mode { background: transparent; }
 .player.mini-mode .p-top, .player.mini-mode .p-bottom, .player.mini-mode .p-scrim, .player.mini-mode .p-empty, .player.mini-mode .p-osd, .player.mini-mode .ao { display: none !important; }
 .player.mini-mode .video-surface, .player.mini-mode .mini-ui { border-radius: 16px; overflow: hidden; }
 .player.mini-mode .video-surface { display: block; }
@@ -2398,7 +2403,7 @@ html.is-resizing .player.mini-mode .video-surface, html.is-resizing .player.mini
 .ct-dlg .ct-lane-label { margin-bottom: 6px !important; font-size: 11.5px; }
 
 /* Resume notice: bottom left above the control board */
-.resume-note { top: auto !important; right: auto !important; bottom: 170px !important; left: 22px !important; animation: resumeLeftIn .22s ease-out !important; }
+.resume-note { top: auto !important; right: auto !important; bottom: 170px !important; left: 22px !important; animation: resumeLeftIn .22s ease-out; }
 @keyframes resumeLeftIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .resume-note.is-out { opacity: 0; transform: translateY(8px) !important; pointer-events: none; }
 @media (max-width: 720px) { .resume-note { top: auto !important; right: auto !important; bottom: 190px !important; left: 12px !important; } }
@@ -2608,7 +2613,6 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
   transform-origin: left top;
   transform: translate(var(--idle-dx, 0px), var(--idle-dy, 0px)) scale(var(--idle-sx, 1), var(--idle-sy, 1));
   transition: transform .34s cubic-bezier(.22, .8, .22, 1), opacity .04s linear .34s, border-radius .34s ease;
-  will-change: transform, opacity;
 }
 .player .mini-ui.mini-idle .mini-idle-bar {
   opacity: 1;
@@ -2621,7 +2625,7 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
 .player .mini-idle-bar i { border-radius: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .player .mini-idle-bar,
-  .player .mini-ui.mini-idle .mini-idle-bar { transition: opacity .12s ease; }
+  .player .mini-ui.mini-idle .mini-idle-bar { transition: opacity .01ms linear 0s !important; }
 }
 
 /* Previews never spill one cluster over another */
@@ -2629,13 +2633,467 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
 
 
 /* Settings window resize handles at every edge and corner */
-.win-resize-handles { position: fixed; inset: 0; z-index: 400; pointer-events: none; }
+.win-resize-handles { position: fixed; inset: 0; z-index: 140; pointer-events: none; }
 .win-resize-h { position: absolute; pointer-events: auto; touch-action: none; }
 .win-resize-h.n { top: 0; left: 10px; right: 10px; height: 8px; cursor: ns-resize; }
 .win-resize-h.s { bottom: 0; left: 10px; right: 10px; height: 8px; cursor: ns-resize; }
-.win-resize-h.e { right: 0; top: 10px; bottom: 10px; width: 8px; cursor: ew-resize; }
-.win-resize-h.w { left: 0; top: 10px; bottom: 10px; width: 8px; cursor: ew-resize; }
-.win-resize-h.ne { top: 0; right: 0; width: 16px; height: 16px; cursor: nesw-resize; }
+/* Start E/W strips below the 54px Settings title bar so .s-win buttons stay clickable */
+.win-resize-h.e { right: 0; top: 54px; bottom: 10px; width: 8px; cursor: ew-resize; }
+.win-resize-h.w { left: 0; top: 54px; bottom: 10px; width: 8px; cursor: ew-resize; }
+/* Top-right corner stops above the 12px top inset of the title bar control cluster */
+.win-resize-h.ne { top: 0; right: 0; width: 16px; height: 10px; cursor: nesw-resize; }
 .win-resize-h.nw { top: 0; left: 0; width: 16px; height: 16px; cursor: nwse-resize; }
 .win-resize-h.se { bottom: 0; right: 0; width: 16px; height: 16px; cursor: nwse-resize; }
 .win-resize-h.sw { bottom: 0; left: 0; width: 16px; height: 16px; cursor: nesw-resize; }
+/* Modal/dialog backdrops own pointer input while open; :has() is supported in WebView2 (Chromium 105+) */
+html:has(.modal-back:not(.is-closing)) .win-resize-h { pointer-events: none; }
+
+/* ==== Glass control style (third player control skin, approved 21.12.2026) ==== */
+.player.style-glass .bare-btn {
+  color: #fff;
+  border-radius: 50%;
+  background-color: rgb(13 12 22 / .82);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / .05) 42%, rgb(255 255 255 / 0) 58%, rgb(5 4 10 / .22) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), inset 0 0 0 1px rgb(255 255 255 / .11), inset 0 -1px 0 rgb(0 0 0 / .42), 0 0 0 1px rgb(0 0 0 / .66), 0 8px 20px rgb(0 0 0 / .40);
+  text-shadow: 0 1px 2px rgb(0 0 0 / .60);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.player.style-glass .bare-btn:hover {
+  background-color: rgb(30 27 49 / .86);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .22) 0%, rgb(255 255 255 / .07) 46%, rgb(255 255 255 / 0) 62%, rgb(5 4 10 / .18) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .40), inset 0 0 0 1px rgb(255 255 255 / .16), inset 0 -1px 0 rgb(0 0 0 / .40), 0 0 0 1px rgb(0 0 0 / .68), 0 10px 24px rgb(0 0 0 / .44);
+}
+.player.style-glass .bare-btn:active { transform: scale(.94); }
+.player.style-glass .bare-btn.is-on,
+.player.style-glass .bare-btn[aria-pressed="true"] { color: var(--accent); }
+.player.style-glass .bare-btn.is-on .cc-dot { background: var(--accent); box-shadow: 0 0 0 2px rgb(0 0 0 / .55), 0 0 8px rgb(var(--glow-2) / .65); }
+.player.style-glass .win-btn {
+  width: 32px; height: 30px; border-radius: 9px; color: #fff;
+  background-color: rgb(13 12 22 / .76);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .14) 0%, rgb(255 255 255 / .04) 46%, rgb(255 255 255 / 0) 60%, rgb(5 4 10 / .20) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(255 255 255 / .10), 0 0 0 1px rgb(0 0 0 / .60), 0 6px 16px rgb(0 0 0 / .34);
+  text-shadow: 0 1px 2px rgb(0 0 0 / .60);
+}
+.player.style-glass .win-btn:hover { background-color: rgb(32 29 52 / .84); color: #fff; }
+.player.style-glass .win-btn.close:hover { background-color: #E5484D; background-image: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / .30), 0 0 0 1px rgb(0 0 0 / .60); }
+.player.style-glass .vol {
+  height: 44px; padding: 0 12px 0 4px; margin-left: 8px; border-radius: 999px;
+  background-color: rgb(13 12 22 / .82);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .14) 0%, rgb(255 255 255 / .04) 46%, rgb(255 255 255 / 0) 60%, rgb(5 4 10 / .20) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .30), inset 0 0 0 1px rgb(255 255 255 / .10), inset 0 -1px 0 rgb(0 0 0 / .40), 0 0 0 1px rgb(0 0 0 / .64), 0 8px 20px rgb(0 0 0 / .38);
+}
+.player.style-glass .vol .vol-btn { width: 36px; height: 36px; background: transparent; background-image: none; box-shadow: none; text-shadow: none; }
+.player.style-glass .vol .vol-btn:hover { background: rgb(255 255 255 / .14); }
+.player.style-glass .vtrk { background: rgb(255 255 255 / .24); }
+.player.style-glass .speed-ctl {
+  height: 40px !important; padding: 0 2px !important; gap: 2px !important; border-radius: 999px !important;
+  background-color: rgb(13 12 22 / .82) !important;
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .14) 0%, rgb(255 255 255 / .04) 46%, rgb(255 255 255 / 0) 60%, rgb(5 4 10 / .20) 100%) !important;
+  border: 1px solid rgb(0 0 0 / .64) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .30), inset 0 0 0 1px rgb(255 255 255 / .10), 0 8px 20px rgb(0 0 0 / .38) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.player.style-glass .speed-ctl .speed-btn,
+.player.style-glass .speed-ctl .speed-arrow { background: transparent !important; color: #fff; border-radius: 50% !important; text-shadow: 0 1px 2px rgb(0 0 0 / .6); }
+.player.style-glass .speed-ctl .speed-btn:hover,
+.player.style-glass .speed-ctl .speed-arrow:hover { background: rgb(255 255 255 / .14) !important; }
+.player.style-glass .play-btn {
+  background: var(--grad-play);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .50), inset 0 0 0 1px rgb(255 255 255 / .22), 0 0 0 1px rgb(0 0 0 / .68), 0 10px 26px rgb(0 0 0 / .44), 0 0 26px rgb(var(--glow-2) / .34);
+}
+.player.style-glass .seek {
+  padding: 14px 18px; margin-bottom: 8px; border-radius: 999px;
+  background-color: rgb(12 11 20 / .90);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .13) 0%, rgb(255 255 255 / .03) 48%, rgb(255 255 255 / 0) 60%, rgb(4 3 8 / .22) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(255 255 255 / .09), inset 0 -1px 0 rgb(0 0 0 / .42), 0 0 0 1px rgb(0 0 0 / .66), 0 8px 22px rgb(0 0 0 / .40);
+}
+.player.style-glass .seek .rail { background: rgb(255 255 255 / .22); }
+.player.style-glass .seek .thumb { box-shadow: 0 0 0 2px rgb(7 6 19 / .85), 0 0 10px rgb(var(--glow-2) / .50); }
+.tpv.glass .tctrl { gap: 4px; }
+.tpv.glass .bub {
+  background-color: rgb(13 12 22 / .86);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / .04) 46%, rgb(255 255 255 / 0) 60%, rgb(5 4 10 / .22) 100%);
+  border-color: rgb(0 0 0 / .62);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), inset 0 0 0 1px rgb(255 255 255 / .10), 0 3px 8px -3px rgb(0 0 0 / .55);
+}
+.stage.stage-glass .pbtn {
+  border-radius: 50%;
+  background-color: rgb(13 12 22 / .82);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / .05) 42%, rgb(255 255 255 / 0) 58%, rgb(5 4 10 / .22) 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), inset 0 0 0 1px rgb(255 255 255 / .11), 0 0 0 1px rgb(0 0 0 / .66), 0 3px 8px -3px rgb(0 0 0 / .55);
+}
+.stage.stage-glass .pplay-p { box-shadow: inset 0 1px 0 rgb(255 255 255 / .50), inset 0 0 0 1px rgb(255 255 255 / .22), 0 0 0 1px rgb(0 0 0 / .68), 0 4px 14px -4px rgb(0 0 0 / .5); }
+.stage.stage-glass .pvol { background: rgb(13 12 22 / .82) !important; border: 1px solid rgb(0 0 0 / .62) !important; border-radius: 999px !important; padding: 0 9px !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(255 255 255 / .08) !important; }
+.stage.stage-glass .pvol > .pic { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; width: 24px !important; height: 24px !important; }
+.stage.stage-glass .pspeed.spd-ctl { background: rgb(13 12 22 / .82) !important; border-color: rgb(0 0 0 / .62) !important; border-radius: 999px !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 1px rgb(255 255 255 / .08) !important; }
+@media (prefers-reduced-transparency: reduce) {
+  .player.style-glass .bare-btn, .player.style-glass .win-btn, .player.style-glass .vol, .player.style-glass .speed-ctl, .player.style-glass .seek {
+    background-color: #17151F !important; background-image: none !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), inset 0 0 0 1px rgb(255 255 255 / .10), 0 0 0 1px rgb(0 0 0 / .70) !important;
+  }
+}
+@media (forced-colors: active) {
+  .player.style-glass .bare-btn, .player.style-glass .win-btn, .player.style-glass .vol, .player.style-glass .speed-ctl, .player.style-glass .seek {
+    background: ButtonFace !important; background-image: none !important; color: ButtonText !important; box-shadow: none !important;
+    border: 1px solid ButtonText !important;
+  }
+}
+
+/* Subtitle preferred language: searchable picker for many enabled languages */
+.pb-pick-menu.sub-lang-menu { width: 264px; max-width: min(300px, 72vw); max-height: 330px; overflow: hidden; padding: 5px; gap: 4px; }
+.pb-pick-menu.sub-lang-menu .pb-pick-list { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; max-height: 258px; padding-right: 1px; }
+.pb-pick-search { display: flex; align-items: center; gap: 7px; padding: 0 8px; height: 32px; border-radius: 7px; background: #18181B; border: 1px solid #2A2A2F; flex: none; }
+.pb-pick-search .ic { width: 14px; height: 14px; color: var(--muted); stroke-width: 1.8; }
+.pb-pick-search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); font: 12.5px var(--font-ui); user-select: text; -webkit-user-select: text; }
+.pb-pick-search input::placeholder { color: var(--muted); }
+
+/* Script-aware font stacks so all languages render real glyphs, not tofu boxes */
+:root {
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", "Nirmala UI", "Leelawadee UI", "Sylfaen", "Tahoma", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", "Nirmala UI", "Leelawadee UI", "Sylfaen", "Tahoma", system-ui, sans-serif;
+}
+:lang(ja) { --font-ui: "Yu Gothic UI", "Yu Gothic", "Meiryo UI", "Meiryo", "Segoe UI", sans-serif; --font-display: "Yu Gothic UI", "Yu Gothic", "Meiryo UI", "Meiryo", "Segoe UI", sans-serif; }
+:lang(zh-Hans) { --font-ui: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif; --font-display: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif; }
+:lang(zh-Hant) { --font-ui: "Microsoft JhengHei UI", "Microsoft JhengHei", "Segoe UI", sans-serif; --font-display: "Microsoft JhengHei UI", "Microsoft JhengHei", "Segoe UI", sans-serif; }
+:lang(ko) { --font-ui: "Malgun Gothic", "Segoe UI", sans-serif; --font-display: "Malgun Gothic", "Segoe UI", sans-serif; }
+:lang(th) { --font-ui: "Leelawadee UI", "Tahoma", "Segoe UI", sans-serif; --font-display: "Leelawadee UI", "Tahoma", "Segoe UI", sans-serif; }
+:lang(hi), :lang(bn), :lang(ta), :lang(te) { --font-ui: "Nirmala UI", "Segoe UI", sans-serif; --font-display: "Nirmala UI", "Segoe UI", sans-serif; }
+:lang(ka), :lang(hy) { --font-ui: "Sylfaen", "Segoe UI", sans-serif; --font-display: "Sylfaen", "Segoe UI", sans-serif; }
+:lang(ar), :lang(fa), :lang(ur), :lang(he) { --font-ui: "Segoe UI", "Tahoma", "Arial", sans-serif; --font-display: "Segoe UI", "Tahoma", "Arial", sans-serif; }
+
+/* ==========================================================================
+   RTL MIRROR LAYER (Arabic, Hebrew, Urdu, Persian)
+   Appended layer for html[dir="rtl"] set by JS. Nothing above is rewritten:
+   flex/grid flow, borders, paddings, absolute sides, slider direction and
+   directional icons are mirrored here with html[dir="rtl"] overrides.
+   ========================================================================== */
+html[dir="rtl"] { direction: rtl; }
+html[dir="rtl"] body { direction: rtl; text-align: start; }
+
+/* ---------- Directional icons ---------- */
+html[dir="rtl"] svg:has(use[href="#i-back"]),
+html[dir="rtl"] svg:has(use[href="#i-prev"]),
+html[dir="rtl"] svg:has(use[href="#i-next"]) { transform: scaleX(-1); }
+html[dir="rtl"] #pBack .ic,
+html[dir="rtl"] #sBack .ic,
+html[dir="rtl"] .ao-back .ic,
+html[dir="rtl"] #prevBtn .ic,
+html[dir="rtl"] #nextBtn .ic,
+html[dir="rtl"] button[data-aact="prev"] .ic,
+html[dir="rtl"] button[data-aact="next"] .ic { transform: scaleX(-1); }
+/* Select / picker chevrons open toward the inline end (left in RTL). */
+html[dir="rtl"] .grow .select .chev,
+html[dir="rtl"] .pb-pick-btn .chev { transform: rotate(90deg); }
+/* Speed arrows mirror their position and their pointing direction. */
+html[dir="rtl"] #speedDown .ic { transform: none; }
+html[dir="rtl"] #speedUp .ic { transform: rotate(180deg); }
+html[dir="rtl"] .spd-ic { transform: none; }
+html[dir="rtl"] .spd-ic.up { transform: rotate(180deg); }
+
+/* ---------- Sliders and progress (JS writes inline width / left) ---------- */
+/* Mirroring the rail with scaleX(-1) keeps the JS-computed percentages:
+   a fill anchored at left:0 and a thumb at left:X% now grow from the right. */
+html[dir="rtl"] .seek .rail,
+html[dir="rtl"] .vtrk,
+html[dir="rtl"] .ao-rail,
+html[dir="rtl"] .ao-vol-rail,
+html[dir="rtl"] .mini-seek,
+html[dir="rtl"] .mini-vtrk,
+html[dir="rtl"] .pvol .vtrk-p,
+html[dir="rtl"] .ct-vtrk { transform: scaleX(-1); }
+/* Block children with a percentage width align to the inline start. In an RTL
+   container that is the right edge, so these fills grow right-to-left on their
+   own; the auto margin makes it explicit. */
+html[dir="rtl"] .cprog i,
+html[dir="rtl"] .job-bar i,
+html[dir="rtl"] .pv-track i,
+html[dir="rtl"] .mm-rail i,
+html[dir="rtl"] .mp-rail i,
+html[dir="rtl"] .mini-idle-bar i,
+html[dir="rtl"] .pip-progress i { margin-left: auto; margin-right: 0; }
+@keyframes jobSlideRtl {
+  from { margin-left: 0; margin-right: 0; }
+  to { margin-left: 0; margin-right: 66%; }
+}
+html[dir="rtl"] .job-bar.is-indeterminate i { animation-name: jobSlideRtl; }
+/* Native range inputs flip with direction; their custom track gradients must
+   start their filled colour on the right as well. */
+html[dir="rtl"] .op-range,
+html[dir="rtl"] .scale-range,
+html[dir="rtl"] .sp-range { direction: rtl; }
+html[dir="rtl"] .op-range::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--accent) 0 var(--pct, 100%), var(--track) var(--pct, 100%) 100%);
+}
+html[dir="rtl"] .scale-range::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--accent) 0 var(--pct, 100%), var(--track) var(--pct, 100%) 100%);
+}
+html[dir="rtl"] .scale-step {
+  left: auto !important;
+  right: calc(9px + (100% - 18px) * var(--i, 0) / 6) !important;
+  transform: translateX(50%) !important;
+}
+/* .seg-ind is positioned by JS from active.offsetLeft (physical), so its
+   left/translateX must NOT be mirrored here. */
+
+/* ---------- Switches ---------- */
+html[dir="rtl"] .switch::after,
+html[dir="rtl"] .sp-switch::after { left: auto; right: 3px; }
+html[dir="rtl"] .switch.is-on::after { transform: translateX(-16px); }
+html[dir="rtl"] .grow .switch.is-on::after,
+html[dir="rtl"] .settings .pb-qcard .switch.is-on::after,
+html[dir="rtl"] .settings .pb-subs .switch.is-on::after { transform: translateX(-18px); }
+html[dir="rtl"] .sp-switch.is-on::after { transform: translateX(-14px); }
+
+/* ---------- Main window top bar and Home ---------- */
+/* Windows convention: keep the main window structure and its caption buttons
+   on the right edge. Only the tab strip and button contents read RTL. */
+html[dir="rtl"] .topbar { direction: ltr; }
+html[dir="rtl"] .topbar .tabs { direction: rtl; }
+html[dir="rtl"] .topbar .btn { direction: rtl; }
+html[dir="rtl"] .content { padding-inline-start: 28px; padding-inline-end: 48px; }
+html[dir="rtl"] .view-toggle { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .card .card-play { right: auto; left: 10px; }
+html[dir="rtl"] .card .card-x { right: auto; left: 8px; }
+html[dir="rtl"] .row .rbtns { right: auto; left: 6px; }
+html[dir="rtl"] .lib-list.as-grid .rt { padding-inline-start: 11px; padding-inline-end: 4px; }
+html[dir="rtl"] .lib-list.as-grid .rdur { padding-inline-start: 0; padding-inline-end: 11px; }
+html[dir="rtl"] .folder-path { text-align: left; }
+
+/* ---------- Text alignment ---------- */
+html[dir="rtl"] .card,
+html[dir="rtl"] .s-nav button,
+html[dir="rtl"] .settings .s-nav button,
+html[dir="rtl"] .settings .pb-radio,
+html[dir="rtl"] .radio-row,
+html[dir="rtl"] .opt-row,
+html[dir="rtl"] .menu-item,
+html[dir="rtl"] .tracks-pop .trow,
+html[dir="rtl"] .lang-opt,
+html[dir="rtl"] .pb-pick-opt,
+html[dir="rtl"] .sp-track,
+html[dir="rtl"] .th,
+html[dir="rtl"] .theme-tile,
+html[dir="rtl"] .tool-card,
+html[dir="rtl"] .ctl-tile,
+html[dir="rtl"] .ct-dlg { text-align: start; }
+html[dir="rtl"] .qdur,
+html[dir="rtl"] .ao-row-dur,
+html[dir="rtl"] .ao-time.is-total,
+html[dir="rtl"] .time.total,
+html[dir="rtl"] .sp-val,
+html[dir="rtl"] .op-val { text-align: left; }
+html[dir="rtl"] .settings .ctl-tiles .ctl-tile .tfoot { text-align: start !important; }
+html[dir="rtl"] .settings .ctl-tiles .ctl-tile .tname,
+html[dir="rtl"] .settings .ctl-tiles .ctl-tile .tdesc { text-align: start !important; }
+
+/* Menus, popovers and dialogs inherit RTL text flow. */
+html[dir="rtl"] .popover,
+html[dir="rtl"] .ctx-menu,
+html[dir="rtl"] .tracks-pop,
+html[dir="rtl"] .lang-menu,
+html[dir="rtl"] .queue-panel,
+html[dir="rtl"] .modal,
+html[dir="rtl"] .ct-dlg,
+html[dir="rtl"] .ssd,
+html[dir="rtl"] .rdlg,
+html[dir="rtl"] .mi-dlg,
+html[dir="rtl"] .lic-modal,
+html[dir="rtl"] .kbd-dlg,
+html[dir="rtl"] .wn-dlg,
+html[dir="rtl"] .tools-dlg,
+html[dir="rtl"] .tool-dlg,
+html[dir="rtl"] .job-dlg {
+  direction: rtl;
+  text-align: start;
+}
+html[dir="rtl"] .popover { transform-origin: bottom left; }
+html[dir="rtl"] .lang-menu { transform-origin: bottom left; }
+
+/* ---------- Player top bar, seek rail and controls ---------- */
+html[dir="rtl"] .p-titles { margin-left: 0; margin-right: 4px; }
+html[dir="rtl"] .p-top-right { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .player.mini-mode .p-top { padding-inline-start: 14px; padding-inline-end: 12px; }
+html[dir="rtl"] .player.fs .p-top { padding-inline-start: 18px; padding-inline-end: 14px; }
+html[dir="rtl"] .vol { margin-left: 0; margin-right: 6px; }
+html[dir="rtl"] .player.style-glass .vol {
+  margin-left: 0; margin-right: 8px;
+  padding-inline-start: 4px; padding-inline-end: 12px;
+}
+html[dir="rtl"] .cc-btn .cc-dot { right: auto; left: 8px; }
+html[dir="rtl"] .p-osd { right: auto; left: 22px; }
+
+/* ---------- Queue drawer ---------- */
+html[dir="rtl"] .queue-panel {
+  right: auto; left: 8px;
+  animation-name: qDrawerInRtl;
+}
+@keyframes qDrawerInRtl {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+html[dir="rtl"] .drawer-head { padding-inline-start: 20px; padding-inline-end: 8px; }
+html[dir="rtl"] .qsearch {
+  margin-left: 0; margin-right: auto;
+  padding-inline-start: 11px; padding-inline-end: 12px;
+}
+html[dir="rtl"] .qrow { padding-inline-start: 10px; padding-inline-end: 8px; }
+html[dir="rtl"] .qrow + .qrow::before { left: 14px; right: 10px; }
+html[dir="rtl"] .qrow .bar { left: auto; right: 0; }
+html[dir="rtl"] .qrow.is-drop-target::after { left: 14px; right: 10px; }
+html[dir="rtl"] .fbtn.clear { margin-left: 0; margin-right: auto; }
+
+/* ---------- Tracks popover and menus ---------- */
+html[dir="rtl"] .tracks-pop { left: 14px !important; right: auto !important; }
+html[dir="rtl"] .tracks-pop .tracks-head { padding-inline-start: 14px !important; padding-inline-end: 8px !important; }
+html[dir="rtl"] .tracks-pop .col + .col { border-left: 0; border-right: 1px solid var(--border); }
+html[dir="rtl"] .tracks-pop .trow { padding-inline-start: 9px !important; padding-inline-end: 8px !important; }
+html[dir="rtl"] .tracks-pop .delayrow { padding-left: 0; padding-right: 4px; }
+html[dir="rtl"] .menu-item .mi-check,
+html[dir="rtl"] .ctx-menu .menu-item .mi-check { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .ctx-menu .mi-key {
+  margin-left: 0; margin-right: auto;
+  padding-left: 0; padding-right: 10px;
+}
+
+/* ---------- Toasts (bottom-left in RTL) ---------- */
+html[dir="rtl"] #toastRoot {
+  left: 20px; right: auto;
+  transform: none;
+  align-items: flex-start;
+}
+html[dir="rtl"] .toast { padding-inline-start: 14px; padding-inline-end: 12px; }
+html[dir="rtl"] .toast.file-toast { padding-inline-start: 12px; padding-inline-end: 8px; }
+html[dir="rtl"] .toast .t-path { direction: ltr; text-align: left; }
+
+/* ---------- Resume notice (mirrors to the bottom-right) ---------- */
+html[dir="rtl"] .resume-note {
+  left: auto !important;
+  right: 22px !important;
+  padding-inline-start: 14px;
+  padding-inline-end: 8px;
+}
+@media (max-width: 720px) {
+  html[dir="rtl"] .resume-note { left: auto !important; right: 12px !important; bottom: 190px !important; }
+}
+
+/* ---------- Settings shell, sidebar and controls ---------- */
+/* .s-wrap is flex, so direction:rtl moves .s-side to the right and .s-main
+   to the left automatically. */
+html[dir="rtl"] .settings .s-top { padding-inline-start: 16px; padding-inline-end: 14px; }
+html[dir="rtl"] .s-top .s-back { margin-right: 0; margin-left: 2px; }
+html[dir="rtl"] .s-profile-badge { margin-left: auto; margin-right: 2px; }
+html[dir="rtl"] .s-top .s-win { margin-left: 0 !important; margin-right: 6px !important; }
+html[dir="rtl"] .s-top .s-saved { margin-left: 0 !important; margin-right: 0; }
+html[dir="rtl"] .settings .s-side,
+html[dir="rtl"] .side {
+  border-right: 0;
+  border-left: 1px solid rgb(255 255 255 / .07);
+}
+html[dir="rtl"] .settings .s-main { padding-left: 30px; padding-right: 28px; }
+html[dir="rtl"][data-uiscale="150"] .settings .s-main { padding-left: 18px; padding-right: 18px; }
+html[dir="rtl"] .settings .s-body { padding-right: 0; padding-left: 4px; }
+html[dir="rtl"] .settings .s-head #sHeadExtra { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .settings .section-label { margin-inline-start: 2px; margin-inline-end: 0; }
+html[dir="rtl"] .grow .select {
+  padding-inline-start: 10px; padding-inline-end: 8px;
+}
+html[dir="rtl"] .grow .select .lang-second { margin-left: 0; margin-right: -3px; }
+html[dir="rtl"] .grow .select .chev { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .pb-pick-btn { padding-inline-start: 12px; padding-inline-end: 10px; }
+html[dir="rtl"] .tool-pick-btn { padding-inline-start: 12px !important; padding-inline-end: 10px !important; }
+html[dir="rtl"] .sp-pick .tool-pick-btn { padding-inline-start: 10px !important; padding-inline-end: 8px !important; }
+/* Settings pickers / dropdowns anchored to the opposite edge. */
+html[dir="rtl"] .pb-pick-menu,
+html[dir="rtl"] .ct-dlg .ct-pick-menu { left: 0; right: auto; text-align: start; }
+html[dir="rtl"] .tool-pick-menu { left: auto !important; right: 0 !important; }
+html[dir="rtl"] .sp-pick .pb-pick-menu { left: auto !important; right: 0 !important; }
+html[dir="rtl"] .pb-pick-menu.sub-lang-menu .pb-pick-list { padding-right: 0; padding-left: 1px; }
+
+/* Appearance cards and live previews */
+html[dir="rtl"] .chk { right: auto; left: 4px; }
+html[dir="rtl"] .mp::before { right: auto; left: -14px; }
+html[dir="rtl"] .mp-top { padding-right: 0; padding-left: 19px; }
+html[dir="rtl"] .mp-play { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .pv-mini { left: auto; right: 18px; }
+html[dir="rtl"] .dp-win::before { left: auto; right: 5px; }
+html[dir="rtl"] .dp-w1 { left: auto; right: 7px; }
+html[dir="rtl"] .dp-w2 { right: auto; left: -10px; }
+html[dir="rtl"] .pv-play svg,
+html[dir="rtl"] .mm-play svg { margin-left: 0; margin-right: 1px; }
+
+/* ---------- Subtitle popover, style dialog and settings selects ---------- */
+html[dir="rtl"] .sp-pv-bright { inset: 0 0 0 50%; }
+html[dir="rtl"] .sp-pv-dark { inset: 0 50% 0 0; }
+html[dir="rtl"] .sp-pv-tag { left: auto !important; right: 6px !important; }
+html[dir="rtl"] .sp-tcheck { margin-left: 0; margin-right: 4px; }
+html[dir="rtl"] .sp-swval { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .sp-track { padding-inline-start: 7px !important; padding-inline-end: 8px !important; }
+html[dir="rtl"] .tool-lab .fld-input {
+  padding-right: 12px !important;
+  padding-left: 30px !important;
+}
+html[dir="rtl"] .tool-body select.fld-input,
+html[dir="rtl"] .tool-lab select.fld-input {
+  padding-right: 12px !important;
+  padding-left: 40px !important;
+  background-position: left 14px center;
+}
+
+/* ---------- Customize toolbar dialog ---------- */
+html[dir="rtl"] .ct-title { margin-right: 0 !important; margin-left: auto !important; }
+html[dir="rtl"] .ct-profile-row { margin-left: 4px !important; margin-right: 0 !important; }
+html[dir="rtl"] .ct-dlg .ct-profile-row { padding-inline-start: 10px !important; padding-inline-end: 4px !important; }
+html[dir="rtl"] .ct-dbtn-danger { margin-left: 0; margin-right: -8px; }
+html[dir="rtl"] .ct-cs-icons { margin-left: 0; margin-right: 2px; }
+html[dir="rtl"] .ct-cs-lock { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .ct-cstrip { padding-inline-start: 12px; padding-inline-end: 10px; }
+html[dir="rtl"] .ct-caret { left: auto; right: 6px; }
+html[dir="rtl"] .ct-pstage::before { right: auto; left: -24px; }
+html[dir="rtl"] .ct-pstage::after { left: auto; right: -30px; }
+
+/* ---------- Dialogs: media info, licences, what's new, shortcuts ---------- */
+html[dir="rtl"] .mi-head { padding-inline-start: 28px; padding-inline-end: 24px; }
+html[dir="rtl"] .mi-x { margin: -9px auto 0 -8px; }
+html[dir="rtl"] .mi-copy { padding-inline-start: 13px; padding-inline-end: 16px; }
+html[dir="rtl"] .lic-head { padding-inline-start: 24px; padding-inline-end: 16px; }
+html[dir="rtl"] .lic-body { padding-inline-start: 24px; padding-inline-end: 14px; }
+html[dir="rtl"] .lic-foot { padding-inline-start: 24px; padding-inline-end: 16px; }
+html[dir="rtl"] .lic-row { padding-inline-start: 14px; padding-inline-end: 12px; }
+html[dir="rtl"] .lic-sec { margin-left: 0; margin-right: 2px; }
+html[dir="rtl"] .lic-x { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .lic-tag { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .lic-esc kbd { margin-right: 0; margin-left: 5px; }
+html[dir="rtl"] .lic-text { padding-inline-start: 0; padding-inline-end: 4px; }
+html[dir="rtl"] .wn-bar { padding-inline-start: 16px; padding-inline-end: 10px; }
+html[dir="rtl"] .wn-dlg .wn-sec-title {
+  border-left: 0;
+  border-right: 3px solid var(--accent);
+  border-radius: 4px 0 0 4px;
+}
+html[dir="rtl"] .wn-list { padding-inline-start: 22px; padding-inline-end: 0; }
+html[dir="rtl"] .kbd-x { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .kbd-keys { margin-right: 0 !important; margin-left: 12px !important; }
+html[dir="rtl"] .kbd-col.kl .kbd-keys { margin-right: 0 !important; margin-left: 14px !important; }
+html[dir="rtl"] .kbd-dlg .kbd-keys { margin-right: 0 !important; margin-left: 12px !important; }
+html[dir="rtl"] .kbd-dlg .kbd-col.kl .kbd-keys { margin-right: 0 !important; margin-left: 14px !important; }
+
+/* ---------- Audio-only console and Spotlight ---------- */
+html[dir="rtl"] .ao-back { margin-right: 0; margin-left: 12px; }
+html[dir="rtl"] .ao-top-right { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .ao-pill { padding-inline-start: 10px; padding-inline-end: 14px; }
+/* .ao-main / .ao-dock grids and .ao-row grids auto-flip under direction:rtl. */
+
+/* ---------- Mini player ---------- */
+html[dir="rtl"] .mini-top { padding-inline-start: 16px; padding-inline-end: 12px; }
+html[dir="rtl"] .mini-title-wrap { padding-right: 0; padding-left: 8px; }
+html[dir="rtl"] .mini-vol { margin-right: 0; margin-left: 2px; }
+/* .player .mini-idle-bar transform-origin stays left top: updateMiniIdleGeometry
+   computes --idle-dx/dy from physical left/top offsets. */
+
+/* ---------- PiP (overlay classes; pip.js already sets dir on pip.html) ---------- */
+html[dir="rtl"] .pip-return { right: auto; left: 8px; }
+html[dir="rtl"] .pip-progress { direction: rtl; }
+html[dir="rtl"] .pip-progress i { margin-left: auto; margin-right: 0; }
+html[dir="rtl"] .pip-bar { direction: rtl; }

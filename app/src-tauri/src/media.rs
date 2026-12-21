@@ -66,7 +66,7 @@ fn mpv_path(app: &AppHandle) -> Option<PathBuf> {
 
 /// Run a command with captured stdout/stderr and a hard timeout. Returns `None`
 /// on spawn error or timeout (the child is killed on timeout).
-fn run_with_timeout(cmd: &mut Command, timeout: Duration) -> Option<std::process::Output> {
+pub(crate) fn run_with_timeout(cmd: &mut Command, timeout: Duration) -> Option<std::process::Output> {
     cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     let mut child = cmd.spawn().ok()?;
     let mut out_pipe = child.stdout.take()?;
