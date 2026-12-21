@@ -49,7 +49,7 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const escAttr = (s) => esc(s).replace(/`/g, '&#96;');
-  const APP_VERSION_FALLBACK = '0.1.26';
+  const APP_VERSION_FALLBACK = '0.1.27';
   let APP_VERSION = '';
   async function loadAppVersion() {
     try {
@@ -276,8 +276,8 @@
       style_bubbly: 'Округлий', style_bubbly_d: 'М\'які круглі кнопки', shortcuts_btn: 'Клавіатурні скорочення',
       shortcuts_label: 'Скорочення', shortcuts_desc: 'Клавіші, що працюють під час перегляду',
       theme_label: 'Акцентна тема', theme_desc: 'Акцентні краски програвача та налаштувань',
-      theme_violet: 'Фіолетова', theme_violet_d: 'Ion Prism, стандарт', theme_orchid: 'Зозулинець', theme_orchid_d: 'Тепліший рожевий фіолет',
-      theme_cobalt: 'Синявець', theme_cobalt_d: 'Холодний синій ціан',
+      theme_violet: 'Фіолетова', theme_violet_d: 'Ion Prism, стандарт', theme_orchid: 'Мальва', theme_orchid_d: 'Тепліший рожевий фіолет',
+      theme_cobalt: 'Небесний', theme_cobalt_d: 'Холодний синій ціан',
       version_label: 'Відміна', version_desc: 'Рання альфа збірка', engine_label: 'Працює на mpv та FFmpeg',
       engine_desc: 'Рушій відтворення й аналіз файлів у комплекті Reyna', licences_btn: 'Ліцензії', whats_new_btn2: 'Що нового',
       latest_build: 'Ви маєте останню альфа збірку.',
@@ -304,8 +304,8 @@
       minitop_label: 'Тримати малограй поверх інших вікон', minitop_desc: 'Малограй лишається поверх інших вікон і тоді, коли ви перемикаєте застосунки.',
       saved_auto: 'Збережено', theme_heading: 'Тло',
       theme_arc: 'Бузок', theme_arc_d: '',
-      theme_orchid: 'Зозулинець', theme_orchid_d: '',
-      theme_cobalt: 'Синявець', theme_cobalt_d: '',
+      theme_orchid: 'Мальва', theme_orchid_d: '',
+      theme_cobalt: 'Небесний', theme_cobalt_d: '',
       theme_ion: 'Сливовий', theme_ion_d: '', opacity_heading: 'Прозорість',
       op_controls: 'Дошка управління', op_controls_d: 'Наскільки прозора дошка управління.',
       op_mini: 'Малограй', op_mini_d: 'Наскільки прозорий весь малограй. Зупиняється на 70%, щоб текст лишався читабельним.',
@@ -591,7 +591,7 @@
     shortcuts_label: 'Скорочення', shortcuts_desc: 'Клавіші, що працюють під час перегляду',
     theme_label: 'Акцентна тема', theme_desc: 'Акцентні краски програвача й настроїв',
     theme_violet: 'Сливова', theme_violet_d: 'Сливова дуга, звичайна', theme_orchid: 'Бузкова', theme_orchid_d: 'Тепліший рожевий бузок',
-    theme_cobalt: 'Синявець', theme_cobalt_d: 'Холодний синій і блакить',
+    theme_cobalt: 'Небесний', theme_cobalt_d: 'Холодний синій і блакить',
     version_label: 'Відміна', version_desc: 'Рання альфа збірка', engine_label: 'Працює на mpv',
     engine_desc: 'Рушій відтворення й аналіз файлів у комплекті Reyna', licences_btn: 'Ліцензії', whats_new_btn2: 'Що нового',
     latest_build: 'Ви маєте останню збірку.',
@@ -618,8 +618,8 @@
     minitop_label: 'Тримати малограй поверх інших вікон', minitop_desc: 'Малограй лишається поверх інших вікон і тоді, коли ви перемикаєте додатки.',
     saved_auto: 'Збережено', theme_heading: 'Тло',
     theme_arc: 'Бузок', theme_arc_d: '',
-    theme_orchid: 'Зозулинець', theme_orchid_d: '',
-    theme_cobalt: 'Синявець', theme_cobalt_d: '',
+    theme_orchid: 'Мальва', theme_orchid_d: '',
+    theme_cobalt: 'Небесний', theme_cobalt_d: '',
     theme_ion: 'Сливовий', theme_ion_d: '', opacity_heading: 'Прозорість',
     op_controls: 'Дошка управління', op_controls_d: 'Наскільки прозора дошка управління.',
     op_mini: 'Малограй', op_mini_d: 'Наскільки прозорий малограй.',
@@ -36817,6 +36817,10 @@
   Object.assign(I18N.uk, {"about_version":"0.1.25","whats_sub":"Reyna 0.1.25","whats_date":"v0.1.25 · 21 грудня 2026","wn_player":"Дошка та керування","wn_p1":"Вікно дошки стало ширшим, а обмеження у групі більше немає.","wn_p2":"Кнопки у групі переносяться на другий рядок, якщо не влазять.","wn_p3":"У плеєрі кнопки спершу трохи зменшуються, а далі переносяться на другий рядок; жодна кнопка не ховається.","wn_subtitles":"Список мов","wn_s1":"Порядок мов тепер такий самий, як у MarkIt: англійська, українська, далі той самий порядок груп письма, що й у MarkIt.","wn_s2":"Польська більше не стоїть окремо над іншими мовами.","wn_s3":"Вибрана мова так само має градієнт у застосунку, а список одразу відкривається на ній.","wn_settings":"Вікно та випуск","wn_f1":"Попередження про заповнену групу більше немає, а порожнього напису про дошку не додано.","wn_f2":"Вікно дошки відкривається ширшим, тому великі групи впорядковувати легше.","wn_f3":"Версія 0.1.25 опублікована у публічному каналі оновлень для вбудованого застосунку."});
   Object.assign(I18N.en, {"about_version":"0.1.26","whats_sub":"Reyna 0.1.26","whats_date":"v0.1.26 · 21 December 2026","wn_player":"Fullscreen and player","wn_p1":"Fullscreen now exits properly when you press the button or double-click the top bar again.","wn_p2":"Leaving fullscreen no longer snaps back into fullscreen after the window resize.","wn_p3":"The center play circle in Glass style is slimmer with a thinner ring.","wn_subtitles":"Window and updates","wn_s1":"Double-clicking the Home top bar no longer flashes black during the fullscreen change.","wn_s2":"Ukrainian update text now reads that Reyna downloads and installs from GitHub Releases.","wn_s3":"The Ukrainian downloading label now says Завантаження instead of the old wording.","wn_settings":"Wording and polish","wn_f1":"Other Ukrainian download labels now use proper Ukrainian wording too.","wn_f2":"The update action keeps working from the public release feed.","wn_f3":"Version 0.1.26 is published on the public release feed for the built-in updater."});
   Object.assign(I18N.uk, {"about_version":"0.1.26","whats_sub":"Reyna 0.1.26","whats_date":"v0.1.26 · 21 грудня 2026","wn_player":"Повний екран і плеєр","wn_p1":"Повний екран тепер нормально вимикається кнопкою або повторним подвійним кліком по верхній смузі.","wn_p2":"Після виходу з повного екрана вікно більше не стрибає назад у повний екран.","wn_p3":"Центральний круг відтворення у стилі Скло став меншим, а обідок тоншим.","wn_subtitles":"Вікно й оновлення","wn_s1":"Подвійний клік по верхній смузі головного меню більше не блимає чорним.","wn_s2":"Опис оновлень в українському інтерфейсі тепер каже, що Reyna завантажує та встановлює з GitHub Releases.","wn_s3":"Напис завантаження тепер «Завантаження» замість старого.","wn_settings":"Тексти й дрібниці","wn_f1":"Інші українські написи завантаження теж переведені правильно.","wn_f2":"Оновлення й далі працює через публічний канал випусків.","wn_f3":"Версія 0.1.26 опублікована у публічному каналі оновлень для вбудованого застосунку."});
+  Object.assign(I18N.en, {"about_version":"0.1.27","whats_sub":"Reyna 0.1.27","whats_date":"v0.1.27 · 21 December 2026","wn_player":"Window and fullscreen","wn_p1":"Double-clicking the Home top bar now maximizes and restores the window with a smooth animation instead of flashing into fullscreen.","wn_p2":"The Home maximize button uses the same smooth maximize and restore.","wn_p3":"Fullscreen in the player still exits properly when you press the button or double-click again.","wn_subtitles":"Themes","wn_s1":"Theme order is now Plum, Lilac, Sky, Mallow, Mint and Meadow.","wn_s2":"Cornflower was renamed Sky, and Orchid was renamed Mallow so no two themes start with the same letter.","wn_s3":"The new order keeps cool themes together and puts the pink theme between blue and mint.","wn_settings":"Polish","wn_f1":"Fullscreen transitions no longer snap back after resizing.","wn_f2":"The dark flash on Home double-click is gone because Home now maximizes with the normal window animation.","wn_f3":"Version 0.1.27 is published on the public release feed for the built-in updater."});
+  Object.assign(I18N.uk, {"about_version":"0.1.27","whats_sub":"Reyna 0.1.27","whats_date":"v0.1.27 · 21 грудня 2026","wn_player":"Вікно та повний екран","wn_p1":"Подвійний клік по верхній смузі головного меню тепер плавно розгортає й повертає вікно, а не блимає повним екраном.","wn_p2":"Кнопка розгортання на головному меню теж плавно розгортає й повертає вікно.","wn_p3":"Повний екран у плеєрі так само нормально вимикається кнопкою або повторним подвійним кліком.","wn_subtitles":"Теми","wn_s1":"Порядок тем тепер такий: Сливовий, Бузок, Небесний, Мальва, М’ята, Луг.","wn_s2":"Синявець перейменовано на Небесний, а Зозулинець на Мальву, щоб теми не починалися з однакової літери.","wn_s3":"Новий порядок тримає холодні теми разом, а рожеву ставить між синьою та м’ятою.","wn_settings":"Дрібниці","wn_f1":"Перехід у повний екран більше не стрибає назад після зміни розміру.","wn_f2":"Чорне блимання на головному меню зникло, бо тепер меню розгортається звичайною анімацією вікна.","wn_f3":"Версія 0.1.27 опублікована у публічному каналі оновлень для вбудованого застосунку."});
+  Object.assign(I18N.pl, {"about_version":"0.1.27","whats_sub":"Reyna 0.1.27","whats_date":"v0.1.27 · 21 grudnia 2026","wn_player":"Okno i pełny ekran","wn_p1":"Dwuklik na górnym pasku ekranu głównego płynnie maksymalizuje i przywraca okno zamiast migać pełnym ekranem.","wn_p2":"Przycisk maksymalizacji na ekranie głównym też płynnie maksymalizuje i przywraca okno.","wn_p3":"Pełny ekran w odtwarzaczu nadal poprawnie się wyłącza przyciskiem lub ponownym dwuklikiem.","wn_subtitles":"Motywy","wn_s1":"Kolejność motywów to teraz Śliwka, Liliowy, Niebo, Ślaz, Mięta i Łąka.","wn_s2":"Chaber przemianowano na Niebo, a Orchideę na Ślaz, żeby żadne dwa motywy nie zaczynały się tą samą literą.","wn_s3":"Nowa kolejność trzyma chłodne motywy razem, a różowy stawia między niebieskim i miętowym.","wn_settings":"Drobiazgi","wn_f1":"Przejście do pełnego ekranu nie wraca już po zmianie rozmiaru.","wn_f2":"Ciemne mignięcie na ekranie głównym zniknęło, bo menu maksymalizuje się teraz zwykłą animacją okna.","wn_f3":"Wersja 0.1.27 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
+  if (window.__REYNA_WN_I18N) Object.keys(window.__REYNA_WN_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_WN_I18N[lang]); });
   Object.assign(I18N.pl, {"about_version":"0.1.26","whats_sub":"Reyna 0.1.26","whats_date":"v0.1.26 · 21 grudnia 2026","wn_player":"Pełny ekran i odtwarzacz","wn_p1":"Pełny ekran znów wyłącza się poprawnie przyciskiem lub ponownym dwuklikiem na górnym pasku.","wn_p2":"Po wyjściu z pełnego ekranu okno nie wraca już samoczynnie do pełnego ekranu.","wn_p3":"Środkowe koło odtwarzania w stylu Szkło jest teraz mniejsze, a obwódka cieńsza.","wn_subtitles":"Okno i aktualizacje","wn_s1":"Dwuklik na górnym pasku ekranu głównego nie miga już na czarno.","wn_s2":"Ukraiński opis aktualizacji mówi teraz, że Reyna pobiera i instaluje z GitHub Releases.","wn_s3":"Ukraiński napis pobierania to teraz „Завантаження” zamiast starego.","wn_settings":"Teksty i drobiazgi","wn_f1":"Pozostałe ukraińskie napisy pobierania też są już poprawne.","wn_f2":"Aktualizacja nadal działa przez publiczny kanał wydań.","wn_f3":"Wersja 0.1.26 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
   if (window.__REYNA_WN_I18N) Object.keys(window.__REYNA_WN_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_WN_I18N[lang]); });
   Object.assign(I18N.pl, {"about_version":"0.1.25","whats_sub":"Reyna 0.1.25","whats_date":"v0.1.25 · 21 grudnia 2026","wn_player":"Pasek narzędzi i sterowanie","wn_p1":"Okno edytora paska jest teraz szersze, a limit pięciu przycisków w grupie zniknął.","wn_p2":"Przyciski w grupie zawijają na drugi wiersz, ilekroć się nie mieszczą.","wn_p3":"W odtwarzaczu przyciski najpierw trochę się zmniejszają, a potem zawijają, więc żaden przycisk nie jest ukryty.","wn_subtitles":"Lista języków","wn_s1":"Kolejność języków jest teraz taka jak w MarkIt: angielski, ukraiński, a potem ta sama kolejność grup pisma co w MarkIt.","wn_s2":"Polski nie jest już przypięty nad innymi językami, tylko stoi na swoim miejscu.","wn_s3":"Wybrany język zachowuje gradient aplikacji, a lista otwiera się na nim.","wn_settings":"Okno i wydanie","wn_f1":"Stare ostrzeżenie o pełnej grupie zniknęło, a pusty komunikat o pasku nie został dodany.","wn_f2":"Edytor paska otwiera się szerzej, więc większe grupy łatwiej ułożyć.","wn_f3":"Wersja 0.1.25 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
@@ -40280,6 +40284,10 @@
       if (typeof appWindow.isFullscreen !== 'function') return;
       const real = await appWindow.isFullscreen();
       if (!!real !== !!P.isFs) { P.isFs = !!real; applyFullscreenUi(); }
+      if (typeof appWindow.isMaximized === 'function') {
+        const maxed = await appWindow.isMaximized().catch(() => false);
+        $$('#homeView [data-win="max"] use').forEach((u) => u.setAttribute('href', (maxed || !!P.isFs) ? '#i-restore' : '#i-max'));
+      }
     } catch {}
   }
   async function toggleChromeFullscreen() {
@@ -40295,6 +40303,14 @@
         return;
       }
     } catch {}
+    if (currentMode === 'home') {
+      try { await appWindow.toggleMaximize(); } catch {}
+      try {
+        const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
+        $$('#homeView [data-win="max"] use').forEach((u) => u.setAttribute('href', maxed ? '#i-restore' : '#i-max'));
+      } catch {}
+      return;
+    }
     await toggleFullscreen();
   }
   // ---------------------------------------------------------------- modals
@@ -42017,9 +42033,9 @@
     } else if (page === 'appearance') {
       const themes = [
         ['ion', 'theme_ion', 'theme_ion_d', '#070613', '#111026', '#1B193C', '#F5F5F7', '#A9A9B4', '#5DCCFF', '#9390FF', '#FF7BCB'],
-        ['orchid', 'theme_orchid', 'theme_orchid_d', '#120713', '#1D0D20', '#2A1430', '#FFF4FB', '#CDB0C6', '#FF7BC0', '#E56BFF', '#A28BFF'],
         ['arc', 'theme_arc', 'theme_arc_d', '#0A0614', '#130D22', '#1D1533', '#F7F3FF', '#B9AFD0', '#7F9BFF', '#B882FF', '#FF72C2'],
         ['cobalt', 'theme_cobalt', 'theme_cobalt_d', '#050B1A', '#0B152A', '#12213F', '#F2F7FF', '#A9BAD9', '#56C8FF', '#8A96FF', '#E77FD8'],
+        ['orchid', 'theme_orchid', 'theme_orchid_d', '#120713', '#1D0D20', '#2A1430', '#FFF4FB', '#CDB0C6', '#FF7BC0', '#E56BFF', '#A28BFF'],
         ['mint', 'theme_mint', 'theme_mint_d', '#04100C', '#091C16', '#0F2E23', '#F2FFF9', '#9EC9BB', '#3DDC97', '#5FE0D0', '#7AD8FF'],
         ['emerald', 'theme_emerald', 'theme_emerald_d', '#04110B', '#081A13', '#0D2B1F', '#F4FFF8', '#A8CDB9', '#34D399', '#6EE7B7', '#BEF264'],
       ];
@@ -42950,9 +42966,6 @@
         saveWindowBounds();
         syncFullscreenState();
         refreshSegIndicators();
-        if (!IS_SETTINGS_WINDOW && appWindow && typeof appWindow.isMaximized === 'function' && Date.now() > fullscreenGuardUntil) {
-          appWindow.isMaximized().then((m) => { if (m && !P.isFs && Date.now() > fullscreenGuardUntil) toggleFullscreen(true); }).catch(() => {});
-        }
       }, 140);
     };
     const finishMoveFx = () => {
