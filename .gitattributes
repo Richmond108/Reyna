@@ -1,0 +1,7 @@
+# Keep upstream verbatim licence texts byte-accurate and exempt their
+# pre-existing trailing spaces from `git diff --check` whitespace checks.
+# (These files must not be edited or reformatted.)
+licenses/BSD-3-Clause.txt -whitespace
+licenses/ISC.txt -whitespace
+licenses/SDL2-LICENSE.txt -whitespace
+licenses/yt-dlp-THIRD_PARTY_LICENSES.txt -whitespace
