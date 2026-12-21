@@ -712,8 +712,24 @@ fn open_settings_window(app: AppHandle, page: Option<String>) -> Result<(), Stri
         .shadow(false)
         .visible(false)
         .center();
-    builder.build().map_err(|e| format!("cannot open settings window: {e}"))?;
+    let win = builder.build().map_err(|e| format!("cannot open settings window: {e}"))?;
+    if let Some((x, y)) = settings_window_center(&app, 1120.0, 760.0) {
+        let _ = win.set_position(tauri::PhysicalPosition::new(x, y));
+    }
     Ok(())
+}
+
+/// Center the Settings window on the monitor that currently hosts the main window.
+fn settings_window_center(app: &AppHandle, width: f64, height: f64) -> Option<(i32, i32)> {
+    let main = app.get_webview_window("main")?;
+    let monitor = main.current_monitor().ok().flatten()?;
+    let area = monitor.work_area();
+    let scale = monitor.scale_factor();
+    let w = (width * scale).round() as i32;
+    let h = (height * scale).round() as i32;
+    let x = area.position.x + ((area.size.width as i32 - w) / 2).max(0);
+    let y = area.position.y + ((area.size.height as i32 - h) / 2).max(0);
+    Some((x, y))
 }
 
 /// Toggle the opaque dark backdrop behind the main window so resize gaps never show the desktop.
@@ -730,6 +746,24 @@ fn set_main_backdrop(app: AppHandle, enabled: bool) -> Result<(), String> {
     .map_err(|e| e.to_string())
 }
 
+/// Force the main window to the foreground even when Windows would otherwise
+/// keep a second process or a helper window active.
+#[cfg(windows)]
+fn force_window_foreground(win: &WebviewWindow) {
+    if let Ok(h) = tauri_window_hwnd(win) {
+        use windows_sys::Win32::UI::WindowsAndMessaging::{
+            SetForegroundWindow, SetWindowPos, ShowWindow, HWND_NOTOPMOST, HWND_TOPMOST,
+            SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW, SW_RESTORE,
+        };
+        unsafe {
+            ShowWindow(h, SW_RESTORE);
+            SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+            SetWindowPos(h, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+            SetForegroundWindow(h);
+        }
+    }
+}
+
 /// Bring the main window forward and close the separate Settings window.
 #[tauri::command]
 fn settings_to_main(app: AppHandle) -> Result<(), String> {
@@ -737,6 +771,8 @@ fn settings_to_main(app: AppHandle) -> Result<(), String> {
         let _ = main.show();
         let _ = main.unminimize();
         let _ = main.set_focus();
+        #[cfg(windows)]
+        force_window_foreground(&main);
     }
     if let Some(settings) = app.get_webview_window("settings") {
         let _ = settings.close();
@@ -1152,7 +1188,10 @@ pub fn run() {
         let another_instance = another_instance_is_running();
         let explicit_new_window = std::env::args().any(|a| a == "--new-window");
         let files = startup_files_raw();
-        if !explicit_new_window && another_instance {
+        // Launching Reyna itself (no file arguments) always opens another full app
+        // window so multiple sessions can run side by side. Only media-file handoff
+        // from Explorer or another app is forwarded to the running instance.
+        if !explicit_new_window && another_instance && !files.is_empty() {
             forward_files_to_running_instance(&files);
             focus_running_window();
             std::process::exit(0);
@@ -1294,6 +1333,7 @@ pub fn run() {
             enter_pip,
             exit_pip,
             tools::tool_trim,
+            tools::tool_gif,
             tools::tool_compress,
             tools::tool_mp3,
             tools::tool_transcribe,

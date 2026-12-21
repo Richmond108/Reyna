@@ -49,7 +49,7 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const escAttr = (s) => esc(s).replace(/`/g, '&#96;');
-  const APP_VERSION_FALLBACK = '0.1.29';
+  const APP_VERSION_FALLBACK = '0.1.30';
   let APP_VERSION = '';
   async function loadAppVersion() {
     try {
@@ -67,7 +67,7 @@
       open_file: 'Open File', open_folder: 'Open Folder', update: "What's new", whats_new_btn: "What's new",
       continue_watching: 'Continue Watching', library: 'Library', clear: 'Clear',
       list: 'List', grid: 'Grid',
-      empty_title: 'Your library is empty', empty_text: 'Drop a video here or open a file to start watching.',
+      empty_title: 'Your library is empty', empty_text: 'Open a file or folder to add videos and music to your library.',
       drop_play: 'Drop to play', settings: 'Settings', back: 'Back', no_file: 'No file loaded',
       playqueue: 'Play queue', tracks: 'Tracks', mute: 'Mute', previous: 'Previous', next: 'Next',
       subtitles: 'Subtitles', snapshot: 'Snapshot', more: 'More', fullscreen: 'Fullscreen',
@@ -76,7 +76,7 @@
       s_appearance: 'Appearance', s_about: 'About', made_in_ukraine: 'Made in Ukraine',
       search: 'Search', snapshot_saved: 'Snapshot saved', open_folder_small: 'Open folder',
       min_left: '{n} min left', items: '{n} items', item: '{n} item', queue_empty: 'Your queue is empty',
-      queue_no_match: 'No titles match your search', queue_remove: 'Remove from queue', search_queue: 'Search queue',
+      queue_no_match: 'No titles match your search', queue_remove: 'Remove from queue', search_queue: 'Search',
       subtitles_hidden: 'Subtitles hidden', load_subtitle: 'Load subtitle', delay: 'Delay',
       off_audio_only: 'Off (audio only)', background_playback: 'Background playback', default_label: 'Default',
       sort_queue: 'Sort queue', repeat: 'Repeat', clear_queue: 'Clear queue', sort_az: 'Sorted A to Z', sort_za: 'Sorted Z to A',
@@ -208,7 +208,7 @@
       subs_lang_original: 'Original audio', subs_lang_any: 'Any',
       subs_auto_label: 'Show subtitles automatically',
       subs_auto_desc: 'When subtitles turn on by themselves.', subs_auto_off_d: 'Subtitles never turn on by themselves.', subs_auto_foreign_d: 'When the audio is another language than preferred, or to translate foreign lines.', subs_auto_always_d: 'Always when a subtitle track exists.',
-      subs_auto_off: 'Off', subs_auto_foreign: 'Foreign audio only', subs_auto_always: 'Always',
+      subs_auto_off: 'Off', subs_auto_foreign: 'Foreign only', subs_auto_always: 'Always',
       subs_sdh_label: 'SDH captions', subs_sdh_desc: 'SDH tracks also describe sounds and identify speakers.',
       subs_sdh_standard: 'Standard first', subs_sdh_prefer: 'Prefer SDH', subs_sdh_only: 'SDH only',
       subs_sidecar_label: 'Load matching subtitle files',
@@ -252,7 +252,7 @@
       open_file: 'Відкрити файл', open_folder: 'Відкрити теку', update: 'Що нового', whats_new_btn: 'Що нового',
       continue_watching: 'Продовжити перегляд', library: 'Бібліотека', clear: 'Очистити',
       list: 'Список', grid: 'Сітка',
-      empty_title: 'Бібліотека порожня', empty_text: 'Перетягніть відео сюди або відкрийте файл, аби почати перегляд.',
+      empty_title: 'Бібліотека порожня', empty_text: 'Відкрийте файл або теку, аби додати відео й музику до збірки.',
       drop_play: 'Відпустіть, аби почати перегляд', settings: 'Налаштування', back: 'Назад', no_file: 'Файл не відкрито',
       playqueue: 'Черед', tracks: 'Доріжки', mute: 'Тихо', previous: 'Попередній', next: 'Наступний',
       subtitles: 'Субтитри', snapshot: 'Знімок', more: 'Більше', fullscreen: 'Повний екран',
@@ -386,7 +386,7 @@
       search_queue: 'Пошук у череді', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череду',
       subtitles_hidden: 'Субтитри приховано', load_subtitle: 'Загрузити субтитри', delay: 'Затримка',
       off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Фонове відтворення', default_label: 'Типово',
-      sort_queue: 'Сортувати черед', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Сортовано від А до Я', sort_za: 'Сортовано від Я до А',
+      sort_queue: 'Упорядкування', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Від А до Я', sort_za: 'Від Я до А',
       sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Повернути',
       subs_card: 'Субтитри й підписи', subs_lang_label: 'Бажана мова субтитрів',
       subs_lang_desc: 'Використовується, коли показано субтитри і є доріжка цією мовою.',
@@ -404,10 +404,10 @@
       subs_no_file: 'Файл не відкрито. Відкрийте відео, щоб налаштувати субтитри.',
       recent_media: 'Нещодавні медіа', clear_all: 'Очистити все', clear_continue_confirm: 'Очистити «Продовжити перегляд»?', clear_recent_confirm: 'Очистити нещодавні файли?',
       spotlight: 'Зосередження', leave_spotlight: 'Вийти із зосередження', spotlight_hint: 'Для зосередження потрібне ширше вікно',
-      up_next: 'Далі', lyrics: 'Текст пісні', tracks_count: '{n} доріжок',
-      no_lyrics: 'Немає тексту для цієї доріжки', no_lyrics_h: 'Текст пісні для цієї доріжки недоступний.',
+      up_next: 'Далі', lyrics: 'Написи', tracks_count: '{n} доріжок',
+      no_lyrics: 'Немає написів для цієї доріжки', no_lyrics_h: 'Написи для цієї доріжки недоступні.',
       view_up_next: 'Переглянути «Далі»', nothing_up_next: 'Далі нічого немає',
-      nothing_up_next_h: 'Додайте доріжки зі своєї збірки, щоб продовжити слухати.', keep_on_top: 'Тримати поверх вікон',
+      nothing_up_next_h: 'Додайте доріжки зі збірки, щоб слухати далі.', keep_on_top: 'Тримати поверх вікон',
       pause: 'Призупинити', remove: 'Прибрати',
       skip_back_title: 'Назад на {n} с', skip_fwd_title: 'Уперед на {n} с',
       mpv_disconnected: 'Зв’язок із mpv втрачено', track_external: 'зовнішня',
@@ -444,7 +444,7 @@
     about_checking: 'Checking for updates...',
     about_found: 'New version {v} is available',
     about_install: 'Update',
-    about_downloading: 'Downloading...',
+    about_downloading: 'Downloading update...',
     about_error: 'Could not check for updates',
     about_uptodate_title: 'You are up to date',
     about_checked_now: 'Checked just now',
@@ -464,6 +464,9 @@
     extra_mp3: 'Extract audio to MP3',
     extra_transcribe: 'Text from video',
     extra_display: 'Size and frame',
+    extra_gif: 'Video to GIF', extra_gif_desc: 'A short silent clip as a GIF.',
+    gif_duration: 'Duration', gif_width: 'Width', gif_fps: 'Frame rate',
+    gif_hint: 'Silent, loops forever.', gif_start: 'Make GIF', gif_range: 'Choose 0.5 to 20 seconds.',
     extra_record: 'Record',
     extra_mp3_desc: 'Audio track as a separate file.',
     extra_transcribe_desc: 'Recognises speech and saves the text.',
@@ -530,7 +533,7 @@
     record_running: 'Recording',
     record_done: 'Recording saved',
     job_failed: 'Task failed',
-    job_cancel: 'Cancel task',
+    job_cancel: 'Cancel',
     close_panel: 'Close',
     subs_auto_foreign: 'Foreign only',
     tool_no_file: 'Open a file first',
@@ -564,7 +567,7 @@
     open_file: 'Відкрити файл', open_folder: 'Відкрити теку', update: 'Що нового', whats_new_btn: 'Що нового',
     continue_watching: 'Продовжити перегляд', library: 'Збірка', clear: 'Очистити',
     list: 'Список', grid: 'Сітка',
-    empty_title: 'Збірка порожня', empty_text: 'Перетягніть відео сюди або відкрийте файл, аби почати перегляд.',
+    empty_title: 'Збірка порожня', empty_text: 'Відкрийте файл або теку, аби додати відео й музику до збірки.',
     empty_text_video: 'Перетягніть відео сюди або відкрийте файл, аби почати перегляд.',
     empty_text_music: 'Перетягніть музику сюди або відкрийте файл, аби почати слухати.',
     drop_play: 'Відпустіть, аби почати перегляд', settings: 'Настройки', back: 'Назад', no_file: 'Файл не відкрито',
@@ -702,7 +705,7 @@
     search_queue: 'Пошук', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череду',
     subtitles_hidden: 'Підписи приховано', load_subtitle: 'Загрузити підписи', delay: 'Затримка',
     off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Тлове відтворення', default_label: 'Звичайно',
-    sort_queue: 'Упорядкувати черед', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Упорядковано від А до Я', sort_za: 'Упорядковано від Я до А',
+    sort_queue: 'Упорядкування', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Від А до Я', sort_za: 'Від Я до А',
     sub_live_preview: 'Живий перегляд', sub_reset_done: 'Стиль скинуто', undo: 'Повернути',
     subs_card: 'Підписи', subs_lang_label: 'Бажана мова',
     subs_lang_desc: 'Яку мову підписів вибирати першою.',
@@ -720,10 +723,10 @@
     subs_no_file: 'Файл не відкрито. Відкрийте відео, щоб настроїти підписи.',
     recent_media: 'Нещодавні файли', clear_all: 'Очистити все', clear_continue_confirm: 'Очистити «Продовжити перегляд»?', clear_recent_confirm: 'Очистити нещодавні файли?',
     spotlight: 'Зосередження', leave_spotlight: 'Вийти із зосередження', spotlight_hint: 'Для зосередження потрібне ширше вікно',
-    up_next: 'Далі', lyrics: 'Текст пісні', tracks_count: '{n} доріжок',
-    no_lyrics: 'Немає тексту для цієї доріжки', no_lyrics_h: 'Текст пісні для цієї доріжки недоступний.',
+    up_next: 'Далі', lyrics: 'Написи', tracks_count: '{n} доріжок',
+    no_lyrics: 'Немає написів для цієї доріжки', no_lyrics_h: 'Написи для цієї доріжки недоступні.',
     view_up_next: 'Переглянути «Далі»', nothing_up_next: 'Далі нічого немає',
-    nothing_up_next_h: 'Додайте доріжки зі своєї збірки, щоб продовжити слухати.', keep_on_top: 'Тримати поверх вікон',
+    nothing_up_next_h: 'Додайте доріжки зі збірки, щоб слухати далі.', keep_on_top: 'Тримати поверх вікон',
     pause: 'Призупинити', remove: 'Прибрати',
     skip_back_title: 'Назад на {n} с', skip_fwd_title: 'Уперед на {n} с',
     mpv_disconnected: 'Зв’язок із mpv втрачено', track_external: 'зовнішня',
@@ -749,7 +752,7 @@
     about_checking: 'Перевірка оновлень...',
     about_found: 'Є нова відміна {v}',
     about_install: 'Оновити',
-    about_downloading: 'Загрузка...',
+    about_downloading: 'Загрузка оновлення...',
     about_error: 'Не вдалося перевірити оновлення',
     about_uptodate_title: 'Ви маєте останню відміну',
     about_checked_now: 'Щойно перевірено',
@@ -769,6 +772,9 @@
     extra_mp3: 'Витягти звук MP3',
     extra_transcribe: 'Письмо з відео',
     extra_display: 'Розмір',
+    extra_gif: 'GIF із відео', extra_gif_desc: 'Короткий беззвучний уривок як GIF.',
+    gif_duration: 'Тривалість', gif_width: 'Ширина', gif_fps: 'Частота',
+    gif_hint: 'Без звуку, нескінченне коло.', gif_start: 'Зробити GIF', gif_range: 'Виберіть від 0.5 до 20 секунд.',
     extra_record: 'Запис', extra_compress_desc: 'Зменшує розмір файлу.', extra_mp3_desc: 'Звукова доріжка окремо.', extra_transcribe_desc: 'Розпізнає мовлення та зберігає письмо.', extra_display_desc: 'Змінити розмір, домірність або ж обрізати краї.',
     url_title: 'Додати посилання',
     url_desc: 'Посилання на відео, YouTube або потік.',
@@ -832,7 +838,7 @@
     record_running: 'Запис',
     record_done: 'Запис збережено',
     job_failed: 'Завдання не вдалося',
-    job_cancel: 'Відмінити завдання',
+    job_cancel: 'Відмінити',
     close_panel: 'Закрити',
     tool_no_file: 'Спершу відкрийте файл',
     about_version: '0.1.19',
@@ -891,7 +897,7 @@
   "list": "Lista",
   "grid": "Siatka",
   "empty_title": "Twoja biblioteka jest pusta",
-  "empty_text": "Upuść wideo tutaj lub otwórz plik, aby zacząć oglądać.",
+  "empty_text": "Otwórz plik lub folder, aby dodać wideo i muzykę do biblioteki.",
   "drop_play": "Upuść, aby odtworzyć",
   "settings": "Ustawienia",
   "back": "Wstecz",
@@ -925,7 +931,7 @@
   "queue_empty": "Twoja kolejka jest pusta",
   "queue_no_match": "Brak tytułów pasujących do wyszukiwania",
   "queue_remove": "Usuń z kolejki",
-  "search_queue": "Szukaj w kolejce",
+  "search_queue": "Szukaj",
   "subtitles_hidden": "Napisy ukryte",
   "load_subtitle": "Wczytaj napisy",
   "delay": "Opóźnienie",
@@ -1278,7 +1284,7 @@
   "leave_spotlight": "Opuść skupienie",
   "spotlight_hint": "Skupienie wymaga szerszego okna",
   "up_next": "Następne",
-  "lyrics": "Tekst piosenki",
+  "lyrics": "Tekst",
   "tracks_count": "{n} ścieżek",
   "no_lyrics": "Brak tekstu dla tej ścieżki",
   "no_lyrics_h": "Tekst nie jest dostępny dla tej ścieżki.",
@@ -1435,7 +1441,7 @@
   "record_running": "Nagrywanie",
   "record_done": "Zapisano nagranie",
   "job_failed": "Zadanie nie powiodło się",
-  "job_cancel": "Anuluj zadanie",
+  "job_cancel": "Anuluj",
   "close_panel": "Zamknij",
   "tool_no_file": "Najpierw otwórz plik",
   "wallpaper_set": "Ustawiono tapetę",
@@ -1492,7 +1498,24 @@
   "tracks_count_one": "{n} utwór",
   "tracks_count_few": "{n} utwory",
   "tracks_count_many": "{n} utworów",
-  "tracks_count_other": "{n} utworów"
+  "tracks_count_other": "{n} utworów",
+
+  "extra_gif": "Wideo do GIF",
+
+  "extra_gif_desc": "Krótki, cichy klip jako GIF.",
+
+  "gif_duration": "Czas trwania",
+
+  "gif_width": "Szerokość",
+
+  "gif_fps": "Liczba klatek na sekundę",
+
+  "gif_hint": "Cichy, odtwarzany w pętli.",
+
+  "gif_start": "Utwórz GIF",
+
+  "gif_range": "Wybierz od 0,5 do 20 sekund."
+
 };
 
   Object.assign(I18N.en, {
@@ -1586,7 +1609,7 @@
       "list": "Daftar",
       "grid": "Grid",
       "empty_title": "Pustaka Anda masih kosong",
-      "empty_text": "Jatuhkan video ke sini atau buka file untuk mulai menonton.",
+      "empty_text": "Buka file atau folder untuk menambahkan video dan musik ke pustaka.",
       "drop_play": "Jatuhkan untuk memutar",
       "settings": "Pengaturan",
       "back": "Kembali",
@@ -1620,7 +1643,7 @@
       "queue_empty": "Antrean Anda kosong",
       "queue_no_match": "Tidak ada judul yang cocok dengan pencarian",
       "queue_remove": "Hapus dari antrean",
-      "search_queue": "Cari di antrean",
+      "search_queue": "Cari",
       "subtitles_hidden": "Subtitle disembunyikan",
       "load_subtitle": "Muat subtitle",
       "delay": "Jeda",
@@ -1939,7 +1962,7 @@
       "subs_auto_foreign_d": "Saat audio berbeda dari bahasa pilihan, atau untuk menerjemahkan dialog asing.",
       "subs_auto_always_d": "Selalu saat trek subtitle tersedia.",
       "subs_auto_off": "Mati",
-      "subs_auto_foreign": "Hanya bahasa asing",
+      "subs_auto_foreign": "Hanya asing",
       "subs_auto_always": "Selalu",
       "subs_sdh_label": "Takarir SDH",
       "subs_sdh_desc": "Trek SDH juga menjelaskan suara dan menandai pembicara.",
@@ -1973,7 +1996,7 @@
       "remove": "Hapus",
       "skip_back_title": "Mundur {n} dtk",
       "skip_fwd_title": "Maju {n} dtk",
-      "mpv_disconnected": "Sidecar mpv terputus",
+      "mpv_disconnected": "Koneksi mpv terputus",
       "track_external": "eksternal",
       "osd_speed": "Kecepatan {v}",
       "osd_volume": "Volume: {v}%",
@@ -2045,7 +2068,7 @@
       "ct_icon_palette_hint": "Seret ikon ke jalur, seret di dalam jalur untuk mengurutkan ulang, seret keluar untuk menghapus.",
       "extras_menu": "Alat",
       "extra_url": "Buka URL",
-      "extra_trim": "Potong atau urai",
+      "extra_trim": "Pangkas atau potong",
       "extra_compress": "Kompres video",
       "extra_compress_desc": "Memperkecil ukuran file.",
       "extra_mp3": "Ekstrak audio ke MP3",
@@ -2061,7 +2084,7 @@
       "url_open": "Buka",
       "url_failed": "Tidak dapat membuka tautan ini",
       "url_opening": "Membuka tautan...",
-      "trim_title": "Potong atau urai",
+      "trim_title": "Pangkas atau potong",
       "trim_start": "Awal",
       "trim_end": "Akhir",
       "trim_lossless": "Tanpa kehilangan kualitas",
@@ -2118,7 +2141,7 @@
       "record_running": "Merekam",
       "record_done": "Rekaman tersimpan",
       "job_failed": "Tugas gagal",
-      "job_cancel": "Batalkan tugas",
+      "job_cancel": "Batal",
       "close_panel": "Tutup",
       "tool_no_file": "Buka file terlebih dahulu",
       "wallpaper_set": "Wallpaper dipasang",
@@ -2176,7 +2199,24 @@
       "skip_fwd_title_other": "Maju {n} dtk",
       "kbd_jl_other": "Mundur atau maju {n} detik.",
       "style_glass": "Kaca",
-      "style_glass_d2": "Pelat kaca gelap"
+      "style_glass_d2": "Pelat kaca gelap",
+
+      "extra_gif": "Video ke GIF",
+
+      "extra_gif_desc": "Klip pendek tanpa suara sebagai GIF.",
+
+      "gif_duration": "Durasi",
+
+      "gif_width": "Lebar",
+
+      "gif_fps": "Laju bingkai",
+
+      "gif_hint": "Tanpa suara, berulang tanpa henti.",
+
+      "gif_start": "Buat GIF",
+
+      "gif_range": "Pilih 0,5 hingga 20 detik."
+
     };
 
   I18N['de'] =     {
@@ -2193,7 +2233,7 @@
       "list": "Liste",
       "grid": "Raster",
       "empty_title": "Deine Bibliothek ist leer",
-      "empty_text": "Ziehe ein Video hierher oder öffne eine Datei, um loszulegen.",
+      "empty_text": "Öffne eine Datei oder einen Ordner, um Videos und Musik zur Bibliothek hinzuzufügen.",
       "drop_play": "Zum Abspielen ablegen",
       "settings": "Einstellungen",
       "back": "Zurück",
@@ -2227,7 +2267,7 @@
       "queue_empty": "Deine Warteschlange ist leer",
       "queue_no_match": "Keine Titel entsprechen deiner Suche",
       "queue_remove": "Aus Warteschlange entfernen",
-      "search_queue": "Warteschlange durchsuchen",
+      "search_queue": "Suchen",
       "subtitles_hidden": "Untertitel ausgeblendet",
       "load_subtitle": "Untertitel laden",
       "delay": "Verzögerung",
@@ -2263,7 +2303,7 @@
       "resume_never_d": "Startet jede Datei von Anfang an.",
       "resume_notice": "Bei {t} fortgesetzt",
       "resume_from_start": "Von vorn",
-      "skip_label": "Sprungsweite",
+      "skip_label": "Sprungweite",
       "skip_desc": "Für die Sprungtasten und die Tasten J / L",
       "quit_label": "Player schließen",
       "quit_desc": "Wenn die Warteschlange endet.",
@@ -2492,7 +2532,7 @@
       "copy_details": "Details kopieren",
       "details_copied": "Details in die Zwischenablage kopiert",
       "kbd_title": "Tastenkürzel",
-      "kbd_sub": "Player-Tastenkürzel. Die J-/L-Belegung folgt deiner Einstellung für die Sprungsweite.",
+      "kbd_sub": "Player-Tastenkürzel. Die J-/L-Belegung folgt deiner Einstellung für die Sprungweite.",
       "kbd_left_label": "Wiedergabe und Lautstärke",
       "kbd_right_label": "Oberfläche und Navigation",
       "kbd_play_pause": "Abspielen oder pausieren.",
@@ -2546,7 +2586,7 @@
       "subs_auto_foreign_d": "Wenn der Ton in einer anderen Sprache als der bevorzugten ist oder fremdsprachige Zeilen übersetzt werden sollen.",
       "subs_auto_always_d": "Immer, wenn eine Untertitelspur vorhanden ist.",
       "subs_auto_off": "Aus",
-      "subs_auto_foreign": "Nur fremdsprachige",
+      "subs_auto_foreign": "Nur Fremdton",
       "subs_auto_always": "Immer",
       "subs_sdh_label": "SDH-Untertitel",
       "subs_sdh_desc": "SDH-Spuren beschreiben auch Geräusche und kennzeichnen Sprecher.",
@@ -2580,7 +2620,7 @@
       "remove": "Entfernen",
       "skip_back_title": "{n} s zurück",
       "skip_fwd_title": "{n} s vor",
-      "mpv_disconnected": "mpv-Sidecar getrennt",
+      "mpv_disconnected": "Verbindung zu mpv getrennt",
       "track_external": "extern",
       "osd_speed": "Tempo {v}",
       "osd_volume": "Lautstärke: {v} %",
@@ -2724,7 +2764,7 @@
       "record_running": "Aufnahme läuft",
       "record_done": "Aufnahme gespeichert",
       "job_failed": "Aufgabe fehlgeschlagen",
-      "job_cancel": "Aufgabe abbrechen",
+      "job_cancel": "Abbrechen",
       "close_panel": "Schließen",
       "tool_no_file": "Öffne zuerst eine Datei",
       "wallpaper_set": "Desktop-Hintergrund festgelegt",
@@ -2790,7 +2830,24 @@
       "kbd_jl_one": "Springt {n} Sekunde zurück oder vor.",
       "kbd_jl_other": "Springt {n} Sekunden zurück oder vor.",
       "style_glass": "Glas",
-      "style_glass_d2": "Dunkle Glasplatten"
+      "style_glass_d2": "Dunkle Glasplatten",
+
+      "extra_gif": "Video zu GIF",
+
+      "extra_gif_desc": "Ein kurzer Clip ohne Ton als GIF.",
+
+      "gif_duration": "Dauer",
+
+      "gif_width": "Breite",
+
+      "gif_fps": "Bildrate",
+
+      "gif_hint": "Ohne Ton, endlose Schleife.",
+
+      "gif_start": "GIF erstellen",
+
+      "gif_range": "0,5 bis 20 Sekunden wählen."
+
     };
 
   I18N['es'] =     {
@@ -2807,7 +2864,7 @@
       "list": "Lista",
       "grid": "Cuadrícula",
       "empty_title": "Tu biblioteca está vacía",
-      "empty_text": "Arrastra un vídeo aquí o abre un archivo para empezar a ver.",
+      "empty_text": "Abre un archivo o una carpeta para añadir vídeos y música a tu biblioteca.",
       "drop_play": "Suelta para reproducir",
       "settings": "Ajustes",
       "back": "Atrás",
@@ -2841,7 +2898,7 @@
       "queue_empty": "Tu cola está vacía",
       "queue_no_match": "No hay títulos que coincidan con tu búsqueda",
       "queue_remove": "Quitar de la cola",
-      "search_queue": "Buscar en la cola",
+      "search_queue": "Buscar",
       "subtitles_hidden": "Subtítulos ocultos",
       "load_subtitle": "Cargar subtítulos",
       "delay": "Retraso",
@@ -3157,10 +3214,10 @@
       "subs_auto_label": "Mostrar subtítulos automáticamente",
       "subs_auto_desc": "Cuándo se activan los subtítulos solos.",
       "subs_auto_off_d": "Los subtítulos nunca se activan solos.",
-      "subs_auto_foreign_d": "Cuando el audio está en otro idioma que el preferido, o para traducir diálogos en otro idioma.",
+      "subs_auto_foreign_d": "Cuando el audio está en un idioma distinto del preferido o para traducir diálogos en otro idioma.",
       "subs_auto_always_d": "Siempre que exista una pista de subtítulos.",
       "subs_auto_off": "Desactivado",
-      "subs_auto_foreign": "Solo otro idioma",
+      "subs_auto_foreign": "Solo extranjero",
       "subs_auto_always": "Siempre",
       "subs_sdh_label": "Subtítulos SDH",
       "subs_sdh_desc": "Las pistas SDH también describen sonidos e identifican a los hablantes.",
@@ -3338,7 +3395,7 @@
       "record_running": "Grabando",
       "record_done": "Grabación guardada",
       "job_failed": "Tarea fallida",
-      "job_cancel": "Cancelar tarea",
+      "job_cancel": "Cancelar",
       "close_panel": "Cerrar",
       "tool_no_file": "Abre un archivo primero",
       "wallpaper_set": "Fondo de pantalla establecido",
@@ -3414,7 +3471,24 @@
       "kbd_jl_many": "Retroceder o avanzar {n} segundos.",
       "kbd_jl_other": "Retroceder o avanzar {n} segundos.",
       "style_glass": "Cristal",
-      "style_glass_d2": "Placas de cristal oscuro"
+      "style_glass_d2": "Placas de cristal oscuro",
+
+      "extra_gif": "Video a GIF",
+
+      "extra_gif_desc": "Un clip corto sin sonido como GIF.",
+
+      "gif_duration": "Duración",
+
+      "gif_width": "Ancho",
+
+      "gif_fps": "Frecuencia de fotogramas",
+
+      "gif_hint": "Sin sonido, en bucle infinito.",
+
+      "gif_start": "Crear GIF",
+
+      "gif_range": "Elige de 0,5 a 20 segundos."
+
     };
 
   I18N['fr'] =     {
@@ -3431,7 +3505,7 @@
       "list": "Liste",
       "grid": "Grille",
       "empty_title": "Votre bibliothèque est vide",
-      "empty_text": "Déposez une vidéo ici ou ouvrez un fichier pour commencer.",
+      "empty_text": "Ouvrez un fichier ou un dossier pour ajouter des vidéos et de la musique à votre bibliothèque.",
       "drop_play": "Déposer pour lire",
       "settings": "Paramètres",
       "back": "Retour",
@@ -3465,7 +3539,7 @@
       "queue_empty": "Votre file de lecture est vide",
       "queue_no_match": "Aucun titre ne correspond à votre recherche",
       "queue_remove": "Retirer de la file",
-      "search_queue": "Rechercher dans la file",
+      "search_queue": "Rechercher",
       "subtitles_hidden": "Sous-titres masqués",
       "load_subtitle": "Charger des sous-titres",
       "delay": "Décalage",
@@ -3501,7 +3575,7 @@
       "resume_never_d": "Démarre chaque fichier depuis le début.",
       "resume_notice": "Reprise à {t}",
       "resume_from_start": "Depuis le début",
-      "skip_label": "Pas de saut",
+      "skip_label": "Intervalle de saut",
       "skip_desc": "Utilisé par les boutons de saut et les touches J / L",
       "quit_label": "Fermer le lecteur",
       "quit_desc": "Lorsque la file est terminée.",
@@ -3599,7 +3673,7 @@
       "customize_toolbar": "Personnaliser le panneau",
       "control_style_label": "Style des contrôles",
       "ct_title": "Personnaliser la barre d’outils",
-      "ct_saves_cap": "Enregistré comme votre préréglage Personnalisé. Par défaut reste inchangé.",
+      "ct_saves_cap": "Enregistré comme votre préréglage Personnalisé. Le préréglage par défaut reste inchangé.",
       "ct_live_preview": "Aperçu en direct",
       "ct_ref_width": "Largeur de l’aperçu 1280 px",
       "ct_left_cluster": "Groupe de gauche",
@@ -3730,7 +3804,7 @@
       "copy_details": "Copier les détails",
       "details_copied": "Détails copiés dans le presse-papiers",
       "kbd_title": "Raccourcis clavier",
-      "kbd_sub": "Raccourcis du lecteur. La ligne J / L suit votre réglage Pas de saut.",
+      "kbd_sub": "Raccourcis du lecteur. La ligne J / L suit votre réglage d’intervalle de saut.",
       "kbd_left_label": "Lecture et volume",
       "kbd_right_label": "Interface et navigation",
       "kbd_play_pause": "Lire ou mettre en pause.",
@@ -3784,7 +3858,7 @@
       "subs_auto_foreign_d": "Lorsque l’audio est dans une autre langue que celle préférée, ou pour traduire des répliques étrangères.",
       "subs_auto_always_d": "Toujours lorsqu’une piste de sous-titres existe.",
       "subs_auto_off": "Désactivé",
-      "subs_auto_foreign": "Étranger uniquement",
+      "subs_auto_foreign": "Audio étranger",
       "subs_auto_always": "Toujours",
       "subs_sdh_label": "Légendes SDH",
       "subs_sdh_desc": "Les pistes SDH décrivent aussi les sons et identifient les locuteurs.",
@@ -3808,7 +3882,7 @@
       "up_next": "À suivre",
       "lyrics": "Paroles",
       "tracks_count": "{n} pistes",
-      "no_lyrics": "Aucunes paroles pour cette piste",
+      "no_lyrics": "Pas de paroles pour cette piste",
       "no_lyrics_h": "Les paroles ne sont pas disponibles pour cette piste.",
       "view_up_next": "Voir À suivre",
       "nothing_up_next": "Rien à suivre",
@@ -3962,7 +4036,7 @@
       "record_running": "Enregistrement",
       "record_done": "Enregistrement sauvegardé",
       "job_failed": "Échec de la tâche",
-      "job_cancel": "Annuler la tâche",
+      "job_cancel": "Annuler",
       "close_panel": "Fermer",
       "tool_no_file": "Ouvrez d’abord un fichier",
       "wallpaper_set": "Fond d’écran défini",
@@ -4035,7 +4109,24 @@
       "kbd_jl_many": "Reculer ou avancer de {n} de secondes.",
       "kbd_jl_other": "Reculer ou avancer de {n} secondes.",
       "style_glass": "Verre",
-      "style_glass_d2": "Plaques de verre sombre"
+      "style_glass_d2": "Plaques de verre sombre",
+
+      "extra_gif": "Vidéo en GIF",
+
+      "extra_gif_desc": "Un court clip muet au format GIF.",
+
+      "gif_duration": "Durée",
+
+      "gif_width": "Largeur",
+
+      "gif_fps": "Fréquence d’images",
+
+      "gif_hint": "Muet, en boucle infinie.",
+
+      "gif_start": "Créer un GIF",
+
+      "gif_range": "Choisissez de 0,5 à 20 secondes."
+
     };
 
   I18N['it'] =     {
@@ -4052,7 +4143,7 @@
       "list": "Elenco",
       "grid": "Griglia",
       "empty_title": "La tua libreria è vuota",
-      "empty_text": "Trascina qui un video o apri un file per iniziare a guardare.",
+      "empty_text": "Apri un file o una cartella per aggiungere video e musica alla tua libreria.",
       "drop_play": "Rilascia per riprodurre",
       "settings": "Impostazioni",
       "back": "Indietro",
@@ -4086,11 +4177,11 @@
       "queue_empty": "La tua coda è vuota",
       "queue_no_match": "Nessun titolo corrisponde alla ricerca",
       "queue_remove": "Rimuovi dalla coda",
-      "search_queue": "Cerca nella coda",
+      "search_queue": "Cerca",
       "subtitles_hidden": "Sottotitoli nascosti",
       "load_subtitle": "Carica sottotitoli",
       "delay": "Ritardo",
-      "off_audio_only": "Off (solo audio)",
+      "off_audio_only": "Disattivato (solo audio)",
       "background_playback": "Riproduzione in background",
       "default_label": "Predefinito",
       "sort_queue": "Ordina coda",
@@ -4103,7 +4194,7 @@
       "open_containing": "Apri cartella del file",
       "loop": "Ripetizione",
       "add_subtitle": "Aggiungi file sottotitoli...",
-      "off": "Off",
+      "off": "Disattivato",
       "unknown": "Sconosciuto",
       "resume_from": "Continua da {t}",
       "start_beginning": "Inizia dall'inizio",
@@ -4156,7 +4247,7 @@
       "key_volume": "Volume su / giù",
       "key_mute": "Muto",
       "key_fs": "Schermo intero",
-      "key_cc": "Sottotitoli on / off",
+      "key_cc": "Sottotitoli attivi / disattivati",
       "key_snap": "Salva istantanea",
       "key_back": "Indietro / Esci da schermo intero",
       "whats_title": "Novità",
@@ -4285,7 +4376,7 @@
       "sub_edge": "Bordo",
       "sub_edge_shadow": "Ombra",
       "sub_edge_outline": "Contorno",
-      "sub_edge_off": "Off",
+      "sub_edge_off": "Nessuno",
       "sub_strength": "Spessore",
       "sub_strength_thin": "Sottile",
       "sub_strength_normal": "Normale",
@@ -4305,7 +4396,7 @@
       "sub_external": "Esterna",
       "sub_locked_image": "Questa traccia è basata su immagini. Mantiene aspetto e posizione; la sincronizzazione funziona comunque.",
       "sub_locked_ass": "Questa traccia ha uno stile proprio.",
-      "on": "On",
+      "on": "Attivo",
       "key_frame": "Fotogramma indietro / avanti",
       "key_position": "Posizione sottotitoli",
       "key_percent": "Salta a una percentuale",
@@ -4404,8 +4495,8 @@
       "subs_auto_off_d": "I sottotitoli non si attivano mai da soli.",
       "subs_auto_foreign_d": "Quando l'audio è in una lingua diversa da quella preferita o per tradurre battute straniere.",
       "subs_auto_always_d": "Sempre quando esiste una traccia di sottotitoli.",
-      "subs_auto_off": "Off",
-      "subs_auto_foreign": "Solo lingue straniere",
+      "subs_auto_off": "Disattivato",
+      "subs_auto_foreign": "Solo straniero",
       "subs_auto_always": "Sempre",
       "subs_sdh_label": "Didascalie SDH",
       "subs_sdh_desc": "Le tracce SDH descrivono anche i suoni e indicano chi parla.",
@@ -4439,7 +4530,7 @@
       "remove": "Rimuovi",
       "skip_back_title": "Indietro di {n} s",
       "skip_fwd_title": "Avanti di {n} s",
-      "mpv_disconnected": "Sidecar mpv disconnesso",
+      "mpv_disconnected": "Processo mpv disconnesso",
       "track_external": "esterna",
       "osd_speed": "Velocità {v}",
       "osd_volume": "Volume: {v}%",
@@ -4568,11 +4659,11 @@
       "display_aspect": "Proporzioni",
       "display_aspect_auto": "Originale",
       "display_crop": "Ritaglia bordi",
-      "display_crop_auto": "Off",
+      "display_crop_auto": "Disattivato",
       "display_fit": "Adatta finestra al video",
       "display_deinterlace": "Rimuovi interlacciamento",
       "display_3d": "3D",
-      "display_3d_off": "Off",
+      "display_3d_off": "Disattivato",
       "display_3d_anaglyph": "Rosso e ciano",
       "display_wallpaper": "Imposta il fotogramma corrente come sfondo",
       "display_reset": "Reimposta vista",
@@ -4583,7 +4674,7 @@
       "record_running": "Registrazione in corso",
       "record_done": "Registrazione salvata",
       "job_failed": "Operazione non riuscita",
-      "job_cancel": "Annulla operazione",
+      "job_cancel": "Annulla",
       "close_panel": "Chiudi",
       "tool_no_file": "Apri prima un file",
       "wallpaper_set": "Sfondo impostato",
@@ -4656,7 +4747,24 @@
       "kbd_jl_many": "Salta indietro o avanti di {n} di secondi.",
       "kbd_jl_other": "Salta indietro o avanti di {n} secondi.",
       "style_glass": "Vetro",
-      "style_glass_d2": "Placche di vetro scuro"
+      "style_glass_d2": "Placche di vetro scuro",
+
+      "extra_gif": "Video in GIF",
+
+      "extra_gif_desc": "Una breve clip senza audio come GIF.",
+
+      "gif_duration": "Durata",
+
+      "gif_width": "Larghezza",
+
+      "gif_fps": "Frequenza fotogrammi",
+
+      "gif_hint": "Senza audio, in loop infinito.",
+
+      "gif_start": "Crea GIF",
+
+      "gif_range": "Scegli da 0,5 a 20 secondi."
+
     };
 
   I18N['pt-BR'] =     {
@@ -4673,7 +4781,7 @@
       "list": "Lista",
       "grid": "Grade",
       "empty_title": "Sua biblioteca está vazia",
-      "empty_text": "Arraste um vídeo aqui ou abra um arquivo para começar a assistir.",
+      "empty_text": "Abra um arquivo ou uma pasta para adicionar vídeos e músicas à sua biblioteca.",
       "drop_play": "Solte para reproduzir",
       "settings": "Configurações",
       "back": "Voltar",
@@ -4707,7 +4815,7 @@
       "queue_empty": "Sua fila está vazia",
       "queue_no_match": "Nenhum título corresponde à sua busca",
       "queue_remove": "Remover da fila",
-      "search_queue": "Buscar na fila",
+      "search_queue": "Buscar",
       "subtitles_hidden": "Legendas ocultas",
       "load_subtitle": "Carregar legenda",
       "delay": "Atraso",
@@ -4841,7 +4949,7 @@
       "customize_toolbar": "Personalizar painel",
       "control_style_label": "Estilo dos controles",
       "ct_title": "Personalizar barra de ferramentas",
-      "ct_saves_cap": "Salvo como sua predefinição Personalizado. A padrão permanece inalterada.",
+      "ct_saves_cap": "Salvo como sua predefinição Personalizado. A predefinição Padrão permanece inalterada.",
       "ct_live_preview": "Pré-visualização ao vivo",
       "ct_ref_width": "Largura da pré-visualização: 1280 px",
       "ct_left_cluster": "Grupo esquerdo",
@@ -4868,7 +4976,7 @@
       "kbd_copyframe": "Copiar captura.",
       "tb_bookmark": "Marcador",
       "tb_mini_player": "Minirreprodutor",
-      "tb_pip": "Picture-in-picture",
+      "tb_pip": "Imagem em imagem",
       "tb_loop": "Repetir",
       "tb_media_info": "Informações",
       "tb_more": "Mais",
@@ -4889,7 +4997,7 @@
       "about_view_licences": "Ver licenças",
       "about_nw": "GPL-3.0-or-later · Sem garantia.",
       "mini_player": "Minirreprodutor",
-      "pip": "Picture-in-picture",
+      "pip": "Imagem em imagem",
       "restore_window": "Restaurar janela",
       "sub_preview_1": "A floresta desperta antes do nascer do sol.",
       "sub_preview_2": "O silêncio fala mais alto do que parece.",
@@ -5015,7 +5123,7 @@
       "sub_live_preview": "Pré-visualização ao vivo",
       "sub_reset_done": "Estilo redefinido",
       "undo": "Desfazer",
-      "subs_card": "Legendas e legendas SDH",
+      "subs_card": "Legendas e SDH",
       "subs_lang_label": "Idioma de legenda preferido",
       "subs_lang_desc": "Usado quando as legendas são exibidas e existe uma faixa nesse idioma.",
       "subs_lang_original": "Áudio original",
@@ -5026,7 +5134,7 @@
       "subs_auto_foreign_d": "Quando o áudio está em outro idioma que não o preferido, ou para traduzir falas estrangeiras.",
       "subs_auto_always_d": "Sempre que existir uma faixa de legendas.",
       "subs_auto_off": "Desligado",
-      "subs_auto_foreign": "Somente estrangeiro",
+      "subs_auto_foreign": "Só estrangeiro",
       "subs_auto_always": "Sempre",
       "subs_sdh_label": "Legendas SDH",
       "subs_sdh_desc": "Faixas SDH também descrevem sons e identificam quem fala.",
@@ -5204,7 +5312,7 @@
       "record_running": "Gravando",
       "record_done": "Gravação salva",
       "job_failed": "A tarefa falhou",
-      "job_cancel": "Cancelar tarefa",
+      "job_cancel": "Cancelar",
       "close_panel": "Fechar",
       "tool_no_file": "Abra um arquivo primeiro",
       "wallpaper_set": "Papel de parede definido",
@@ -5252,7 +5360,7 @@
       "update_available": "Atualização disponível",
       "speed_down": "Mais devagar",
       "speed_up": "Mais rápido",
-      "channel_unit": "ch",
+      "channel_unit": "can.",
       "pip_restore": "Restaurar",
       "extra_compress_desc": "Reduz o tamanho do arquivo.",
       "items_one": "{n} item",
@@ -5277,7 +5385,24 @@
       "kbd_jl_many": "Retroceder ou avançar {n} segundos.",
       "kbd_jl_other": "Retroceder ou avançar {n} segundos.",
       "style_glass": "Vidro",
-      "style_glass_d2": "Placas de vidro escuro"
+      "style_glass_d2": "Placas de vidro escuro",
+
+      "extra_gif": "Vídeo para GIF",
+
+      "extra_gif_desc": "Um clipe curto sem som como GIF.",
+
+      "gif_duration": "Duração",
+
+      "gif_width": "Largura",
+
+      "gif_fps": "Taxa de quadros",
+
+      "gif_hint": "Sem som, em loop infinito.",
+
+      "gif_start": "Criar GIF",
+
+      "gif_range": "Escolha de 0,5 a 20 segundos."
+
     };
 
   I18N['tr'] =     {
@@ -5294,7 +5419,7 @@
       "list": "Liste",
       "grid": "Izgara",
       "empty_title": "Kitaplığınız boş",
-      "empty_text": "İzlemeye başlamak için buraya bir video bırakın veya bir dosya açın.",
+      "empty_text": "Kitaplığınıza video ve müzik eklemek için bir dosya veya klasör açın.",
       "drop_play": "Oynatmak için bırakın",
       "settings": "Ayarlar",
       "back": "Geri",
@@ -5328,7 +5453,7 @@
       "queue_empty": "Kuyruğunuz boş",
       "queue_no_match": "Aramanızla eşleşen başlık yok",
       "queue_remove": "Kuyruktan kaldır",
-      "search_queue": "Kuyrukta ara",
+      "search_queue": "Ara",
       "subtitles_hidden": "Altyazılar gizli",
       "load_subtitle": "Altyazı yükle",
       "delay": "Gecikme",
@@ -5647,7 +5772,7 @@
       "subs_auto_foreign_d": "Ses tercih edilen dilden farklı olduğunda veya yabancı satırları çevirmek için.",
       "subs_auto_always_d": "Bir altyazı parçası olduğunda her zaman.",
       "subs_auto_off": "Kapalı",
-      "subs_auto_foreign": "Yalnızca yabancı",
+      "subs_auto_foreign": "Sadece yabancı",
       "subs_auto_always": "Her zaman",
       "subs_sdh_label": "SDH altyazıları",
       "subs_sdh_desc": "SDH parçaları sesleri de betimler ve konuşanları belirtir.",
@@ -5669,7 +5794,7 @@
       "leave_spotlight": "Odaktan çık",
       "spotlight_hint": "Odak için daha geniş bir pencere gerekli",
       "up_next": "Sırada",
-      "lyrics": "Şarkı sözleri",
+      "lyrics": "Sözler",
       "tracks_count": "{n} parça",
       "no_lyrics": "Bu parça için şarkı sözü yok",
       "no_lyrics_h": "Bu parça için şarkı sözleri mevcut değil.",
@@ -5825,7 +5950,7 @@
       "record_running": "Kaydediliyor",
       "record_done": "Kayıt kaydedildi",
       "job_failed": "Görev başarısız",
-      "job_cancel": "Görevi iptal et",
+      "job_cancel": "İptal",
       "close_panel": "Kapat",
       "tool_no_file": "Önce bir dosya açın",
       "wallpaper_set": "Duvar kağıdı ayarlandı",
@@ -5891,7 +6016,24 @@
       "kbd_jl_one": "Geri veya ileri {n} saniye atla.",
       "kbd_jl_other": "Geri veya ileri {n} saniye atla.",
       "style_glass": "Cam",
-      "style_glass_d2": "Koyu cam plakalar"
+      "style_glass_d2": "Koyu cam plakalar",
+
+      "extra_gif": "Video GIF'e dönüştür",
+
+      "extra_gif_desc": "Kısa, sessiz bir klip GIF olarak.",
+
+      "gif_duration": "Süre",
+
+      "gif_width": "Genişlik",
+
+      "gif_fps": "Kare hızı",
+
+      "gif_hint": "Sessiz, sonsuz döngüde.",
+
+      "gif_start": "GIF oluştur",
+
+      "gif_range": "0,5 ile 20 saniye arasında seçin."
+
     };
 
   I18N['ko'] =     {
@@ -5908,7 +6050,7 @@
       "list": "목록",
       "grid": "그리드",
       "empty_title": "라이브러리가 비어 있습니다",
-      "empty_text": "동영상을 여기로 끌어다 놓거나 파일을 열어 시청을 시작하세요.",
+      "empty_text": "동영상과 음악을 라이브러리에 추가하려면 파일이나 폴더를 여세요.",
       "drop_play": "놓아서 재생",
       "settings": "설정",
       "back": "뒤로",
@@ -5942,7 +6084,7 @@
       "queue_empty": "대기열이 비어 있습니다",
       "queue_no_match": "검색과 일치하는 제목이 없습니다",
       "queue_remove": "대기열에서 제거",
-      "search_queue": "대기열 검색",
+      "search_queue": "검색",
       "subtitles_hidden": "자막 숨김",
       "load_subtitle": "자막 불러오기",
       "delay": "지연",
@@ -6439,7 +6581,7 @@
       "record_running": "녹화 중",
       "record_done": "녹화 저장됨",
       "job_failed": "작업 실패",
-      "job_cancel": "작업 취소",
+      "job_cancel": "취소",
       "close_panel": "닫기",
       "tool_no_file": "먼저 파일을 여세요",
       "wallpaper_set": "배경 화면 설정됨",
@@ -6491,7 +6633,24 @@
       "pip_restore": "복원",
       "extra_compress_desc": "파일 크기를 줄입니다.",
       "style_glass": "유리",
-      "style_glass_d2": "어두운 유리 플레이트"
+      "style_glass_d2": "어두운 유리 플레이트",
+
+      "extra_gif": "동영상을 GIF로",
+
+      "extra_gif_desc": "GIF로 만든 짧은 무음 클립.",
+
+      "gif_duration": "길이",
+
+      "gif_width": "너비",
+
+      "gif_fps": "프레임 속도",
+
+      "gif_hint": "무음, 무한 반복.",
+
+      "gif_start": "GIF 만들기",
+
+      "gif_range": "0.5초에서 20초 사이 선택."
+
     };
 
   I18N['zh-Hans'] =     {
@@ -6508,7 +6667,7 @@
       "list": "列表",
       "grid": "网格",
       "empty_title": "媒体库为空",
-      "empty_text": "将视频拖放到此处，或打开文件开始观看。",
+      "empty_text": "打开文件或文件夹，将视频和音乐添加到媒体库。",
       "drop_play": "拖放到此处播放",
       "settings": "设置",
       "back": "返回",
@@ -6542,7 +6701,7 @@
       "queue_empty": "播放队列为空",
       "queue_no_match": "没有与搜索匹配的标题",
       "queue_remove": "从队列中移除",
-      "search_queue": "搜索队列",
+      "search_queue": "搜索",
       "subtitles_hidden": "字幕已隐藏",
       "load_subtitle": "加载字幕",
       "delay": "延迟",
@@ -7039,7 +7198,7 @@
       "record_running": "正在录制",
       "record_done": "录制已保存",
       "job_failed": "任务失败",
-      "job_cancel": "取消任务",
+      "job_cancel": "取消",
       "close_panel": "关闭",
       "tool_no_file": "请先打开文件",
       "wallpaper_set": "壁纸已设置",
@@ -7101,7 +7260,24 @@
       "dur_hm_other": "{h} 小时 {m} 分钟",
       "dur_m_other": "{m} 分钟",
       "style_glass": "玻璃",
-      "style_glass_d2": "深色玻璃底板"
+      "style_glass_d2": "深色玻璃底板",
+
+      "extra_gif": "视频转 GIF",
+
+      "extra_gif_desc": "将短片转为无声 GIF。",
+
+      "gif_duration": "时长",
+
+      "gif_width": "宽度",
+
+      "gif_fps": "帧率",
+
+      "gif_hint": "无声，无限循环。",
+
+      "gif_start": "生成 GIF",
+
+      "gif_range": "选择 0.5 到 20 秒。"
+
     };
 
   I18N['ja'] =     {
@@ -7118,7 +7294,7 @@
       "list": "リスト",
       "grid": "グリッド",
       "empty_title": "ライブラリは空です",
-      "empty_text": "ここに動画をドロップするか、ファイルを開いて視聴を開始してください。",
+      "empty_text": "ファイルまたはフォルダーを開いて、動画と音楽をライブラリに追加してください。",
       "drop_play": "ドロップして再生",
       "settings": "設定",
       "back": "戻る",
@@ -7152,7 +7328,7 @@
       "queue_empty": "キューは空です",
       "queue_no_match": "検索に一致するタイトルはありません",
       "queue_remove": "キューから削除",
-      "search_queue": "キューを検索",
+      "search_queue": "検索",
       "subtitles_hidden": "字幕を非表示にしました",
       "load_subtitle": "字幕を読み込む",
       "delay": "遅延",
@@ -7649,7 +7825,7 @@
       "record_running": "録画中",
       "record_done": "録画を保存しました",
       "job_failed": "タスクに失敗しました",
-      "job_cancel": "タスクをキャンセル",
+      "job_cancel": "キャンセル",
       "close_panel": "閉じる",
       "tool_no_file": "先にファイルを開いてください",
       "wallpaper_set": "壁紙に設定しました",
@@ -7709,7 +7885,24 @@
       "skip_fwd_title_other": "{n} 秒進む",
       "kbd_jl_other": "{n} 秒戻るまたは進む。",
       "style_glass": "ガラス",
-      "style_glass_d2": "暗いガラスプレート"
+      "style_glass_d2": "暗いガラスプレート",
+
+      "extra_gif": "動画を GIF に",
+
+      "extra_gif_desc": "短い無音クリップを GIF に。",
+
+      "gif_duration": "長さ",
+
+      "gif_width": "幅",
+
+      "gif_fps": "フレームレート",
+
+      "gif_hint": "無音、ずっとループ。",
+
+      "gif_start": "GIF を作成",
+
+      "gif_range": "0.5～20 秒を選択。"
+
     };
 
   I18N['nl'] =     {
@@ -7726,7 +7919,7 @@
       "list": "Lijst",
       "grid": "Raster",
       "empty_title": "Je bibliotheek is leeg",
-      "empty_text": "Sleep een video hierheen of open een bestand om te gaan kijken.",
+      "empty_text": "Open een bestand of map om video's en muziek aan je bibliotheek toe te voegen.",
       "drop_play": "Loslaten om af te spelen",
       "settings": "Instellingen",
       "back": "Terug",
@@ -7760,7 +7953,7 @@
       "queue_empty": "Je wachtrij is leeg",
       "queue_no_match": "Geen titels gevonden voor je zoekopdracht",
       "queue_remove": "Uit wachtrij verwijderen",
-      "search_queue": "Wachtrij doorzoeken",
+      "search_queue": "Zoeken",
       "subtitles_hidden": "Ondertitels verborgen",
       "load_subtitle": "Ondertitel laden",
       "delay": "Vertraging",
@@ -7960,7 +8153,7 @@
       "sub_edge_shadow": "Schaduw",
       "sub_edge_outline": "Omlijning",
       "sub_edge_off": "Uit",
-      "sub_strength": "Sterkte",
+      "sub_strength": "Dikte",
       "sub_strength_thin": "Dun",
       "sub_strength_normal": "Normaal",
       "sub_strength_thick": "Dik",
@@ -8072,14 +8265,14 @@
       "subs_lang_label": "Voorkeurstaal voor ondertitels",
       "subs_lang_desc": "Wordt gebruikt wanneer ondertitels worden getoond en er een spoor in deze taal bestaat.",
       "subs_lang_original": "Originele audio",
-      "subs_lang_any": "Elke",
+      "subs_lang_any": "Alle",
       "subs_auto_label": "Ondertitels automatisch tonen",
       "subs_auto_desc": "Wanneer ondertitels vanzelf worden ingeschakeld.",
       "subs_auto_off_d": "Ondertitels worden nooit vanzelf ingeschakeld.",
       "subs_auto_foreign_d": "Wanneer de audio in een andere taal is dan de voorkeurstaal, of om buitenlandse regels te vertalen.",
       "subs_auto_always_d": "Altijd wanneer er een ondertitelspoor bestaat.",
       "subs_auto_off": "Uit",
-      "subs_auto_foreign": "Alleen vreemde talen",
+      "subs_auto_foreign": "Vreemde audio",
       "subs_auto_always": "Altijd",
       "subs_sdh_label": "SDH-bijschriften",
       "subs_sdh_desc": "SDH-sporen beschrijven ook geluiden en geven sprekers aan.",
@@ -8106,7 +8299,7 @@
       "no_lyrics": "Geen songtekst voor dit nummer",
       "no_lyrics_h": "Er is geen songtekst beschikbaar voor dit nummer.",
       "view_up_next": "Volgende bekijken",
-      "nothing_up_next": "Niets volgende",
+      "nothing_up_next": "Niets hierna",
       "nothing_up_next_h": "Voeg nummers toe uit je bibliotheek om te blijven luisteren.",
       "keep_on_top": "Bovenop houden",
       "pause": "Pauzeren",
@@ -8257,7 +8450,7 @@
       "record_running": "Opnemen",
       "record_done": "Opname opgeslagen",
       "job_failed": "Taak mislukt",
-      "job_cancel": "Taak annuleren",
+      "job_cancel": "Annuleren",
       "close_panel": "Sluiten",
       "tool_no_file": "Open eerst een bestand",
       "wallpaper_set": "Achtergrond ingesteld",
@@ -8325,7 +8518,24 @@
       "kbd_jl_one": "Spring {n} seconde terug of vooruit.",
       "kbd_jl_other": "Spring {n} seconden terug of vooruit.",
       "style_glass": "Glas",
-      "style_glass_d2": "Donkere glasplaten"
+      "style_glass_d2": "Donkere glasplaten",
+
+      "extra_gif": "Video naar GIF",
+
+      "extra_gif_desc": "Een korte stille clip als GIF.",
+
+      "gif_duration": "Duur",
+
+      "gif_width": "Breedte",
+
+      "gif_fps": "Framesnelheid",
+
+      "gif_hint": "Stil, loopt eindeloos.",
+
+      "gif_start": "GIF maken",
+
+      "gif_range": "Kies 0,5 tot 20 seconden."
+
     };
 
   I18N['pt-PT'] =     {
@@ -8342,7 +8552,7 @@
       "list": "Lista",
       "grid": "Grelha",
       "empty_title": "A sua biblioteca está vazia",
-      "empty_text": "Largue um vídeo aqui ou abra um ficheiro para começar a ver.",
+      "empty_text": "Abra um ficheiro ou pasta para adicionar vídeos e música à sua biblioteca.",
       "drop_play": "Largue para reproduzir",
       "settings": "Definições",
       "back": "Voltar",
@@ -8376,7 +8586,7 @@
       "queue_empty": "A sua fila está vazia",
       "queue_no_match": "Nenhum título corresponde à pesquisa",
       "queue_remove": "Remover da fila",
-      "search_queue": "Pesquisar na fila",
+      "search_queue": "Pesquisar",
       "subtitles_hidden": "Legendas ocultas",
       "load_subtitle": "Carregar legenda",
       "delay": "Atraso",
@@ -8634,7 +8844,7 @@
       "mi_subtitles": "Legendas",
       "mi_bitrate": "Taxa de bits",
       "mi_fps": "FPS",
-      "mi_dropped": "Fotogramas largados",
+      "mi_dropped": "Fotogramas perdidos",
       "mi_hwdec": "Descodificação por hardware",
       "mi_container": "Contentor",
       "mi_no_metadata": "Não foram encontrados metadados incorporados",
@@ -8684,7 +8894,7 @@
       "sub_live_preview": "Pré-visualização em direto",
       "sub_reset_done": "Estilo reposto",
       "undo": "Anular",
-      "subs_card": "Legendas e legendas SDH",
+      "subs_card": "Legendas e SDH",
       "subs_lang_label": "Idioma de legenda preferido",
       "subs_lang_desc": "Utilizado quando são mostradas legendas e existe uma faixa nesse idioma.",
       "subs_lang_original": "Áudio original",
@@ -8695,7 +8905,7 @@
       "subs_auto_foreign_d": "Quando o áudio está noutro idioma diferente do preferido, ou para traduzir falas estrangeiras.",
       "subs_auto_always_d": "Sempre que exista uma faixa de legendas.",
       "subs_auto_off": "Desligado",
-      "subs_auto_foreign": "Apenas estrangeiro",
+      "subs_auto_foreign": "Só estrangeiro",
       "subs_auto_always": "Sempre",
       "subs_sdh_label": "Legendas SDH",
       "subs_sdh_desc": "As faixas SDH também descrevem sons e identificam quem fala.",
@@ -8873,7 +9083,7 @@
       "record_running": "A gravar",
       "record_done": "Gravação guardada",
       "job_failed": "A tarefa falhou",
-      "job_cancel": "Cancelar tarefa",
+      "job_cancel": "Cancelar",
       "close_panel": "Fechar",
       "tool_no_file": "Abra primeiro um ficheiro",
       "wallpaper_set": "Papel de parede definido",
@@ -8946,7 +9156,24 @@
       "kbd_jl_many": "Retroceder ou avançar {n} segundos.",
       "kbd_jl_other": "Retroceder ou avançar {n} segundos.",
       "style_glass": "Vidro",
-      "style_glass_d2": "Placas de vidro escuro"
+      "style_glass_d2": "Placas de vidro escuro",
+
+      "extra_gif": "Vídeo para GIF",
+
+      "extra_gif_desc": "Um clipe curto sem som como GIF.",
+
+      "gif_duration": "Duração",
+
+      "gif_width": "Largura",
+
+      "gif_fps": "Taxa de fotogramas",
+
+      "gif_hint": "Sem som, em repetição infinita.",
+
+      "gif_start": "Criar GIF",
+
+      "gif_range": "Escolha entre 0,5 e 20 segundos."
+
     };
 
   I18N['sv'] =     {
@@ -8963,7 +9190,7 @@
       "list": "Lista",
       "grid": "Rutnät",
       "empty_title": "Ditt bibliotek är tomt",
-      "empty_text": "Släpp en video här eller öppna en fil för att börja titta.",
+      "empty_text": "Öppna en fil eller mapp för att lägga till videor och musik i ditt bibliotek.",
       "drop_play": "Släpp för att spela upp",
       "settings": "Inställningar",
       "back": "Tillbaka",
@@ -8997,7 +9224,7 @@
       "queue_empty": "Din kö är tom",
       "queue_no_match": "Inga titlar matchar sökningen",
       "queue_remove": "Ta bort från kön",
-      "search_queue": "Sök i kön",
+      "search_queue": "Sök",
       "subtitles_hidden": "Undertexter dolda",
       "load_subtitle": "Läs in undertext",
       "delay": "Fördröjning",
@@ -9116,11 +9343,11 @@
       "theme_arc_d": "Ljus syrenlila",
       "theme_ion": "Plommon",
       "theme_ion_d": "Djup plommonlila",
-      "opacity_heading": "Genomskinlighet",
+      "opacity_heading": "Opacitet",
       "op_controls": "Kontrollpanel",
-      "op_controls_d": "Hur genomskinlig kontrollpanelen är.",
+      "op_controls_d": "Kontrollpanelens opacitet.",
       "op_mini": "Mini-spelare",
-      "op_mini_d": "Hur genomskinlig mini-spelaren är.",
+      "op_mini_d": "Mini-spelarens opacitet.",
       "toolbar_label": "Kontrollpanel",
       "live_preview": "Live-förhandsvisning",
       "preset_label": "Förinställning",
@@ -9192,7 +9419,7 @@
       "sub_size": "Storlek",
       "sub_font": "Typsnitt",
       "sub_colour": "Färg",
-      "sub_opacity": "Genomskinlighet",
+      "sub_opacity": "Opacitet",
       "sub_edge": "Kant",
       "sub_edge_shadow": "Skugga",
       "sub_edge_outline": "Kontur",
@@ -9316,7 +9543,7 @@
       "subs_auto_foreign_d": "När ljudet är på ett annat språk än det föredragna, eller för att översätta främmande repliker.",
       "subs_auto_always_d": "Alltid när ett undertextspår finns.",
       "subs_auto_off": "Av",
-      "subs_auto_foreign": "Endast främmande",
+      "subs_auto_foreign": "Bara främmande",
       "subs_auto_always": "Alltid",
       "subs_sdh_label": "SDH-textning",
       "subs_sdh_desc": "SDH-spår beskriver även ljud och anger vem som talar.",
@@ -9494,7 +9721,7 @@
       "record_running": "Spelar in",
       "record_done": "Inspelningen har sparats",
       "job_failed": "Uppgiften misslyckades",
-      "job_cancel": "Avbryt uppgiften",
+      "job_cancel": "Avbryt",
       "close_panel": "Stäng",
       "tool_no_file": "Öppna en fil först",
       "wallpaper_set": "Skrivbordsbakgrunden har ställts in",
@@ -9560,7 +9787,24 @@
       "kbd_jl_one": "Hoppa bakåt eller framåt {n} sekund.",
       "kbd_jl_other": "Hoppa bakåt eller framåt {n} sekunder.",
       "style_glass": "Glas",
-      "style_glass_d2": "Mörka glasplattor"
+      "style_glass_d2": "Mörka glasplattor",
+
+      "extra_gif": "Video till GIF",
+
+      "extra_gif_desc": "Ett kort tyst klipp som GIF.",
+
+      "gif_duration": "Längd",
+
+      "gif_width": "Bredd",
+
+      "gif_fps": "Bildfrekvens",
+
+      "gif_hint": "Tyst, loopar för alltid.",
+
+      "gif_start": "Skapa GIF",
+
+      "gif_range": "Välj 0,5 till 20 sekunder."
+
     };
 
   I18N['nb'] =     {
@@ -9577,7 +9821,7 @@
       "list": "Liste",
       "grid": "Rutenett",
       "empty_title": "Biblioteket ditt er tomt",
-      "empty_text": "Slipp en video her eller åpne en fil for å begynne å se.",
+      "empty_text": "Åpne en fil eller mappe for å legge til videoer og musikk i biblioteket.",
       "drop_play": "Slipp for å spille av",
       "settings": "Innstillinger",
       "back": "Tilbake",
@@ -9592,9 +9836,9 @@
       "more": "Mer",
       "fullscreen": "Fullskjerm",
       "shuffle": "Stokk om",
-      "loop_off": "Gjentakelse av",
+      "loop_off": "Gjentakelse: av",
       "loop_one": "Gjenta én",
-      "loop_all": "Gjentakelse på",
+      "loop_all": "Gjentakelse: på",
       "saved": "Lagret",
       "s_general": "Generelt",
       "s_playback": "Avspilling",
@@ -9611,7 +9855,7 @@
       "queue_empty": "Køen din er tom",
       "queue_no_match": "Ingen titler samsvarer med søket",
       "queue_remove": "Fjern fra køen",
-      "search_queue": "Søk i køen",
+      "search_queue": "Søk",
       "subtitles_hidden": "Undertekster skjult",
       "load_subtitle": "Last inn undertekst",
       "delay": "Forsinkelse",
@@ -9930,7 +10174,7 @@
       "subs_auto_foreign_d": "Når lyden er på et annet språk enn det foretrukne, eller for å oversette fremmedspråklige replikker.",
       "subs_auto_always_d": "Alltid når et undertekstspor finnes.",
       "subs_auto_off": "Av",
-      "subs_auto_foreign": "Bare fremmedspråk",
+      "subs_auto_foreign": "Fremmedspråk",
       "subs_auto_always": "Alltid",
       "subs_sdh_label": "SDH-undertekster",
       "subs_sdh_desc": "SDH-spor beskriver også lyder og angir hvem som snakker.",
@@ -10108,7 +10352,7 @@
       "record_running": "Tar opp",
       "record_done": "Opptak lagret",
       "job_failed": "Oppgaven mislyktes",
-      "job_cancel": "Avbryt oppgave",
+      "job_cancel": "Avbryt",
       "close_panel": "Lukk",
       "tool_no_file": "Åpne en fil først",
       "wallpaper_set": "Skrivebordsbakgrunn angitt",
@@ -10176,7 +10420,24 @@
       "kbd_jl_one": "Hopp tilbake eller fremover {n} sekund.",
       "kbd_jl_other": "Hopp tilbake eller fremover {n} sekunder.",
       "style_glass": "Glass",
-      "style_glass_d2": "Mørke glassplater"
+      "style_glass_d2": "Mørke glassplater",
+
+      "extra_gif": "Video til GIF",
+
+      "extra_gif_desc": "Et kort stille klipp som GIF.",
+
+      "gif_duration": "Varighet",
+
+      "gif_width": "Bredde",
+
+      "gif_fps": "Bildefrekvens",
+
+      "gif_hint": "Stille, går i evig løkke.",
+
+      "gif_start": "Lag GIF",
+
+      "gif_range": "Velg 0,5 til 20 sekunder."
+
     };
 
   I18N['da'] =     {
@@ -10193,7 +10454,7 @@
       "list": "Liste",
       "grid": "Gitter",
       "empty_title": "Dit bibliotek er tomt",
-      "empty_text": "Træk en video hertil, eller åbn en fil for at begynde at se.",
+      "empty_text": "Åbn en fil eller mappe for at tilføje videoer og musik til dit bibliotek.",
       "drop_play": "Slip for at afspille",
       "settings": "Indstillinger",
       "back": "Tilbage",
@@ -10208,9 +10469,9 @@
       "more": "Mere",
       "fullscreen": "Fuldskærm",
       "shuffle": "Tilfældig",
-      "loop_off": "Gentagelse fra",
+      "loop_off": "Gentagelse: fra",
       "loop_one": "Gentag én",
-      "loop_all": "Gentagelse til",
+      "loop_all": "Gentagelse: til",
       "saved": "Gemt",
       "s_general": "Generelt",
       "s_playback": "Afspilning",
@@ -10227,7 +10488,7 @@
       "queue_empty": "Din kø er tom",
       "queue_no_match": "Ingen titler matcher din søgning",
       "queue_remove": "Fjern fra køen",
-      "search_queue": "Søg i køen",
+      "search_queue": "Søg",
       "subtitles_hidden": "Undertekster skjult",
       "load_subtitle": "Indlæs undertekster",
       "delay": "Forsinkelse",
@@ -10361,7 +10622,7 @@
       "customize_toolbar": "Tilpas panel",
       "control_style_label": "Betjeningsstil",
       "ct_title": "Tilpas værktøjslinje",
-      "ct_saves_cap": "Gemmes som din Brugerdefineret-forudindstilling. Standard ændres ikke.",
+      "ct_saves_cap": "Gemmes som din brugerdefinerede forudindstilling. Standard ændres ikke.",
       "ct_live_preview": "Live forhåndsvisning",
       "ct_ref_width": "Forhåndsvisningsbredde 1280 px",
       "ct_left_cluster": "Venstre gruppe",
@@ -10546,7 +10807,7 @@
       "subs_auto_foreign_d": "Når lyden er på et andet sprog end det foretrukne, eller til at oversætte fremmedsprogede replikker.",
       "subs_auto_always_d": "Altid, når der findes et undertekstspor.",
       "subs_auto_off": "Fra",
-      "subs_auto_foreign": "Kun fremmede",
+      "subs_auto_foreign": "Fremmedsprog",
       "subs_auto_always": "Altid",
       "subs_sdh_label": "SDH-undertekster",
       "subs_sdh_desc": "SDH-spor beskriver også lyde og angiver, hvem der taler.",
@@ -10724,7 +10985,7 @@
       "record_running": "Optager",
       "record_done": "Optagelse gemt",
       "job_failed": "Opgaven mislykkedes",
-      "job_cancel": "Annuller opgave",
+      "job_cancel": "Annuller",
       "close_panel": "Luk",
       "tool_no_file": "Åbn en fil først",
       "wallpaper_set": "Baggrund indstillet",
@@ -10790,7 +11051,24 @@
       "kbd_jl_one": "Spring tilbage eller frem {n} sekund.",
       "kbd_jl_other": "Spring tilbage eller frem {n} sekunder.",
       "style_glass": "Glas",
-      "style_glass_d2": "Mørke glasplader"
+      "style_glass_d2": "Mørke glasplader",
+
+      "extra_gif": "Video til GIF",
+
+      "extra_gif_desc": "Et kort lydløst klip som GIF.",
+
+      "gif_duration": "Varighed",
+
+      "gif_width": "Bredde",
+
+      "gif_fps": "Billedhastighed",
+
+      "gif_hint": "Lydløs, gentages uendeligt.",
+
+      "gif_start": "Lav GIF",
+
+      "gif_range": "Vælg 0,5 til 20 sekunder."
+
     };
 
   I18N['fi'] =     {
@@ -10807,7 +11085,7 @@
       "list": "Luettelo",
       "grid": "Ruudukko",
       "empty_title": "Kirjastosi on tyhjä",
-      "empty_text": "Pudota video tähän tai avaa tiedosto aloittaaksesi katsomisen.",
+      "empty_text": "Avaa tiedosto tai kansio lisätäksesi videoita ja musiikkia kirjastoosi.",
       "drop_play": "Pudota toistaaksesi",
       "settings": "Asetukset",
       "back": "Takaisin",
@@ -10841,7 +11119,7 @@
       "queue_empty": "Jonosi on tyhjä",
       "queue_no_match": "Yksikään otsikko ei vastaa hakuasi",
       "queue_remove": "Poista jonosta",
-      "search_queue": "Hae jonosta",
+      "search_queue": "Hae",
       "subtitles_hidden": "Tekstitys piilotettu",
       "load_subtitle": "Lataa tekstitys",
       "delay": "Viive",
@@ -10918,7 +11196,7 @@
       "whats_sub": "Reyna 0.1.19",
       "got_it": "Selvä",
       "close": "Sulje",
-      "whats1": "Oikeat videopienikuvat ja kaksipalstoinen kirjasto A–Z-hakemistolla",
+      "whats1": "Oikeat videopikkukuvat ja kaksipalstainen kirjasto A–Z-hakemistolla",
       "whats2": "Jatka katsomista muistaa kohtasi jokaisessa tiedostossa",
       "whats3": "mpv-moottori tekstitys- ja ääniraidoilla, toistonopeudella ja kuvakaappauksilla",
       "whats4": "Toistojono vedettävällä järjestyksellä, sekoituksella ja silmukalla",
@@ -10992,7 +11270,7 @@
       "ct_cluster_full": "Tämä ryhmä on täynnä (enintään 5 painiketta). Siirrä ensin yksi pois.",
       "tb_queue": "Jono",
       "tb_tracks": "Raidat",
-      "tb_volume": "Äänenvoimakkuus",
+      "tb_volume": "Ääni",
       "tb_speed": "Nopeus",
       "tb_snapshot": "Kuvakaappaus",
       "tb_skipback": "Taakse",
@@ -11160,7 +11438,7 @@
       "subs_auto_foreign_d": "Kun ääni on eri kieltä kuin ensisijainen kieli, tai vieraiden repliikkien kääntämiseen.",
       "subs_auto_always_d": "Aina kun tekstitysraita on olemassa.",
       "subs_auto_off": "Pois",
-      "subs_auto_foreign": "Vain vieras",
+      "subs_auto_foreign": "Vieraskielinen",
       "subs_auto_always": "Aina",
       "subs_sdh_label": "SDH-kuvatekstit",
       "subs_sdh_desc": "SDH-raidat kuvaavat myös ääniä ja nimeävät puhujat.",
@@ -11338,7 +11616,7 @@
       "record_running": "Nauhoitetaan",
       "record_done": "Nauhoitus tallennettu",
       "job_failed": "Tehtävä epäonnistui",
-      "job_cancel": "Peruuta tehtävä",
+      "job_cancel": "Peruuta",
       "close_panel": "Sulje",
       "tool_no_file": "Avaa ensin tiedosto",
       "wallpaper_set": "Taustakuva asetettu",
@@ -11404,7 +11682,24 @@
       "kbd_jl_one": "Siirry taakse- tai eteenpäin {n} sekunti.",
       "kbd_jl_other": "Siirry taakse- tai eteenpäin {n} sekuntia.",
       "style_glass": "Lasi",
-      "style_glass_d2": "Tummat lasilevyt"
+      "style_glass_d2": "Tummat lasilevyt",
+
+      "extra_gif": "Video GIF:iksi",
+
+      "extra_gif_desc": "Lyhyt äänetön klippi GIF:nä.",
+
+      "gif_duration": "Kesto",
+
+      "gif_width": "Leveys",
+
+      "gif_fps": "Kuvataajuus",
+
+      "gif_hint": "Äänetön, toistuu loputtomasti.",
+
+      "gif_start": "Tee GIF",
+
+      "gif_range": "Valitse 0,5–20 sekuntia."
+
     };
 
   I18N['cs'] =     {
@@ -11421,7 +11716,7 @@
       "list": "Seznam",
       "grid": "Mřížka",
       "empty_title": "Vaše knihovna je prázdná",
-      "empty_text": "Přetáhněte sem video nebo otevřete soubor a začněte sledovat.",
+      "empty_text": "Otevřete soubor nebo složku a přidejte videa a hudbu do knihovny.",
       "drop_play": "Pusťte pro přehrání",
       "settings": "Nastavení",
       "back": "Zpět",
@@ -11455,7 +11750,7 @@
       "queue_empty": "Vaše fronta je prázdná",
       "queue_no_match": "Žádné názvy neodpovídají vašemu hledání",
       "queue_remove": "Odebrat z fronty",
-      "search_queue": "Hledat ve frontě",
+      "search_queue": "Hledat",
       "subtitles_hidden": "Titulky skryty",
       "load_subtitle": "Načíst titulky",
       "delay": "Zpoždění",
@@ -11800,7 +12095,7 @@
       "tracks_count": "{n} skladeb",
       "no_lyrics": "K této stopě nejsou texty",
       "no_lyrics_h": "Texty k této stopě nejsou dostupné.",
-      "view_up_next": "Zobrazit Následuje",
+      "view_up_next": "Zobrazit následující",
       "nothing_up_next": "Nic nenásleduje",
       "nothing_up_next_h": "Přidejte skladby z knihovny a poslouchejte dál.",
       "keep_on_top": "Držet navrchu",
@@ -11828,7 +12123,7 @@
       "aria_dec_delay": "Snížit zpoždění",
       "aria_inc_delay": "Zvýšit zpoždění",
       "aria_audio_tracks": "Zvukové stopy",
-      "aria_video_tracks": "Video stopy",
+      "aria_video_tracks": "Videostopy",
       "aria_library_sections": "Sekce knihovny",
       "aria_az": "Od A do Z",
       "aria_audio_player": "Zvukový přehrávač",
@@ -11901,7 +12196,7 @@
       "trim_lossless": "Bez ztráty kvality",
       "trim_lossless_desc": "Rychle, beze změny kvality.",
       "trim_export": "Uložit jako",
-      "trim_running": "Střihání...",
+      "trim_running": "Stříhání...",
       "trim_done": "Uloženo",
       "compress_title": "Komprimovat video",
       "compress_quality": "Kvalita",
@@ -11952,12 +12247,12 @@
       "record_running": "Nahrávání",
       "record_done": "Nahrávka uložena",
       "job_failed": "Úloha selhala",
-      "job_cancel": "Zrušit úlohu",
+      "job_cancel": "Zrušit",
       "close_panel": "Zavřít",
       "tool_no_file": "Nejprve otevřete soubor",
       "wallpaper_set": "Tapeta nastavena",
       "record_started": "Nahrávání spuštěno",
-      "canceling": "Rušení...",
+      "canceling": "Ruší se...",
       "lic_ytdlp_desc": "Zpracovává odkazy z YouTube a dalších stránek pro mpv.",
       "lic_whisper_desc": "Rozpoznává řeč lokálně.",
       "lic_source_ytdlp": "Zdrojový kód a vydané binárky:",
@@ -12032,7 +12327,24 @@
       "kbd_jl_many": "Přeskočit zpět nebo vpřed o {n} sekundy.",
       "kbd_jl_other": "Přeskočit zpět nebo vpřed o {n} sekund.",
       "style_glass": "Sklo",
-      "style_glass_d2": "Tmavé skleněné desky"
+      "style_glass_d2": "Tmavé skleněné desky",
+
+      "extra_gif": "Video na GIF",
+
+      "extra_gif_desc": "Krátký tichý klip jako GIF.",
+
+      "gif_duration": "Délka",
+
+      "gif_width": "Šířka",
+
+      "gif_fps": "Snímková frekvence",
+
+      "gif_hint": "Tichý, smyčka navždy.",
+
+      "gif_start": "Vytvořit GIF",
+
+      "gif_range": "Vyberte 0,5 až 20 sekund."
+
     };
 
   I18N['ro'] =     {
@@ -12049,7 +12361,7 @@
       "list": "Listă",
       "grid": "Grilă",
       "empty_title": "Biblioteca este goală",
-      "empty_text": "Trageți un videoclip aici sau deschideți un fișier pentru a începe vizionarea.",
+      "empty_text": "Deschideți un fișier sau un folder pentru a adăuga videoclipuri și muzică în bibliotecă.",
       "drop_play": "Eliberați pentru a reda",
       "settings": "Setări",
       "back": "Înapoi",
@@ -12083,7 +12395,7 @@
       "queue_empty": "Coada este goală",
       "queue_no_match": "Niciun titlu nu corespunde căutării",
       "queue_remove": "Elimină din coadă",
-      "search_queue": "Caută în coadă",
+      "search_queue": "Caută",
       "subtitles_hidden": "Subtitrări ascunse",
       "load_subtitle": "Încarcă subtitrări",
       "delay": "Întârziere",
@@ -12353,8 +12665,8 @@
       "kbd_right_label": "Interfață și navigare",
       "kbd_play_pause": "Redă sau pune pe pauză.",
       "kbd_frame": "Pas cu un cadru înapoi sau înainte.",
-      "kbd_jl": "Sari înapoi sau înainte {n} de secunde.",
-      "kbd_seek": "Sari înapoi sau înainte 5 secunde.",
+      "kbd_jl": "Sari înapoi sau înainte cu {n} de secunde.",
+      "kbd_seek": "Sari înapoi sau înainte cu 5 secunde.",
       "kbd_volume": "Crește sau scade volumul cu 5%.",
       "kbd_mute": "Oprește sau pornește sunetul.",
       "kbd_snapshot": "Salvează captura.",
@@ -12365,7 +12677,7 @@
       "kbd_queue": "Elementul anterior / următor din coadă.",
       "kbd_loop": "Repetare: pornită / oprită.",
       "kbd_speed": "Scade sau crește viteza de redare.",
-      "kbd_percent": "Salt la 0 – 90% din videoclip.",
+      "kbd_percent": "Salt la 0–90% din videoclip.",
       "kbd_open": "Deschide un fișier.",
       "kbd_shortcuts": "Afișează scurtăturile de tastatură.",
       "lic_title": "Licențe",
@@ -12580,7 +12892,7 @@
       "record_running": "Se înregistrează",
       "record_done": "Înregistrare salvată",
       "job_failed": "Sarcina a eșuat",
-      "job_cancel": "Anulează sarcina",
+      "job_cancel": "Anulează",
       "close_panel": "Închide",
       "tool_no_file": "Deschideți mai întâi un fișier",
       "wallpaper_set": "Fundal setat",
@@ -12649,11 +12961,28 @@
       "skip_fwd_title_one": "Înainte {n} secundă",
       "skip_fwd_title_few": "Înainte {n} secunde",
       "skip_fwd_title_other": "Înainte {n} de secunde",
-      "kbd_jl_one": "Sari înapoi sau înainte {n} secundă.",
-      "kbd_jl_few": "Sari înapoi sau înainte {n} secunde.",
-      "kbd_jl_other": "Sari înapoi sau înainte {n} de secunde.",
+      "kbd_jl_one": "Sari înapoi sau înainte cu {n} secundă.",
+      "kbd_jl_few": "Sari înapoi sau înainte cu {n} secunde.",
+      "kbd_jl_other": "Sari înapoi sau înainte cu {n} de secunde.",
       "style_glass": "Sticlă",
-      "style_glass_d2": "Plăci întunecate de sticlă"
+      "style_glass_d2": "Plăci întunecate de sticlă",
+
+      "extra_gif": "Video în GIF",
+
+      "extra_gif_desc": "Un clip scurt fără sunet ca GIF.",
+
+      "gif_duration": "Durată",
+
+      "gif_width": "Lățime",
+
+      "gif_fps": "Rată de cadre",
+
+      "gif_hint": "Fără sunet, buclă infinită.",
+
+      "gif_start": "Creează GIF",
+
+      "gif_range": "Alege 0,5 până la 20 de secunde."
+
     };
 
   I18N['hu'] =     {
@@ -12670,7 +12999,7 @@
       "list": "Lista",
       "grid": "Rács",
       "empty_title": "A könyvtár üres",
-      "empty_text": "Húzzon ide egy videót, vagy nyisson meg egy fájlt a nézés megkezdéséhez.",
+      "empty_text": "Nyisson meg egy fájlt vagy mappát, hogy videókat és zenét adjon hozzá a könyvtárához.",
       "drop_play": "Dobja ide a lejátszáshoz",
       "settings": "Beállítások",
       "back": "Vissza",
@@ -12704,7 +13033,7 @@
       "queue_empty": "A lejátszási sor üres",
       "queue_no_match": "Nincs a keresésnek megfelelő cím",
       "queue_remove": "Eltávolítás a sorból",
-      "search_queue": "Keresés a sorban",
+      "search_queue": "Keresés",
       "subtitles_hidden": "Feliratok elrejtve",
       "load_subtitle": "Felirat betöltése",
       "delay": "Késleltetés",
@@ -12807,7 +13136,7 @@
       "lang_applies": "Azonnal érvénybe lép.",
       "open_files_label": "Fájlok megnyitása",
       "open_files_desc": "Hogyan nyíljon meg egy új fájl?",
-      "same_window": "Ugyanabban az ablakban",
+      "same_window": "Ugyanaz az ablak",
       "new_window": "Új ablakban",
       "snap_desc": "Hová mentse a pillanatképeket?",
       "window_tray": "Ablak és tálca",
@@ -13023,7 +13352,7 @@
       "subs_auto_foreign_d": "Ha a hang más nyelvű az előnyben részesítettnél, vagy idegen sorok fordításához.",
       "subs_auto_always_d": "Mindig, ha létezik feliratsáv.",
       "subs_auto_off": "Ki",
-      "subs_auto_foreign": "Csak idegen",
+      "subs_auto_foreign": "Idegen nyelvű",
       "subs_auto_always": "Mindig",
       "subs_sdh_label": "SDH képaláírások",
       "subs_sdh_desc": "Az SDH sávok a hangokat is leírják és megjelölik a beszélőket.",
@@ -13201,7 +13530,7 @@
       "record_running": "Felvétel",
       "record_done": "A felvétel mentve",
       "job_failed": "A feladat nem sikerült",
-      "job_cancel": "Feladat megszakítása",
+      "job_cancel": "Mégse",
       "close_panel": "Bezárás",
       "tool_no_file": "Először nyisson meg egy fájlt",
       "wallpaper_set": "Háttérkép beállítva",
@@ -13269,7 +13598,24 @@
       "kbd_jl_one": "Ugrás hátra vagy előre {n} másodpercet.",
       "kbd_jl_other": "Ugrás hátra vagy előre {n} másodpercet.",
       "style_glass": "Üveg",
-      "style_glass_d2": "Sötét üveglapok"
+      "style_glass_d2": "Sötét üveglapok",
+
+      "extra_gif": "Videóból GIF",
+
+      "extra_gif_desc": "Rövid, hangtalan klip GIF-ként.",
+
+      "gif_duration": "Időtartam",
+
+      "gif_width": "Szélesség",
+
+      "gif_fps": "Képkockasebesség",
+
+      "gif_hint": "Hangtalan, végtelen ciklus.",
+
+      "gif_start": "GIF készítése",
+
+      "gif_range": "Válassz 0,5 és 20 másodperc között."
+
     };
 
   I18N['el'] =     {
@@ -13286,7 +13632,7 @@
       "list": "Λίστα",
       "grid": "Πλέγμα",
       "empty_title": "Η βιβλιοθήκη σας είναι άδεια",
-      "empty_text": "Αποθέστε ένα βίντεο εδώ ή ανοίξτε ένα αρχείο για να ξεκινήσετε την προβολή.",
+      "empty_text": "Ανοίξτε ένα αρχείο ή φάκελο για να προσθέσετε βίντεο και μουσική στη βιβλιοθήκη σας.",
       "drop_play": "Αποθέστε για αναπαραγωγή",
       "settings": "Ρυθμίσεις",
       "back": "Πίσω",
@@ -13320,7 +13666,7 @@
       "queue_empty": "Η ουρά σας είναι άδεια",
       "queue_no_match": "Δεν υπάρχουν τίτλοι που να ταιριάζουν με την αναζήτησή σας",
       "queue_remove": "Αφαίρεση από την ουρά",
-      "search_queue": "Αναζήτηση στην ουρά",
+      "search_queue": "Αναζήτηση",
       "subtitles_hidden": "Οι υπότιτλοι αποκρύφθηκαν",
       "load_subtitle": "Φόρτωση υποτίτλων",
       "delay": "Καθυστέρηση",
@@ -13375,8 +13721,8 @@
       "theme_violet_d": "Προεπιλογή του Ion Prism",
       "theme_orchid": "Ορχιδέα",
       "theme_orchid_d": "Έντονο ορχιδές ροζ",
-      "theme_cobalt": "Κενταύριο",
-      "theme_cobalt_d": "Ζωηρό μπλε του κενταυρίου",
+      "theme_cobalt": "Κεύκιος",
+      "theme_cobalt_d": "Ζωηρό μπλε του κεύκιου",
       "version_label": "Έκδοση",
       "version_desc": "Πρώιμη έκδοση άλφα",
       "engine_label": "Βασισμένο σε mpv και FFmpeg",
@@ -13480,7 +13826,7 @@
       "tb_record": "Εγγραφή",
       "kbd_copyframe": "Αντιγραφή στιγμιότυπου.",
       "tb_bookmark": "Σελιδοδείκτης",
-      "tb_mini_player": "Μίνι πρόγραμμα αναπαραγωγής",
+      "tb_mini_player": "Μίνι player",
       "tb_pip": "Εικόνα σε εικόνα",
       "tb_loop": "Επανάληψη",
       "tb_media_info": "Πληροφορίες",
@@ -13639,7 +13985,7 @@
       "subs_auto_foreign_d": "Όταν ο ήχος είναι σε άλλη γλώσσα από την προτιμώμενη ή για μετάφραση ξενόγλωσσων φράσεων.",
       "subs_auto_always_d": "Πάντα όταν υπάρχει κομμάτι υποτίτλων.",
       "subs_auto_off": "Ανενεργό",
-      "subs_auto_foreign": "Μόνο ξενόγλωσσοι",
+      "subs_auto_foreign": "Μόνο ξενόγλωσσο",
       "subs_auto_always": "Πάντα",
       "subs_sdh_label": "Λεζάντες SDH",
       "subs_sdh_desc": "Τα κομμάτια SDH περιγράφουν επίσης ήχους και αναφέρουν ποιος μιλά.",
@@ -13666,7 +14012,7 @@
       "no_lyrics": "Δεν υπάρχουν στίχοι για αυτό το κομμάτι",
       "no_lyrics_h": "Οι στίχοι δεν είναι διαθέσιμοι για αυτό το κομμάτι.",
       "view_up_next": "Προβολή Επόμενων",
-      "nothing_up_next": "Δεν υπάρχει τίποτα επόμενο",
+      "nothing_up_next": "Τίποτα δεν ακολουθεί",
       "nothing_up_next_h": "Προσθέστε κομμάτια από τη βιβλιοθήκη σας για να συνεχίσετε να ακούτε.",
       "keep_on_top": "Διατήρηση στην κορυφή",
       "pause": "Παύση",
@@ -13705,7 +14051,7 @@
       "aria_close_queue": "Κλείσιμο ουράς αναπαραγωγής",
       "aria_queue_items": "Στοιχεία ουράς",
       "aria_queue_controls": "Στοιχεία ελέγχου ουράς αναπαραγωγής",
-      "kbd_to": "για",
+      "kbd_to": "έως",
       "about_version": "0.1.19",
       "about_build": "δόμηση 2026.12.20",
       "lic_app_title": "Πρόγραμμα αναπαραγωγής πολυμέσων",
@@ -13817,7 +14163,7 @@
       "record_running": "Εγγραφή",
       "record_done": "Η εγγραφή αποθηκεύτηκε",
       "job_failed": "Η εργασία απέτυχε",
-      "job_cancel": "Ακύρωση εργασίας",
+      "job_cancel": "Ακύρωση",
       "close_panel": "Κλείσιμο",
       "tool_no_file": "Ανοίξτε πρώτα ένα αρχείο",
       "wallpaper_set": "Η ταπετσαρία ορίστηκε",
@@ -13883,7 +14229,24 @@
       "kbd_jl_one": "Μετάβαση πίσω ή μπροστά {n} δευτερόλεπτο.",
       "kbd_jl_other": "Μετάβαση πίσω ή μπροστά {n} δευτερόλεπτα.",
       "style_glass": "Γυαλί",
-      "style_glass_d2": "Σκούρες γυάλινες πλάκες"
+      "style_glass_d2": "Σκούρες γυάλινες πλάκες",
+
+      "extra_gif": "Βίντεο σε GIF",
+
+      "extra_gif_desc": "Ένα σύντομο βίντεο χωρίς ήχο ως GIF.",
+
+      "gif_duration": "Διάρκεια",
+
+      "gif_width": "Πλάτος",
+
+      "gif_fps": "Ρυθμός καρέ",
+
+      "gif_hint": "Χωρίς ήχο, σε ατέρμονη επανάληψη.",
+
+      "gif_start": "Δημιουργία GIF",
+
+      "gif_range": "Επιλέξτε 0,5 έως 20 δευτερόλεπτα."
+
     };
 
   I18N['az'] =     {
@@ -13900,7 +14263,7 @@
       "list": "Siyahı",
       "grid": "Şəbəkə",
       "empty_title": "Kitabxananız boşdur",
-      "empty_text": "Başlamaq üçün buraya video atın və ya fayl açın.",
+      "empty_text": "Kitabxanaya video və musiqi əlavə etmək üçün fayl və ya qovluq açın.",
       "drop_play": "Oynatmaq üçün buraxın",
       "settings": "Parametrlər",
       "back": "Geri",
@@ -13940,7 +14303,7 @@
       "queue_empty": "Növbəniz boşdur",
       "queue_no_match": "Axtarışınıza uyğun başlıq tapılmadı",
       "queue_remove": "Növbədən çıxar",
-      "search_queue": "Növbədə axtar",
+      "search_queue": "Axtar",
       "subtitles_hidden": "Altyazılar gizlədildi",
       "load_subtitle": "Altyazı yüklə",
       "delay": "Gecikmə",
@@ -14447,7 +14810,7 @@
       "record_running": "Yazılır",
       "record_done": "Yazı yadda saxlanıldı",
       "job_failed": "Tapşırıq uğursuz oldu",
-      "job_cancel": "Tapşırığı ləğv et",
+      "job_cancel": "Ləğv et",
       "close_panel": "Bağla",
       "tool_no_file": "Əvvəlcə fayl açın",
       "wallpaper_set": "Divar kağızı quruldu",
@@ -14499,7 +14862,24 @@
       "pip_restore": "Bərpa et",
       "extra_compress_desc": "Fayl ölçüsünü azaldır.",
       "style_glass": "Şüşə",
-      "style_glass_d2": "Tünd şüşə lövhələr"
+      "style_glass_d2": "Tünd şüşə lövhələr",
+
+      "extra_gif": "Videodan GIF",
+
+      "extra_gif_desc": "Qısa, səssiz klip GIF kimi.",
+
+      "gif_duration": "Müddət",
+
+      "gif_width": "En",
+
+      "gif_fps": "Kadr tezliyi",
+
+      "gif_hint": "Səssiz, sonsuz təkrar.",
+
+      "gif_start": "GIF yarat",
+
+      "gif_range": "0,5 ilə 20 saniyə arası seçin."
+
     };
 
   I18N['ms'] =     {
@@ -14516,7 +14896,7 @@
       "list": "Senarai",
       "grid": "Grid",
       "empty_title": "Pustaka anda kosong",
-      "empty_text": "Lepaskan video di sini atau buka fail untuk mula menonton.",
+      "empty_text": "Buka fail atau folder untuk menambah video dan muzik ke pustaka anda.",
       "drop_play": "Lepaskan untuk main",
       "settings": "Tetapan",
       "back": "Kembali",
@@ -14550,7 +14930,7 @@
       "queue_empty": "Baris gilir anda kosong",
       "queue_no_match": "Tiada tajuk yang sepadan dengan carian anda",
       "queue_remove": "Alih keluar daripada baris gilir",
-      "search_queue": "Cari dalam baris gilir",
+      "search_queue": "Cari",
       "subtitles_hidden": "Sari kata disembunyikan",
       "load_subtitle": "Muatkan sari kata",
       "delay": "Kelewatan",
@@ -14896,7 +15276,7 @@
       "no_lyrics": "Tiada lirik untuk trek ini",
       "no_lyrics_h": "Lirik tidak tersedia untuk trek ini.",
       "view_up_next": "Lihat Seterusnya",
-      "nothing_up_next": "Tiada seterusnya",
+      "nothing_up_next": "Tiada apa-apa seterusnya",
       "nothing_up_next_h": "Tambah trek daripada pustaka anda untuk terus mendengar.",
       "keep_on_top": "Kekal di atas",
       "pause": "Jeda",
@@ -15047,7 +15427,7 @@
       "record_running": "Merakam",
       "record_done": "Rakaman disimpan",
       "job_failed": "Tugas gagal",
-      "job_cancel": "Batal tugas",
+      "job_cancel": "Batal",
       "close_panel": "Tutup",
       "tool_no_file": "Buka fail dahulu",
       "wallpaper_set": "Kertas dinding ditetapkan",
@@ -15106,7 +15486,24 @@
       "sec_short_other": "{n} s",
       "skip_back_title_other": "Ke belakang {n} s",
       "skip_fwd_title_other": "Ke hadapan {n} s",
-      "kbd_jl_other": "Langkau ke belakang atau ke hadapan {n} saat."
+      "kbd_jl_other": "Langkau ke belakang atau ke hadapan {n} saat.",
+
+      "extra_gif": "Video ke GIF",
+
+      "extra_gif_desc": "Klip pendek tanpa bunyi sebagai GIF.",
+
+      "gif_duration": "Tempoh",
+
+      "gif_width": "Lebar",
+
+      "gif_fps": "Kadar bingkai",
+
+      "gif_hint": "Tanpa bunyi, berulang tanpa henti.",
+
+      "gif_start": "Buat GIF",
+
+      "gif_range": "Pilih 0.5 hingga 20 saat."
+
     };
 
   I18N['cy'] =     {
@@ -15123,7 +15520,7 @@
       "list": "Rhestr",
       "grid": "Grid",
       "empty_title": "Mae eich llyfrgell yn wag",
-      "empty_text": "Gollwngwch fideo yma neu agorwch ffeil i ddechrau gwylio.",
+      "empty_text": "Agorwch ffeil neu ffolder i ychwanegu fideos a cherddoriaeth at eich llyfrgell.",
       "drop_play": "Gollwng i chwarae",
       "settings": "Gosodiadau",
       "back": "Yn ôl",
@@ -15157,7 +15554,7 @@
       "queue_empty": "Mae eich ciw yn wag",
       "queue_no_match": "Dim teitlau yn cyd-fynd â'ch chwiliad",
       "queue_remove": "Tynnu o'r ciw",
-      "search_queue": "Chwilio'r ciw",
+      "search_queue": "Chwilio",
       "subtitles_hidden": "Isdeitlau wedi'u cuddio",
       "load_subtitle": "Llwytho isdeitlau",
       "delay": "Oedi",
@@ -15302,7 +15699,7 @@
       "ct_locked_every": "Wedi'i gloi ym mhob rhagosodiad",
       "ct_available": "Botymau ar gael",
       "ct_drag_add": "Llusgwch ar glwstwr i ychwanegu",
-      "ct_reset_default": "Ailosod i Rhagosodedig",
+      "ct_reset_default": "Ailosod i Ragosodedig",
       "ct_cancel": "Canslo",
       "ct_done": "Gorffen",
       "ct_cluster_full": "Mae'r grŵp hwn yn llawn (hyd at 5 botwm). Symudwch un allan yn gyntaf.",
@@ -15386,7 +15783,7 @@
       "queued": "Ychwanegwyd at y ciw chwarae",
       "add_favorite": "Ychwanegu at ffefrynnau",
       "add_playlist": "Ychwanegu at y rhestr chwarae",
-      "add_video_playlist": "Ychwanegu at restr chwarae fideo",
+      "add_video_playlist": "Ychwanegu at y rhestr chwarae fideo",
       "mark_unseen": "Marcio fel heb ei weld",
       "delete_file": "Dileu ffeil",
       "delete_btn": "Dileu",
@@ -15395,7 +15792,7 @@
       "fav_added": "Ychwanegwyd at ffefrynnau",
       "fav_removed": "Tynnwyd o ffefrynnau",
       "playlist_added": "Ychwanegwyd at y rhestr chwarae",
-      "video_playlist_added": "Ychwanegwyd at restr chwarae fideo",
+      "video_playlist_added": "Ychwanegwyd at y rhestr chwarae fideo",
       "unseen_done": "Marciwyd fel heb ei weld",
       "resume_continue": "Parhau",
       "esc_dismiss": "i'w gau",
@@ -15654,7 +16051,7 @@
       "record_running": "Yn recordio",
       "record_done": "Recordiad wedi'i gadw",
       "job_failed": "Methodd y dasg",
-      "job_cancel": "Canslo'r dasg",
+      "job_cancel": "Canslo",
       "close_panel": "Cau",
       "tool_no_file": "Agorwch ffeil yn gyntaf",
       "wallpaper_set": "Papur wal wedi'i osod",
@@ -15748,7 +16145,24 @@
       "kbd_jl_two": "Neidio yn ôl neu ymlaen {n} eiliad.",
       "kbd_jl_few": "Neidio yn ôl neu ymlaen {n} eiliad.",
       "kbd_jl_many": "Neidio yn ôl neu ymlaen {n} eiliad.",
-      "kbd_jl_other": "Neidio yn ôl neu ymlaen {n} eiliad."
+      "kbd_jl_other": "Neidio yn ôl neu ymlaen {n} eiliad.",
+
+      "extra_gif": "Fideo i GIF",
+
+      "extra_gif_desc": "Clipl byr heb sain fel GIF.",
+
+      "gif_duration": "Hyd",
+
+      "gif_width": "Lled",
+
+      "gif_fps": "Cyfradd ffrâm",
+
+      "gif_hint": "Heb sain, yn ailadrodd am byth.",
+
+      "gif_start": "Creu GIF",
+
+      "gif_range": "Dewiswch 0.5 i 20 eiliad."
+
     };
 
   I18N['et'] =     {
@@ -15765,7 +16179,7 @@
       "list": "Loend",
       "grid": "Ruudustik",
       "empty_title": "Sinu teek on tühi",
-      "empty_text": "Lohista video siia või ava fail, et vaatamist alustada.",
+      "empty_text": "Ava fail või kaust, et lisada teeki videoid ja muusikat.",
       "drop_play": "Lohista esitamiseks",
       "settings": "Seaded",
       "back": "Tagasi",
@@ -15799,7 +16213,7 @@
       "queue_empty": "Sinu järjekord on tühi",
       "queue_no_match": "Ükski pealkiri ei vasta otsingule",
       "queue_remove": "Eemalda järjekorrast",
-      "search_queue": "Otsi järjekorrast",
+      "search_queue": "Otsi",
       "subtitles_hidden": "Subtiitrid peidetud",
       "load_subtitle": "Laadi subtiitrid",
       "delay": "Viivitus",
@@ -15851,7 +16265,7 @@
       "theme_label": "Aktsentteema",
       "theme_desc": "Pleieri ja seadete aktsentvärvid",
       "theme_violet": "Violetne",
-      "theme_violet_d": "Ion Prism — vaikimisi",
+      "theme_violet_d": "Ion Prism · vaikimisi",
       "theme_orchid": "Orhidee",
       "theme_orchid_d": "Sügav orhideelilla",
       "theme_cobalt": "Rukkilill",
@@ -16296,7 +16710,7 @@
       "record_running": "Salvestan",
       "record_done": "Salvestusfail on salvestatud",
       "job_failed": "Ülesanne ebaõnnestus",
-      "job_cancel": "Tühista ülesanne",
+      "job_cancel": "Tühista",
       "close_panel": "Sulge",
       "tool_no_file": "Ava esmalt fail",
       "wallpaper_set": "Taustapilt määratud",
@@ -16362,7 +16776,24 @@
       "skip_fwd_title_one": "Edasi {n} s",
       "skip_fwd_title_other": "Edasi {n} s",
       "kbd_jl_one": "Hüppa tagasi või edasi {n} sekund.",
-      "kbd_jl_other": "Hüppa tagasi või edasi {n} sekundit."
+      "kbd_jl_other": "Hüppa tagasi või edasi {n} sekundit.",
+
+      "extra_gif": "Videost GIF",
+
+      "extra_gif_desc": "Lühike hääletu klipp GIF-ina.",
+
+      "gif_duration": "Kestus",
+
+      "gif_width": "Laius",
+
+      "gif_fps": "Kaadrisagedus",
+
+      "gif_hint": "Hääletu, kordub lõputult.",
+
+      "gif_start": "Loo GIF",
+
+      "gif_range": "Vali 0,5 kuni 20 sekundit."
+
     };
 
   I18N['fil'] =     {
@@ -16379,7 +16810,7 @@
       "list": "Listahan",
       "grid": "Grid",
       "empty_title": "Walang laman ang iyong aklatan",
-      "empty_text": "Ihulog ang video dito o magbukas ng file para magsimulang manood.",
+      "empty_text": "Magbukas ng file o folder para magdagdag ng video at musika sa iyong aklatan.",
       "drop_play": "Ihulog para i-play",
       "settings": "Mga setting",
       "back": "Bumalik",
@@ -16413,7 +16844,7 @@
       "queue_empty": "Walang laman ang iyong pila",
       "queue_no_match": "Walang pamagat na tumugma sa iyong paghahanap",
       "queue_remove": "Alisin sa pila",
-      "search_queue": "Maghanap sa pila",
+      "search_queue": "Maghanap",
       "subtitles_hidden": "Nakatago ang mga subtitle",
       "load_subtitle": "Mag-load ng subtitle",
       "delay": "Pagkaantala",
@@ -16748,7 +17179,7 @@
       "subs_no_file": "Walang nakabukas na file. Magbukas ng video para i-customize ang mga subtitle.",
       "recent_media": "Kamakailang media",
       "clear_all": "Burahin lahat",
-      "clear_continue_confirm": "Burahin ang Ipagpatuloy ang panonood?",
+      "clear_continue_confirm": "Burahin ang “Ipagpatuloy ang panonood”?",
       "clear_recent_confirm": "Burahin ang mga kamakailang file?",
       "spotlight": "Spotlight",
       "leave_spotlight": "Lumabas sa Spotlight",
@@ -16766,7 +17197,7 @@
       "remove": "Alisin",
       "skip_back_title": "Pabalik {n} s",
       "skip_fwd_title": "Pasulong {n} s",
-      "mpv_disconnected": "Nadiskonekta ang mpv sidecar",
+      "mpv_disconnected": "Nadiskonekta ang mpv",
       "track_external": "panlabas",
       "osd_speed": "Bilis {v}",
       "osd_volume": "Lakas: {v}%",
@@ -16910,7 +17341,7 @@
       "record_running": "Nagre-record",
       "record_done": "Na-save ang recording",
       "job_failed": "Nabigo ang gawain",
-      "job_cancel": "I-cancel ang gawain",
+      "job_cancel": "I-cancel",
       "close_panel": "Isara",
       "tool_no_file": "Magbukas muna ng file",
       "wallpaper_set": "Na-set ang wallpaper",
@@ -16976,7 +17407,24 @@
       "skip_fwd_title_one": "Pasulong {n} s",
       "skip_fwd_title_other": "Pasulong {n} s",
       "kbd_jl_one": "Lumaktaw pabalik o pasulong nang {n} segundo.",
-      "kbd_jl_other": "Lumaktaw pabalik o pasulong nang {n} segundo."
+      "kbd_jl_other": "Lumaktaw pabalik o pasulong nang {n} segundo.",
+
+      "extra_gif": "Video sa GIF",
+
+      "extra_gif_desc": "Maikling tahimik na clip bilang GIF.",
+
+      "gif_duration": "Tagal",
+
+      "gif_width": "Lapad",
+
+      "gif_fps": "Bilis ng frame",
+
+      "gif_hint": "Tahimik, paulit-ulit nang walang hanggan.",
+
+      "gif_start": "Gumawa ng GIF",
+
+      "gif_range": "Pumili ng 0.5 hanggang 20 segundo."
+
     };
 
   I18N['ga'] =     {
@@ -16993,7 +17441,7 @@
       "list": "Liosta",
       "grid": "Eangach",
       "empty_title": "Tá do leabharlann folamh",
-      "empty_text": "Scaoil físeán anseo nó oscail comhad chun tosú ag féachaint.",
+      "empty_text": "Oscail comhad nó fillteán chun físeáin agus ceol a chur le do leabharlann.",
       "drop_play": "Scaoil chun seinm",
       "settings": "Socruithe",
       "back": "Ar ais",
@@ -17027,7 +17475,7 @@
       "queue_empty": "Tá do scuaine folamh",
       "queue_no_match": "Níor aimsíodh aon teideal do do chuardach",
       "queue_remove": "Bain den scuaine",
-      "search_queue": "Cuardaigh sa scuaine",
+      "search_queue": "Cuardaigh",
       "subtitles_hidden": "Fotheidil i bhfolach",
       "load_subtitle": "Luchtaigh fotheideal",
       "delay": "Moill",
@@ -17373,7 +17821,7 @@
       "no_lyrics": "Níl liricí ann don rian seo",
       "no_lyrics_h": "Níl liricí ar fáil don rian seo.",
       "view_up_next": "Féach ar Sheo chugainn",
-      "nothing_up_next": "Níl aon rud Seo chugainn",
+      "nothing_up_next": "Níl aon rud eile le teacht",
       "nothing_up_next_h": "Cuir rianta ó do leabharlann leis chun leanúint ag éisteacht.",
       "keep_on_top": "Coinnigh ar barr",
       "pause": "Sos",
@@ -17503,7 +17951,7 @@
       "transcribe_start": "Aithin",
       "transcribe_running": "Á aithint...",
       "transcribe_done": "Sábháladh an téacs",
-      "transcribe_no_engine": "Tá inneall úrlabhra ar iarraidh. Íosluchtaigh ar an gcéad úsáid é.",
+      "transcribe_no_engine": "Tá inneall urlabhra ar iarraidh. Íosluchtaigh ar an gcéad úsáid é.",
       "display_title": "Méid agus fráma",
       "display_zoom": "Súmáil",
       "display_aspect": "Cóimheas treoíochta",
@@ -17524,7 +17972,7 @@
       "record_running": "Ag taifeadadh",
       "record_done": "Sábháladh an taifead",
       "job_failed": "Theip ar an tasc",
-      "job_cancel": "Cealaigh an tasc",
+      "job_cancel": "Cealaigh",
       "close_panel": "Dún",
       "tool_no_file": "Oscail comhad ar dtús",
       "wallpaper_set": "Socraíodh an cúlra",
@@ -17611,7 +18059,24 @@
       "kbd_jl_two": "Léim siar nó chun cinn {n} soicind.",
       "kbd_jl_few": "Léim siar nó chun cinn {n} soicind.",
       "kbd_jl_many": "Léim siar nó chun cinn {n} soicind.",
-      "kbd_jl_other": "Léim siar nó chun cinn {n} soicind."
+      "kbd_jl_other": "Léim siar nó chun cinn {n} soicind.",
+
+      "extra_gif": "Físeán go GIF",
+
+      "extra_gif_desc": "Gearrthóg bheag chiúin mar GIF.",
+
+      "gif_duration": "Fad",
+
+      "gif_width": "Leithead",
+
+      "gif_fps": "Ráta frámaí",
+
+      "gif_hint": "Ciúin, lúbann go deo.",
+
+      "gif_start": "Déan GIF",
+
+      "gif_range": "Roghnaigh 0.5 go 20 soicind."
+
     };
 
   I18N['gd'] =     {
@@ -17628,7 +18093,7 @@
       "list": "Liosta",
       "grid": "Cliath",
       "empty_title": "Tha an leabharlann agad falamh",
-      "empty_text": "Leig bhidio an-seo no fosgail faidhle airson tòiseachadh air coimhead.",
+      "empty_text": "Fosgail faidhle no pasgan gus bhidio agus ceòl a chur ris an leabharlann agad.",
       "drop_play": "Leig às gus cluich",
       "settings": "Roghainnean",
       "back": "Air ais",
@@ -17670,7 +18135,7 @@
       "queue_empty": "Tha a' chiutha agad falamh",
       "queue_no_match": "Chan eil tiotal sam bith a' freagairt do lorg",
       "queue_remove": "Thoir air falbh bhon chiutha",
-      "search_queue": "Lorg sa chiutha",
+      "search_queue": "Lorg",
       "subtitles_hidden": "Fo-thiotalan falaichte",
       "load_subtitle": "Luchdaich fo-thiotal",
       "delay": "Dàil",
@@ -17778,7 +18243,7 @@
       "snap_desc": "Càite an tèid glacaidhean-sgrìn a shàbhaladh?",
       "window_tray": "Uinneag agus treidhe",
       "tray_label": "Dùin gu treidhe an t-siostaim",
-      "tray_desc": "Cumaidh e cluich a' ruith san treidhe; fàg an-seo bho ìomhaigh an treidhe.",
+      "tray_desc": "Cumaidh e cluich a' ruith san treidhe; fàg bho ìomhaigh an treidhe.",
       "remember_label": "Cuimhnich meud agus ionad na h-uinneige",
       "remember_desc": "Fosglaidh e a-rithist aig an aon mheud agus san aon àite.",
       "minitop_label": "Cum am mion-chluicheadair air uachdar",
@@ -18039,7 +18504,7 @@
       "skip_fwd_title_two": "Air adhart {n} s",
       "skip_fwd_title_few": "Air adhart {n} s",
       "skip_fwd_title_other": "Air adhart {n} s",
-      "mpv_disconnected": "Chaidh an mpv sidecar a dhì-cheangal",
+      "mpv_disconnected": "Chaidh am mpv a dhì-cheangal.",
       "track_external": "taobh a-muigh",
       "osd_speed": "Astar {v}",
       "osd_volume": "Àirde na fuaime: {v}%",
@@ -18187,7 +18652,7 @@
       "record_running": "A' clàradh",
       "record_done": "Chaidh an clàradh a shàbhaladh",
       "job_failed": "Dh'fhàillig an obair",
-      "job_cancel": "Cealaich an obair",
+      "job_cancel": "Cealaich",
       "close_panel": "Dùin",
       "tool_no_file": "Fosgail faidhle an toiseach",
       "wallpaper_set": "Chaidh am pàipear-balla a shuidheachadh",
@@ -18239,7 +18704,24 @@
       "pip_restore": "Aisig",
       "extra_compress_desc": "Lùghdaichidh e meud an fhaidhle.",
       "style_glass": "Glainne",
-      "style_glass_d2": "Plaidean glainne dorcha"
+      "style_glass_d2": "Plaidean glainne dorcha",
+
+      "extra_gif": "Bhidio gu GIF",
+
+      "extra_gif_desc": "Cliob beag sàmhach mar GIF.",
+
+      "gif_duration": "Fad",
+
+      "gif_width": "Leud",
+
+      "gif_fps": "Ìre frèaman",
+
+      "gif_hint": "Sàmhach, lùb gu sìorraidh.",
+
+      "gif_start": "Dèan GIF",
+
+      "gif_range": "Tagh 0.5 gu 20 diog."
+
     };
 
   I18N['hr'] =     {
@@ -18256,7 +18738,7 @@
       "list": "Popis",
       "grid": "Mreža",
       "empty_title": "Vaša biblioteka je prazna",
-      "empty_text": "Ispustite videozapis ovdje ili otvorite datoteku za početak gledanja.",
+      "empty_text": "Otvorite datoteku ili mapu za dodavanje videozapisa i glazbe u biblioteku.",
       "drop_play": "Ispustite za reprodukciju",
       "settings": "Postavke",
       "back": "Natrag",
@@ -18290,7 +18772,7 @@
       "queue_empty": "Vaš red reprodukcije je prazan",
       "queue_no_match": "Nijedan naslov ne odgovara vašoj pretrazi",
       "queue_remove": "Ukloni iz reda",
-      "search_queue": "Pretraži red",
+      "search_queue": "Pretraži",
       "subtitles_hidden": "Titlovi skriveni",
       "load_subtitle": "Učitaj titlove",
       "delay": "Kašnjenje",
@@ -18787,7 +19269,7 @@
       "record_running": "Snimanje",
       "record_done": "Snimak spremljen",
       "job_failed": "Zadatak nije uspio",
-      "job_cancel": "Odustani od zadatka",
+      "job_cancel": "Odustani",
       "close_panel": "Zatvori",
       "tool_no_file": "Najprije otvorite datoteku",
       "wallpaper_set": "Pozadina postavljena",
@@ -18860,7 +19342,24 @@
       "skip_fwd_title_other": "Naprijed {n} s",
       "kbd_jl_one": "Preskoči natrag ili naprijed {n} s.",
       "kbd_jl_few": "Preskoči natrag ili naprijed {n} s.",
-      "kbd_jl_other": "Preskoči natrag ili naprijed {n} s."
+      "kbd_jl_other": "Preskoči natrag ili naprijed {n} s.",
+
+      "extra_gif": "Video u GIF",
+
+      "extra_gif_desc": "Kratak tihi isječak kao GIF.",
+
+      "gif_duration": "Trajanje",
+
+      "gif_width": "Širina",
+
+      "gif_fps": "Broj kadrova u sekundi",
+
+      "gif_hint": "Bez zvuka, neprekidna petlja.",
+
+      "gif_start": "Izradi GIF",
+
+      "gif_range": "Odaberite 0,5 do 20 sekundi."
+
     };
 
   I18N['is'] =     {
@@ -18877,7 +19376,7 @@
       "list": "Listi",
       "grid": "Reitir",
       "empty_title": "Safnið þitt er tómt",
-      "empty_text": "Slepptu myndbandi hér eða opnaðu skrá til að byrja að horfa.",
+      "empty_text": "Opnaðu skrá eða möppu til að bæta myndböndum og tónlist við safnið.",
       "drop_play": "Slepptu til að spila",
       "settings": "Stillingar",
       "back": "Til baka",
@@ -18911,7 +19410,7 @@
       "queue_empty": "Spilunarröðin þín er tóm",
       "queue_no_match": "Engir titlar samsvara leitinni",
       "queue_remove": "Fjarlægja úr röð",
-      "search_queue": "Leita í röðinni",
+      "search_queue": "Leita",
       "subtitles_hidden": "Textar faldir",
       "load_subtitle": "Hlaða texta",
       "delay": "Töf",
@@ -19026,8 +19525,8 @@
       "minitop_desc": "Smáspilarinn haldist yfir öðrum gluggum, jafnvel þegar skipt er um forrit.",
       "saved_auto": "Vistað",
       "theme_heading": "Bakgrunnur",
-      "theme_arc": "Lillý",
-      "theme_arc_d": "Ljúft lillý",
+      "theme_arc": "Lillá",
+      "theme_arc_d": "Ljúft lillá",
       "theme_ion": "Plóma",
       "theme_ion_d": "Djúpt plómulita",
       "opacity_heading": "Ógagnsæi",
@@ -19223,7 +19722,7 @@
       "subs_lang_label": "Æskilegt tungumál texta",
       "subs_lang_desc": "Notað þegar textar eru sýndir og rás á þessu tungumáli er til.",
       "subs_lang_original": "Upprunalegt hljóð",
-      "subs_lang_any": "Hvaða",
+      "subs_lang_any": "Hvaða sem er",
       "subs_auto_label": "Sýna texta sjálfkrafa",
       "subs_auto_desc": "Hvenær textar kveikja sjálfkrafa.",
       "subs_auto_off_d": "Textar kveikja aldrei sjálfir.",
@@ -19234,7 +19733,7 @@
       "subs_auto_always": "Alltaf",
       "subs_sdh_label": "SDH-skjátextar",
       "subs_sdh_desc": "SDH-rásir lýsa einnig hljóðum og tilgreina hver talar.",
-      "subs_sdh_standard": "Venjuleg fyrst",
+      "subs_sdh_standard": "Venjulegir fyrst",
       "subs_sdh_prefer": "Velja SDH",
       "subs_sdh_only": "Aðeins SDH",
       "subs_sidecar_label": "Hlaða samsvarandi textaskrám",
@@ -19408,12 +19907,12 @@
       "record_running": "Tekur upp",
       "record_done": "Upptaka vistuð",
       "job_failed": "Verkefni mistókst",
-      "job_cancel": "Hætta við verkefni",
+      "job_cancel": "Hætta við",
       "close_panel": "Loka",
       "tool_no_file": "Opnaðu skrá fyrst",
       "wallpaper_set": "Veggfóður sett",
       "record_started": "Upptaka hafin",
-      "canceling": "Hætti við...",
+      "canceling": "Hættir við...",
       "lic_ytdlp_desc": "Leysir tengla á YouTube og öðrum vefsíðum fyrir mpv.",
       "lic_whisper_desc": "Þekkir tal staðbundið.",
       "lic_source_ytdlp": "Frumkóði og keyranlegar útgáfur:",
@@ -19447,7 +19946,7 @@
       "profile_renamed": "Prófíll endurnefndur",
       "profile_reset_confirm": "Endurstilla þennan prófíl í sjálfgefin gildi? Aðrir prófílar haldast.",
       "profile_delete_confirm": "Eyða þessum prófíl?",
-      "profile_default_protected": "Sjálfgefni prófíllinn haldast.",
+      "profile_default_protected": "Sjálfgefni prófíllinn helst.",
       "theme_mint": "Minta",
       "theme_mint_d": "Svalandi minta og vatnsblátt",
       "theme_emerald": "Engi",
@@ -19476,7 +19975,24 @@
       "skip_fwd_title_other": "Áfram {n} sek.",
       "extra_compress_desc": "Minnkar skráarstærðina.",
       "style_glass": "Gler",
-      "style_glass_d2": "Dökkar glerplötur"
+      "style_glass_d2": "Dökkar glerplötur",
+
+      "extra_gif": "Myndband í GIF",
+
+      "extra_gif_desc": "Stutt hljóðlaust myndband sem GIF.",
+
+      "gif_duration": "Lengd",
+
+      "gif_width": "Breidd",
+
+      "gif_fps": "Rammahraði",
+
+      "gif_hint": "Hljóðlaust, spilast endalaust.",
+
+      "gif_start": "Búa til GIF",
+
+      "gif_range": "Veldu 0,5 til 20 sekúndur."
+
     };
 
   I18N['sw'] =     {
@@ -19493,7 +20009,7 @@
       "list": "Orodha",
       "grid": "Gridi",
       "empty_title": "Maktaba yako ni tupu",
-      "empty_text": "Dondosha video hapa au fungua faili ili kuanza kutazama.",
+      "empty_text": "Fungua faili au folda ili kuongeza video na muziki kwenye maktaba yako.",
       "drop_play": "Dondosha ili kucheza",
       "settings": "Mipangilio",
       "back": "Rudi",
@@ -19531,7 +20047,7 @@
       "queue_empty": "Foleni yako ni tupu",
       "queue_no_match": "Hakuna vichwa vinavyolingana na utafutaji wako",
       "queue_remove": "Ondoa kwenye foleni",
-      "search_queue": "Tafuta kwenye foleni",
+      "search_queue": "Tafuta",
       "subtitles_hidden": "Manukuu yamefichwa",
       "load_subtitle": "Pakia manukuu",
       "delay": "Ucheleweshaji",
@@ -19608,7 +20124,7 @@
       "whats_sub": "Reyna 0.1.19",
       "got_it": "Nimeelewa",
       "close": "Funga",
-      "whats1": "Vidakuzi halisi vya video na maktaba ya safu mbili yenye orodha ya A hadi Z",
+      "whats1": "Vipicha halisi vya video na maktaba ya safu mbili yenye orodha ya A hadi Z",
       "whats2": "Endelea Kutazama hukumbuka mahali pako katika kila faili",
       "whats3": "Injini ya mpv yenye njia za manukuu, njia za sauti, kasi na picha",
       "whats4": "Foleni ya kucheza yenye kuburuta kupanga upya, kuchanganya na kurudia",
@@ -19765,7 +20281,7 @@
       "delete_file": "Futa faili",
       "delete_btn": "Futa",
       "delete_confirm": "Futa faili hili? Litahamishwa kwenda kwenye Kikapu cha Kuchakata Upya.",
-      "delete_needs_backend": "Kufuta faili kunahitaji amri ya backend. Hakuna kilichofutwa.",
+      "delete_needs_backend": "Kufuta faili kunahitaji amri ya mfumo wa nyuma. Hakuna kilichofutwa.",
       "fav_added": "Imeongezwa kwenye vipendwa",
       "fav_removed": "Imeondolewa kwenye vipendwa",
       "playlist_added": "Imeongezwa kwenye orodha ya kucheza",
@@ -19963,7 +20479,7 @@
       "ct_profile": "Wasifu",
       "ct_profile_default": "Chaguo-msingi",
       "ct_profile_custom": "Yangu mwenyewe",
-      "ct_icon_palette_hint": "Buruta aikoni ndani ya njia, buruta ndani ya njia ili kupanga upya, buruta nje ili kuondoa.",
+      "ct_icon_palette_hint": "Buruta aikoni ndani ya kundi, buruta ndani ya kundi ili kupanga upya, buruta nje ili kuondoa.",
       "extras_menu": "Zana",
       "extra_url": "Fungua URL",
       "extra_trim": "Punguza au kata",
@@ -20025,7 +20541,7 @@
       "display_crop": "Kata kingo",
       "display_crop_auto": "Imezimwa",
       "display_fit": "Linganisha dirisha na video",
-      "display_deinterlace": "Ondoa interlacing",
+      "display_deinterlace": "Ondoa mwingiliano wa mistari",
       "display_3d": "3D",
       "display_3d_off": "Imezimwa",
       "display_3d_anaglyph": "Nyekundu na samawati",
@@ -20038,7 +20554,7 @@
       "record_running": "Inarekodi",
       "record_done": "Rekodi imehifadhiwa",
       "job_failed": "Kazi imeshindikana",
-      "job_cancel": "Ghairi kazi",
+      "job_cancel": "Ghairi",
       "close_panel": "Funga",
       "tool_no_file": "Fungua faili kwanza",
       "wallpaper_set": "Picha ya ukuta imewekwa",
@@ -20066,7 +20582,7 @@
       "profile_name_ph": "Kwa mfano, Jioni",
       "profile_name_desc": "Jina huhifadhiwa ndani ya wasifu na faili yake.",
       "profile_name_empty": "Weka jina la wasifu.",
-      "profile_name_reserved": "Jina hili limehifadhiwa.",
+      "profile_name_reserved": "Jina hili limetengwa.",
       "profile_exists": "Wasifu wenye jina hili tayari upo.",
       "profile_created": "Wasifu umehifadhiwa",
       "profile_imported": "Wasifu umeingizwa",
@@ -20090,7 +20606,24 @@
       "pip_restore": "Rejesha",
       "extra_compress_desc": "Hupunguza ukubwa wa faili.",
       "style_glass": "Kioo",
-      "style_glass_d2": "Sahani nyeusi za kioo"
+      "style_glass_d2": "Sahani nyeusi za kioo",
+
+      "extra_gif": "Video kuwa GIF",
+
+      "extra_gif_desc": "Klip fupi isiyo na sauti kama GIF.",
+
+      "gif_duration": "Muda",
+
+      "gif_width": "Upana",
+
+      "gif_fps": "Kiwango cha fremu",
+
+      "gif_hint": "Isiyo na sauti, inajirudia milele.",
+
+      "gif_start": "Tengeneza GIF",
+
+      "gif_range": "Chagua sekunde 0.5 hadi 20."
+
     };
 
   I18N['ku'] =     {
@@ -20107,7 +20640,7 @@
       "list": "Lîste",
       "grid": "Şebeke",
       "empty_title": "Pirtûkxaneya te vala ye",
-      "empty_text": "Vîdyoyekê li vir berde an peleké veke da ku dest bi temaşekirinê bikî.",
+      "empty_text": "Pelek an peldankekê veke da ku vîdyo û muzîkê li pirtûkxaneya xwe zêde bikî.",
       "drop_play": "Ji bo lêdanê berde",
       "settings": "Sazkarî",
       "back": "Veger",
@@ -20141,7 +20674,7 @@
       "queue_empty": "Rêza te vala ye",
       "queue_no_match": "Ti sernav bi lêgerîna te re nagunje",
       "queue_remove": "Ji rêzê rake",
-      "search_queue": "Rêzê bigere",
+      "search_queue": "Lêgerîn",
       "subtitles_hidden": "Jêrnivîs hatin veşartin",
       "load_subtitle": "Jêrnivîs bar bike",
       "delay": "Derengî",
@@ -20222,7 +20755,7 @@
       "whats2": "Bidomîne temaşekirinê cihê te di her pelê de bi bîr tîne",
       "whats3": "Motora mpv bi şopên jêrnivîsê, şopên deng, leza lêdanê û dîmenan",
       "whats4": "Rêza lêdanê bi kişandinê ji nû ve tê rêzkirin, tevlihevkirin û xelek",
-      "whats5": "Navrû bi îngilîzî, ûkraynî û polonî",
+      "whats5": "Navrû bi îngilîzî, ukraynî û polonî",
       "snap_failed": "Dîmen nehate girtin",
       "play_failed": "Ev pel nehat lêdan",
       "no_media": "Di vê peldankê de ti pelên vîdyo an deng nehatin dîtin",
@@ -20617,7 +21150,7 @@
       "transcribe_start": "Binasîne",
       "transcribe_running": "Tê naskirin...",
       "transcribe_done": "Nivîs hate tomarkirin",
-      "transcribe_no_engine": "Motora axaftinê tine. Di cara yekem de wê daxe.",
+      "transcribe_no_engine": "Motora axaftinê tune. Di cara yekem de wê daxe.",
       "display_title": "Mezinahî û çarçove",
       "display_zoom": "Mezinbûn",
       "display_aspect": "Rêjeya alîyan",
@@ -20638,7 +21171,7 @@
       "record_running": "Tê qeydkirin",
       "record_done": "Qeyd hate tomarkirin",
       "job_failed": "Kar bi ser neket",
-      "job_cancel": "Kar betal bike",
+      "job_cancel": "Betal",
       "close_panel": "Bigire",
       "tool_no_file": "Berê pelek veke",
       "wallpaper_set": "Paşrûya sermaseyê hate sazkirin",
@@ -20704,7 +21237,24 @@
       "skip_fwd_title_one": "Pêşve {n} s",
       "skip_fwd_title_other": "Pêşve {n} s",
       "kbd_jl_one": "Paşve an pêşve {n} saniye derbas bibe.",
-      "kbd_jl_other": "Paşve an pêşve {n} saniye derbas bibe."
+      "kbd_jl_other": "Paşve an pêşve {n} saniye derbas bibe.",
+
+      "extra_gif": "Vîdyo bi GIF",
+
+      "extra_gif_desc": "Klîpek kurt a bêdeng wek GIF.",
+
+      "gif_duration": "Dirêjahî",
+
+      "gif_width": "Firehî",
+
+      "gif_fps": "Rêjeya çarçoveyan",
+
+      "gif_hint": "Bêdeng, heta hetayê dubare dibe.",
+
+      "gif_start": "GIF çêke",
+
+      "gif_range": "0.5 heta 20 çirkeyan hilbijêre."
+
     };
 
   I18N['lv'] =     {
@@ -20721,7 +21271,7 @@
       "list": "Saraksts",
       "grid": "Režģis",
       "empty_title": "Jūsu bibliotēka ir tukša",
-      "empty_text": "Nometiet video šeit vai atveriet failu, lai sāktu skatīties.",
+      "empty_text": "Atveriet failu vai mapi, lai pievienotu video un mūziku savai bibliotēkai.",
       "drop_play": "Nometiet, lai atskaņotu",
       "settings": "Iestatījumi",
       "back": "Atpakaļ",
@@ -20755,7 +21305,7 @@
       "queue_empty": "Jūsu rinda ir tukša",
       "queue_no_match": "Neviens nosaukums neatbilst meklētajam",
       "queue_remove": "Noņemt no rindas",
-      "search_queue": "Meklēt rindā",
+      "search_queue": "Meklēt",
       "subtitles_hidden": "Subtitri paslēpti",
       "load_subtitle": "Ielādēt subtitrus",
       "delay": "Aizkave",
@@ -21074,7 +21624,7 @@
       "subs_auto_foreign_d": "Kad skaņa ir citā valodā nekā vēlamā, vai lai tulkotu svešvalodas frāzes.",
       "subs_auto_always_d": "Vienmēr, ja ir pieejams subtitru celiņš.",
       "subs_auto_off": "Izslēgts",
-      "subs_auto_foreign": "Tikai svešvalodās",
+      "subs_auto_foreign": "Svešvalodās",
       "subs_auto_always": "Vienmēr",
       "subs_sdh_label": "SDH paraksti",
       "subs_sdh_desc": "SDH celiņi arī apraksta skaņas un norāda runātājus.",
@@ -21252,7 +21802,7 @@
       "record_running": "Ieraksta",
       "record_done": "Ieraksts saglabāts",
       "job_failed": "Uzdevums neizdevās",
-      "job_cancel": "Atcelt uzdevumu",
+      "job_cancel": "Atcelt",
       "close_panel": "Aizvērt",
       "tool_no_file": "Vispirms atveriet failu",
       "wallpaper_set": "Fons iestatīts",
@@ -21325,7 +21875,24 @@
       "skip_fwd_title_other": "Uz priekšu {n} s",
       "kbd_jl_zero": "Pārlēkt atpakaļ vai uz priekšu par {n} sekundēm.",
       "kbd_jl_one": "Pārlēkt atpakaļ vai uz priekšu par {n} sekundi.",
-      "kbd_jl_other": "Pārlēkt atpakaļ vai uz priekšu par {n} sekundēm."
+      "kbd_jl_other": "Pārlēkt atpakaļ vai uz priekšu par {n} sekundēm.",
+
+      "extra_gif": "Video uz GIF",
+
+      "extra_gif_desc": "Īss klips bez skaņas kā GIF.",
+
+      "gif_duration": "Ilgums",
+
+      "gif_width": "Platums",
+
+      "gif_fps": "Kadru frekvence",
+
+      "gif_hint": "Bez skaņas, atkārtojas bezgalīgi.",
+
+      "gif_start": "Izveidot GIF",
+
+      "gif_range": "Izvēlieties no 0,5 līdz 20 sekundēm."
+
     };
 
   I18N['lt'] =     {
@@ -21342,7 +21909,7 @@
       "list": "Sąrašas",
       "grid": "Tinklelis",
       "empty_title": "Jūsų biblioteka tuščia",
-      "empty_text": "Numeskite vaizdo įrašą čia arba atidarykite failą, kad pradėtumėte žiūrėti.",
+      "empty_text": "Atidarykite failą arba aplanką, kad pridėtumėte vaizdo įrašų ir muzikos į biblioteką.",
       "drop_play": "Numeskite, kad leistumėte",
       "settings": "Nustatymai",
       "back": "Atgal",
@@ -21376,7 +21943,7 @@
       "queue_empty": "Jūsų eilė tuščia",
       "queue_no_match": "Nėra pavadinimų, atitinkančių paiešką",
       "queue_remove": "Pašalinti iš eilės",
-      "search_queue": "Ieškoti eilėje",
+      "search_queue": "Ieškoti",
       "subtitles_hidden": "Subtitrai paslėpti",
       "load_subtitle": "Įkelti subtitrus",
       "delay": "Vėlavimas",
@@ -21808,7 +22375,7 @@
       "extra_display": "Dydis ir kadras",
       "extra_record": "Įrašymas",
       "extra_mp3_desc": "Garso takelis kaip atskiras failas.",
-      "extra_transcribe_desc": "Atpažįsta kalbą ir išsaugo tekstą.",
+      "extra_transcribe_desc": "Atpažįsta šneką ir išsaugo tekstą.",
       "extra_display_desc": "Keisti dydį, proporcijas arba apkirpti kraštus.",
       "url_title": "Atidaryti URL",
       "url_desc": "Įklijuokite vaizdo įrašo arba srauto nuorodą. YouTube nuorodos leidžiamos per yt-dlp, kai jis pasiekiamas.",
@@ -21873,7 +22440,7 @@
       "record_running": "Įrašoma",
       "record_done": "Įrašas išsaugotas",
       "job_failed": "Užduotis nepavyko",
-      "job_cancel": "Atšaukti užduotį",
+      "job_cancel": "Atšaukti",
       "close_panel": "Uždaryti",
       "tool_no_file": "Pirmiausia atidarykite failą",
       "wallpaper_set": "Ekrano fonas nustatytas",
@@ -21957,7 +22524,24 @@
       "kbd_jl_one": "Peršokti atgal arba pirmyn {n} s.",
       "kbd_jl_few": "Peršokti atgal arba pirmyn {n} s.",
       "kbd_jl_many": "Peršokti atgal arba pirmyn {n} s.",
-      "kbd_jl_other": "Peršokti atgal arba pirmyn {n} s."
+      "kbd_jl_other": "Peršokti atgal arba pirmyn {n} s.",
+
+      "extra_gif": "Vaizdo įrašas į GIF",
+
+      "extra_gif_desc": "Trumpas be garso įrašas kaip GIF.",
+
+      "gif_duration": "Trukmė",
+
+      "gif_width": "Plotis",
+
+      "gif_fps": "Kadrų dažnis",
+
+      "gif_hint": "Be garso, kartojasi be galo.",
+
+      "gif_start": "Kurti GIF",
+
+      "gif_range": "Pasirinkite nuo 0,5 iki 20 sek."
+
     };
 
   I18N['mt'] =     {
@@ -21974,7 +22558,7 @@
       "list": "Lista",
       "grid": "Grilja",
       "empty_title": "Il-librerija tiegħek hija vojta",
-      "empty_text": "Itfa' vidjow hawnhekk jew iftaħ fajl biex tibda tara.",
+      "empty_text": "Iftaħ fajl jew folder biex iżżid vidjows u mużika mal-librerija tiegħek.",
       "drop_play": "Itfa' biex iddoqq",
       "settings": "Issettjar",
       "back": "Lura",
@@ -22018,7 +22602,7 @@
       "queue_empty": "Il-kju tiegħek huwa vojt",
       "queue_no_match": "L-ebda titlu ma jaqbel mat-tfittxija tiegħek",
       "queue_remove": "Neħħi mill-kju",
-      "search_queue": "Fittex fil-kju",
+      "search_queue": "Fittex",
       "subtitles_hidden": "Sottotitli moħbija",
       "load_subtitle": "Ikkarga s-sottotitli",
       "delay": "Dewmien",
@@ -22041,7 +22625,7 @@
       "start_beginning": "Ibda mill-bidu",
       "resume_title": "Tkompli tara?",
       "lang_label": "Lingwa",
-      "lang_desc": "Lingwa tal-interface",
+      "lang_desc": "Lingwa tal-interfaċċa",
       "snap_label": "Folder tar-ritratti",
       "change": "Ibdel",
       "resume_label": "Ftakar il-pożizzjoni",
@@ -22099,7 +22683,7 @@
       "whats2": "'Kompli tara' jiftakar fejn wasalt f'kull fajl",
       "whats3": "Magna mpv b'traċċi tas-sottotitli, traċċi tal-awdjo, veloċità u ritratti",
       "whats4": "Kju tad-daqq b'kaxkar biex tordna, ħawwad u ċiklu",
-      "whats5": "Interface bl-Ingliż, bl-Ukren u bil-Pollak",
+      "whats5": "Interfaċċa bl-Ingliż, bl-Ukren u bil-Pollak",
       "snap_failed": "Ir-ritratt ma ssalvax",
       "play_failed": "Ma setax jindaqq dan il-fajl",
       "no_media": "Ma nstabu l-ebda fajl tal-vidjow jew tal-awdjo f'dan il-folder",
@@ -22124,9 +22708,9 @@
       "same_window": "L-istess tieqa",
       "new_window": "Tieqa ġdida",
       "snap_desc": "Fejn jiġu salvati r-ritratti?",
-      "window_tray": "Tieqa u tray",
-      "tray_label": "Agħlaq fit-tray tas-sistema",
-      "tray_desc": "Iżomm id-daqq għaddej fit-tray; oħroġ mill-ikona tat-tray.",
+      "window_tray": "Tieqa u trej",
+      "tray_label": "Agħlaq fit-trej tas-sistema",
+      "tray_desc": "Iżomm id-daqq għaddej fit-trej; oħroġ mill-ikona tat-trej.",
       "remember_label": "Ftakar id-daqs u l-pożizzjoni tat-tieqa",
       "remember_desc": "Terġa' tiftaħ bl-istess daqs u fl-istess post.",
       "minitop_label": "Żomm il-mini-plejer fuq kollox",
@@ -22177,7 +22761,7 @@
       "tb_cc": "Sottotitli",
       "tb_record": "Irreġistra",
       "kbd_copyframe": "Ikkopja r-ritratt.",
-      "tb_bookmark": "Bookmark",
+      "tb_bookmark": "Marka",
       "tb_mini_player": "Mini-plejer",
       "tb_pip": "Stampa f'stampa",
       "tb_loop": "Ċiklu",
@@ -22277,7 +22861,7 @@
       "mi_bitrate": "Bitrate",
       "mi_fps": "FPS",
       "mi_dropped": "Frejms mitlufa",
-      "mi_hwdec": "Dekodifikazzjoni hardware",
+      "mi_hwdec": "Dekodifikazzjoni tal-ħardwer",
       "mi_container": "Kontenitur",
       "mi_no_metadata": "Ma nstabu l-ebda metadati inkorporati",
       "copy_details": "Ikkopja d-dettalji",
@@ -22285,7 +22869,7 @@
       "kbd_title": "Shortcuts tat-tastiera",
       "kbd_sub": "Shortcuts tal-plejer. Ir-ringiela J / L issegwi l-issettjar tal-pass tal-qbiż tiegħek.",
       "kbd_left_label": "Daqq u volum",
-      "kbd_right_label": "Interface u navigazzjoni",
+      "kbd_right_label": "Interfaċċa u navigazzjoni",
       "kbd_play_pause": "Daqq jew pawża.",
       "kbd_frame": "Aqbeż frejm wieħed lura jew 'il quddiem.",
       "kbd_jl": "Aqbeż lura jew 'il quddiem {n} sekonda.",
@@ -22360,9 +22944,9 @@
       "clear_all": "Naddaf kollox",
       "clear_continue_confirm": "Tnaddaf 'Kompli tara'?",
       "clear_recent_confirm": "Tnaddaf il-fajls reċenti?",
-      "spotlight": "Spotlight",
-      "leave_spotlight": "Oħroġ minn Spotlight",
-      "spotlight_hint": "Spotlight jeħtieġ tieqa usa'",
+      "spotlight": "Fokus",
+      "leave_spotlight": "Oħroġ mill-Fokus",
+      "spotlight_hint": "Fokus jeħtieġ tieqa usa'",
       "up_next": "Li jmiss",
       "lyrics": "Lirika",
       "tracks_count": "{n} traċċa",
@@ -22420,7 +23004,7 @@
       "aria_library_sections": "Sezzjonijiet tal-librerija",
       "aria_az": "Minn A sa Ż",
       "aria_audio_player": "Plejer tal-awdjo",
-      "aria_open_spotlight": "Iftaħ il-veduta Spotlight",
+      "aria_open_spotlight": "Iftaħ il-veduta Fokus",
       "seek": "Tiftix",
       "aria_playback_controls": "Kontrolli tad-daqq",
       "aria_up_next_queue": "Kju Li jmiss",
@@ -22445,8 +23029,8 @@
       "exit_fullscreen": "Oħroġ mill-iskrin sħiħ",
       "osd_muted": "Skiet",
       "sub_style_desc": "Sottotitli għal kull fajl.",
-      "ui_scale_heading": "Skala tal-interface",
-      "ui_scale_desc": "Id-daqs tal-interface kollha. Jidħol fis-seħħ minnufih f'kull tieqa.",
+      "ui_scale_heading": "Skala tal-interfaċċa",
+      "ui_scale_desc": "Id-daqs tal-interfaċċa kollha. Jidħol fis-seħħ minnufih f'kull tieqa.",
       "about_checking": "Qed jiċċekkja l-aġġornamenti...",
       "about_found": "Hija disponibbli verżjoni ġdida {v}",
       "about_install": "Aġġorna",
@@ -22540,7 +23124,7 @@
       "record_running": "Qed jirreġistra",
       "record_done": "Reġistrazzjoni salvata",
       "job_failed": "Il-kompitu falla",
-      "job_cancel": "Ikkanċella l-kompitu",
+      "job_cancel": "Ikkanċella",
       "close_panel": "Agħlaq",
       "tool_no_file": "Iftaħ fajl l-ewwel",
       "wallpaper_set": "Wallpaper stabbilit",
@@ -22592,7 +23176,24 @@
       "pip_restore": "Irrestawra",
       "extra_compress_desc": "Inaqqas id-daqs tal-fajl.",
       "style_glass": "Ħġieġ",
-      "style_glass_d2": "Pjanċi tal-ħġieġ skuri"
+      "style_glass_d2": "Pjanċi tal-ħġieġ skuri",
+
+      "extra_gif": "Vidjow għal GIF",
+
+      "extra_gif_desc": "Klipp qasir mingħajr ħoss bħala GIF.",
+
+      "gif_duration": "Tul",
+
+      "gif_width": "Wisa'",
+
+      "gif_fps": "Rata tal-frejms",
+
+      "gif_hint": "Mingħajr ħoss, jirrepeti bla tmiem.",
+
+      "gif_start": "Agħmel GIF",
+
+      "gif_range": "Agħżel minn 0.5 sa 20 sekonda."
+
     };
 
   I18N['uz'] =     {
@@ -22609,7 +23210,7 @@
       "list": "Ro‘yxat",
       "grid": "Panjara",
       "empty_title": "Kutubxonangiz bo‘sh",
-      "empty_text": "Video faylni bu yerga tashlang yoki ko‘rishni boshlash uchun fayl oching.",
+      "empty_text": "Kutubxonangizga video va musiqa qo‘shish uchun fayl yoki jildni oching.",
       "drop_play": "O‘ynatish uchun tashlang",
       "settings": "Sozlamalar",
       "back": "Orqaga",
@@ -22643,7 +23244,7 @@
       "queue_empty": "Navbatingiz bo‘sh",
       "queue_no_match": "Qidiruvga mos nomlar topilmadi",
       "queue_remove": "Navbatdan olib tashlash",
-      "search_queue": "Navbatdan qidirish",
+      "search_queue": "Qidirish",
       "subtitles_hidden": "Subtitrlar yashirilgan",
       "load_subtitle": "Subtitr yuklash",
       "delay": "Kechikish",
@@ -22686,7 +23287,7 @@
       "style_label": "Boshqaruv uslubi",
       "style_desc": "Pleer panelidagi tugmalar ko‘rinishi",
       "style_clean": "Sodda",
-      "style_clean_d": "Video ustida yalang‘och belgilar",
+      "style_clean_d": "Video ustidagi sodda belgilar",
       "style_bubbly": "Dumaloq",
       "style_bubbly_d": "Yumshoq dumaloq tugmalar",
       "shortcuts_btn": "Klaviatura yorliqlari",
@@ -22754,7 +23355,7 @@
       "tray_desc": "Patnisda ijroning davom etishini ta’minlaydi; chiqish patnis belgisidan.",
       "remember_label": "Oyna o‘lchami va joyini eslab qolish",
       "remember_desc": "Xuddi shu o‘lcham va joyda qayta ochiladi.",
-      "minitop_label": "Mini pleerni ustda ushlab turish",
+      "minitop_label": "Mini pleerni tepada ushlab turish",
       "minitop_desc": "Mini pleer boshqa ilovalarga o‘tsangiz ham boshqa oynalar ustida qoladi.",
       "saved_auto": "Saqlandi",
       "theme_heading": "Fon",
@@ -22809,8 +23410,8 @@
       "tb_media_info": "Ma’lumot",
       "tb_more": "Ko‘proq",
       "tb_fullscreen": "To‘liq ekran",
-      "control_style_desc": "Yalang‘och belgilar yoki xira plastinalar.",
-      "style_clean_d2": "Yalang‘och oq belgilar",
+      "control_style_desc": "Sodda belgilar yoki xira plastinalar.",
+      "style_clean_d2": "Sodda oq belgilar",
       "style_bubbly_d2": "Xira dumaloq plastinalar",
       "shortcuts_open": "Klaviatura yorliqlari",
       "about_updates": "Yangilanishlar",
@@ -22912,9 +23513,9 @@
       "kbd_left_label": "Ijro va ovoz",
       "kbd_right_label": "Interfeys va navigatsiya",
       "kbd_play_pause": "O‘ynatish yoki pauza.",
-      "kbd_frame": "Bir kadr orqaga yoki oldinga.",
+      "kbd_frame": "Bir kadr orqaga yoki oldinga siljiting.",
       "kbd_jl": "{n} soniya orqaga yoki oldinga o‘tkazish.",
-      "kbd_seek": "5 soniya orqaga yoki oldinga.",
+      "kbd_seek": "5 soniya orqaga yoki oldinga o‘tkazish.",
       "kbd_volume": "Ovoz balandligini 5% oshirish yoki kamaytirish.",
       "kbd_mute": "Ovozni o‘chirish yoki yoqish.",
       "kbd_snapshot": "Skrinshot saqlash.",
@@ -22925,7 +23526,7 @@
       "kbd_queue": "Oldingi / keyingi navbat elementi.",
       "kbd_loop": "Takrorlash: yoq / o‘chir.",
       "kbd_speed": "Ijro tezligini kamaytirish yoki oshirish.",
-      "kbd_percent": "Videoning 0 dan 90% gacha o‘tish.",
+      "kbd_percent": "Videoning 0% dan 90% gacha qismiga o‘tish.",
       "kbd_open": "Fayl ochish.",
       "kbd_shortcuts": "Klaviatura yorliqlarini ko‘rsatish.",
       "lic_title": "Litsenziyalar",
@@ -22965,7 +23566,7 @@
       "subs_auto_foreign": "Faqat chet tili",
       "subs_auto_always": "Doim",
       "subs_sdh_label": "SDH izohlari",
-      "subs_sdh_desc": "SDH treklari tovushlarni ham tasvirlaydi va ma’ruzachilarni ko‘rsatadi.",
+      "subs_sdh_desc": "SDH treklari tovushlarni ham tasvirlaydi va so‘zlovchilarni ko‘rsatadi.",
       "subs_sdh_standard": "Avval standart",
       "subs_sdh_prefer": "SDH afzal",
       "subs_sdh_only": "Faqat SDH",
@@ -22991,7 +23592,7 @@
       "view_up_next": "“Keyingi”ni ko‘rish",
       "nothing_up_next": "Keyingi hech narsa yo‘q",
       "nothing_up_next_h": "Tinglashda davom etish uchun kutubxonangizdan treklar qo‘shing.",
-      "keep_on_top": "Ustda ushlab turish",
+      "keep_on_top": "Tepada ushlab turish",
       "pause": "Pauza",
       "remove": "Olib tashlash",
       "skip_back_title": "Orqaga {n} s",
@@ -23127,7 +23728,7 @@
       "display_crop": "Chetlarni qirqish",
       "display_crop_auto": "O‘chiq",
       "display_fit": "Oynani videoga moslash",
-      "display_deinterlace": "Deinterlacing",
+      "display_deinterlace": "Interlacingni yo‘qotish",
       "display_3d": "3D",
       "display_3d_off": "O‘chiq",
       "display_3d_anaglyph": "Qizil va havorang",
@@ -23140,7 +23741,7 @@
       "record_running": "Yozilmoqda",
       "record_done": "Yozuv saqlandi",
       "job_failed": "Vazifa muvaffaqiyatsiz tugadi",
-      "job_cancel": "Vazifani bekor qilish",
+      "job_cancel": "Bekor qilish",
       "close_panel": "Yopish",
       "tool_no_file": "Avval fayl oching",
       "wallpaper_set": "Fon rasmi o‘rnatildi",
@@ -23208,7 +23809,24 @@
       "skip_fwd_title_one": "Oldinga {n} s",
       "skip_fwd_title_other": "Oldinga {n} s",
       "kbd_jl_one": "{n} soniya orqaga yoki oldinga o‘tkazish.",
-      "kbd_jl_other": "{n} soniya orqaga yoki oldinga o‘tkazish."
+      "kbd_jl_other": "{n} soniya orqaga yoki oldinga o‘tkazish.",
+
+      "extra_gif": "Videodan GIF",
+
+      "extra_gif_desc": "Ovozsiz qisqa klip GIF sifatida.",
+
+      "gif_duration": "Davomiylik",
+
+      "gif_width": "Kenglik",
+
+      "gif_fps": "Kadr chastotasi",
+
+      "gif_hint": "Ovozsiz, cheksiz takrorlanadi.",
+
+      "gif_start": "GIF yaratish",
+
+      "gif_range": "0,5 dan 20 soniyagacha tanlang."
+
     };
 
   I18N['crh'] =     {
@@ -23225,7 +23843,7 @@
       "list": "Cedvel",
       "grid": "Tor",
       "empty_title": "Kitaphaneñiz boş",
-      "empty_text": "Seyir etmege başlamaq içün videoni bu yerge taşlañız ya da fayl açıñız.",
+      "empty_text": "Kitaphaneñizge video ve muzıka qoşmaq içün fayl ya da cilbent açıñız.",
       "drop_play": "Oynatmaq içün taşlañız",
       "settings": "Sazlamalar",
       "back": "Keri",
@@ -23259,7 +23877,7 @@
       "queue_empty": "Nevbetiñiz boş",
       "queue_no_match": "Qıdıruvıñızğa uyğun bir ad yoq",
       "queue_remove": "Nevbetten çıqar",
-      "search_queue": "Nevbetni qıdır",
+      "search_queue": "Qıdıruv",
       "subtitles_hidden": "Subtitrlar gizlendi",
       "load_subtitle": "Subtitr yükle",
       "delay": "Geciküv",
@@ -23704,7 +24322,7 @@
       "trim_end": "Bitiş",
       "trim_lossless": "Keyfiyet yoqalmadan",
       "trim_lossless_desc": "Tez ve keyfiyet deñişmeden.",
-      "trim_export": "Şöyle saqla...",
+      "trim_export": "Başqa ad ile saqla...",
       "trim_running": "Kesile...",
       "trim_done": "Saqlandı",
       "compress_title": "Videonı sıq",
@@ -23756,7 +24374,7 @@
       "record_running": "Yazılmaqta",
       "record_done": "Yazuv saqlandı",
       "job_failed": "Vazife becerilmedi",
-      "job_cancel": "Vazifeden vazgeç",
+      "job_cancel": "Lâğu",
       "close_panel": "Qapat",
       "tool_no_file": "Evelâ bir fayl açıñız",
       "wallpaper_set": "Arqa zemin qoyuldı",
@@ -23840,7 +24458,24 @@
       "kbd_jl_one": "Keri ya da ileri {n} saniye atla.",
       "kbd_jl_few": "Keri ya da ileri {n} saniye atla.",
       "kbd_jl_many": "Keri ya da ileri {n} saniye atla.",
-      "kbd_jl_other": "Keri ya da ileri {n} saniye atla."
+      "kbd_jl_other": "Keri ya da ileri {n} saniye atla.",
+
+      "extra_gif": "Videodan GIF",
+
+      "extra_gif_desc": "Sessiz qısqa klip GIF olaraq.",
+
+      "gif_duration": "Devamlılıq",
+
+      "gif_width": "Kenglik",
+
+      "gif_fps": "Kare sıqlığı",
+
+      "gif_hint": "Sessiz, sonsuz tekrarlana.",
+
+      "gif_start": "GIF yap",
+
+      "gif_range": "0,5 ile 20 saniye arasını saylañ."
+
     };
 
   I18N['sq'] =     {
@@ -23857,7 +24492,7 @@
       "list": "Lista",
       "grid": "Rrjetë",
       "empty_title": "Biblioteka juaj është e zbrazët",
-      "empty_text": "Lësho një video këtu ose hap një skedar për të filluar shikimin.",
+      "empty_text": "Hap një skedar ose dosje për të shtuar video dhe muzikë në bibliotekën tënde.",
       "drop_play": "Lësho për të luajtur",
       "settings": "Cilësimet",
       "back": "Kthehu",
@@ -23891,7 +24526,7 @@
       "queue_empty": "Radha juaj është e zbrazët",
       "queue_no_match": "Asnjë titull nuk përputhet me kërkimin",
       "queue_remove": "Hiq nga radha",
-      "search_queue": "Kërko në radhë",
+      "search_queue": "Kërko",
       "subtitles_hidden": "Titrat u fshehën",
       "load_subtitle": "Ngarko titrat",
       "delay": "Vonesa",
@@ -23945,7 +24580,7 @@
       "theme_violet": "Vjollcë",
       "theme_violet_d": "Ion Prism parazgjedhur",
       "theme_orchid": "Orkide",
-      "theme_orchid_d": "Orkide e gjallë",
+      "theme_orchid_d": "Vjollcë rozë më e ngrohtë",
       "theme_cobalt": "Lule misri",
       "theme_cobalt_d": "Blu lule misri",
       "version_label": "Versioni",
@@ -24173,7 +24808,7 @@
       "kbd_queue": "Artikulli i mëparshëm / tjetër i radhës.",
       "kbd_loop": "Përsëritja: ndezur / fikur.",
       "kbd_speed": "Ul ose rrit shpejtësinë e luajtjes.",
-      "kbd_percent": "Kërce te 0 deri 90% e videos.",
+      "kbd_percent": "Kërce te 0% deri në 90% të videos.",
       "kbd_open": "Hap një skedar.",
       "kbd_shortcuts": "Shfaq shkurtesat e tastierës.",
       "lic_title": "Licencat",
@@ -24232,9 +24867,9 @@
       "leave_spotlight": "Dil nga Fokusi",
       "spotlight_hint": "Fokusi kërkon një dritare më të gjerë",
       "up_next": "Më pas",
-      "lyrics": "Teksti i këngës",
+      "lyrics": "Teksti",
       "tracks_count": "{n} gjurmë",
-      "no_lyrics": "Asnjë tekst për këtë gjurmë",
+      "no_lyrics": "Nuk ka tekst kënge për këtë gjurmë.",
       "no_lyrics_h": "Teksti i këngës nuk disponohet për këtë gjurmë.",
       "view_up_next": "Shiko Më pas",
       "nothing_up_next": "Asgjë më pas",
@@ -24368,7 +25003,7 @@
       "transcribe_start": "Njih",
       "transcribe_running": "Duke njohur...",
       "transcribe_done": "Teksti u ruajt",
-      "transcribe_no_engine": "Mungon motori i të folurit. Shkarkoje në përdorimin e parë.",
+      "transcribe_no_engine": "Mungon motori i njohjes së të folurit. Shkarkoje në përdorimin e parë.",
       "display_title": "Madhësia dhe kuadri",
       "display_zoom": "Zmadhimi",
       "display_aspect": "Raporti i pamjes",
@@ -24389,7 +25024,7 @@
       "record_running": "Duke regjistruar",
       "record_done": "Regjistrimi u ruajt",
       "job_failed": "Detyra dështoi",
-      "job_cancel": "Anulo detyrën",
+      "job_cancel": "Anulo",
       "close_panel": "Mbyll",
       "tool_no_file": "Hap një skedar më parë",
       "wallpaper_set": "Sfondi u vendos",
@@ -24454,7 +25089,24 @@
       "skip_fwd_title_one": "Përpara {n} s",
       "skip_fwd_title_other": "Përpara {n} s",
       "kbd_jl_one": "Kërce prapa ose përpara {n} sekondë.",
-      "kbd_jl_other": "Kërce prapa ose përpara {n} sekonda."
+      "kbd_jl_other": "Kërce prapa ose përpara {n} sekonda.",
+
+      "extra_gif": "Video në GIF",
+
+      "extra_gif_desc": "Klip i shkurtër pa zë si GIF.",
+
+      "gif_duration": "Kohëzgjatja",
+
+      "gif_width": "Gjerësia",
+
+      "gif_fps": "Frekuenca e kuadrove",
+
+      "gif_hint": "Pa zë, përsëritet pafundësisht.",
+
+      "gif_start": "Krijo GIF",
+
+      "gif_range": "Zgjidhni nga 0,5 deri në 20 sekonda."
+
     };
 
   I18N['sk'] =     {
@@ -24471,7 +25123,7 @@
       "list": "Zoznam",
       "grid": "Mriežka",
       "empty_title": "Vaša knižnica je prázdna",
-      "empty_text": "Presuňte sem video alebo otvorte súbor a začnite sledovať.",
+      "empty_text": "Otvorte súbor alebo priečinok a pridajte videá a hudbu do knižnice.",
       "drop_play": "Pustite na prehratie",
       "settings": "Nastavenia",
       "back": "Späť",
@@ -24505,7 +25157,7 @@
       "queue_empty": "Vaša fronta je prázdna",
       "queue_no_match": "Žiadne názvy nezodpovedajú vášmu hľadaniu",
       "queue_remove": "Odstrániť z fronty",
-      "search_queue": "Hľadať vo fronte",
+      "search_queue": "Hľadať",
       "subtitles_hidden": "Titulky skryté",
       "load_subtitle": "Načítať titulky",
       "delay": "Oneskorenie",
@@ -24565,7 +25217,7 @@
       "version_label": "Verzia",
       "version_desc": "Skorá alfa verzia",
       "engine_label": "Postavené na mpv a FFmpeg",
-      "engine_desc": "Prehrávací engine a sondy médií, ktoré obsahuje Reyna",
+      "engine_desc": "Prehrávací motor a sondy médií, ktoré obsahuje Reyna",
       "licences_btn": "Licencie",
       "whats_new_btn2": "Čo je nové",
       "latest_build": "Máte najnovšie alfa zostavenie.",
@@ -24584,7 +25236,7 @@
       "close": "Zavrieť",
       "whats1": "Skutočné náhľady videí a dvojstĺpcová knižnica s indexom od A po Z",
       "whats2": "Pokračovať v sledovaní si pamätá pozíciu v každom súbore",
-      "whats3": "Engine mpv s titulkovými a zvukovými stopami, rýchlosťou a snímkami",
+      "whats3": "Motor mpv s titulkovými a zvukovými stopami, rýchlosťou a snímkami",
       "whats4": "Fronta prehrávania s pretahovaním poradia, náhodným prehrávaním a opakovaním",
       "whats5": "Rozhranie v angličtine, ukrajinčine a poľštine",
       "snap_failed": "Snímku sa nepodarilo uložiť",
@@ -24646,7 +25298,7 @@
       "ct_center_cluster": "Stred",
       "ct_right_cluster": "Pravá skupina",
       "ct_drag_reorder": "Pretiahnutím zmeníte poradie",
-      "ct_center_locked": "Stred, uzamknuté",
+      "ct_center_locked": "Stred, uzamknutý",
       "ct_locked_every": "Uzamknuté v každej predvoľbe",
       "ct_available": "Dostupné tlačidlá",
       "ct_drag_add": "Pretiahnutím na skupinu pridáte",
@@ -24846,7 +25498,7 @@
       "leave_spotlight": "Opustiť reflektor",
       "spotlight_hint": "Reflektor vyžaduje širšie okno",
       "up_next": "Nasleduje",
-      "lyrics": "Text piesne",
+      "lyrics": "Texty",
       "tracks_count": "{n} skladieb",
       "no_lyrics": "K tejto skladbe nie sú texty",
       "no_lyrics_h": "Texty k tejto skladbe nie sú dostupné.",
@@ -25002,7 +25654,7 @@
       "record_running": "Nahrávanie",
       "record_done": "Nahrávka uložená",
       "job_failed": "Úloha zlyhala",
-      "job_cancel": "Zrušiť úlohu",
+      "job_cancel": "Zrušiť",
       "close_panel": "Zavrieť",
       "tool_no_file": "Najprv otvorte súbor",
       "wallpaper_set": "Tapeta nastavená",
@@ -25086,7 +25738,24 @@
       "kbd_jl_one": "Preskočiť dozadu alebo dopredu o {n} sekundu.",
       "kbd_jl_few": "Preskočiť dozadu alebo dopredu o {n} sekundy.",
       "kbd_jl_many": "Preskočiť dozadu alebo dopredu o {n} sekundy.",
-      "kbd_jl_other": "Preskočiť dozadu alebo dopredu o {n} sekúnd."
+      "kbd_jl_other": "Preskočiť dozadu alebo dopredu o {n} sekúnd.",
+
+      "extra_gif": "Video na GIF",
+
+      "extra_gif_desc": "Krátky nemý klip ako GIF.",
+
+      "gif_duration": "Trvanie",
+
+      "gif_width": "Šírka",
+
+      "gif_fps": "Snímková frekvencia",
+
+      "gif_hint": "Bez zvuku, opakuje sa donekonečna.",
+
+      "gif_start": "Vytvoriť GIF",
+
+      "gif_range": "Vyberte od 0,5 do 20 sekúnd."
+
     };
 
   I18N['sl'] =     {
@@ -25103,7 +25772,7 @@
       "list": "Seznam",
       "grid": "Mreža",
       "empty_title": "Vaša knjižnica je prazna",
-      "empty_text": "Izpustite video tukaj ali odprite datoteko, da začnete gledati.",
+      "empty_text": "Odprite datoteko ali mapo, da v knjižnico dodate videe in glasbo.",
       "drop_play": "Izpustite za predvajanje",
       "settings": "Nastavitve",
       "back": "Nazaj",
@@ -25137,7 +25806,7 @@
       "queue_empty": "Vaša čakalna vrsta je prazna",
       "queue_no_match": "Noben naslov ne ustreza iskanju",
       "queue_remove": "Odstrani iz čakalne vrste",
-      "search_queue": "Iskanje po čakalni vrsti",
+      "search_queue": "Iskanje",
       "subtitles_hidden": "Podnapisi skriti",
       "load_subtitle": "Naloži podnapise",
       "delay": "Zamik",
@@ -25191,7 +25860,7 @@
       "theme_violet": "Vijolična",
       "theme_violet_d": "Privzeta Ion Prism",
       "theme_orchid": "Orhideja",
-      "theme_orchid_d": "Živo orhidejna vijolična",
+      "theme_orchid_d": "Toplejša rožnata vijolična",
       "theme_cobalt": "Plavica",
       "theme_cobalt_d": "Plavica modra",
       "version_label": "Različica",
@@ -25419,7 +26088,7 @@
       "kbd_queue": "Prejšnji / naslednji element čakalne vrste.",
       "kbd_loop": "Ponavljanje: vklop / izklop.",
       "kbd_speed": "Zmanjšaj ali povečaj hitrost predvajanja.",
-      "kbd_percent": "Skok na od 0 do 90 % videa.",
+      "kbd_percent": "Skok med 0 % in 90 % videa.",
       "kbd_open": "Odprite datoteko.",
       "kbd_shortcuts": "Prikaži bližnjice na tipkovnici.",
       "lic_title": "Licence",
@@ -25478,7 +26147,7 @@
       "leave_spotlight": "Zapusti fokus",
       "spotlight_hint": "Fokus zahteva širše okno",
       "up_next": "Naslednje",
-      "lyrics": "Besedilo pesmi",
+      "lyrics": "Besedilo",
       "tracks_count": "{n} skladb",
       "no_lyrics": "Ni besedila pesmi za to skladbo",
       "no_lyrics_h": "Besedilo pesmi za to skladbo ni na voljo.",
@@ -25634,7 +26303,7 @@
       "record_running": "Snemanje",
       "record_done": "Posnetek shranjen",
       "job_failed": "Opravilo ni uspelo",
-      "job_cancel": "Prekliči opravilo",
+      "job_cancel": "Prekliči",
       "close_panel": "Zapri",
       "tool_no_file": "Najprej odprite datoteko",
       "wallpaper_set": "Ozadje nastavljeno",
@@ -25714,7 +26383,24 @@
       "kbd_jl_one": "Preskoči nazaj ali naprej za {n} sekundo.",
       "kbd_jl_two": "Preskoči nazaj ali naprej za {n} sekundi.",
       "kbd_jl_few": "Preskoči nazaj ali naprej za {n} sekunde.",
-      "kbd_jl_other": "Preskoči nazaj ali naprej za {n} sekund."
+      "kbd_jl_other": "Preskoči nazaj ali naprej za {n} sekund.",
+
+      "extra_gif": "Video v GIF",
+
+      "extra_gif_desc": "Kratek posnetek brez zvoka kot GIF.",
+
+      "gif_duration": "Trajanje",
+
+      "gif_width": "Širina",
+
+      "gif_fps": "Hitrost sličic",
+
+      "gif_hint": "Brez zvoka, predvaja se v nedogled.",
+
+      "gif_start": "Ustvari GIF",
+
+      "gif_range": "Izberite od 0,5 do 20 sekund."
+
     };
 
   I18N['vi'] =     {
@@ -25731,7 +26417,7 @@
       "list": "Danh sách",
       "grid": "Lưới",
       "empty_title": "Thư viện đang trống",
-      "empty_text": "Thả video vào đây hoặc mở tệp để bắt đầu xem.",
+      "empty_text": "Mở tệp hoặc thư mục để thêm video và nhạc vào thư viện.",
       "drop_play": "Thả để phát",
       "settings": "Cài đặt",
       "back": "Quay lại",
@@ -25765,7 +26451,7 @@
       "queue_empty": "Hàng đợi của bạn đang trống",
       "queue_no_match": "Không có tiêu đề nào khớp với tìm kiếm",
       "queue_remove": "Xóa khỏi hàng đợi",
-      "search_queue": "Tìm trong hàng đợi",
+      "search_queue": "Tìm kiếm",
       "subtitles_hidden": "Đã ẩn phụ đề",
       "load_subtitle": "Tải phụ đề",
       "delay": "Độ trễ",
@@ -26025,7 +26711,7 @@
       "mi_fps": "FPS",
       "mi_dropped": "Khung hình bị rơi",
       "mi_hwdec": "Giải mã phần cứng",
-      "mi_container": "Vật chứa",
+      "mi_container": "Vùng chứa",
       "mi_no_metadata": "Không tìm thấy siêu dữ liệu nhúng",
       "copy_details": "Sao chép chi tiết",
       "details_copied": "Đã sao chép chi tiết vào bộ nhớ tạm",
@@ -26047,7 +26733,7 @@
       "kbd_queue": "Mục trước / tiếp theo trong hàng đợi.",
       "kbd_loop": "Lặp: bật / tắt.",
       "kbd_speed": "Giảm hoặc tăng tốc độ phát.",
-      "kbd_percent": "Nhảy đến 0 đến 90% video.",
+      "kbd_percent": "Nhảy đến từ 0% đến 90% video.",
       "kbd_open": "Mở tệp.",
       "kbd_shortcuts": "Hiện phím tắt.",
       "lic_title": "Giấy phép",
@@ -26084,7 +26770,7 @@
       "subs_auto_foreign_d": "Khi âm thanh khác ngôn ngữ ưu tiên hoặc để dịch lời thoại tiếng nước ngoài.",
       "subs_auto_always_d": "Luôn hiện khi có bản phụ đề.",
       "subs_auto_off": "Tắt",
-      "subs_auto_foreign": "Chỉ tiếng nước ngoài",
+      "subs_auto_foreign": "Chỉ tiếng ngoại",
       "subs_auto_always": "Luôn luôn",
       "subs_sdh_label": "Chú thích SDH",
       "subs_sdh_desc": "Các bản SDH còn mô tả âm thanh và chỉ rõ người nói.",
@@ -26093,7 +26779,7 @@
       "subs_sdh_only": "Chỉ SDH",
       "subs_sidecar_label": "Tự nạp tệp phụ đề trùng tên",
       "subs_sidecar_desc": "Tự động nạp các tệp kiểu Movie.uk.srt trong thư mục video.",
-      "subs_series_label": "Ghi nhớ lựa chọn cho từng bộ phim",
+      "subs_series_label": "Ghi nhớ lựa chọn cho từng phim bộ",
       "subs_series_desc": "Dùng lại bản phụ đề bạn đã chọn ở tập trước.",
       "subs_style_label": "Phụ đề",
       "subs_customize": "Tùy chỉnh",
@@ -26108,8 +26794,8 @@
       "up_next": "Tiếp theo",
       "lyrics": "Lời bài hát",
       "tracks_count": "{n} bài hát",
-      "no_lyrics": "Không có lời cho bài này",
-      "no_lyrics_h": "Bài này không có lời bài hát.",
+      "no_lyrics": "Không có lời cho bản này",
+      "no_lyrics_h": "Lời bài hát cho bản này không khả dụng.",
       "view_up_next": "Xem Tiếp theo",
       "nothing_up_next": "Không có gì tiếp theo",
       "nothing_up_next_h": "Thêm bài hát từ thư viện để nghe tiếp.",
@@ -26150,7 +26836,7 @@
       "aria_close_queue": "Đóng hàng đợi phát",
       "aria_queue_items": "Mục trong hàng đợi",
       "aria_queue_controls": "Điều khiển hàng đợi phát",
-      "kbd_to": "để.",
+      "kbd_to": "đến",
       "about_version": "0.1.19",
       "about_build": "bản dựng 2026.12.20",
       "lic_app_title": "Trình phát đa phương tiện",
@@ -26262,7 +26948,7 @@
       "record_running": "Đang ghi",
       "record_done": "Đã lưu bản ghi",
       "job_failed": "Tác vụ thất bại",
-      "job_cancel": "Hủy tác vụ",
+      "job_cancel": "Hủy",
       "close_panel": "Đóng",
       "tool_no_file": "Hãy mở tệp trước",
       "wallpaper_set": "Đã đặt hình nền",
@@ -26322,7 +27008,24 @@
       "sec_short_other": "{n} giây",
       "skip_back_title_other": "Lùi {n} giây",
       "skip_fwd_title_other": "Tới {n} giây",
-      "kbd_jl_other": "Tua lùi hoặc tiến {n} giây."
+      "kbd_jl_other": "Tua lùi hoặc tiến {n} giây.",
+
+      "extra_gif": "Video thành GIF",
+
+      "extra_gif_desc": "Đoạn ngắn không tiếng dạng GIF.",
+
+      "gif_duration": "Thời lượng",
+
+      "gif_width": "Chiều rộng",
+
+      "gif_fps": "Tốc độ khung hình",
+
+      "gif_hint": "Không tiếng, lặp vô hạn.",
+
+      "gif_start": "Tạo GIF",
+
+      "gif_range": "Chọn từ 0,5 đến 20 giây."
+
     };
 
   I18N['be'] =     {
@@ -26339,7 +27042,7 @@
       "list": "Спіс",
       "grid": "Сетка",
       "empty_title": "Ваша бібліятэка пустая",
-      "empty_text": "Перацягніце відэа сюды або адкрыйце файл, каб пачаць прагляд.",
+      "empty_text": "Адкрыйце файл або папку, каб дадаць відэа і музыку ў бібліятэку.",
       "drop_play": "Адпусціце, каб прайграць",
       "settings": "Налады",
       "back": "Назад",
@@ -26381,7 +27084,7 @@
       "queue_empty": "Ваша чарга пустая",
       "queue_no_match": "Няма назваў, якія адпавядаюць пошуку",
       "queue_remove": "Выдаліць з чаргі",
-      "search_queue": "Пошук у чарзе",
+      "search_queue": "Пошук",
       "subtitles_hidden": "Субтытры схаваны",
       "load_subtitle": "Загрузіць субтытры",
       "delay": "Затрымка",
@@ -26541,7 +27244,7 @@
       "tb_record": "Запіс",
       "kbd_copyframe": "Скапіяваць здымак.",
       "tb_bookmark": "Закладка",
-      "tb_mini_player": "Міні-прайгравальнік",
+      "tb_mini_player": "Міні-плеер",
       "tb_pip": "Карцінка ў карцінцы",
       "tb_loop": "Паўтор",
       "tb_media_info": "Інфармацыя",
@@ -26589,9 +27292,9 @@
       "sub_override": "Мой стыль замест стылю дарожкі",
       "sub_position": "Размяшчэнне",
       "sub_anchor": "Прывязка",
-      "sub_anchor_lower": "Ніжні",
-      "sub_anchor_middle": "Сярэдні",
-      "sub_anchor_upper": "Верхні",
+      "sub_anchor_lower": "Унізе",
+      "sub_anchor_middle": "Пасярэдзіне",
+      "sub_anchor_upper": "Уверсе",
       "sub_height": "Вышыня",
       "sub_sync": "Сінхранізацыя",
       "sub_delay": "Затрымка",
@@ -26732,7 +27435,7 @@
       "tracks_count_few": "{n} дарожкі",
       "tracks_count_many": "{n} дарожак",
       "tracks_count_other": "{n} дарожкі",
-      "no_lyrics": "Няма тэксту для гэтай дарожкі",
+      "no_lyrics": "Няма тэксту песні для гэтай дарожкі",
       "no_lyrics_h": "Тэкст песні для гэтай дарожкі недаступны.",
       "view_up_next": "Праглядзець «Далей»",
       "nothing_up_next": "Далей нічога няма",
@@ -26818,7 +27521,7 @@
       "update_toast_action": "Абнавіць",
       "stop": "Спыніць",
       "stopped": "Спынена",
-      "original_size": "Арыгінальны",
+      "original_size": "Арыгінал",
       "close_player": "Закрыць",
       "ct_profile": "Профіль",
       "ct_profile_default": "Прадвызначаны",
@@ -26833,7 +27536,7 @@
       "extra_display": "Памер і кадр",
       "extra_record": "Запіс",
       "extra_mp3_desc": "Гукавая дарожка асобным файлам.",
-      "extra_transcribe_desc": "Распазнае мову і захоўвае тэкст.",
+      "extra_transcribe_desc": "Распазнае маўленне і захоўвае тэкст.",
       "extra_display_desc": "Змяніць памер, прапорцыі або абрэзаць краі.",
       "url_title": "Адкрыць URL",
       "url_desc": "Устаўце спасылку на відэа або паток. Спасылкі YouTube прайграюцца праз yt-dlp, калі ён даступны.",
@@ -26877,7 +27580,7 @@
       "transcribe_start": "Распазнаць",
       "transcribe_running": "Распазнаванне...",
       "transcribe_done": "Тэкст захаваны",
-      "transcribe_no_engine": "Рухавік распазнавання мовы адсутнічае. Спампуйце яго пры першым выкарыстанні.",
+      "transcribe_no_engine": "Рухавік распазнавання маўлення адсутнічае. Спампуйце яго пры першым выкарыстанні.",
       "display_title": "Памер і кадр",
       "display_zoom": "Маштабаванне",
       "display_aspect": "Суадносіны бакоў",
@@ -26898,7 +27601,7 @@
       "record_running": "Запіс",
       "record_done": "Запіс захаваны",
       "job_failed": "Заданне не выканана",
-      "job_cancel": "Скасаваць заданне",
+      "job_cancel": "Скасаваць",
       "close_panel": "Закрыць",
       "tool_no_file": "Спачатку адкрыйце файл",
       "wallpaper_set": "Шпалеры ўсталяваны",
@@ -26950,7 +27653,24 @@
       "pip_restore": "Аднавіць",
       "extra_compress_desc": "Паменшвае памер файла.",
       "style_glass": "Шкло",
-      "style_glass_d2": "Цёмныя шкляныя пліты"
+      "style_glass_d2": "Цёмныя шкляныя пліты",
+
+      "extra_gif": "Відэа ў GIF",
+
+      "extra_gif_desc": "Кароткі кліп без гуку як GIF.",
+
+      "gif_duration": "Працягласць",
+
+      "gif_width": "Шырыня",
+
+      "gif_fps": "Частата кадраў",
+
+      "gif_hint": "Без гуку, паўтараецца бясконца.",
+
+      "gif_start": "Стварыць GIF",
+
+      "gif_range": "Выберыце ад 0,5 да 20 секунд."
+
     };
 
   I18N['bg'] =     {
@@ -26967,7 +27687,7 @@
       "list": "Списък",
       "grid": "Решетка",
       "empty_title": "Библиотеката е празна",
-      "empty_text": "Пуснете видео тук или отворете файл, за да започнете да гледате.",
+      "empty_text": "Отворете файл или папка, за да добавите видеоклипове и музика в библиотеката.",
       "drop_play": "Пуснете за възпроизвеждане",
       "settings": "Настройки",
       "back": "Назад",
@@ -27001,7 +27721,7 @@
       "queue_empty": "Опашката е празна",
       "queue_no_match": "Няма заглавия, отговарящи на търсенето",
       "queue_remove": "Премахнете от опашката",
-      "search_queue": "Търсене в опашката",
+      "search_queue": "Търсене",
       "subtitles_hidden": "Субтитрите са скрити",
       "load_subtitle": "Заредете субтитри",
       "delay": "Забавяне",
@@ -27342,7 +28062,7 @@
       "leave_spotlight": "Излезте от фокуса",
       "spotlight_hint": "Фокусът изисква по-широк прозорец",
       "up_next": "Следва",
-      "lyrics": "Текст на песента",
+      "lyrics": "Текст",
       "tracks_count": "{n} песни",
       "no_lyrics": "Няма текст за тази песен",
       "no_lyrics_h": "Текстът не е наличен за тази песен.",
@@ -27498,7 +28218,7 @@
       "record_running": "Запис",
       "record_done": "Записът е запазен",
       "job_failed": "Задачата не успя",
-      "job_cancel": "Отменете задачата",
+      "job_cancel": "Отказ",
       "close_panel": "Затворете",
       "tool_no_file": "Първо отворете файл",
       "wallpaper_set": "Тапетът е зададен",
@@ -27566,7 +28286,24 @@
       "skip_fwd_title_one": "Напред {n} с",
       "skip_fwd_title_other": "Напред {n} с",
       "kbd_jl_one": "Пропускане назад или напред с {n} секунда.",
-      "kbd_jl_other": "Пропускане назад или напред с {n} секунди."
+      "kbd_jl_other": "Пропускане назад или напред с {n} секунди.",
+
+      "extra_gif": "Видео в GIF",
+
+      "extra_gif_desc": "Кратък клип без звук като GIF.",
+
+      "gif_duration": "Продължителност",
+
+      "gif_width": "Ширина",
+
+      "gif_fps": "Кадрова честота",
+
+      "gif_hint": "Без звук, повтаря се безкрайно.",
+
+      "gif_start": "Създай GIF",
+
+      "gif_range": "Изберете от 0,5 до 20 секунди."
+
     };
 
   I18N['ky'] =     {
@@ -27583,7 +28320,7 @@
       "list": "Тизме",
       "grid": "Тор",
       "empty_title": "Китепканаңыз бош",
-      "empty_text": "Көрүүнү баштоо үчүн видеону бул жерге таштаңыз же файл ачыңыз.",
+      "empty_text": "Китепканага видео жана музыка кошуу үчүн файл же папка ачыңыз.",
       "drop_play": "Ойнотуу үчүн таштаңыз",
       "settings": "Жөндөөлөр",
       "back": "Артка",
@@ -27600,7 +28337,7 @@
       "shuffle": "Аралаштыруу",
       "loop_off": "Кайталоо өчүрүлгөн",
       "loop_one": "Бирин кайталоо",
-      "loop_all": "Кайталоо күйгүзүлгөн",
+      "loop_all": "Баарын кайталоо",
       "saved": "Сакталды",
       "s_general": "Жалпы",
       "s_playback": "Ойнотуу",
@@ -27617,7 +28354,7 @@
       "queue_empty": "Кезегиңиз бош",
       "queue_no_match": "Издөөгө туура келген аталыштар жок",
       "queue_remove": "Кезектен алып салуу",
-      "search_queue": "Кезектен издөө",
+      "search_queue": "Издөө",
       "subtitles_hidden": "Субтитрлер жашырылды",
       "load_subtitle": "Субтитр жүктөө",
       "delay": "Кечигүү",
@@ -27671,7 +28408,7 @@
       "theme_violet": "Кызгылт көк",
       "theme_violet_d": "Ion Prism демейки",
       "theme_orchid": "Орхидея",
-      "theme_orchid_d": "Жаркын орхидея кызгылты",
+      "theme_orchid_d": "Жаркын орхидея кызгылт көк",
       "theme_cobalt": "Көк василёк",
       "theme_cobalt_d": "Көк василёк түсү",
       "version_label": "Версия",
@@ -27936,7 +28673,7 @@
       "subs_auto_foreign_d": "Аудио артык көрүлгөн тилден башка тилде болгондо же чет тилдеги саптарды которуу үчүн.",
       "subs_auto_always_d": "Субтитр треги бар болгондо дайыма.",
       "subs_auto_off": "Өчүрүлгөн",
-      "subs_auto_foreign": "Факат чет тилдики",
+      "subs_auto_foreign": "Факат чет тили",
       "subs_auto_always": "Дайыма",
       "subs_sdh_label": "SDH субтитрлери",
       "subs_sdh_desc": "SDH тректери үндөрдү да сүрөттөйт жана сүйлөгөндөрдү көрсөтөт.",
@@ -27958,12 +28695,12 @@
       "leave_spotlight": "Фокустан чыгуу",
       "spotlight_hint": "Фокус үчүн кененирээк терезе керек",
       "up_next": "Кийинки",
-      "lyrics": "Ырдын тексттери",
+      "lyrics": "Ыр тексти",
       "tracks_count": "{n} трек",
       "no_lyrics": "Бул трек үчүн ырдын тексти жок",
       "no_lyrics_h": "Бул трек үчүн ырдын тексти жеткиликтүү эмес.",
       "view_up_next": "«Кийинкини» көрүү",
-      "nothing_up_next": "Кийинки эч нерсе жок",
+      "nothing_up_next": "Кийинкиде эч нерсе жок",
       "nothing_up_next_h": "Угууну улантуу үчүн китепканаңыздан тректерди кошуңуз.",
       "keep_on_top": "Үстүндө кармоо",
       "pause": "Тындыруу",
@@ -28114,7 +28851,7 @@
       "record_running": "Жазылууда",
       "record_done": "Жазуу сакталды",
       "job_failed": "Тапшырма аткарылган жок",
-      "job_cancel": "Тапшырманы жокко чыгаруу",
+      "job_cancel": "Жокко чыгаруу",
       "close_panel": "Жабуу",
       "tool_no_file": "Адегенде файл ачыңыз",
       "wallpaper_set": "Фондук сүрөт коюлду",
@@ -28180,7 +28917,24 @@
       "skip_fwd_title_one": "Алдыга {n} с",
       "skip_fwd_title_other": "Алдыга {n} с",
       "kbd_jl_one": "{n} секунд артка же алдыга өткөрүү.",
-      "kbd_jl_other": "{n} секунд артка же алдыга өткөрүү."
+      "kbd_jl_other": "{n} секунд артка же алдыга өткөрүү.",
+
+      "extra_gif": "Видео GIFке",
+
+      "extra_gif_desc": "Үнсүз кыска клип GIF катарында.",
+
+      "gif_duration": "Узактыгы",
+
+      "gif_width": "Туурасы",
+
+      "gif_fps": "Кадр жыштыгы",
+
+      "gif_hint": "Үнсүз, чексиз кайталанат.",
+
+      "gif_start": "GIF жасоо",
+
+      "gif_range": "0,5тен 20 секундга чейин тандаңыз."
+
     };
 
   I18N['kk'] =     {
@@ -28197,7 +28951,7 @@
       "list": "Тізім",
       "grid": "Тор",
       "empty_title": "Кітапханаңыз бос",
-      "empty_text": "Бейнені осында тастаңыз немесе көру үшін файл ашыңыз.",
+      "empty_text": "Кітапханаға бейне мен музыка қосу үшін файл немесе қалта ашыңыз.",
       "drop_play": "Ойнату үшін тастаңыз",
       "settings": "Баптаулар",
       "back": "Артқа",
@@ -28214,7 +28968,7 @@
       "shuffle": "Кездейсоқ",
       "loop_off": "Қайталау өшірулі",
       "loop_one": "Біреуін қайталау",
-      "loop_all": "Қайталау қосулы",
+      "loop_all": "Барлығын қайталау",
       "saved": "Сақталды",
       "s_general": "Жалпы",
       "s_playback": "Ойнату",
@@ -28237,7 +28991,7 @@
       "queue_empty": "Кезек бос",
       "queue_no_match": "Іздеуге сәйкес атаулар жоқ",
       "queue_remove": "Кезектен алып тастау",
-      "search_queue": "Кезектен іздеу",
+      "search_queue": "Іздеу",
       "subtitles_hidden": "Субтитрлер жасырылды",
       "load_subtitle": "Субтитр жүктеу",
       "delay": "Кідіріс",
@@ -28558,7 +29312,7 @@
       "subs_auto_foreign_d": "Дыбыс қалаулы тілден басқа тілде болғанда немесе бөтен тілдегі сөздерді аудару үшін.",
       "subs_auto_always_d": "Субтитр жолы бар болса, әрқашан.",
       "subs_auto_off": "Өшірулі",
-      "subs_auto_foreign": "Тек шет тілінде",
+      "subs_auto_foreign": "Тек шет тілі",
       "subs_auto_always": "Әрқашан",
       "subs_sdh_label": "SDH субтитрлері",
       "subs_sdh_desc": "SDH жолдары дыбыстарды да сипаттап, сөйлеушілерді көрсетеді.",
@@ -28744,7 +29498,7 @@
       "record_running": "Жазылуда",
       "record_done": "Жазу сақталды",
       "job_failed": "Тапсырма орындалмады",
-      "job_cancel": "Тапсырманы болдырмау",
+      "job_cancel": "Болдырмау",
       "close_panel": "Жабу",
       "tool_no_file": "Алдымен файл ашыңыз",
       "wallpaper_set": "Тұсқағаз орнатылды",
@@ -28796,7 +29550,24 @@
       "pip_restore": "Қалпына келтіру",
       "extra_compress_desc": "Файл өлшемін кішірейтеді.",
       "style_glass": "Әйнек",
-      "style_glass_d2": "Қара шыны тақталар"
+      "style_glass_d2": "Қара шыны тақталар",
+
+      "extra_gif": "Видеодан GIF",
+
+      "extra_gif_desc": "Дыбыссыз қысқа клип GIF ретінде.",
+
+      "gif_duration": "Ұзақтығы",
+
+      "gif_width": "Ені",
+
+      "gif_fps": "Кадр жиілігі",
+
+      "gif_hint": "Дыбыссыз, шексіз қайталанады.",
+
+      "gif_start": "GIF жасау",
+
+      "gif_range": "0,5 пен 20 секунд аралығын таңдаңыз."
+
     };
 
   I18N['mk'] =     {
@@ -28813,7 +29584,7 @@
       "list": "Список",
       "grid": "Решетка",
       "empty_title": "Вашата библиотека е празна",
-      "empty_text": "Претегнете видео овде или отворете датотека за да почнете со гледање.",
+      "empty_text": "Отворете датотека или папка за да додадете видеа и музика во библиотеката.",
       "drop_play": "Пуштете за репродукција",
       "settings": "Поставки",
       "back": "Назад",
@@ -28830,7 +29601,7 @@
       "shuffle": "Измешај",
       "loop_off": "Повторување: исклучено",
       "loop_one": "Повтори едно",
-      "loop_all": "Повторување: вклучено",
+      "loop_all": "Повтори сите",
       "saved": "Зачувано",
       "s_general": "Општо",
       "s_playback": "Репродукција",
@@ -28847,7 +29618,7 @@
       "queue_empty": "Вашиот ред за репродукција е празен",
       "queue_no_match": "Нема наслови што одговараат на пребарувањето",
       "queue_remove": "Отстрани од редот",
-      "search_queue": "Барај во редот",
+      "search_queue": "Барај",
       "subtitles_hidden": "Титловите се скриени",
       "load_subtitle": "Вчитај титлови",
       "delay": "Одложување",
@@ -28955,7 +29726,7 @@
       "snap_desc": "Каде ќе се зачувуваат сликите?",
       "window_tray": "Прозорец и системска лента",
       "tray_label": "Затвори во системската лента",
-      "tray_desc": "Ја одржува репродукцијата во системската лента; излезете од иконата во лентата.",
+      "tray_desc": "Ја одржува репродукцијата во системската лента; излезете преку иконата во лентата.",
       "remember_label": "Запамти големина и позиција на прозорецот",
       "remember_desc": "Се отвора повторно со истата големина и на истото место.",
       "minitop_label": "Држи го мини-плеерот на врвот",
@@ -29129,7 +29900,7 @@
       "kbd_queue": "Претходна / следна ставка во редот.",
       "kbd_loop": "Повторување: вклучено / исклучено.",
       "kbd_speed": "Намали или зголеми ја брзината на репродукција.",
-      "kbd_percent": "Скокни на 0 до 90% од видеото.",
+      "kbd_percent": "Скокни на 0% до 90% од видеото.",
       "kbd_open": "Отвори датотека.",
       "kbd_shortcuts": "Прикажи кратенки на тастатура.",
       "lic_title": "Лиценци",
@@ -29159,7 +29930,7 @@
       "subs_lang_label": "Претпочитан јазик за титлови",
       "subs_lang_desc": "Се користи кога се прикажуваат титлови и постои патека на тој јазик.",
       "subs_lang_original": "Оригинален звук",
-      "subs_lang_any": "Било кој",
+      "subs_lang_any": "Кој било",
       "subs_auto_label": "Прикажувај титлови автоматски",
       "subs_auto_desc": "Кога титловите се вклучуваат сами.",
       "subs_auto_off_d": "Титловите никогаш не се вклучуваат сами.",
@@ -29182,13 +29953,13 @@
       "subs_no_file": "Нема отворена датотека. Отворете видео за да ги прилагодите титловите.",
       "recent_media": "Неодамнешни медиуми",
       "clear_all": "Исчисти сè",
-      "clear_continue_confirm": "Да се исчисти Продолжи со гледање?",
+      "clear_continue_confirm": "Да се исчисти „Продолжи со гледање“?",
       "clear_recent_confirm": "Да се исчистат неодамнешните датотеки?",
       "spotlight": "Фокус",
       "leave_spotlight": "Излези од Фокус",
       "spotlight_hint": "Фокусот бара поширок прозорец",
       "up_next": "Следно",
-      "lyrics": "Текст на песната",
+      "lyrics": "Текст",
       "tracks_count": "{n} патеки",
       "no_lyrics": "Нема текст за оваа патека",
       "no_lyrics_h": "Текстот на песната не е достапен за оваа патека.",
@@ -29344,7 +30115,7 @@
       "record_running": "Снимање",
       "record_done": "Снимката е зачувана",
       "job_failed": "Задачата не успеа",
-      "job_cancel": "Откажи задача",
+      "job_cancel": "Откажи",
       "close_panel": "Затвори",
       "tool_no_file": "Прво отворете датотека",
       "wallpaper_set": "Позадината е поставена",
@@ -29412,7 +30183,24 @@
       "skip_fwd_title_one": "Напред {n} с",
       "skip_fwd_title_other": "Напред {n} с",
       "kbd_jl_one": "Прескокни назад или напред {n} секунда.",
-      "kbd_jl_other": "Прескокни назад или напред {n} секунди."
+      "kbd_jl_other": "Прескокни назад или напред {n} секунди.",
+
+      "extra_gif": "Видео во GIF",
+
+      "extra_gif_desc": "Краток клип без звук како GIF.",
+
+      "gif_duration": "Времетраење",
+
+      "gif_width": "Ширина",
+
+      "gif_fps": "Брзина на кадри",
+
+      "gif_hint": "Без звук, се повторува бесконечно.",
+
+      "gif_start": "Направи GIF",
+
+      "gif_range": "Изберете од 0,5 до 20 секунди."
+
     };
 
   I18N['ka'] =     {
@@ -29429,7 +30217,7 @@
       "list": "სია",
       "grid": "ბადე",
       "empty_title": "თქვენი ბიბლიოთეკა ცარიელია",
-      "empty_text": "ჩააგდეთ ვიდეო აქ ან გახსენით ფაილი ყურების დასაწყებად.",
+      "empty_text": "ბიბლიოთეკაში ვიდეოებისა და მუსიკის დასამატებლად გახსენით ფაილი ან საქაღალდე.",
       "drop_play": "ჩააგდეთ დასაკრავად",
       "settings": "პარამეტრები",
       "back": "უკან",
@@ -29446,7 +30234,7 @@
       "shuffle": "შემთხვევითი",
       "loop_off": "გამეორება გამორთულია",
       "loop_one": "ერთის გამეორება",
-      "loop_all": "გამეორება ჩართულია",
+      "loop_all": "ყველას გამეორება",
       "saved": "შენახულია",
       "s_general": "ზოგადი",
       "s_playback": "დაკვრა",
@@ -29463,7 +30251,7 @@
       "queue_empty": "თქვენი რიგი ცარიელია",
       "queue_no_match": "ძიებას არცერთი სათაური არ ემთხვევა",
       "queue_remove": "რიგიდან წაშლა",
-      "search_queue": "რიგში ძიება",
+      "search_queue": "ძიება",
       "subtitles_hidden": "სუბტიტრები დამალულია",
       "load_subtitle": "სუბტიტრის ჩატვირთვა",
       "delay": "დაყოვნება",
@@ -29571,7 +30359,7 @@
       "snap_desc": "სად შეინახება კადრები?",
       "window_tray": "ფანჯარა და უჯრა",
       "tray_label": "სისტემურ უჯრაში დახურვა",
-      "tray_desc": "დაკვრა გრძელდება უჯრაში; გასვლა უჯრის ხატულიდან.",
+      "tray_desc": "დაკვრა გრძელდება უჯრაში; გასვლა უჯრის ხატულის მეშვეობით.",
       "remember_label": "ფანჯრის ზომისა და პოზიციის დამახსოვრება",
       "remember_desc": "ხელახლა იხსნება იმავე ზომითა და ადგილას.",
       "minitop_label": "მინი დამკვრელის ზემოთ დატოვება",
@@ -29960,7 +30748,7 @@
       "record_running": "ჩაწერა",
       "record_done": "ჩანაწერი შენახულია",
       "job_failed": "დავალება ვერ შესრულდა",
-      "job_cancel": "დავალების გაუქმება",
+      "job_cancel": "გაუქმება",
       "close_panel": "დახურვა",
       "tool_no_file": "ჯერ გახსენით ფაილი",
       "wallpaper_set": "ფონი დაყენდა",
@@ -30026,7 +30814,24 @@
       "skip_fwd_title_one": "{n} წმ წინ",
       "skip_fwd_title_other": "{n} წმ წინ",
       "kbd_jl_one": "{n} წამით უკან ან წინ გადახტომა.",
-      "kbd_jl_other": "{n} წამით უკან ან წინ გადახტომა."
+      "kbd_jl_other": "{n} წამით უკან ან წინ გადახტომა.",
+
+      "extra_gif": "ვიდეო GIF-ად",
+
+      "extra_gif_desc": "მოკლე უხმო კლიპი GIF-ის სახით.",
+
+      "gif_duration": "ხანგრძლივობა",
+
+      "gif_width": "სიგანე",
+
+      "gif_fps": "კადრების სიხშირე",
+
+      "gif_hint": "უხმო, უსასრულოდ მეორდება.",
+
+      "gif_start": "GIF-ის შექმნა",
+
+      "gif_range": "აირჩიეთ 0.5-დან 20 წამამდე."
+
     };
 
   I18N['hy'] =     {
@@ -30043,7 +30848,7 @@
       "list": "Ցանկ",
       "grid": "Ցանց",
       "empty_title": "Ձեր գրադարանը դատարկ է",
-      "empty_text": "Քաշեք տեսանյութն այստեղ կամ բացեք ֆայլ՝ դիտումը սկսելու համար։",
+      "empty_text": "Գրադարանում տեսանյութեր և երաժշտություն ավելացնելու համար բացեք ֆայլ կամ պանակ։",
       "drop_play": "Բաց թողեք՝ նվագարկելու համար",
       "settings": "Կարգավորումներ",
       "back": "Հետ",
@@ -30060,7 +30865,7 @@
       "shuffle": "Խառնել",
       "loop_off": "Կրկնությունն անջատված է",
       "loop_one": "Կրկնել մեկը",
-      "loop_all": "Կրկնությունը միացված է",
+      "loop_all": "Կրկնել բոլորը",
       "saved": "Պահպանված է",
       "s_general": "Ընդհանուր",
       "s_playback": "Նվագարկում",
@@ -30077,7 +30882,7 @@
       "queue_empty": "Ձեր հերթը դատարկ է",
       "queue_no_match": "Որոնմանը համապատասխանող վերնագրեր չկան",
       "queue_remove": "Հեռացնել հերթից",
-      "search_queue": "Որոնել հերթում",
+      "search_queue": "Որոնում",
       "subtitles_hidden": "Ենթագրերը թաքցված են",
       "load_subtitle": "Բեռնել ենթագրեր",
       "delay": "Ուշացում",
@@ -30161,7 +30966,7 @@
       "whats5": "Անգլերեն, ուկրաիներեն և լեհերեն ինտերֆեյս",
       "snap_failed": "Չհաջողվեց պահպանել նկարը",
       "play_failed": "Չհաջողվեց նվագարկել այս ֆայլը",
-      "no_media": "Այս պանակում տեսա- կամ ձայնաֆայլեր չեն գտնվել",
+      "no_media": "Այս պանակում տեսանյութ կամ աուդիո ֆայլեր չեն գտնվել։",
       "lib_clear_confirm": "Մաքրե՞լ գրադարանը։ Սկավառակի ֆայլերը չեն փոխվի։",
       "cancel": "Չեղարկել",
       "remove_library": "Հեռացնել գրադարանից",
@@ -30185,7 +30990,7 @@
       "snap_desc": "Որտե՞ղ պահպանել նկարները։",
       "window_tray": "Պատուհան և սկուտեղ",
       "tray_label": "Փակել համակարգի սկուտեղի մեջ",
-      "tray_desc": "Նվագարկումը շարունակվում է սկուտեղում. դուրս գալ սկուտեղի պատկերակից։",
+      "tray_desc": "Նվագարկումը շարունակվում է սկուտեղում. դուրս գալ սկուտեղի պատկերակի միջոցով։",
       "remember_label": "Հիշել պատուհանի չափը և դիրքը",
       "remember_desc": "Վերաբացվում է նույն չափով և նույն տեղում։",
       "minitop_label": "Փոքր նվագարկիչը պահել վերևում",
@@ -30294,12 +31099,12 @@
       "sub_reset": "Վերականգնել",
       "sub_settings": "Ենթագրերի կարգավորումներ",
       "sub_external": "Արտաքին",
-      "sub_locked_image": "Այս հետքը պատկերային է։ Այն պահպանում է իր տեսքն ու դիրքը. ժամանակավորումը դեռ աշխատում է։",
+      "sub_locked_image": "Այս հետքը պատկերային է։ Այն պահպանում է իր տեսքն ու դիրքը. համաժամացումը դեռ աշխատում է։",
       "sub_locked_ass": "Այս հետքն ունի իր սեփական ոճը։",
       "on": "Միացված է",
       "key_frame": "Կադր հետ / առաջ",
       "key_position": "Ենթագրերի տեղադրություն",
-      "key_percent": "Անցում տոկոսի",
+      "key_percent": "Անցնել տոկոսին",
       "key_shortcuts": "Դյուրանցումների ցանկ",
       "play_as_audio": "Նվագարկել որպես ձայն",
       "enqueue": "Ավելացնել հերթ",
@@ -30340,7 +31145,7 @@
       "mi_container": "Կոնտեյներ",
       "mi_no_metadata": "Ներկառուցված մետատվյալներ չեն գտնվել",
       "copy_details": "Պատճենել տվյալները",
-      "details_copied": "Տվյալները պատճենվել են շտեմարան",
+      "details_copied": "Տվյալները պատճենվել են փոխանակման բուֆեր։",
       "kbd_title": "Ստեղնաշարի դյուրանցումներ",
       "kbd_sub": "Նվագարկիչի դյուրանցումներ։ J / L շարքը հետևում է ձեր անցման քայլի կարգավորմանը։",
       "kbd_left_label": "Նվագարկում և ձայն",
@@ -30381,7 +31186,7 @@
       "lic_link_copied": "Հղումը պատճենվել է շտեմարան",
       "copy_frame": "Պատճենել կադրը",
       "save_frame": "Պահպանել կադրը",
-      "frame_copied": "Կադրը պատճենվել է շտեմարան",
+      "frame_copied": "Կադրը պատճենվել է փոխանակման բուֆեր։",
       "sub_live_preview": "Կենդանի նախադիտում",
       "sub_reset_done": "Ոճը վերականգնվել է",
       "undo": "Հետարկել",
@@ -30574,7 +31379,7 @@
       "record_running": "Ձայնագրում",
       "record_done": "Ձայնագրությունը պահպանված է",
       "job_failed": "Առաջադրանքը ձախողվեց",
-      "job_cancel": "Չեղարկել առաջադրանքը",
+      "job_cancel": "Չեղարկել",
       "close_panel": "Փակել",
       "tool_no_file": "Նախ բացեք ֆայլ",
       "wallpaper_set": "Պաստառը տեղադրված է",
@@ -30640,7 +31445,24 @@
       "skip_fwd_title_one": "Առաջ {n} վրկ",
       "skip_fwd_title_other": "Առաջ {n} վրկ",
       "kbd_jl_one": "Անցնել հետ կամ առաջ {n} վայրկյանով։",
-      "kbd_jl_other": "Անցնել հետ կամ առաջ {n} վայրկյանով։"
+      "kbd_jl_other": "Անցնել հետ կամ առաջ {n} վայրկյանով։",
+
+      "extra_gif": "Վիդեոյից GIF",
+
+      "extra_gif_desc": "Կարճ անձայն տեսահոլովակ՝ GIF-ի տեսքով։",
+
+      "gif_duration": "Տևողություն",
+
+      "gif_width": "Լայնություն",
+
+      "gif_fps": "Կադրերի արագություն",
+
+      "gif_hint": "Առանց ձայնի, կրկնվում է անվերջ։",
+
+      "gif_start": "Ստեղծել GIF",
+
+      "gif_range": "Ընտրեք 0,5-ից 20 վայրկյան։"
+
     };
 
   I18N['bn'] =     {
@@ -30657,7 +31479,7 @@
       "list": "তালিকা",
       "grid": "গ্রিড",
       "empty_title": "আপনার লাইব্রেরি খালি",
-      "empty_text": "দেখতে শুরু করতে এখানে একটি ভিডিও ফেলুন বা একটি ফাইল খুলুন।",
+      "empty_text": "লাইব্রেরিতে ভিডিও ও সঙ্গীত যোগ করতে একটি ফাইল বা ফোল্ডার খুলুন।",
       "drop_play": "চালাতে ফেলুন",
       "settings": "সেটিংস",
       "back": "পেছনে",
@@ -30674,7 +31496,7 @@
       "shuffle": "এলোমেলো",
       "loop_off": "লুপ বন্ধ",
       "loop_one": "একটি পুনরাবৃত্তি",
-      "loop_all": "লুপ চালু",
+      "loop_all": "সব পুনরাবৃত্তি",
       "saved": "সংরক্ষিত",
       "s_general": "সাধারণ",
       "s_playback": "প্লেব্যাক",
@@ -30695,7 +31517,7 @@
       "queue_empty": "আপনার সারি খালি",
       "queue_no_match": "আপনার অনুসন্ধানের সঙ্গে কোনো শিরোনাম মেলেনি",
       "queue_remove": "সারি থেকে সরান",
-      "search_queue": "সারিতে খুঁজুন",
+      "search_queue": "খুঁজুন",
       "subtitles_hidden": "সাবটাইটেল লুকানো",
       "load_subtitle": "সাবটাইটেল লোড করুন",
       "delay": "বিলম্ব",
@@ -30777,7 +31599,7 @@
       "whats3": "সাবটাইটেল ট্র্যাক, অডিও ট্র্যাক, গতি ও স্ন্যাপশটসহ mpv ইঞ্জিন",
       "whats4": "টেনে সাজানো, এলোমেলো ও লুপসহ প্লে সারি",
       "whats5": "ইংরেজি, ইউক্রেনীয় ও পোলিশ ইন্টারফেস",
-      "snap_failed": "স্ন্যাপশট ব্যর্থ",
+      "snap_failed": "স্ন্যাপশট ব্যর্থ হয়েছে",
       "play_failed": "এই ফাইলটি চালানো যায়নি",
       "no_media": "এই ফোল্ডারে কোনো ভিডিও বা অডিও ফাইল পাওয়া যায়নি",
       "lib_clear_confirm": "লাইব্রেরি মুছবেন? ডিস্কের ফাইলে কোনো পরিবর্তন হবে না।",
@@ -30832,18 +31654,18 @@
       "ct_saves_cap": "আপনার কাস্টম প্রিসেট হিসেবে সংরক্ষিত হয়। ডিফল্ট অপরিবর্তিত থাকে।",
       "ct_live_preview": "লাইভ প্রিভিউ",
       "ct_ref_width": "প্রিভিউ প্রস্থ 1280 px",
-      "ct_left_cluster": "বাম দল",
+      "ct_left_cluster": "বাম গ্রুপ",
       "ct_center_cluster": "মাঝখানে",
-      "ct_right_cluster": "ডান দল",
+      "ct_right_cluster": "ডান গ্রুপ",
       "ct_drag_reorder": "ক্রম বদলাতে টেনে আনুন",
       "ct_center_locked": "মাঝখানে, লক করা",
       "ct_locked_every": "সব প্রিসেটে লক করা",
       "ct_available": "উপলব্ধ বোতাম",
-      "ct_drag_add": "যোগ করতে দলের ওপর টেনে আনুন",
+      "ct_drag_add": "যোগ করতে গ্রুপের ওপর টেনে আনুন",
       "ct_reset_default": "ডিফল্টে রিসেট",
       "ct_cancel": "বাতিল",
       "ct_done": "সম্পন্ন",
-      "ct_cluster_full": "এই দল পূর্ণ (সর্বোচ্চ ৫টি বোতাম)। আগে একটি সরান।",
+      "ct_cluster_full": "এই গ্রুপ পূর্ণ (সর্বোচ্চ ৫টি বোতাম)। আগে একটি সরান।",
       "tb_queue": "সারি",
       "tb_tracks": "ট্র্যাক",
       "tb_volume": "ভলিউম",
@@ -30900,7 +31722,7 @@
       "sub_strength_normal": "স্বাভাবিক",
       "sub_strength_thick": "মোটা",
       "sub_backplate": "ব্যাকপ্লেট",
-      "sub_override": "ট্র্যাক শৈলীর ওপর আমার শৈলী",
+      "sub_override": "ট্র্যাক শৈলীর বদলে আমার শৈলী",
       "sub_position": "অবস্থান",
       "sub_anchor": "অ্যাঙ্কর",
       "sub_anchor_lower": "নিচে",
@@ -31032,7 +31854,7 @@
       "subs_no_file": "কোনো ফাইল খোলা নেই। সাবটাইটেল কাস্টমাইজ করতে একটি ভিডিও খুলুন।",
       "recent_media": "সাম্প্রতিক মিডিয়া",
       "clear_all": "সব মুছুন",
-      "clear_continue_confirm": "দেখা চালিয়ে যান মুছবেন?",
+      "clear_continue_confirm": "“দেখা চালিয়ে যান” মুছবেন?",
       "clear_recent_confirm": "সাম্প্রতিক ফাইল মুছবেন?",
       "spotlight": "স্পটলাইট",
       "leave_spotlight": "স্পটলাইট থেকে বেরোন",
@@ -31114,7 +31936,7 @@
       "about_install": "আপডেট",
       "about_downloading": "ডাউনলোড হচ্ছে...",
       "about_error": "আপডেট পরীক্ষা করা যায়নি",
-      "about_uptodate_title": "আপনি হালনাগাদ আছেন",
+      "about_uptodate_title": "আপনি সর্বশেষ সংস্করণে আছেন",
       "about_checked_now": "এইমাত্র পরীক্ষা করা হয়েছে",
       "about_release_notes": "নতুন কী আছে",
       "update_restart": "আপডেট ইনস্টল হলে Reyna পুনরায় চালু হবে।",
@@ -31202,7 +32024,7 @@
       "record_running": "রেকর্ড হচ্ছে",
       "record_done": "রেকর্ডিং সংরক্ষিত",
       "job_failed": "কাজ ব্যর্থ হয়েছে",
-      "job_cancel": "কাজ বাতিল করুন",
+      "job_cancel": "বাতিল",
       "close_panel": "বন্ধ করুন",
       "tool_no_file": "আগে একটি ফাইল খুলুন",
       "wallpaper_set": "ওয়ালপেপার সেট হয়েছে",
@@ -31250,11 +32072,28 @@
       "update_available": "আপডেট পাওয়া গেছে",
       "speed_down": "ধীর",
       "speed_up": "দ্রুত",
-      "channel_unit": "ch",
+      "channel_unit": "চ্যানেল",
       "pip_restore": "পুনরুদ্ধার",
       "extra_compress_desc": "ফাইলের আকার ছোট করে।",
       "style_glass": "কাচ",
-      "style_glass_d2": "গাঢ় কাচের প্লেট"
+      "style_glass_d2": "গাঢ় কাচের প্লেট",
+
+      "extra_gif": "ভিডিও থেকে GIF",
+
+      "extra_gif_desc": "নীরব ছোট ক্লিপ GIF হিসেবে।",
+
+      "gif_duration": "সময়কাল",
+
+      "gif_width": "প্রস্থ",
+
+      "gif_fps": "ফ্রেম রেট",
+
+      "gif_hint": "নীরব, অসীমভাবে লুপ হয়।",
+
+      "gif_start": "GIF তৈরি করুন",
+
+      "gif_range": "০.৫ থেকে ২০ সেকেন্ড বেছে নিন।"
+
     };
 
   I18N['hi'] =     {
@@ -31271,7 +32110,7 @@
       "list": "सूची",
       "grid": "ग्रिड",
       "empty_title": "आपकी लाइब्रेरी खाली है",
-      "empty_text": "देखना शुरू करने के लिए यहाँ वीडियो छोड़ें या कोई फ़ाइल खोलें।",
+      "empty_text": "वीडियो और संगीत अपनी लाइब्रेरी में जोड़ने के लिए कोई फ़ाइल या फ़ोल्डर खोलें।",
       "drop_play": "चलाने के लिए छोड़ें",
       "settings": "सेटिंग्स",
       "back": "वापस",
@@ -31305,7 +32144,7 @@
       "queue_empty": "आपकी क्यू खाली है",
       "queue_no_match": "आपकी खोज से मेल खाता कोई शीर्षक नहीं",
       "queue_remove": "क्यू से हटाएँ",
-      "search_queue": "क्यू खोजें",
+      "search_queue": "खोजें",
       "subtitles_hidden": "सबटाइटल छिपे हुए हैं",
       "load_subtitle": "सबटाइटल लोड करें",
       "delay": "विलंब",
@@ -31802,7 +32641,7 @@
       "record_running": "रिकॉर्डिंग",
       "record_done": "रिकॉर्डिंग सहेजी गई",
       "job_failed": "कार्य विफल",
-      "job_cancel": "कार्य रद्द करें",
+      "job_cancel": "रद्द करें",
       "close_panel": "बंद करें",
       "tool_no_file": "पहले कोई फ़ाइल खोलें",
       "wallpaper_set": "वॉलपेपर सेट हुआ",
@@ -31868,7 +32707,24 @@
       "skip_fwd_title_one": "{n} से आगे",
       "skip_fwd_title_other": "{n} से आगे",
       "kbd_jl_one": "पीछे या आगे {n} सेकंड स्किप करें।",
-      "kbd_jl_other": "पीछे या आगे {n} सेकंड स्किप करें।"
+      "kbd_jl_other": "पीछे या आगे {n} सेकंड स्किप करें।",
+
+      "extra_gif": "वीडियो से GIF",
+
+      "extra_gif_desc": "बिना आवाज़ की छोटी क्लिप GIF के रूप में।",
+
+      "gif_duration": "अवधि",
+
+      "gif_width": "चौड़ाई",
+
+      "gif_fps": "फ़्रेम दर",
+
+      "gif_hint": "बिना आवाज़, अनंत तक लूप होती है।",
+
+      "gif_start": "GIF बनाएँ",
+
+      "gif_range": "0.5 से 20 सेकंड चुनें।"
+
     };
 
   I18N['ta'] =     {
@@ -31885,7 +32741,7 @@
       "list": "பட்டியல்",
       "grid": "கட்டம்",
       "empty_title": "உங்கள் நூலகம் காலியாக உள்ளது",
-      "empty_text": "பார்வையைத் தொடங்க ஒரு வீடியோவை இங்கே இழுத்து விடுங்கள் அல்லது ஒரு கோப்பைத் திறக்கவும்.",
+      "empty_text": "நூலகத்தில் வீடியோ மற்றும் இசையைச் சேர்க்க ஒரு கோப்பு அல்லது கோப்புறையைத் திறக்கவும்.",
       "drop_play": "இயக்க இழுத்து விடவும்",
       "settings": "அமைப்புகள்",
       "back": "பின்செல்",
@@ -31901,7 +32757,7 @@
       "fullscreen": "முழுத்திரை",
       "shuffle": "ஷஃபிள்",
       "loop_off": "லூப் நிறுத்தம்",
-      "loop_one": "ஒன்றை மீண்டும்",
+      "loop_one": "ஒன்றை மீண்டும் இயக்கு",
       "loop_all": "லூப் இயக்கம்",
       "saved": "சேமிக்கப்பட்டது",
       "s_general": "பொது",
@@ -31919,14 +32775,14 @@
       "queue_empty": "உங்கள் வரிசை காலியாக உள்ளது",
       "queue_no_match": "தேடலுடன் பொருந்தும் தலைப்புகள் இல்லை",
       "queue_remove": "வரிசையிலிருந்து நீக்கு",
-      "search_queue": "வரிசையில் தேடு",
+      "search_queue": "தேடு",
       "subtitles_hidden": "வசன வரிகள் மறைக்கப்பட்டன",
       "load_subtitle": "வசன வரிகளை ஏற்று",
       "delay": "தாமதம்",
       "off_audio_only": "அணைப்பு (ஒலி மட்டும்)",
       "background_playback": "பின்னணி இயக்கம்",
       "default_label": "இயல்பு",
-      "sort_queue": "வரிசையை வகைப்படுத்து",
+      "sort_queue": "வரிசையை வரிசைப்படுத்து",
       "repeat": "மீண்டும் இயக்கு",
       "clear_queue": "வரிசையை அழி",
       "sort_az": "A முதல் Z வரை வரிசைப்படுத்தப்பட்டது",
@@ -32238,7 +33094,7 @@
       "subs_auto_foreign_d": "ஒலி விருப்ப மொழியை விட வேறு மொழியாக இருக்கும்போது, அல்லது வெளிமொழி வரிகளை மொழிபெயர்க்க.",
       "subs_auto_always_d": "வசன வரி தடம் இருக்கும்போது எப்போதும்.",
       "subs_auto_off": "அணைப்பு",
-      "subs_auto_foreign": "வெளிமொழி மட்டும்",
+      "subs_auto_foreign": "வெளிமொழி",
       "subs_auto_always": "எப்போதும்",
       "subs_sdh_label": "SDH வசன வரிகள்",
       "subs_sdh_desc": "SDH தடங்கள் ஒலிகளையும் விளக்கி பேசுபவர்களை அடையாளம் காட்டுகின்றன.",
@@ -32416,7 +33272,7 @@
       "record_running": "பதிவு செய்கிறது",
       "record_done": "பதிவு சேமிக்கப்பட்டது",
       "job_failed": "பணி தோல்வியடைந்தது",
-      "job_cancel": "பணியை ரத்து செய்",
+      "job_cancel": "ரத்து செய்",
       "close_panel": "மூடு",
       "tool_no_file": "முதலில் ஒரு கோப்பைத் திற",
       "wallpaper_set": "வால்பேப்பர் அமைக்கப்பட்டது",
@@ -32464,7 +33320,7 @@
       "update_available": "புதுப்பிப்பு உள்ளது",
       "speed_down": "மெதுவாக",
       "speed_up": "வேகமாக",
-      "channel_unit": "ch",
+      "channel_unit": "சேனல்",
       "pip_restore": "மீட்டமை",
       "extra_compress_desc": "கோப்பு அளவைக் குறைக்கிறது.",
       "style_glass": "கண்ணாடி",
@@ -32482,7 +33338,24 @@
       "skip_fwd_title_one": "முன் {n} வி",
       "skip_fwd_title_other": "முன் {n} வி",
       "kbd_jl_one": "பின்னோ அல்லது முன்னோ {n} வினாடி தாண்டு.",
-      "kbd_jl_other": "பின்னோ அல்லது முன்னோ {n} வினாடிகள் தாண்டு."
+      "kbd_jl_other": "பின்னோ அல்லது முன்னோ {n} வினாடிகள் தாண்டு.",
+
+      "extra_gif": "வீடியோவிலிருந்து GIF",
+
+      "extra_gif_desc": "ஒலியில்லாத குறுகிய கிளிப் GIF ஆக.",
+
+      "gif_duration": "கால அளவு",
+
+      "gif_width": "அகலம்",
+
+      "gif_fps": "பிரேம் வீதம்",
+
+      "gif_hint": "ஒலியில்லை, முடிவின்றி மீண்டும் இயங்கும்.",
+
+      "gif_start": "GIF உருவாக்கு",
+
+      "gif_range": "0.5 முதல் 20 விநாடிகள் வரை தேர்ந்தெடுக்கவும்."
+
     };
 
   I18N['te'] =     {
@@ -32499,7 +33372,7 @@
       "list": "జాబితా",
       "grid": "గ్రిడ్",
       "empty_title": "మీ లైబ్రరీ ఖాళీగా ఉంది",
-      "empty_text": "చూడడం ప్రారంభించడానికి ఇక్కడ వీడియోను వదలండి లేదా ఫైల్ తెరవండి.",
+      "empty_text": "లైబ్రరీకి వీడియోలు మరియు సంగీతాన్ని జోడించడానికి ఫైల్ లేదా ఫోల్డర్‌ను తెరవండి.",
       "drop_play": "ప్లే చేయడానికి వదలండి",
       "settings": "సెట్టింగ్లు",
       "back": "వెనుకకు",
@@ -32533,7 +33406,7 @@
       "queue_empty": "మీ క్యూ ఖాళీగా ఉంది",
       "queue_no_match": "మీ శోధనకు సరిపోయే శీర్షికలు లేవు",
       "queue_remove": "క్యూ నుండి తీసివేయండి",
-      "search_queue": "క్యూలో వెతకండి",
+      "search_queue": "వెతకండి",
       "subtitles_hidden": "ఉపశీర్షికలు దాచబడ్డాయి",
       "load_subtitle": "ఉపశీర్షికను లోడ్ చేయండి",
       "delay": "ఆలస్యం",
@@ -32634,7 +33507,7 @@
       "empty_music": "ఇంకా సంగీతం లేదు",
       "lang_files": "భాష మరియు ఫైల్లు",
       "lang_applies": "వెంటనే వర్తిస్తుంది.",
-      "open_files_label": "ఫైల్లను తెరవడం",
+      "open_files_label": "ఫైల్‌లను తెరవండి",
       "open_files_desc": "కొత్త ఫైల్ ఎలా తెరవాలి?",
       "same_window": "అదే విండో",
       "new_window": "కొత్త విండో",
@@ -33030,7 +33903,7 @@
       "record_running": "రికార్డింగ్",
       "record_done": "రికార్డింగ్ సేవ్ అయింది",
       "job_failed": "పని విఫలమైంది",
-      "job_cancel": "పనిని రద్దు చేయండి",
+      "job_cancel": "రద్దు",
       "close_panel": "మూసివేయండి",
       "tool_no_file": "మొదట ఫైల్ తెరవండి",
       "wallpaper_set": "వాల్పేపర్ సెట్ అయింది",
@@ -33078,7 +33951,7 @@
       "update_available": "నవీకరణ అందుబాటులో ఉంది",
       "speed_down": "నెమ్మదిగా",
       "speed_up": "వేగంగా",
-      "channel_unit": "ch",
+      "channel_unit": "ఛానెల్",
       "pip_restore": "పునరుద్ధరించండి",
       "extra_compress_desc": "ఫైల్ పరిమాణాన్ని తగ్గిస్తుంది.",
       "style_glass": "గాజు",
@@ -33096,7 +33969,24 @@
       "skip_fwd_title_one": "ముందుకు {n} సె",
       "skip_fwd_title_other": "ముందుకు {n} సె",
       "kbd_jl_one": "{n} సెకను వెనుకకు లేదా ముందుకు స్కిప్ చేయండి.",
-      "kbd_jl_other": "{n} సెకన్లు వెనుకకు లేదా ముందుకు స్కిప్ చేయండి."
+      "kbd_jl_other": "{n} సెకన్లు వెనుకకు లేదా ముందుకు స్కిప్ చేయండి.",
+
+      "extra_gif": "వీడియో నుండి GIF",
+
+      "extra_gif_desc": "నిశ్శబ్ద చిన్న క్లిప్ GIF గా.",
+
+      "gif_duration": "వ్యవధి",
+
+      "gif_width": "వెడల్పు",
+
+      "gif_fps": "ఫ్రేమ్ రేట్",
+
+      "gif_hint": "నిశ్శబ్దం, అనంతంగా లూప్ అవుతుంది.",
+
+      "gif_start": "GIF చేయండి",
+
+      "gif_range": "0.5 నుండి 20 సెకన్లు ఎంచుకోండి."
+
     };
 
   I18N['th'] =     {
@@ -33113,7 +34003,7 @@
       "list": "รายการ",
       "grid": "ตาราง",
       "empty_title": "คลังสื่อของคุณว่างเปล่า",
-      "empty_text": "ลากวิดีโอมาวางที่นี่ หรือเปิดไฟล์เพื่อเริ่มดู",
+      "empty_text": "เปิดไฟล์หรือโฟลเดอร์เพื่อเพิ่มวิดีโอและเพลงลงในคลังสื่อ",
       "drop_play": "วางเพื่อเล่น",
       "settings": "การตั้งค่า",
       "back": "ย้อนกลับ",
@@ -33147,7 +34037,7 @@
       "queue_empty": "คิวของคุณว่างเปล่า",
       "queue_no_match": "ไม่มีชื่อเรื่องที่ตรงกับการค้นหา",
       "queue_remove": "นำออกจากคิว",
-      "search_queue": "ค้นหาในคิว",
+      "search_queue": "ค้นหา",
       "subtitles_hidden": "ซ่อนคำบรรยายแล้ว",
       "load_subtitle": "โหลดคำบรรยาย",
       "delay": "ความหน่วง",
@@ -33466,7 +34356,7 @@
       "subs_auto_foreign_d": "เมื่อเสียงเป็นภาษาอื่นที่ไม่ใช่ภาษาที่ต้องการ หรือเพื่อแปลบทพูดต่างประเทศ",
       "subs_auto_always_d": "เสมอเมื่อมีแทร็กคำบรรยาย",
       "subs_auto_off": "ปิด",
-      "subs_auto_foreign": "เฉพาะภาษาต่างประเทศ",
+      "subs_auto_foreign": "ภาษาต่างชาติ",
       "subs_auto_always": "เสมอ",
       "subs_sdh_label": "คำบรรยาย SDH",
       "subs_sdh_desc": "แทร็ก SDH จะอธิบายเสียงและระบุผู้พูดด้วย",
@@ -33644,7 +34534,7 @@
       "record_running": "กำลังบันทึก",
       "record_done": "บันทึกการอัดแล้ว",
       "job_failed": "งานล้มเหลว",
-      "job_cancel": "ยกเลิกงาน",
+      "job_cancel": "ยกเลิก",
       "close_panel": "ปิด",
       "tool_no_file": "เปิดไฟล์ก่อน",
       "wallpaper_set": "ตั้งวอลเปเปอร์แล้ว",
@@ -33692,7 +34582,7 @@
       "update_available": "มีการอัปเดต",
       "speed_down": "ช้าลง",
       "speed_up": "เร็วขึ้น",
-      "channel_unit": "ch",
+      "channel_unit": "ช่อง",
       "pip_restore": "คืนค่า",
       "extra_compress_desc": "ลดขนาดไฟล์",
       "style_glass": "กระจก",
@@ -33703,7 +34593,24 @@
       "sec_short_other": "{n} วินาที",
       "skip_back_title_other": "ย้อนหลัง {n} วินาที",
       "skip_fwd_title_other": "ไปข้างหน้า {n} วินาที",
-      "kbd_jl_other": "ข้ามย้อนหลังหรือไปข้างหน้า {n} วินาที"
+      "kbd_jl_other": "ข้ามย้อนหลังหรือไปข้างหน้า {n} วินาที",
+
+      "extra_gif": "วิดีโอเป็น GIF",
+
+      "extra_gif_desc": "คลิปสั้นแบบไม่มีเสียงเป็น GIF",
+
+      "gif_duration": "ระยะเวลา",
+
+      "gif_width": "ความกว้าง",
+
+      "gif_fps": "อัตราเฟรม",
+
+      "gif_hint": "ไม่มีเสียง เล่นวนตลอด",
+
+      "gif_start": "สร้าง GIF",
+
+      "gif_range": "เลือก 0.5 ถึง 20 วินาที"
+
     };
 
   I18N['zh-Hant'] =     {
@@ -33720,13 +34627,13 @@
       "list": "清單",
       "grid": "格狀",
       "empty_title": "媒體庫是空的",
-      "empty_text": "將影片拖放到這裡，或開啟檔案開始觀看。",
+      "empty_text": "開啟檔案或資料夾，將影片和音樂加入媒體庫。",
       "drop_play": "放開即可播放",
       "settings": "設定",
       "back": "返回",
       "no_file": "尚未載入檔案",
       "playqueue": "播放佇列",
-      "tracks": "軌道",
+      "tracks": "音軌",
       "mute": "靜音",
       "previous": "上一個",
       "next": "下一個",
@@ -33754,7 +34661,7 @@
       "queue_empty": "你的佇列是空的",
       "queue_no_match": "沒有符合搜尋的標題",
       "queue_remove": "從佇列移除",
-      "search_queue": "搜尋佇列",
+      "search_queue": "搜尋",
       "subtitles_hidden": "已隱藏字幕",
       "load_subtitle": "載入字幕",
       "delay": "延遲",
@@ -33833,7 +34740,7 @@
       "close": "關閉",
       "whats1": "真實影片縮圖，以及附 A 到 Z 索引的雙欄媒體庫",
       "whats2": "「繼續觀看」會記住每個檔案的播放位置",
-      "whats3": "mpv 引擎，支援字幕軌道、音訊軌道、播放速度與快照",
+      "whats3": "mpv 引擎，支援字幕軌、音訊軌、播放速度與快照",
       "whats4": "播放佇列支援拖曳排序、隨機播放與循環",
       "whats5": "英文、烏克蘭文與波蘭文介面",
       "snap_failed": "快照失敗",
@@ -33849,7 +34756,7 @@
       "none": "無",
       "add_sub_file": "新增字幕檔案...",
       "on_video_lang": "語言",
-      "track": "軌道",
+      "track": "音軌",
       "match_folder": "資料夾",
       "empty_video": "尚無影片",
       "empty_music": "尚無音樂",
@@ -33904,7 +34811,7 @@
       "ct_done": "完成",
       "ct_cluster_full": "此群組已滿（最多 5 個按鈕）。請先移出一個。",
       "tb_queue": "佇列",
-      "tb_tracks": "軌道",
+      "tb_tracks": "音軌",
       "tb_volume": "音量",
       "tb_speed": "速度",
       "tb_snapshot": "快照",
@@ -33940,7 +34847,7 @@
       "restore_window": "還原視窗",
       "sub_preview_1": "森林在日出前甦醒。",
       "sub_preview_2": "寧靜的聲音比想像中更響亮。",
-      "sub_track": "軌道",
+      "sub_track": "音軌",
       "sub_style": "樣式",
       "sub_preset": "預設集",
       "sub_preset_balanced": "均衡",
@@ -33959,7 +34866,7 @@
       "sub_strength_normal": "標準",
       "sub_strength_thick": "粗",
       "sub_backplate": "底板",
-      "sub_override": "以我的樣式覆蓋軌道樣式",
+      "sub_override": "以我的樣式覆蓋字幕軌樣式",
       "sub_position": "位置",
       "sub_anchor": "錨點",
       "sub_anchor_lower": "下方",
@@ -33971,8 +34878,8 @@
       "sub_reset": "重設",
       "sub_settings": "字幕設定",
       "sub_external": "外部",
-      "sub_locked_image": "此軌道是以影像為基礎。它會保留自身的樣式與位置；時間同步仍可調整。",
-      "sub_locked_ass": "此軌道有自己的樣式。",
+      "sub_locked_image": "此字幕軌是以影像為基礎。它會保留自身的樣式與位置；時間同步仍可調整。",
+      "sub_locked_ass": "此字幕軌有自己的樣式。",
       "on": "開啟",
       "key_frame": "上一格 / 下一格",
       "key_position": "字幕位置",
@@ -34032,7 +34939,7 @@
       "kbd_cc": "開啟或關閉字幕。",
       "kbd_fs": "進入或結束全螢幕。",
       "kbd_esc": "結束全螢幕。",
-      "kbd_tracks": "顯示或隱藏軌道。",
+      "kbd_tracks": "顯示或隱藏音軌。",
       "kbd_queue": "上一個 / 下一個佇列項目。",
       "kbd_loop": "循環：開 / 關。",
       "kbd_speed": "調慢或調快播放速度。",
@@ -34064,26 +34971,26 @@
       "undo": "復原",
       "subs_card": "字幕與聽障字幕",
       "subs_lang_label": "偏好的字幕語言",
-      "subs_lang_desc": "顯示字幕且存在此語言的軌道時使用。",
+      "subs_lang_desc": "顯示字幕且存在此語言的音軌時使用。",
       "subs_lang_original": "原音",
       "subs_lang_any": "不限",
       "subs_auto_label": "自動顯示字幕",
       "subs_auto_desc": "字幕自動開啟的時機。",
       "subs_auto_off_d": "字幕絕不自動開啟。",
       "subs_auto_foreign_d": "當音訊語言與偏好語言不同，或用來翻譯外語對白時。",
-      "subs_auto_always_d": "只要存在字幕軌道就一律開啟。",
+      "subs_auto_always_d": "只要存在字幕軌就一律開啟。",
       "subs_auto_off": "關閉",
       "subs_auto_foreign": "僅外語",
       "subs_auto_always": "一律",
       "subs_sdh_label": "SDH 字幕",
-      "subs_sdh_desc": "SDH 軌道也會描述聲音並標示說話者。",
+      "subs_sdh_desc": "SDH 字幕軌也會描述聲音並標示說話者。",
       "subs_sdh_standard": "優先標準字幕",
       "subs_sdh_prefer": "優先 SDH",
       "subs_sdh_only": "僅 SDH",
       "subs_sidecar_label": "載入相符的字幕檔案",
       "subs_sidecar_desc": "自動載入影片資料夾中如 Movie.uk.srt 這類檔案。",
       "subs_series_label": "記住每部影集的選擇",
-      "subs_series_desc": "沿用你在上一集選擇的字幕軌道。",
+      "subs_series_desc": "沿用你在上一集選擇的字幕軌。",
       "subs_style_label": "字幕",
       "subs_customize": "自訂",
       "subs_no_file": "未開啟檔案。請開啟影片以自訂字幕。",
@@ -34122,12 +35029,12 @@
       "sub_colour_yellow": "柔黃",
       "sub_colour_cyan": "青色",
       "sub_colour_green": "柔綠",
-      "aria_sub_tracks": "字幕軌道",
+      "aria_sub_tracks": "字幕軌",
       "aria_sub_delay": "字幕延遲",
       "aria_dec_delay": "減少延遲",
       "aria_inc_delay": "增加延遲",
-      "aria_audio_tracks": "音訊軌道",
-      "aria_video_tracks": "影片軌道",
+      "aria_audio_tracks": "音訊軌",
+      "aria_video_tracks": "影片軌",
       "aria_library_sections": "媒體庫區段",
       "aria_az": "A 到 Z",
       "aria_audio_player": "音訊播放器",
@@ -34185,7 +35092,7 @@
       "extra_transcribe": "影片轉文字",
       "extra_display": "尺寸與畫面",
       "extra_record": "錄影",
-      "extra_mp3_desc": "將音訊軌道儲存為獨立檔案。",
+      "extra_mp3_desc": "將音訊軌儲存為獨立檔案。",
       "extra_transcribe_desc": "辨識語音並儲存文字。",
       "extra_display_desc": "變更尺寸、長寬比或裁剪邊緣。",
       "url_title": "開啟 URL",
@@ -34251,7 +35158,7 @@
       "record_running": "錄影中",
       "record_done": "錄影已儲存",
       "job_failed": "工作失敗",
-      "job_cancel": "取消工作",
+      "job_cancel": "取消",
       "close_panel": "關閉",
       "tool_no_file": "請先開啟檔案",
       "wallpaper_set": "已設定桌布",
@@ -34313,7 +35220,24 @@
       "skip_fwd_title_other": "快轉 {n} 秒",
       "kbd_jl_other": "後退或前進 {n} 秒。",
       "dur_hm_other": "{h} 小時 {m} 分鐘",
-      "dur_m_other": "{m} 分鐘"
+      "dur_m_other": "{m} 分鐘",
+
+      "extra_gif": "影片轉 GIF",
+
+      "extra_gif_desc": "無聲短片，輸出為 GIF。",
+
+      "gif_duration": "時長",
+
+      "gif_width": "寬度",
+
+      "gif_fps": "影格速率",
+
+      "gif_hint": "無聲，無限循環播放。",
+
+      "gif_start": "製作 GIF",
+
+      "gif_range": "選擇 0.5 至 20 秒。"
+
     };
 
   I18N['ar'] =     {
@@ -34330,7 +35254,7 @@
       "list": "قائمة",
       "grid": "شبكة",
       "empty_title": "مكتبتك فارغة",
-      "empty_text": "أسقط مقطع فيديو هنا أو افتح ملفًا لبدء المشاهدة.",
+      "empty_text": "افتح ملفًا أو مجلدًا لإضافة مقاطع الفيديو والموسيقى إلى مكتبتك.",
       "drop_play": "أفلت للتشغيل",
       "settings": "الإعدادات",
       "back": "رجوع",
@@ -34364,7 +35288,7 @@
       "queue_empty": "قائمة الانتظار فارغة",
       "queue_no_match": "لا توجد عناوين تطابق بحثك",
       "queue_remove": "إزالة من قائمة الانتظار",
-      "search_queue": "البحث في قائمة الانتظار",
+      "search_queue": "بحث",
       "subtitles_hidden": "الترجمات مخفية",
       "load_subtitle": "تحميل ترجمة",
       "delay": "التأخير",
@@ -34861,7 +35785,7 @@
       "record_running": "جارٍ التسجيل",
       "record_done": "تم حفظ التسجيل",
       "job_failed": "فشلت المهمة",
-      "job_cancel": "إلغاء المهمة",
+      "job_cancel": "إلغاء",
       "close_panel": "إغلاق",
       "tool_no_file": "افتح ملفًا أولًا",
       "wallpaper_set": "تم تعيين الخلفية",
@@ -34955,7 +35879,24 @@
       "kbd_jl_two": "التخطي للخلف أو للأمام {n} ثانيتين.",
       "kbd_jl_few": "التخطي للخلف أو للأمام {n} ثوانٍ.",
       "kbd_jl_many": "التخطي للخلف أو للأمام {n} ثانية.",
-      "kbd_jl_other": "التخطي للخلف أو للأمام {n} ثانية."
+      "kbd_jl_other": "التخطي للخلف أو للأمام {n} ثانية.",
+
+      "extra_gif": "فيديو إلى GIF",
+
+      "extra_gif_desc": "مقطع قصير صامت بصيغة GIF.",
+
+      "gif_duration": "المدة",
+
+      "gif_width": "العرض",
+
+      "gif_fps": "معدل الإطارات",
+
+      "gif_hint": "صامت ويتكرر إلى ما لا نهاية.",
+
+      "gif_start": "إنشاء GIF",
+
+      "gif_range": "اختر من 0.5 إلى 20 ثانية."
+
     };
 
   I18N['he'] =     {
@@ -34972,7 +35913,7 @@
       "list": "רשימה",
       "grid": "רשת",
       "empty_title": "הספרייה שלך ריקה",
-      "empty_text": "גרור לכאן וידאו או פתח קובץ כדי להתחיל לצפות.",
+      "empty_text": "פתח קובץ או תיקייה כדי להוסיף סרטונים ומוזיקה לספרייה.",
       "drop_play": "שחרר לניגון",
       "settings": "הגדרות",
       "back": "חזרה",
@@ -35012,7 +35953,7 @@
       "queue_empty": "תור הניגון שלך ריק",
       "queue_no_match": "אין כותרות שתואמות לחיפוש",
       "queue_remove": "הסר מהתור",
-      "search_queue": "חפש בתור",
+      "search_queue": "חיפוש",
       "subtitles_hidden": "הכתוביות הוסתרו",
       "load_subtitle": "טען כתוביות",
       "delay": "השהיה",
@@ -35524,7 +36465,7 @@
       "record_running": "מקליט",
       "record_done": "ההקלטה נשמרה",
       "job_failed": "המשימה נכשלה",
-      "job_cancel": "בטל משימה",
+      "job_cancel": "ביטול",
       "close_panel": "סגור",
       "tool_no_file": "פתח קובץ תחילה",
       "wallpaper_set": "הטפט הוגדר",
@@ -35576,7 +36517,24 @@
       "pip_restore": "שחזר",
       "extra_compress_desc": "מקטין את גודל הקובץ.",
       "style_glass": "זכוכית",
-      "style_glass_d2": "לוחות זכוכית כהים"
+      "style_glass_d2": "לוחות זכוכית כהים",
+
+      "extra_gif": "וידאו ל-GIF",
+
+      "extra_gif_desc": "קליפ קצר ללא קול בתור GIF.",
+
+      "gif_duration": "משך",
+
+      "gif_width": "רוחב",
+
+      "gif_fps": "קצב פריימים",
+
+      "gif_hint": "ללא קול, חוזר שוב ושוב.",
+
+      "gif_start": "צור GIF",
+
+      "gif_range": "בחר 0.5 עד 20 שניות."
+
     };
 
   I18N['ur'] =     {
@@ -35593,7 +36551,7 @@
       "list": "فہرست",
       "grid": "گرڈ",
       "empty_title": "آپ کی لائبریری خالی ہے",
-      "empty_text": "یہاں ویڈیو چھوڑیں یا دیکھنا شروع کرنے کے لیے فائل کھولیں۔",
+      "empty_text": "ویڈیوز اور موسیقی اپنی لائبریری میں شامل کرنے کے لیے فائل یا فولڈر کھولیں۔",
       "drop_play": "چلانے کے لیے چھوڑیں",
       "settings": "ترتیبات",
       "back": "واپس",
@@ -35627,7 +36585,7 @@
       "queue_empty": "آپ کی قطار خالی ہے",
       "queue_no_match": "آپ کی تلاش سے کوئی عنوان مطابقت نہیں رکھتا",
       "queue_remove": "قطار سے ہٹائیں",
-      "search_queue": "قطار میں تلاش کریں",
+      "search_queue": "تلاش کریں",
       "subtitles_hidden": "سب ٹائٹلز چھپے ہوئے ہیں",
       "load_subtitle": "سب ٹائٹل لوڈ کریں",
       "delay": "تاخیر",
@@ -35970,7 +36928,7 @@
       "up_next": "اگلا",
       "lyrics": "بول",
       "tracks_count": "{n} ٹریکس",
-      "no_lyrics": "اس ٹریک کے لیے کوئی بول نہیں",
+      "no_lyrics": "اس ٹریک کے لیے بول نہیں ہیں",
       "no_lyrics_h": "اس ٹریک کے بول دستیاب نہیں ہیں۔",
       "view_up_next": "اگلا دیکھیں",
       "nothing_up_next": "آگے کچھ نہیں",
@@ -36124,7 +37082,7 @@
       "record_running": "ریکارڈنگ جاری ہے",
       "record_done": "ریکارڈنگ محفوظ ہو گئی",
       "job_failed": "کام ناکام ہو گیا",
-      "job_cancel": "کام منسوخ کریں",
+      "job_cancel": "منسوخ کریں",
       "close_panel": "بند کریں",
       "tool_no_file": "پہلے فائل کھولیں",
       "wallpaper_set": "وال پیپر سیٹ ہو گیا",
@@ -36190,7 +37148,24 @@
       "skip_fwd_title_one": "آگے {n} سیکنڈ",
       "skip_fwd_title_other": "آگے {n} سیکنڈ",
       "kbd_jl_one": "{n} سیکنڈ پیچھے یا آگے جائیں۔",
-      "kbd_jl_other": "{n} سیکنڈ پیچھے یا آگے جائیں۔"
+      "kbd_jl_other": "{n} سیکنڈ پیچھے یا آگے جائیں۔",
+
+      "extra_gif": "ویڈیو سے GIF",
+
+      "extra_gif_desc": "بغیر آواز کی مختصر کلپ GIF کے طور پر۔",
+
+      "gif_duration": "دورانیہ",
+
+      "gif_width": "چوڑائی",
+
+      "gif_fps": "فریم ریٹ",
+
+      "gif_hint": "بغیر آواز، ہمیشہ لوپ ہوتی ہے۔",
+
+      "gif_start": "GIF بنائیں",
+
+      "gif_range": "0.5 سے 20 سیکنڈ منتخب کریں۔"
+
     };
 
   I18N['fa'] =     {
@@ -36207,7 +37182,7 @@
       "list": "فهرست",
       "grid": "شبکه",
       "empty_title": "کتابخانه شما خالی است",
-      "empty_text": "یک ویدیو را اینجا رها کنید یا برای شروع تماشا فایلی را باز کنید.",
+      "empty_text": "برای افزودن ویدیو و موسیقی به کتابخانه، فایل یا پوشه‌ای باز کنید.",
       "drop_play": "رها کنید تا پخش شود",
       "settings": "تنظیمات",
       "back": "بازگشت",
@@ -36241,7 +37216,7 @@
       "queue_empty": "صف پخش شما خالی است",
       "queue_no_match": "هیچ عنوانی با جست‌وجوی شما مطابقت ندارد",
       "queue_remove": "حذف از صف",
-      "search_queue": "جست‌وجوی صف",
+      "search_queue": "جست‌وجو",
       "subtitles_hidden": "زیرنویس‌ها پنهان شدند",
       "load_subtitle": "بارگذاری زیرنویس",
       "delay": "تأخیر",
@@ -36295,9 +37270,9 @@
       "theme_violet": "بنفش",
       "theme_violet_d": "پیش‌فرض Ion Prism",
       "theme_orchid": "ارکیده",
-      "theme_orchid_d": "‌",
+      "theme_orchid_d": "بنفش ارکیده روشن",
       "theme_cobalt": "گل‌گندمی آبی",
-      "theme_cobalt_d": "‌",
+      "theme_cobalt_d": "گل‌گندمی آبی روشن",
       "version_label": "نسخه",
       "version_desc": "نسخه آلفای اولیه",
       "engine_label": "ساخته‌شده بر پایه mpv و FFmpeg",
@@ -36357,9 +37332,9 @@
       "saved_auto": "ذخیره شد",
       "theme_heading": "پس‌زمینه",
       "theme_arc": "یاسی",
-      "theme_arc_d": "‌",
+      "theme_arc_d": "یاسی ملایم",
       "theme_ion": "آلو",
-      "theme_ion_d": "‌",
+      "theme_ion_d": "آلو عمیق",
       "opacity_heading": "شفافیت",
       "op_controls": "نوار کنترل",
       "op_controls_d": "میزان شفافیت نوار کنترل.",
@@ -36557,7 +37532,7 @@
       "subs_auto_label": "نمایش خودکار زیرنویس‌ها",
       "subs_auto_desc": "زمانی که زیرنویس‌ها خودبه‌خود روشن می‌شوند.",
       "subs_auto_off_d": "زیرنویس‌ها هرگز خودبه‌خود روشن نمی‌شوند.",
-      "subs_auto_foreign_d": "وقتی صدا زبانی جز زبان ترجیحی باشد، یا برای ترجمه گفتارهای خارجی.",
+      "subs_auto_foreign_d": "وقتی صدا به زبانی جز زبان ترجیحی باشد، یا برای ترجمه گفتارهای خارجی.",
       "subs_auto_always_d": "همیشه وقتی تراک زیرنویس وجود دارد.",
       "subs_auto_off": "خاموش",
       "subs_auto_foreign": "فقط خارجی",
@@ -36584,7 +37559,7 @@
       "up_next": "بعدی",
       "lyrics": "متن ترانه",
       "tracks_count": "{n} تراک",
-      "no_lyrics": "متنی برای این تراک وجود ندارد",
+      "no_lyrics": "این تراک متن ترانه ندارد",
       "no_lyrics_h": "متن ترانه برای این تراک در دسترس نیست.",
       "view_up_next": "مشاهده بعدی",
       "nothing_up_next": "موردی برای پخش بعدی نیست",
@@ -36738,7 +37713,7 @@
       "record_running": "ضبط",
       "record_done": "ضبط ذخیره شد",
       "job_failed": "کار ناموفق بود",
-      "job_cancel": "لغو کار",
+      "job_cancel": "لغو",
       "close_panel": "بستن",
       "tool_no_file": "ابتدا یک فایل باز کنید",
       "wallpaper_set": "تصویر پس‌زمینه تنظیم شد",
@@ -36804,7 +37779,24 @@
       "skip_fwd_title_one": "جلو {n} ثانیه",
       "skip_fwd_title_other": "جلو {n} ثانیه",
       "kbd_jl_one": "پرش به عقب یا جلو {n} ثانیه.",
-      "kbd_jl_other": "پرش به عقب یا جلو {n} ثانیه."
+      "kbd_jl_other": "پرش به عقب یا جلو {n} ثانیه.",
+
+      "extra_gif": "ویدیو به GIF",
+
+      "extra_gif_desc": "کلیپ کوتاه بی‌صدا به صورت GIF.",
+
+      "gif_duration": "مدت",
+
+      "gif_width": "عرض",
+
+      "gif_fps": "نرخ فریم",
+
+      "gif_hint": "بی‌صدا، برای همیشه تکرار می‌شود.",
+
+      "gif_start": "ساخت GIF",
+
+      "gif_range": "از ۰٫۵ تا ۲۰ ثانیه انتخاب کنید."
+
     };
 
   Object.assign(I18N.en, {"about_version":"0.1.22","whats_sub":"Reyna 0.1.22","whats_date":"v0.1.22 · 21 December 2026","wn_player":"Player overlay","wn_subtitles":"Interface details","wn_settings":"Window and updates","wn_p1":"The resumed playback notice now fades out when the player interface hides, instead of staying on screen.","wn_p2":"The logo mark is centred without the old sideways nudge.","wn_p3":"The settings window no longer draws the thin line around its outer edge.","wn_s1":"Update checks now use the public release feed, so Reyna updates without any GitHub token.","wn_s2":"The settings window keeps its rounded corners and shadow while the border line is gone.","wn_s3":"This release is the first public build from the open repository.","wn_f1":"Repository cleanup removed internal research screenshots before the source became public.","wn_f2":"Version metadata matches 0.1.22 in package, build and installer files.","wn_f3":"The installer and update manifest are downloadable anonymously from GitHub Releases."});
@@ -36842,9 +37834,9 @@
   if (window.__REYNA_WN_I18N) Object.keys(window.__REYNA_WN_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_WN_I18N[lang]); });
   if (window.__REYNA_THEME_I18N) Object.keys(window.__REYNA_THEME_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], window.__REYNA_THEME_I18N[lang]); });
 
-  Object.assign(I18N.en, {"about_version":"0.1.29","whats_sub":"Reyna 0.1.29","whats_date":"v0.1.29 · 21 December 2026","wn_player":"Controls and board","wn_p1":"The More button is gone from the control board and the settings gear now sits there by default.","wn_p2":"Each side of the custom board is limited to eight buttons, so the bar no longer gets squeezed or clipped.","wn_p3":"The board preview in Settings now matches Clean or Glass, and the Reset button resets the board to the smallest preset.","wn_subtitles":"Fullscreen and home","wn_s1":"Fullscreen now uses the native Windows maximize animation instead of a second custom fullscreen.","wn_s2":"Resizing and maximizing no longer flash black or leave the player behind the window.","wn_s3":"The empty Video and Music tabs now match the plain empty library layout, without the glass pill.","wn_settings":"Release","wn_f1":"Settings borders and focus outlines now use one solid colour, and the scrollbar no longer appears as a bright stripe.","wn_f2":"The volume control now sits evenly with the other buttons, glass controls share the same height, and the play button has no extra ring.","wn_f3":"Version 0.1.29 is published on the public release feed for the built-in updater."});
-  Object.assign(I18N.uk, {"about_version":"0.1.29","whats_sub":"Reyna 0.1.29","whats_date":"v0.1.29 · 21 грудня 2026","wn_player":"Дошка та керування","wn_p1":"Кнопки «Ще» на дошці більше немає, а на її місці за замовчуванням стоїть шестірня налаштувань.","wn_p2":"Кожна сторона власної дошки має не більше восьми кнопок, тому панель більше не стискається й не обрізається.","wn_p3":"Перегляд дошки в настройках тепер показує справжній стиль «Чистий» або «Скло», а кнопка «Скинути» повертає найменший набір.","wn_subtitles":"Весь екран і головне меню","wn_s1":"Весь екран тепер працює через звичайне розгортання вікна Windows, без другого власного повного екрана.","wn_s2":"Під час зміни розміру й розгортання більше немає чорного блимання та відставання плеєра.","wn_s3":"Порожні вкладки «Відео» й «Музика» тепер мають такий самий охайний вигляд, як порожня збірка, без скляної пігулки.","wn_settings":"Випуск","wn_f1":"Обводки й фокус у настройках тепер одного кольору, а смуга прокрутки більше не виглядає яскравою плямою.","wn_f2":"Гучність стоїть рівно з іншими кнопками, скляні кнопки однакової висоти, а круг гри не має зайвого обідка.","wn_f3":"Версія 0.1.29 опублікована у публічному каналі оновлень для вбудованого застосунку."});
-  Object.assign(I18N.pl, {"about_version":"0.1.29","whats_sub":"Reyna 0.1.29","whats_date":"v0.1.29 · 21 grudnia 2026","wn_player":"Panel i sterowanie","wn_p1":"Przycisk Więcej zniknął z panelu, a na jego miejscu domyślnie stoi zębatka ustawień.","wn_p2":"Każda strona własnego panelu mieści najwyżej osiem przycisków, więc pasek nie jest już ściskany ani przycinany.","wn_p3":"Podgląd panelu w ustawieniach pokazuje teraz prawdziwy styl Czysty albo Szkło, a przycisk Resetuj przywraca najmniejszy zestaw.","wn_subtitles":"Pełny ekran i ekran główny","wn_s1":"Pełny ekran działa teraz przez zwykłe maksymalizowanie okna Windows, bez drugiego własnego trybu pełnoekranowego.","wn_s2":"Zmiana rozmiaru i maksymalizowanie nie migają już czernią i nie zostawiają odtwarzacza z tyłu okna.","wn_s3":"Puste karty Wideo i Muzyka wyglądają teraz tak samo czysto jak pusta biblioteka, bez szklanej pigułki.","wn_settings":"Wydanie","wn_f1":"Obramowania i obrys fokusu w ustawieniach mają teraz jeden kolor, a pasek przewijania nie wygląda jak jasny pas.","wn_f2":"Głośność stoi równo z innymi przyciskami, szklane przyciski mają tę samą wysokość, a przycisk odtwarzania nie ma dodatkowego pierścienia.","wn_f3":"Wersja 0.1.29 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
+  Object.assign(I18N.en, {"about_version":"0.1.30","whats_sub":"Reyna 0.1.30","whats_date":"v0.1.30 · 21 December 2026","wn_player":"Audio and tools","wn_p1":"Audio now uses the same player window and control board as video, with album art in the centre and the playlist in the right queue panel.","wn_p2":"The Tools menu has a sixth action: Video to GIF. It makes a short silent looping GIF from the current moment, up to 20 seconds.","wn_p3":"The logo triangle is centred with a 0.25 px shift, and the Gold and Cloudberry backgrounds are now clean graphite.","wn_subtitles":"Settings and window","wn_s1":"Settings open centred on the main monitor, the bottom pixel line is gone when maximized, and the top edge can shrink the window again.","wn_s2":"A full custom board side no longer shows a drop marker, and the editor groups sit closer together.","wn_s3":"Starting Reyna again opens a separate full window, and opening a video while Settings are open brings the player forward.","wn_settings":"Release","wn_f1":"The update button now shows a spinning arrow and a progress ring while downloading.","wn_f2":"All 60 languages were checked for shorter labels, and Cancel task is now just Cancel.","wn_f3":"Version 0.1.30 is published on the public release feed for the built-in updater."});
+  Object.assign(I18N.uk, {"about_version":"0.1.30","whats_sub":"Reyna 0.1.30","whats_date":"v0.1.30 · 21 грудня 2026","wn_player":"Аудіо та знаряддя","wn_p1":"Аудіо тепер працює в тому самому вікні плеєра й на тій самій дошці, що й відео: обкладинка по центру, а плейлист у правій панелі черги.","wn_p2":"У меню «Знаряддя» з'явилася шоста дія: «GIF із відео». Вона робить короткий беззвучний GIF із поточного моменту до 20 секунд.","wn_p3":"Трикутник логотипу вирівняно зсувом 0.25 px, а тло тем «Золотий» і «Морошковий» тепер чистий графіт.","wn_subtitles":"Налаштування та вікно","wn_s1":"Налаштування відкриваються по центру екрана головного вікна, нижній піксель після розгортання зник, а верхній край знову дозволяє зменшити вікно.","wn_s2":"Заповнена сторона власної дошки більше не показує маркер додавання, а групи в редакторі стоять ближче.","wn_s3":"Повторний запуск Reyna відкриває окреме повне вікно, а відкриття відео поверх налаштувань виводить плеєр на передній план.","wn_settings":"Випуск","wn_f1":"Кнопка оновлення тепер показує стрілку, що крутиться, і кільце прогресу під час загрузки.","wn_f2":"Усі 60 мов перевірено на коротші підписи, а «Відмінити завдання» стало просто «Відмінити».","wn_f3":"Версія 0.1.30 опублікована у публічному каналі оновлень для вбудованого застосунку."});
+  Object.assign(I18N.pl, {"about_version":"0.1.30","whats_sub":"Reyna 0.1.30","whats_date":"v0.1.30 · 21 grudnia 2026","wn_player":"Dźwięk i narzędzia","wn_p1":"Dźwięk korzysta teraz z tego samego okna odtwarzacza i panelu sterowania co wideo, z okładką albumu na środku i playlistą w prawym panelu kolejki.","wn_p2":"Menu Narzędzia ma szóstą akcję: Wideo do GIF. Tworzy krótki, cichy, zapętlony GIF z bieżącego momentu, do 20 sekund.","wn_p3":"Trójkąt logo jest wyśrodkowany z przesunięciem 0.25 px, a tła Gold i Cloudberry mają teraz czysty grafitowy kolor.","wn_subtitles":"Ustawienia i okno","wn_s1":"Ustawienia otwierają się wyśrodkowane na głównym monitorze, dolna linia pikseli zniknęła przy maksymalizacji, a górna krawędź może znów zmniejszyć okno.","wn_s2":"Pełna strona własnego panelu nie pokazuje już znacznika upuszczania, a grupy edytora są bliżej siebie.","wn_s3":"Ponowne uruchomienie Reyny otwiera osobne pełne okno, a otwarcie wideo przy otwartych ustawieniach wysuwa odtwarzacz na wierzch.","wn_settings":"Wydanie","wn_f1":"Przycisk aktualizacji pokazuje teraz wirującą strzałkę i pierścień postępu podczas pobierania.","wn_f2":"Wszystkie 60 języków sprawdzono pod kątem krótszych etykiet, a Anuluj zadanie to teraz po prostu Anuluj.","wn_f3":"Wersja 0.1.30 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
 
   Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates' });
   Object.assign(I18N.uk, { style_glass: 'Скло', style_glass_d2: 'Темні скляні плитки' });
@@ -38206,6 +39198,10 @@
     }
     return out;
   }
+  async function focusPlayerWindow() {
+    if (PREVIEW || IS_SETTINGS_WINDOW) return;
+    try { await invoke('settings_to_main'); } catch {}
+  }
   async function handleFiles(paths, opts = {}) {
     const clean = paths.filter((p) => p && !p.startsWith('-'));
     if (!clean.length) return;
@@ -38213,6 +39209,7 @@
     if (opts.play) {
       const all = clean.map((p) => library.find((i) => i.path === p)).filter(Boolean);
       if (!all.length) return;
+      await focusPlayerWindow();
       P.queue = all.map(queueEntry);
       P.qIndex = 0;
       renderQueue();
@@ -38422,6 +39419,7 @@
     P.queue = items.map(queueEntry);
     P.qIndex = index;
     renderQueue();
+    focusPlayerWindow();
     playQueueIndex(index);
   }
   function playPath(path, explicitStart, opts) {
@@ -38434,6 +39432,7 @@
       P.qIndex = P.queue.findIndex((q) => q.path === path);
     }
     renderQueue();
+    focusPlayerWindow();
     playItem(item, explicitStart);
   }
 
@@ -38589,7 +39588,7 @@
     const isAudio = P.file.kind === 'audio' || audioOnlyPath === P.file.path;
     $('#playerView').classList.toggle('audio-mode', isAudio);
     const ao = $('#audioOnly');
-    if (ao) ao.hidden = !isAudio;
+    if (ao) ao.hidden = true;
     if (isAudio) renderAudioOnly();
     document.title = name + ' · Reyna';
   }
@@ -39731,6 +40730,7 @@
     setTxt('aoDockTitle', cur.title);
     setTxt('aoDockSub', artistLine);
     setAudioThumb('aoArtImg', 'aoArt', P.file.path);
+    setAudioThumb('audioStageImg', 'audioStageArt', P.file.path);
     setAudioThumb('aoDockImg', 'aoDockThumb', P.file.path);
     const activeTab = audioTab === 'lyrics' ? 'lyrics' : 'queue';
     $$('#aoTabs [data-atab]').forEach((b) => {
@@ -39988,6 +40988,7 @@
       $$('[data-avolrail]', aoRoot).forEach(bindVolumeRail);
       $('#aoBack').addEventListener('click', () => { if (winMode !== 'normal') restoreWindowMode(); else leavePlayer(); });
       $('#aoSpotlightBtn').addEventListener('click', () => toggleSpotlight());
+      $('#aoSettingsBtn').addEventListener('click', () => openSettings('general'));
       $('#aoArt').addEventListener('click', () => toggleSpotlight());
       $('#aoMoreBtn').addEventListener('click', (e) => { e.stopPropagation(); togglePopover('moreMenu', e.currentTarget, renderMoreMenu); });
     }
@@ -40539,11 +41540,13 @@
         else if (id === 'mp3') showMp3Dialog();
         else if (id === 'transcribe') showTranscribeDialog();
         else if (id === 'display') showDisplayDialog();
+        else if (id === 'gif') showGifDialog();
         return;
       }
       if (e.target.closest('[data-tool-back]')) { showToolsDialog(); return; }
       if (e.target.closest('[data-url-open]')) { submitUrlDialog(); return; }
       if (e.target.closest('[data-run-trim]')) { submitTrimDialog(); return; }
+      if (e.target.closest('[data-run-gif]')) { submitGifDialog(); return; }
       if (e.target.closest('[data-run-compress]')) { submitCompressDialog(); return; }
       if (e.target.closest('[data-run-mp3]')) { submitMp3Dialog(); return; }
       if (e.target.closest('[data-run-transcribe]')) { submitTranscribeDialog(); return; }
@@ -41135,8 +42138,14 @@
       ptrDrag.chip.classList.add('is-drag');
       const t = dropTargetAt(e.clientX, e.clientY);
       ptrDrag.side = null;
+      ptrDrag.blocked = false;
       if (!t) return;
       if (t.side === 'avail') { availBox.classList.add('ct-over'); ptrDrag.side = 'avail'; return; }
+      const fromList = ['left', 'center', 'right'].includes(ptrDrag.from) ? draft[ptrDrag.from] : null;
+      if (fromList !== draft[t.side] && draft[t.side].length >= TB_MAX_SIDE) {
+        ptrDrag.blocked = true;
+        return;
+      }
       t.zone.classList.add('ct-over');
       placeCaret(t.zone, t.idx);
       ptrDrag.side = t.side; ptrDrag.idx = t.idx;
@@ -41149,7 +42158,10 @@
       if (d.chip) d.chip.classList.remove('is-drag');
       cleanupDrag();
       if (d.active && d.side) moveItem(d.id, d.from, d.side, d.idx);
-      else renderDraft();
+      else {
+        if (d.active && d.blocked) flashBoardLimit();
+        renderDraft();
+      }
     };
     modal.addEventListener('pointerup', endPointerDrag);
     modal.addEventListener('pointercancel', endPointerDrag);
@@ -41320,6 +42332,7 @@
         ${item('mp3', 'i-volume', 'extra_mp3', 'extra_mp3_desc', !local)}
         ${item('transcribe', 'i-kbd', 'extra_transcribe', 'extra_transcribe_desc', !local)}
         ${item('display', 'i-sliders', 'extra_display', 'extra_display_desc', !P.active || !P.file || P.file.kind === 'audio')}
+        ${item('gif', 'i-camera', 'extra_gif', 'extra_gif_desc', !local || kind === 'audio')}
       </div>
     </section>`;
     swapModal(html);
@@ -41378,6 +42391,59 @@
     const args = { path: file.path, start, end, lossless };
     if (outPath) args.outPath = outPath;
     runToolJob('trim_title', 'tool_trim', args);
+  }
+  function showGifDialog() {
+    const file = currentLocalFile();
+    if (!file) { toast(esc(t('tool_no_file'))); return; }
+    if ((file.kind || kindOf(file.path)) === 'audio') { toast(esc(t('tool_no_file'))); return; }
+    const total = Number(P.duration || file.duration || 0);
+    let start = Math.max(0, Number(P.time) || 0);
+    if (total > 0) {
+      if (start + 0.5 > total) start = Math.max(0, total - Math.min(5, total));
+      start = Math.min(start, Math.max(0, total - 0.5));
+    }
+    let length = 5;
+    if (total > 0) length = Math.max(0.5, Math.min(5, total - start));
+    length = Math.round(length * 10) / 10;
+    const gifTimeValue = (sec) => {
+      const s = Math.max(0, Number(sec) || 0);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${rem.toFixed(1).padStart(4, '0')}`;
+    };
+    const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="gifTitle2">
+      <header class="tools-head"><div><h2 id="gifTitle2">${esc(t('extra_gif'))}</h2><p class="helper">${esc(file.name || file.path)}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <div class="tool-body">
+        <div class="tool-row2"><label class="tool-lab">${esc(t('trim_start'))}<input class="fld-input" id="gifStart" value="${esc(gifTimeValue(start))}" spellcheck="false"></label><label class="tool-lab">${esc(t('gif_duration'))}<input class="fld-input" id="gifDur" value="${esc(String(length))}" inputmode="decimal" spellcheck="false"></label></div>
+        <div class="tool-row2">
+          <div class="tool-lab">${esc(t('gif_width'))}${pickHtml('gifWidth', [['320', '320 px'], ['480', '480 px'], ['640', '640 px']], '480')}</div>
+          <div class="tool-lab">${esc(t('gif_fps'))}${pickHtml('gifFps', [['10', '10'], ['15', '15'], ['24', '24']], '15')}</div>
+        </div>
+        <p class="helper">${esc(t('gif_hint'))}</p>
+        <div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button><button class="btn primary" type="button" data-run-gif>${esc(t('gif_start'))}</button></div>
+      </div>
+    </section>`;
+    swapModal(html);
+  }
+  async function submitGifDialog() {
+    const file = currentLocalFile();
+    if (!file) return;
+    const start = parseTimeValue($('#gifStart') ? $('#gifStart').value : '');
+    const rawLen = $('#gifDur') ? String($('#gifDur').value).trim().replace(',', '.') : '';
+    const length = Number(rawLen);
+    if (!isFinite(start) || start < 0 || !isFinite(length) || length < 0.5 || length > 20) {
+      toast(esc(t('gif_range')));
+      return;
+    }
+    const width = parseInt(toolPickValue('gifWidth') || '480', 10) || 480;
+    const fps = parseInt(toolPickValue('gifFps') || '15', 10) || 15;
+    const outPath = await pickToolOutput(t('extra_gif'), stemOf(file.name || 'media') + '.gif', 'gif');
+    if (outPath === null) return;
+    closeModal();
+    const args = { path: file.path, start, length, width, fps };
+    if (outPath) args.outPath = outPath;
+    runToolJob('extra_gif', 'tool_gif', args);
   }
   function showCompressDialog() {
     const file = currentLocalFile();
@@ -41823,20 +42889,29 @@
     if (!btn) return;
     const label = btn.querySelector('.update-label');
     const st = updaterState.status;
-    if (label) label.textContent = t('about_updates');
     if (st === 'found') {
+      if (label) label.textContent = t('about_updates');
       btn.hidden = false;
       btn.classList.remove('downloading');
+      btn.removeAttribute('aria-busy');
       btn.title = t('update_toast_title') + ': ' + updaterState.version;
-      btn.setAttribute('aria-label', t('update_toast_title') + ': ' + updaterState.version);
+      btn.setAttribute('aria-label', btn.title);
     } else if (st === 'downloading') {
+      const pct = Math.max(0, Math.min(100, updaterState.progress || 0));
+      const text = t('about_downloading') + ' ' + pct + '%';
+      if (label) label.textContent = text;
       btn.hidden = false;
       btn.classList.add('downloading');
-      btn.title = t('about_downloading') + ' ' + (updaterState.progress || 0) + '%';
-      btn.setAttribute('aria-label', btn.title);
+      btn.style.setProperty('--up-progress', String(pct));
+      btn.setAttribute('aria-busy', 'true');
+      btn.title = text;
+      btn.setAttribute('aria-label', text);
     } else {
+      if (label) label.textContent = t('about_updates');
       btn.hidden = true;
       btn.classList.remove('downloading');
+      btn.style.removeProperty('--up-progress');
+      btn.removeAttribute('aria-busy');
     }
   }
   function updateAboutUi() {
@@ -41856,7 +42931,7 @@
       if (icon) icon.setAttribute('href', '#i-refresh');
       btn.disabled = true;
       btn.dataset.sact = 'check-updates';
-      btn.innerHTML = `<svg class="ic"><use href="#i-refresh"/></svg><span>${esc(t('about_check'))}</span>`;
+      btn.innerHTML = `<svg class="ic spin"><use href="#i-refresh"/></svg><span>${esc(t('about_check'))}</span>`;
     } else if (st === 'found') {
       stateEl.textContent = t('about_found', { v: updaterState.version });
       checkEl.textContent = updaterState.body || updaterState.date || '';
@@ -41871,7 +42946,7 @@
       if (icon) icon.setAttribute('href', '#i-refresh');
       btn.disabled = true;
       btn.dataset.sact = 'update-install';
-      btn.innerHTML = `<svg class="ic"><use href="#i-refresh"/></svg><span>${esc(t('about_install'))}</span>`;
+      btn.innerHTML = `<svg class="ic spin"><use href="#i-refresh"/></svg><span>${esc(t('about_downloading'))}</span>`;
     } else if (st === 'error') {
       stateEl.textContent = t('about_error');
       checkEl.textContent = updaterState.error || '';
@@ -42132,8 +43207,8 @@
         ['arc', 'theme_arc', 'theme_arc_d', '#0A0614', '#130D22', '#1D1533', '#F7F3FF', '#B9AFD0', '#7F9BFF', '#B882FF', '#FF72C2'],
         ['cobalt', 'theme_cobalt', 'theme_cobalt_d', '#050B1A', '#0B152A', '#12213F', '#F2F7FF', '#A9BAD9', '#56C8FF', '#8A96FF', '#E77FD8'],
         ['crimson', 'theme_crimson', '', '#100407', '#1B060B', '#2C0A12', '#FFF4F5', '#D3A7AE', '#FF8FA3', '#E6395A', '#9E1B3B'],
-        ['cloudberry', 'theme_cloudberry', '', '#100805', '#1B0E07', '#2B160B', '#FFF6EE', '#D3B49C', '#FFD166', '#FF9F43', '#FF6F61'],
-        ['gold', 'theme_gold', '', '#0B0902', '#151004', '#221906', '#FFF9E8', '#C7B58C', '#FFE07A', '#F5C84C', '#FF9F43'],
+        ['cloudberry', 'theme_cloudberry', '', '#08080A', '#111013', '#1D1517', '#FFF6EE', '#D3B49C', '#FFD166', '#FF9F43', '#FF6F61'],
+        ['gold', 'theme_gold', '', '#08080A', '#101012', '#1A1814', '#FFF9E8', '#C7B58C', '#FFE07A', '#F5C84C', '#FF9F43'],
         ['orchid', 'theme_orchid', 'theme_orchid_d', '#10060A', '#1C0B13', '#2E1220', '#FFF5F8', '#D1B0BE', '#FFA3C7', '#FF7BA8', '#D98BFF'],
         ['emerald', 'theme_emerald', 'theme_emerald_d', '#04110B', '#081A13', '#0D2B1F', '#F4FFF8', '#A8CDB9', '#34D399', '#6EE7B7', '#BEF264'],
         ['mint', 'theme_mint', 'theme_mint_d', '#04100C', '#091C16', '#0F2E23', '#F2FFF9', '#9EC9BB', '#3DDC97', '#5FE0D0', '#7AD8FF'],
@@ -42811,7 +43886,6 @@
           wakeUi();
           return;
         }
-        if (currentMode === 'player' && P.active && settings.spotlightPreferred && $('#playerView').classList.contains('audio-mode') && canSpotlight()) { toggleSpotlight(false); return; }
         if (currentMode === 'player') leavePlayer();
         return;
       }
@@ -42837,7 +43911,7 @@
       const step = settings.skipStep || 10;
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (code === 'KeyS' || lk === 's')) { e.preventDefault(); takeSnapshot(); wakeUi(); return; }
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (code === 'KeyC' || lk === 'c')) { e.preventDefault(); copyFrame(); wakeUi(); return; }
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && is('f')) { e.preventDefault(); if ($('#playerView').classList.contains('audio-mode')) toggleSpotlight(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && is('f')) { e.preventDefault(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey) {
         if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
           e.preventDefault();
@@ -42958,7 +44032,15 @@
         if (e.button !== 0) return;
         e.preventDefault();
         e.stopPropagation();
-        try { await appWindow.startResizeDragging(dir); } catch {}
+        try {
+          const maxed = typeof appWindow.isMaximized === 'function' ? await appWindow.isMaximized().catch(() => false) : false;
+          if (maxed) {
+            await appWindow.unmaximize();
+            await syncFullscreenState();
+            return;
+          }
+          await appWindow.startResizeDragging(dir);
+        } catch {}
       });
       wrap.appendChild(h);
     });

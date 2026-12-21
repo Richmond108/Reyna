@@ -9,7 +9,7 @@
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="i-logo" viewBox="0 0 24 24"><path d="M5.7 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L7.23 4.05A1 1 0 0 0 5.7 4.9z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-logo" viewBox="0 0 24 24"><path transform="translate(0.35294118 0)" d="M5.7 4.9v14.2a1 1 0 0 0 1.53.85l11.1-7.1a1 1 0 0 0 0-1.7L7.23 4.05A1 1 0 0 0 5.7 4.9z" fill="currentColor" stroke="none"/></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path transform="translate(1 0)" d="M6.3 6.25C6.3 5.18 7.46 4.53 8.38 5.08L17.85 11.1C18.78 11.64 18.78 12.36 17.85 12.9L8.38 18.92C7.46 19.47 6.3 18.82 6.3 17.75V6.25Z" fill="currentColor" stroke="none"/></symbol>
       <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.6" y="5" width="3.8" height="14" rx="1.3" fill="currentColor" stroke="none"/><rect x="13.6" y="5" width="3.8" height="14" rx="1.3" fill="currentColor" stroke="none"/></symbol>
@@ -161,6 +161,12 @@
 
     <section id="playerView" class="view player" hidden>
       <div class="video-surface" id="videoSurface"></div>
+      <div class="audio-stage" id="audioStage">
+        <div class="audio-stage-art" id="audioStageArt">
+          <img id="audioStageImg" alt="" style="display:none">
+          <svg class="ic"><use href="#i-volume"/></svg>
+        </div>
+      </div>
       <div class="p-scrim top"></div>
       <div class="p-scrim bottom"></div>
       <div class="p-empty" id="pEmpty" hidden>
@@ -177,6 +183,7 @@
             </div>
             <div class="ao-top-right">
               <button class="ao-pill" id="aoSpotlightBtn" type="button" aria-pressed="false" data-i18n-title="spotlight" title="Spotlight"><svg class="ic"><use id="aoSpotIcon" href="#i-spot-out"/></svg><span id="aoSpotLabel" data-i18n="spotlight">Spotlight</span></button>
+              <button class="ao-icon" id="aoSettingsBtn" type="button" data-i18n-title="settings" title="Settings" data-i18n-aria="settings" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
               <button class="ao-icon" id="aoMoreBtn" type="button" data-i18n-title="more" title="More" data-i18n-aria="more" aria-label="More"><svg class="ic"><use href="#i-more"/></svg></button>
             </div>
           </div>
@@ -244,11 +251,19 @@
             <span class="ao-time is-total" data-atime="dur">00:00</span>
           </div>
           <div class="ao-controls">
-            <div class="ao-nowid">
-              <div class="ao-nowid-thumb" id="aoDockThumb"><img id="aoDockImg" alt="" style="display:none"><svg class="ic"><use href="#i-volume"/></svg></div>
-              <div class="ao-nowid-tx">
-                <div class="ao-nowid-title" id="aoDockTitle"></div>
-                <div class="ao-nowid-sub" id="aoDockSub"></div>
+            <div class="ao-controls-left">
+              <div class="ao-utility">
+                <div class="ao-vol">
+                  <button class="ao-icon ao-vol-btn" type="button" data-aact="mute" data-i18n-title="mute" title="Mute" data-i18n-aria="mute" aria-label="Mute"><svg class="ic" data-aicon="vol"><use href="#i-volume"/></svg></button>
+                  <div class="ao-vol-rail" data-avolrail role="slider" data-i18n-aria="tb_volume" aria-label="Volume" tabindex="0"><div class="ao-vol-fill" data-avol="fill"></div><div class="ao-vol-knob" data-avol="knob"></div></div>
+                </div>
+              </div>
+              <div class="ao-nowid">
+                <div class="ao-nowid-thumb" id="aoDockThumb"><img id="aoDockImg" alt="" style="display:none"><svg class="ic"><use href="#i-volume"/></svg></div>
+                <div class="ao-nowid-tx">
+                  <div class="ao-nowid-title" id="aoDockTitle"></div>
+                  <div class="ao-nowid-sub" id="aoDockSub"></div>
+                </div>
               </div>
             </div>
             <div class="ao-transport" role="group" data-i18n-aria="aria_playback_controls" aria-label="Playback controls">
@@ -258,12 +273,7 @@
               <button class="ao-tbtn md" type="button" data-aact="next" data-i18n-title="next" title="Next" data-i18n-aria="next" aria-label="Next"><svg class="ic"><use href="#i-next"/></svg></button>
               <button class="ao-tbtn sm" type="button" data-aact="repeat" data-i18n-title="repeat" title="Repeat" data-i18n-aria="repeat" aria-label="Repeat" aria-pressed="false"><svg class="ic"><use href="#i-repeat"/></svg></button>
             </div>
-            <div class="ao-utility">
-              <div class="ao-vol">
-                <button class="ao-icon ao-vol-btn" type="button" data-aact="mute" data-i18n-title="mute" title="Mute" data-i18n-aria="mute" aria-label="Mute"><svg class="ic" data-aicon="vol"><use href="#i-volume"/></svg></button>
-                <div class="ao-vol-rail" data-avolrail role="slider" data-i18n-aria="tb_volume" aria-label="Volume" tabindex="0"><div class="ao-vol-fill" data-avol="fill"></div><div class="ao-vol-knob" data-avol="knob"></div></div>
-              </div>
-            </div>
+            <div class="ao-controls-spacer" aria-hidden="true"></div>
           </div>
         </footer>
       </section>

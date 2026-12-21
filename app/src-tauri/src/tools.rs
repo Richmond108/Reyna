@@ -399,6 +399,137 @@ fn tool_trim_blocking(
     run_ffmpeg(&app, &job_id, &ffmpeg, &args, end - start, &out)
 }
 
+fn run_ffmpeg_quiet(
+    _app: &AppHandle,
+    job_id: &str,
+    ffmpeg: &Path,
+    args: &[String],
+) -> Result<(), String> {
+    let mut cmd = Command::new(ffmpeg);
+    cmd.args(args)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::piped());
+    hide_window(&mut cmd);
+    let mut child = cmd
+        .spawn()
+        .map_err(|e| format!("cannot start ffmpeg: {e}"))?;
+    let pid = child.id();
+    if let Ok(mut map) = jobs().lock() {
+        map.insert(job_id.to_string(), pid);
+    }
+    let stderr = child.stderr.take();
+    let err_thread = std::thread::spawn(move || {
+        let mut lines: Vec<String> = Vec::new();
+        if let Some(err) = stderr {
+            for line in BufReader::new(err).lines().flatten() {
+                if line.trim().is_empty() {
+                    continue;
+                }
+                lines.push(line);
+                if lines.len() > 30 {
+                    lines.remove(0);
+                }
+            }
+        }
+        lines
+    });
+    let status = child.wait().map_err(|e| format!("ffmpeg wait failed: {e}"))?;
+    let err_lines = err_thread.join().unwrap_or_default();
+    if let Ok(mut map) = jobs().lock() {
+        map.remove(job_id);
+    }
+    if !status.success() {
+        let detail = err_lines.join("\n");
+        if detail.trim().is_empty() {
+            return Err("ffmpeg failed".to_string());
+        }
+        return Err(detail);
+    }
+    Ok(())
+}
+
+/// Silent looping GIF from a short clip, two-pass palette for clean colours.
+#[tauri::command]
+pub async fn tool_gif(
+    app: AppHandle,
+    path: String,
+    start: f64,
+    length: f64,
+    width: u32,
+    fps: u32,
+    out_path: Option<String>,
+    job_id: String,
+) -> Result<String, String> {
+    offload("gif", move || {
+        tool_gif_blocking(app, path, start, length, width, fps, out_path, job_id)
+    })
+    .await
+}
+
+fn tool_gif_blocking(
+    app: AppHandle,
+    path: String,
+    start: f64,
+    length: f64,
+    width: u32,
+    fps: u32,
+    out_path: Option<String>,
+    job_id: String,
+) -> Result<String, String> {
+    let src = check_source(&path)?;
+    let ffmpeg = resolve_ffmpeg(&app)?;
+    let start = if start.is_finite() { start.max(0.0) } else { return Err("invalid GIF start time".into()); };
+    if !length.is_finite() || !(0.5..=20.0).contains(&length) {
+        return Err("GIF clip length must be between 0.5 and 20 seconds".into());
+    }
+    let width = width.clamp(160, 800);
+    let fps = fps.clamp(5, 30);
+    let (dir, stem) = stem_and_parent(&src);
+    let out = output_path(&src, out_path, &dir, &stem, "_gif", ".gif")?;
+    let safe_job: String = job_id
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || c == '_' { c } else { '_' })
+        .collect();
+    let palette = std::env::temp_dir().join(format!("reyna-gif-{}-{}.png", std::process::id(), safe_job));
+    emit_progress(&app, &job_id, 0.0, "0%");
+    let palette_chain = format!(
+        "fps={fps},scale=w='min({width},iw)':h=-2:flags=lanczos,palettegen=stats_mode=diff"
+    );
+    let args1: Vec<String> = vec![
+        "-hide_banner".into(), "-y".into(), "-loglevel".into(), "error".into(), "-nostats".into(),
+        "-ss".into(), format!("{start:.3}"),
+        "-t".into(), format!("{length:.3}"),
+        "-i".into(), path.clone(),
+        "-vf".into(), palette_chain,
+        "-an".into(), "-frames:v".into(), "1".into(), "-update".into(), "1".into(),
+        palette.to_string_lossy().to_string(),
+    ];
+    let result = (|| -> Result<String, String> {
+        run_ffmpeg_quiet(&app, &job_id, &ffmpeg, &args1)?;
+        let filter = format!(
+            "[0:v]fps={fps},scale=w='min({width},iw)':h=-2:flags=lanczos[x];[x][1:v]paletteuse=dither=sierra2_4a:diff_mode=rectangle"
+        );
+        let args2: Vec<String> = vec![
+            "-hide_banner".into(), "-y".into(), "-loglevel".into(), "error".into(),
+            "-progress".into(), "pipe:1".into(), "-nostats".into(),
+            "-ss".into(), format!("{start:.3}"),
+            "-t".into(), format!("{length:.3}"),
+            "-i".into(), path.clone(),
+            "-i".into(), palette.to_string_lossy().to_string(),
+            "-lavfi".into(), filter,
+            "-an".into(), "-loop".into(), "0".into(),
+            out.to_string_lossy().to_string(),
+        ];
+        run_ffmpeg(&app, &job_id, &ffmpeg, &args2, length, &out)
+    })();
+    let _ = std::fs::remove_file(&palette);
+    if result.is_err() {
+        let _ = std::fs::remove_file(&out);
+    }
+    result
+}
+
 #[tauri::command]
 pub async fn tool_compress(
     app: AppHandle,
