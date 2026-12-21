@@ -754,3 +754,8 @@ VERY IMPORTANT RULE: after finishing any batch of work, run a second full check 
 [ ] Ukrainian terms: бистрота and краски, translate hardcoded English OSD, media info and licences strings | НЕ ЗРОБЛЕНО
 [ ] Verify SPEED, OSD strings and all media info row labels in UK | НЕ ЗРОБЛЕНО
 [ ] Run full app verification after all restore items: live click pause, right click menu, settings screens, subtitles, mini player, PiP, audio only, tray, new window | НЕ ЗРОБЛЕНО
+## 21.12.2026, запит Річарда (0.1.22)
+
+1388. [ ] Плашка «Продовжено з ...» має ховатися разом з інтерфейсом плеєра, коли той переходить у ui-idle | НЕ ЗРОБЛЕНО
+1389. [ ] Автооновлення без токена в застосунку: відкрити репозиторій або публічний ReynaReleases, перевірити latest.json і випустити 0.1.22 | НЕ ЗРОБЛЕНО
+1390. [ ] Перевірити MarkIt на вбудований GitHub токен (знайдено read-only у src/updater.js, повідомити Річарда) | НЕ ЗРОБЛЕНО

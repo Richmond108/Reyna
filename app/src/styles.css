@@ -222,7 +222,7 @@ html[data-mode="player"] body { background: transparent; }
 .p-empty { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgb(255 255 255 / .8); font-size: 14px; }
 .p-osd { position: absolute; top: 84px; right: 24px; z-index: 25; padding: 8px 14px; border-radius: 10px; background: rgb(12 12 18 / .82); color: #fff; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; backdrop-filter: blur(10px); animation: fadeIn .14s ease-out; }
 .p-spinner { position: absolute; left: 50%; top: 50%; z-index: 15; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .22); border-top-color: #fff; animation: spin .8s linear infinite; }
-.player.ui-idle .p-top, .player.ui-idle .p-bottom, .player.ui-idle .p-scrim { opacity: 0; pointer-events: none; }
+.player.ui-idle .p-top, .player.ui-idle .p-bottom, .player.ui-idle .p-scrim, .player.ui-idle .resume-note { opacity: 0; pointer-events: none; }
 .player.ui-idle .p-bottom { transform: translateY(8px); }
 .player.ui-idle { cursor: none; }
 .player.fs .p-top-right { display: none; }

@@ -1,7 +1,0 @@
-[0.0] This is the age picker AI gives you.
-[2.4] Make it draggable and fix the visual hierarchy, and now it looks designed.
-[6.6] Animate the transition and add some snapping, now it feels alive.
-[10.0] Add a blur animation and make the font spacing consistent, now it feels polished.
-[15.0] Give it some momentum and make every year click, now you can't stop playing with it.
-[19.0] And bend it into a real wheel, now it's finally polished.
-[22.0] Don't just stop when it works, follow for part 2.
