@@ -21,7 +21,7 @@
   --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --font-mono: "Cascadia Mono", "Consolas", monospace;
 }
-html[data-theme="orchid"] { --accent: #D18BFF; --accent2: #7AD8FF; --grad-play: linear-gradient(135deg, #FF8BD6 0%, #C98BFF 50%, #8B9BFF 100%); --grad-progress: linear-gradient(90deg, #FFB3E6 0%, #D9C0FF 50%, #A9B8FF 100%); }
+html[data-theme="orchid"] { --accent: #FF7BA8; --accent2: #FFA3C7; --grad-play: linear-gradient(135deg, #FFA3C7 0%, #FF7BA8 50%, #D98BFF 100%); --grad-progress: linear-gradient(90deg, #FFC0D8 0%, #FF9ABF 50%, #E3B0FF 100%); }
 html[data-theme="cobalt"] { --accent: #5FCCFF; --accent2: var(--accent); --grad-play: linear-gradient(135deg, #5FE0D0 0%, #5FCCFF 50%, #9390FF 100%); --grad-progress: linear-gradient(90deg, #8BEFE4 0%, #7AE0FF 50%, #B9B3FF 100%); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1383,7 +1383,7 @@ html[data-theme="ion"] { --accent: #9390FF; --accent2: #5DCCFF; --grad-play: lin
   --tint-3: #1B193C;
 }
 html[data-theme="arc"] { --glow-1: 127 155 255; --glow-2: 184 130 255; --glow-3: 255 114 194; --tint-1: #0A0614; --tint-2: #130D22; --tint-3: #1D1533; --accent-rgb: 184 130 255; --track: #4E3E78; --accent: #B882FF; --accent2: #7F9BFF; --grad-play: linear-gradient(135deg, #7F9BFF 0%, #B882FF 50%, #FF72C2 100%); --grad-progress: linear-gradient(90deg, #9DB4FF 0%, #D4A8FF 50%, #FF9AD2 100%); }
-html[data-theme="orchid"] { --glow-1: 255 123 192; --glow-2: 229 107 255; --glow-3: 162 139 255; --tint-1: #120713; --tint-2: #1D0D20; --tint-3: #2A1430; --accent-rgb: 209 139 255; --track: #7A4370; --accent: #D18BFF; --accent2: #FF7BC0; --grad-play: linear-gradient(135deg, #FF8BD6 0%, #C98BFF 50%, #8B9BFF 100%); --grad-progress: linear-gradient(90deg, #FFB3E6 0%, #D9C0FF 50%, #A9B8FF 100%); }
+html[data-theme="orchid"] { --glow-1: 255 138 165; --glow-2: 255 105 168; --glow-3: 216 150 255; --tint-1: #10060A; --tint-2: #1C0B13; --tint-3: #2E1220; --accent-rgb: 255 123 168; --track: #6F3448; --accent: #FF7BA8; --accent2: #FFA3C7; --grad-play: linear-gradient(135deg, #FFA3C7 0%, #FF7BA8 50%, #D98BFF 100%); --grad-progress: linear-gradient(90deg, #FFC0D8 0%, #FF9ABF 50%, #E3B0FF 100%); }
 html[data-theme="cobalt"] { --glow-1: 86 200 255; --glow-2: 138 150 255; --glow-3: 231 127 216; --tint-1: #050B1A; --tint-2: #0B152A; --tint-3: #12213F; --accent-rgb: 95 204 255; --track: #24577A; --accent: #5FCCFF; --accent2: #8A96FF; --grad-play: linear-gradient(135deg, #5FE0D0 0%, #5FCCFF 50%, #9390FF 100%); --grad-progress: linear-gradient(90deg, #8BEFE4 0%, #7AE0FF 50%, #B9B3FF 100%); }
 html[data-theme="ion"] { --glow-1: 93 204 255; --glow-2: 147 144 255; --glow-3: 255 123 203; --tint-1: #070613; --tint-2: #111026; --tint-3: #1B193C; --accent-rgb: 147 144 255; --track: #5C58A6; }
 .home {
@@ -2529,6 +2529,27 @@ html[data-theme="emerald"] {
   --accent-rgb: 52 211 153; --accent: #34D399; --accent2: #A3E635; --track: #2F6B55;
   --grad-play: linear-gradient(135deg, #34D399 0%, #6EE7B7 50%, #BEF264 100%);
   --grad-progress: linear-gradient(90deg, #34D399 0%, #9AF0A0 50%, #D9F99D 100%);
+}
+html[data-theme="gold"] {
+  --glow-1: 255 224 122; --glow-2: 245 200 76; --glow-3: 255 159 67;
+  --tint-1: #0B0902; --tint-2: #151004; --tint-3: #221906;
+  --accent-rgb: 245 200 76; --accent: #F5C84C; --accent2: #FFE07A; --track: #6B5520;
+  --grad-play: linear-gradient(135deg, #FFE07A 0%, #F5C84C 50%, #FF9F43 100%);
+  --grad-progress: linear-gradient(90deg, #FFE07A 0%, #FFD166 55%, #FFF3C4 100%);
+}
+html[data-theme="cloudberry"] {
+  --glow-1: 255 209 102; --glow-2: 255 159 67; --glow-3: 255 111 97;
+  --tint-1: #100805; --tint-2: #1B0E07; --tint-3: #2B160B;
+  --accent-rgb: 255 159 67; --accent: #FF9F43; --accent2: #FFD166; --track: #7A4A22;
+  --grad-play: linear-gradient(135deg, #FFD166 0%, #FF9F43 50%, #FF6F61 100%);
+  --grad-progress: linear-gradient(90deg, #FFD166 0%, #FFB07A 55%, #FFE0CC 100%);
+}
+html[data-theme="crimson"] {
+  --glow-1: 255 143 163; --glow-2: 230 57 90; --glow-3: 158 27 59;
+  --tint-1: #100407; --tint-2: #1B060B; --tint-3: #2C0A12;
+  --accent-rgb: 230 57 90; --accent: #E6395A; --accent2: #FF8FA3; --track: #6B2235;
+  --grad-play: linear-gradient(135deg, #FF8FA3 0%, #E6395A 50%, #9E1B3B 100%);
+  --grad-progress: linear-gradient(90deg, #FF8FA3 0%, #F25572 55%, #FFD0DA 100%);
 }
 
 /* Saved badge fades out calmly instead of disappearing at once */
