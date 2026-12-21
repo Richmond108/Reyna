@@ -49,7 +49,7 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const escAttr = (s) => esc(s).replace(/`/g, '&#96;');
-  const APP_VERSION_FALLBACK = '0.1.30';
+  const APP_VERSION_FALLBACK = '0.1.31';
   let APP_VERSION = '';
   async function loadAppVersion() {
     try {
@@ -37838,6 +37838,10 @@
   Object.assign(I18N.uk, {"about_version":"0.1.30","whats_sub":"Reyna 0.1.30","whats_date":"v0.1.30 · 21 грудня 2026","wn_player":"Аудіо та знаряддя","wn_p1":"Аудіо тепер працює в тому самому вікні плеєра й на тій самій дошці, що й відео: обкладинка по центру, а плейлист у правій панелі черги.","wn_p2":"У меню «Знаряддя» з'явилася шоста дія: «GIF із відео». Вона робить короткий беззвучний GIF із поточного моменту до 20 секунд.","wn_p3":"Трикутник логотипу вирівняно зсувом 0.25 px, а тло тем «Золотий» і «Морошковий» тепер чистий графіт.","wn_subtitles":"Налаштування та вікно","wn_s1":"Налаштування відкриваються по центру екрана головного вікна, нижній піксель після розгортання зник, а верхній край знову дозволяє зменшити вікно.","wn_s2":"Заповнена сторона власної дошки більше не показує маркер додавання, а групи в редакторі стоять ближче.","wn_s3":"Повторний запуск Reyna відкриває окреме повне вікно, а відкриття відео поверх налаштувань виводить плеєр на передній план.","wn_settings":"Випуск","wn_f1":"Кнопка оновлення тепер показує стрілку, що крутиться, і кільце прогресу під час загрузки.","wn_f2":"Усі 60 мов перевірено на коротші підписи, а «Відмінити завдання» стало просто «Відмінити».","wn_f3":"Версія 0.1.30 опублікована у публічному каналі оновлень для вбудованого застосунку."});
   Object.assign(I18N.pl, {"about_version":"0.1.30","whats_sub":"Reyna 0.1.30","whats_date":"v0.1.30 · 21 grudnia 2026","wn_player":"Dźwięk i narzędzia","wn_p1":"Dźwięk korzysta teraz z tego samego okna odtwarzacza i panelu sterowania co wideo, z okładką albumu na środku i playlistą w prawym panelu kolejki.","wn_p2":"Menu Narzędzia ma szóstą akcję: Wideo do GIF. Tworzy krótki, cichy, zapętlony GIF z bieżącego momentu, do 20 sekund.","wn_p3":"Trójkąt logo jest wyśrodkowany z przesunięciem 0.25 px, a tła Gold i Cloudberry mają teraz czysty grafitowy kolor.","wn_subtitles":"Ustawienia i okno","wn_s1":"Ustawienia otwierają się wyśrodkowane na głównym monitorze, dolna linia pikseli zniknęła przy maksymalizacji, a górna krawędź może znów zmniejszyć okno.","wn_s2":"Pełna strona własnego panelu nie pokazuje już znacznika upuszczania, a grupy edytora są bliżej siebie.","wn_s3":"Ponowne uruchomienie Reyny otwiera osobne pełne okno, a otwarcie wideo przy otwartych ustawieniach wysuwa odtwarzacz na wierzch.","wn_settings":"Wydanie","wn_f1":"Przycisk aktualizacji pokazuje teraz wirującą strzałkę i pierścień postępu podczas pobierania.","wn_f2":"Wszystkie 60 języków sprawdzono pod kątem krótszych etykiet, a Anuluj zadanie to teraz po prostu Anuluj.","wn_f3":"Wersja 0.1.30 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora."});
 
+  Object.assign(I18N.en, {"about_version":"0.1.31","whats_sub":"Reyna 0.1.31","whats_date":"v0.1.31 · 21 December 2026","wn_player":"Audio, YouTube and loading","wn_p1":"Clicking the album art square now pauses and resumes audio, and right clicking the audio screen opens the same context menu as video.","wn_p2":"YouTube streams now prefer a compatible 1080p H.264 format, so the picture stays stable while the audio continues.","wn_p3":"Links now show a large loading ring in the centre with an Opening link label while YouTube resolves the video.","wn_subtitles":"Board and Settings","wn_s1":"The board editor has one fixed wide size built for eight buttons per side, and its centre group always stays exactly centred.","wn_s2":"The Settings window title now follows the selected language instead of always saying Reyna Settings.","wn_s3":"Unavailable actions are dimmed and cannot be selected: recording on remote links, and subtitle, frame, colour and snapshot actions on audio.","wn_settings":"Release","wn_f1":"Version 0.1.31 is published on the public release feed for the built-in updater.","wn_f2":"All 60 interface languages receive the new What's New text.","wn_f3":"The active profile, themes and custom board layout are preserved."});
+  Object.assign(I18N.uk, {"about_version":"0.1.31","whats_sub":"Reyna 0.1.31","whats_date":"v0.1.31 · 21 грудня 2026","wn_player":"Аудіо, YouTube і загрузка","wn_p1":"Натискання на квадрат обкладинки тепер ставить аудіо на паузу й відновлює, а права кнопка миші на аудіоекрані відкриває те саме меню, що й на відео.","wn_p2":"Потоки YouTube тепер ідуть у сумісному форматі H.264 1080p, тож картинка лишається стабільною, поки звук продовжується.","wn_p3":"Посилання тепер показують велике коло загрузки по центру з написом «Відкриваю посилання...», поки YouTube його розпізнає.","wn_subtitles":"Дошка й Настройки","wn_s1":"Редактор дошки має сталу широку ширину під вісім кнопок з кожного боку, а центральна група лишається точно по центру.","wn_s2":"Заголовок вікна налаштувань тепер відповідає вибраній мові, а не завжди «Reyna Settings».","wn_s3":"Недоступні дії затемнені й не натискаються: запис для віддалених посилань, а також субтитри, кадри, колір і знімок для аудіо.","wn_settings":"Випуск","wn_f1":"Версія 0.1.31 опублікована в публічній стрічці оновлень для вбудованого оновлювача.","wn_f2":"Усі 60 мов інтерфейсу отримали новий текст «Що нового».","wn_f3":"Активна обліковка, теми й власне розташування дошки зберігаються."});
+  Object.assign(I18N.pl, {"about_version":"0.1.31","whats_sub":"Reyna 0.1.31","whats_date":"v0.1.31 · 21 grudnia 2026","wn_player":"Dźwięk, YouTube i wczytywanie","wn_p1":"Kliknięcie kwadratu okładki wstrzymuje i wznawia dźwięk, a prawy przycisk na ekranie audio otwiera to samo menu co na wideo.","wn_p2":"Filmy z YouTube używają teraz zgodnego formatu H.264 1080p, więc obraz pozostaje stabilny, gdy dźwięk gra dalej.","wn_p3":"Linki pokazują teraz duże kółko wczytywania na środku z podpisem „Otwieranie linku...”, gdy YouTube rozpoznaje film.","wn_subtitles":"Panel i ustawienia","wn_s1":"Edytor panelu ma stałą szeroką szerokość na osiem przycisków z każdej strony, a środkowa grupa zawsze zostaje dokładnie na środku.","wn_s2":"Tytuł okna ustawień zależy teraz od wybranego języka, zamiast zawsze brzmieć „Reyna Settings”.","wn_s3":"Niedostępne działania są przyciemnione i nie można ich wybrać: nagrywanie dla linków zdalnych oraz napisy, kadry, kolor i zrzut dla audio.","wn_settings":"Wydanie","wn_f1":"Wersja 0.1.31 jest opublikowana w publicznym kanale aktualizacji dla wbudowanego aktualizatora.","wn_f2":"Wszystkie 60 języków interfejsu otrzymały nowy tekst „Co nowego”.","wn_f3":"Aktywny profil, motywy i własny układ panelu zostają zachowane."});
+
   Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates' });
   Object.assign(I18N.uk, { style_glass: 'Скло', style_glass_d2: 'Темні скляні плитки' });
   Object.assign(I18N.pl, { style_glass: 'Szkło', style_glass_d2: 'Ciemne szklane płytki' });
@@ -38919,6 +38923,17 @@
     $$('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
     $$('[data-i18n-tip]').forEach((n) => { n.setAttribute('data-tip', t(n.getAttribute('data-i18n-tip'))); });
     $$('[data-i18n-ph]').forEach((n) => { n.placeholder = t(n.getAttribute('data-i18n-ph')); });
+    if (IS_SETTINGS_WINDOW) syncSettingsWindowTitle();
+  }
+  function syncSettingsWindowTitle() {
+    const title = t('settings') + ' · Reyna';
+    document.title = title;
+    if (appWindow && typeof appWindow.setTitle === 'function') {
+      try {
+        const res = appWindow.setTitle(title);
+        if (res && typeof res.catch === 'function') res.catch(() => {});
+      } catch {}
+    }
   }
   function setMode(mode) {
     currentMode = mode;
@@ -39381,7 +39396,8 @@
     P.speed = 1;
     P.view = null; P.videoW = 0; P.videoH = 0;
     subStyle.delay = 0;
-    const spinner = $('#pSpinner'); if (spinner) spinner.hidden = !isRemote;
+    if (isRemote) showPlayerSpinner(t('url_opening'));
+    else showPlayerSpinner('', 160);
     $('#pEmpty').hidden = true;
     updatePlayerChrome();
     updatePlayIcon();
@@ -39399,7 +39415,7 @@
       applyDisplayView();
     } catch (e) {
       P.loading = false;
-      const spinner = $('#pSpinner'); if (spinner) spinner.hidden = true;
+      hidePlayerSpinner(true);
       toast(esc(t('play_failed') + ': ' + String(e)));
     }
   }
@@ -39546,6 +39562,8 @@
   }
   async function leavePlayer() {
     dismissResumeNotice();
+    P.loading = false;
+    hidePlayerSpinner(true);
     saveProgress(true);
     let wasFull = !!P.isFs;
     let wasMax = false;
@@ -39590,6 +39608,7 @@
     const ao = $('#audioOnly');
     if (ao) ao.hidden = true;
     if (isAudio) renderAudioOnly();
+    updateToolbarAvailability();
     document.title = name + ' · Reyna';
   }
   function updatePlayIcon() {
@@ -39719,8 +39738,7 @@
       else if (p.event === 'end-file' && p.reason === 'eof') onEndFile();
       else if (p.event === 'end-file' && p.reason === 'error') {
         P.loading = false;
-        const spinner = document.getElementById('pSpinner');
-        if (spinner) spinner.hidden = true;
+        hidePlayerSpinner(true);
         toast(esc(t('play_failed')));
       }
     }).catch(() => {});
@@ -39764,13 +39782,16 @@
         if (!$('#tracksPop').hidden) renderTracksPop();
         break;
       case 'current-tracks/sub': { const prevSid = P.sid; P.sid = data && data.id ? data.id : null; updateCC(); if (prevSid !== P.sid) syncSubDelayForCurrent(); break; }
-      case 'paused-for-cache': $('#pSpinner').hidden = !data; break;
+      case 'paused-for-cache':
+        if (data) showPlayerSpinner(P.loading ? t('url_opening') : '');
+        else if (!P.loading) hidePlayerSpinner(false);
+        break;
       default: break;
     }
   }
   async function onFileLoaded() {
     P.loading = false;
-    $('#pSpinner').hidden = true;
+    hidePlayerSpinner(false);
     try {
       const info = await invoke('mpv_get_info');
       if (info && typeof info === 'object') {
@@ -39802,6 +39823,7 @@
     renderTracksPop(); renderQueue();
     const item = P.file;
     if (item && !P.paused) saveProgress(true);
+    scheduleIdle();
   }
   function onEndFile() {
     if (!P.file) return;
@@ -39853,6 +39875,32 @@
     clearTimeout(osdTimer);
     osdTimer = setTimeout(() => { node.hidden = true; }, 1200);
   }
+  let playerSpinnerTimer = 0;
+  function showPlayerSpinner(label, delay = 0) {
+    const node = $('#pSpinner');
+    if (!node) return;
+    const text = String(label || '');
+    clearTimeout(playerSpinnerTimer);
+    const show = () => {
+      const tx = $('#pSpinnerText');
+      if (tx) { tx.textContent = text; tx.hidden = !text; }
+      const aria = text || t('url_opening');
+      node.setAttribute('aria-label', aria);
+      node.setAttribute('aria-valuetext', aria);
+      node.classList.remove('is-out');
+      node.hidden = false;
+    };
+    if (delay > 0) playerSpinnerTimer = setTimeout(show, delay);
+    else show();
+  }
+  function hidePlayerSpinner(immediate = true) {
+    clearTimeout(playerSpinnerTimer);
+    const node = $('#pSpinner');
+    if (!node) return;
+    if (immediate) { node.hidden = true; node.classList.remove('is-out'); return; }
+    node.classList.add('is-out');
+    playerSpinnerTimer = setTimeout(() => { node.hidden = true; node.classList.remove('is-out'); }, 170);
+  }
   function anyOverlayOpen() {
     return !$('#queuePanel').hidden || !$('#tracksPop').hidden || !$('#speedMenu').hidden || !$('#ccMenu').hidden || !$('#moreMenu').hidden || !$('#ctxMenu').hidden || !$('#qItemMenu').hidden || !$('#snapMenu').hidden || $('#modalRoot').children.length > 0;
   }
@@ -39861,8 +39909,8 @@
     pv.classList.remove('ui-idle');
     clearTimeout(P.idleTimer);
     if (!P.active) return;
-    if (P.paused || anyOverlayOpen()) return;
-    P.idleTimer = setTimeout(() => { if (P.active && !P.paused && !anyOverlayOpen()) pv.classList.add('ui-idle'); }, 650);
+    if (P.paused || P.loading || anyOverlayOpen()) return;
+    P.idleTimer = setTimeout(() => { if (P.active && !P.paused && !P.loading && !anyOverlayOpen()) pv.classList.add('ui-idle'); }, 650);
   }
   function scheduleIdle() { wakeUi(); }
   function openPopoverNode(n) {
@@ -40092,24 +40140,28 @@
     const view = layoutView();
     const loopOn = P.loop !== 'off';
     const pausedNow = P.paused || P.ended;
-    const mi = (icon, label, act, cls = '', key = '', disabled = false) => `<button class="menu-item${disabled ? ' is-disabled' : ''}" data-act="${act}" ${disabled ? 'disabled' : ''}><svg class="mi-ic${cls ? ' ' + cls : ''}"><use href="#${icon}"/></svg><span>${esc(label)}</span>${key ? `<span class="mi-key">${esc(key)}</span>` : ''}</button>`;
+    const audioNow = mediaIsAudio(P.file);
+    const remoteNow = mediaIsRemote(P.file);
+    const canRecord = !!P.file && (!remoteNow || !!P.recording);
+    const canFrame = !!P.file && !audioNow;
+    const mi = (icon, label, act, cls = '', key = '', disabled = false) => `<button class="menu-item${disabled ? ' is-disabled' : ''}" type="button" data-act="${act}" ${disabled ? 'disabled aria-disabled="true"' : ''}><svg class="mi-ic${cls ? ' ' + cls : ''}"><use href="#${icon}"/></svg><span>${esc(label)}</span>${key ? `<span class="mi-key">${esc(key)}</span>` : ''}</button>`;
     node.innerHTML = `
       ${mi(pausedNow ? 'i-play' : 'i-pause', pausedNow ? t('play') : t('pause'), 'ctx-play', '', 'Space')}
       ${mi('i-prev', t('previous'), 'ctx-prev', '', 'Shift + P', !canStepQueue(-1))}
       ${mi('i-next', t('next'), 'ctx-next', '', 'Shift + N', !canStepQueue(1))}
       <div class="menu-sep"></div>
-      ${mi('i-record', P.recording ? t('record_stop') : t('record_start'), 'ctx-record', 'rec')}
+      ${mi('i-record', P.recording ? t('record_stop') : t('record_start'), 'ctx-record', 'rec', '', !canRecord)}
       ${mi(P.isFs ? 'i-fs-exit' : 'i-fullscreen', P.isFs ? t('restore_window') : t('fullscreen'), 'ctx-fs', '', 'F')}
       <div class="menu-sep"></div>
       ${mi('i-volume', t('tracks'), 'ctx-tracks', '', 'T')}
-      ${mi('i-cc', t('subtitles'), 'ctx-cc', '', 'C')}
-      ${mi('i-spot-in', t('original_size'), 'ctx-orig')}
+      ${mi('i-cc', t('subtitles'), 'ctx-cc', '', 'C', audioNow)}
+      ${mi('i-spot-in', t('original_size'), 'ctx-orig', '', '', audioNow)}
       ${mi('i-sliders', t('extras_menu'), 'ctx-tools')}
       ${mi('i-gear', t('settings'), 'ctx-settings')}
       <div class="menu-sep"></div>
-      <button class="menu-item" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span><span class="mi-key">R</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
-      ${mi('i-copy', t('copy_frame'), 'ctx-copy', '', 'Ctrl + C')}
-      ${mi('i-camera', t('save_frame'), 'ctx-snap', '', 'Ctrl + S')}
+      <button class="menu-item" type="button" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span><span class="mi-key">R</span>${loopOn ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>
+      ${mi('i-copy', t('copy_frame'), 'ctx-copy', '', 'Ctrl + C', !canFrame)}
+      ${mi('i-camera', t('save_frame'), 'ctx-snap', '', 'Ctrl + S', !canFrame)}
       <div class="menu-sep"></div>
       ${mi('i-mini', t('mini_player'), 'ctx-mini')}
       ${mi('i-info', t('media_info'), 'ctx-info')}
@@ -40594,8 +40646,16 @@
   // ---------------------------------------------------------------- audio only, mini player and ticks
   let audioTab = 'queue';
 
+  function mediaIsAudio(item) {
+    const it = item || P.file;
+    return !!(it && (it.kind === 'audio' || audioOnlyPath === it.path));
+  }
+  function mediaIsRemote(item) {
+    const it = item || P.file;
+    return !!(it && (it.isUrl || /^https?:/i.test(it.path || '')));
+  }
   function isAudioMode() {
-    return !!(P.file && (P.file.kind === 'audio' || audioOnlyPath === P.file.path) && $('#playerView').classList.contains('audio-mode'));
+    return !!(P.file && mediaIsAudio(P.file) && $('#playerView').classList.contains('audio-mode'));
   }
   function canSpotlight() {
     const w = window.innerWidth, h = window.innerHeight;
@@ -41062,14 +41122,18 @@
         if (P.active) toggleFullscreen();
       });
     }
-    const surface = $('#videoSurface');
-    let clickTimer = null;
-    surface.addEventListener('click', (e) => {
-      if (e.button !== 0) return;
-      if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; toggleFullscreen(); return; }
-      clickTimer = setTimeout(() => { clickTimer = null; if (P.active) togglePlay(); }, 210);
-    });
-    surface.addEventListener('contextmenu', (e) => { e.preventDefault(); if (P.file) showContextMenu(e.clientX, e.clientY); });
+    const bindStageInput = (node) => {
+      if (!node) return;
+      let clickTimer = null;
+      node.addEventListener('click', (e) => {
+        if (e.button !== 0) return;
+        if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; toggleFullscreen(); return; }
+        clickTimer = setTimeout(() => { clickTimer = null; if (P.active) togglePlay(); }, 210);
+      });
+      node.addEventListener('contextmenu', (e) => { e.preventDefault(); if (P.file) showContextMenu(e.clientX, e.clientY); });
+    };
+    bindStageInput($('#videoSurface'));
+    bindStageInput($('#audioStage'));
 
     // seek bar
     const seekBar = $('#seekBar');
@@ -41206,7 +41270,7 @@
           break;
         }
         case 'more-info': case 'ctx-info': closePopovers(); showMediaInfo(); break;
-        case 'more-snap': case 'ctx-snap': case 'snap-save': closePopovers(); takeSnapshot(); break;
+        case 'more-snap': case 'ctx-snap': case 'snap-save': closePopovers(); if (!mediaIsAudio(P.file)) takeSnapshot(); break;
         case 'snap-copy': closePopovers(); copyFrame(); break;
         case 'more-folder': case 'ctx-folder': closePopovers(); if (P.file) invoke('open_in_explorer', { path: P.file.path }).catch(() => {}); break;
         case 'more-mini': case 'ctx-mini': closePopovers(); enterMiniPlayer(); break;
@@ -41215,16 +41279,16 @@
         case 'ctx-settings': closePopovers(); openSettings('general'); break;
         case 'more-loop': P.loop = P.loop === 'off' ? 'all' : 'off'; renderQueue(); renderMoreMenu(); osd(t(P.loop === 'all' ? 'loop_all' : 'loop_off')); break;
         case 'ctx-loop-toggle': P.loop = P.loop === 'off' ? 'all' : 'off'; renderQueue(); closePopovers(); osd(t(P.loop === 'all' ? 'loop_all' : 'loop_off')); break;
-        case 'ctx-copy': closePopovers(); copyFrame(); break;
+        case 'ctx-copy': closePopovers(); if (!mediaIsAudio(P.file)) copyFrame(); break;
         case 'ctx-play': closePopovers(); togglePlay(); break;
         case 'ctx-stop': closePopovers(); stopPlayback(); break;
         case 'ctx-prev': closePopovers(); nextTrack(-1); break;
         case 'ctx-next': closePopovers(); nextTrack(1); break;
-        case 'ctx-record': closePopovers(); toggleRecording(); break;
+        case 'ctx-record': closePopovers(); if (P.file && (!mediaIsRemote(P.file) || P.recording)) toggleRecording(); break;
         case 'ctx-fs': closePopovers(); toggleFullscreen(); break;
         case 'ctx-tracks': closePopovers(); { const b = $('#tracksBtn'); if (b) b.click(); } break;
-        case 'ctx-cc': closePopovers(); { const b = $('#ccBtn'); if (b) b.click(); } break;
-        case 'ctx-orig': closePopovers(); originalVideoSize(); break;
+        case 'ctx-cc': closePopovers(); if (!mediaIsAudio(P.file)) { const b = $('#ccBtn'); if (b) b.click(); } break;
+        case 'ctx-orig': closePopovers(); if (!mediaIsAudio(P.file)) originalVideoSize(); break;
         case 'ctx-tools': closePopovers(); showToolsDialog(); break;
         case 'ctx-open': closePopovers(); openFileDialog(); break;
         case 'ctx-leave': closePopovers(); leavePlayer(); break;
@@ -41832,6 +41896,20 @@
     if (['mini-player', 'loop', 'media-info', 'originalsize', 'copyframe', 'record', 'tools', 'settings', 'openfile'].includes(id)) return ensureExtraTbButton(id);
     return null;
   }
+  function updateToolbarAvailability() {
+    const audioNow = mediaIsAudio();
+    const remoteNow = mediaIsRemote();
+    const setDisabled = (id, off) => {
+      const el = tbBarEl(id);
+      if (!el) return;
+      el.disabled = !!off;
+      el.classList.toggle('is-unavailable', !!off);
+      if (off) el.setAttribute('aria-disabled', 'true');
+      else el.removeAttribute('aria-disabled');
+    };
+    ['cc', 'snapshot', 'originalsize', 'copyframe'].forEach((id) => setDisabled(id, audioNow));
+    setDisabled('record', remoteNow && !P.recording);
+  }
   function applyToolbarCustomization() {
     const layout = tbNormalizeLayout(tbProfileLayout(settings.toolbarPreset || 'default'));
     const clusters = {
@@ -42354,7 +42432,6 @@
     const url = input ? input.value.trim() : '';
     if (!/^https?:\/\/\S+$/i.test(url)) { toast(esc(t('url_failed'))); return; }
     closeModalImmediate();
-    osd(t('url_opening'));
     playUrl(url).catch((err) => toast(esc(t('url_failed') + ': ' + String(err || ''))));
   }
   function showTrimDialog() {

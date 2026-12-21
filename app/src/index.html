@@ -329,7 +329,10 @@
       </header>
 
       <div class="p-osd" id="pOsd" hidden></div>
-      <div class="p-spinner" id="pSpinner" hidden></div>
+      <div class="p-spinner" id="pSpinner" hidden role="progressbar" aria-label="Loading" aria-valuetext="Loading">
+        <span class="p-spinner-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="p-spinner-track" cx="32" cy="32" r="27"/><circle class="p-spinner-arc" cx="32" cy="32" r="27"/></svg></span>
+        <span class="p-spinner-text" id="pSpinnerText" hidden></span>
+      </div>
 
       <div class="p-bottom" id="pBottom">
         <div class="timerow"><span class="time" id="timePos">00:00</span><span class="time total" id="timeDur">00:00</span></div>

@@ -700,7 +700,7 @@ fn open_settings_window(app: AppHandle, page: Option<String>) -> Result<(), Stri
     }
     let url = tauri::WebviewUrl::App(format!("index.html?window=settings&page={target_page}").into());
     let builder = tauri::WebviewWindowBuilder::new(&app, "settings", url)
-        .title("Reyna Settings")
+        .title("Reyna")
         .inner_size(1120.0, 760.0)
         .min_inner_size(860.0, 600.0)
         .resizable(true)

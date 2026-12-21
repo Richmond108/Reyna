@@ -221,7 +221,24 @@ html[data-mode="player"] body { background: transparent; }
 .skip-btn .ic { width: 26px; height: 26px; }
 .p-empty { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgb(255 255 255 / .8); font-size: 14px; }
 .p-osd { position: absolute; top: 84px; right: 24px; z-index: 25; padding: 8px 14px; border-radius: 10px; background: rgb(12 12 18 / .82); color: #fff; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; backdrop-filter: blur(10px); animation: fadeIn .14s ease-out; }
-.p-spinner { position: absolute; left: 50%; top: 50%; z-index: 15; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .22); border-top-color: #fff; animation: spin .8s linear infinite; }
+.p-spinner { position: absolute; inset: 0; z-index: 19; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; pointer-events: none; transition: opacity .16s ease, transform .16s ease; }
+.p-spinner[hidden] { display: none; }
+.p-spinner.is-out { opacity: 0; transform: scale(.96); }
+.p-spinner-ring { width: 64px; height: 64px; display: block; flex: none; filter: drop-shadow(0 8px 22px rgb(0 0 0 / .46)); }
+.p-spinner-ring svg { width: 100%; height: 100%; display: block; animation: pSpinnerSpin 1.05s linear infinite; }
+.p-spinner-track { fill: none; stroke: rgb(255 255 255 / .2); stroke-width: 4; }
+.p-spinner-arc { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; animation: pSpinnerDash 1.55s ease-in-out infinite; }
+.p-spinner-text { max-width: min(72vw, 340px); font-size: 12.5px; line-height: 17px; font-weight: 600; color: rgb(255 255 255 / .9); text-align: center; text-shadow: 0 1px 6px rgb(0 0 0 / .74); }
+@keyframes pSpinnerSpin { to { transform: rotate(360deg); } }
+@keyframes pSpinnerDash {
+  0% { stroke-dasharray: 24 146; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 104 146; stroke-dashoffset: -28; }
+  100% { stroke-dasharray: 24 146; stroke-dashoffset: -169.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-spinner-ring svg { animation: none; transform: rotate(-90deg); }
+  .p-spinner-arc { animation: none; stroke-dasharray: 112 146; }
+}
 .player.ui-idle .p-top, .player.ui-idle .p-bottom, .player.ui-idle .p-scrim, .player.ui-idle .resume-note { opacity: 0; pointer-events: none; }
 .player.ui-idle .p-bottom { transform: translateY(8px); }
 .player.ui-idle { cursor: none; }
@@ -3467,16 +3484,8 @@ html.settings-window.is-maximized #settingsView {
   box-shadow: none !important;
 }
 
-/* Customize board: compact centered editor bar so groups do not drift far apart. */
-.ct-dlg { width: min(900px, calc(100vw - 24px)) !important; }
-.ct-dlg .ct-editbar {
-  width: max-content;
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  grid-template-columns: auto auto auto;
-  column-gap: 8px;
-}
+/* Customize board: fixed full-width board sized for eight buttons per side. */
+.ct-dlg { width: min(1040px, calc(100vw - 24px)) !important; }
 .ct-dlg .ct-zone.c { min-width: 0; }
 .ao-controls-left { min-width: 0; display: flex; align-items: center; gap: 16px; }
 .ao-controls-left .ao-nowid { flex: 1 1 auto; }
