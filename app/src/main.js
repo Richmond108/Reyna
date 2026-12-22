@@ -40677,7 +40677,6 @@
       ${mi(pausedNow ? 'i-play' : 'i-pause', pausedNow ? t('play') : t('pause'), 'ctx-play', '', 'Space')}
       ${mi('i-prev', t('previous'), 'ctx-prev', '', 'Shift + P', !canStepQueue(-1))}
       ${mi('i-next', t('next'), 'ctx-next', '', 'Shift + N', !canStepQueue(1))}
-      ${ytNow ? `<button class="menu-item" type="button" data-act="ctx-quality"><svg class="mi-ic"><use href="#i-quality"/></svg><span>${esc(t('compress_quality') + ': ' + qLabel)}</span></button>` : ''}
       <div class="menu-sep"></div>
       ${mi(P.recording ? 'i-stop' : 'i-record', P.recording ? t('record_stop') : t('record_start'), 'ctx-record', 'rec', '', !canRecord)}
       ${mi(P.isFs ? 'i-fs-exit' : 'i-fullscreen', P.isFs ? t('restore_window') : t('fullscreen'), 'ctx-fs', '', 'F')}
@@ -40685,8 +40684,9 @@
       <div class="menu-sep"></div>
       ${mi('i-volume', t('tracks'), 'ctx-tracks', '', 'T')}
       ${mi('i-cc', t('subtitles'), 'ctx-cc', '', 'C', audioNow || gifNow)}
-      ${mi('i-gear', t('settings'), 'ctx-settings')}
       ${mi('i-sliders', t('extras_menu'), 'ctx-tools')}
+      ${ytNow ? `<button class="menu-item" type="button" data-act="ctx-quality"><svg class="mi-ic"><use href="#i-quality"/></svg><span>${esc(t('compress_quality') + ': ' + qLabel)}</span></button>` : ''}
+      ${mi('i-gear', t('settings'), 'ctx-settings')}
       <div class="menu-sep"></div>
       <button class="menu-item${loopOn ? ' is-on' : ''}" type="button" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span><svg class="mi-check"><use href="#i-check"/></svg><span class="mi-key">R</span></button>
       ${mi('i-copy', t('copy_frame'), 'ctx-copy', '', 'Ctrl + C', !canFrame)}
