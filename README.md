@@ -8,6 +8,35 @@ HTML/CSS/JavaScript.
 
 Version 0.1.34 (Alpha) · Windows x64
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/01_home.png" alt="Home with an empty library and supported formats" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/02_video_player.png" alt="Video player with clean controls" width="100%"></td>
+  </tr>
+  <tr>
+    <td>Home with an empty library and supported formats</td>
+    <td>Video player with clean controls</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/03_music_player.png" alt="Music mode with clean controls" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/04_languages.png" alt="Settings language menu with 60 languages" width="100%"></td>
+  </tr>
+  <tr>
+    <td>Music mode with clean controls</td>
+    <td>Settings language menu with 60 languages</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/05_appearance.png" alt="Appearance themes with Plum selected" width="100%"></td>
+    <td width="50%"><img src="docs/screenshots/06_subtitles.png" alt="Subtitle settings with live preview" width="100%"></td>
+  </tr>
+  <tr>
+    <td>Appearance themes with Plum selected</td>
+    <td>Subtitle settings with live preview</td>
+  </tr>
+</table>
+
 ## Features at a glance
 
 - Local video and audio playback with mpv (hardware decoding where available),
