@@ -100,6 +100,25 @@ fn window_hwnd_u32(_window: &WebviewWindow) -> Result<u32, String> {
     Err("mpv --wid embedding is currently implemented for Windows only".into())
 }
 
+/// Enable or clear the mini player aspect ratio lock on the current window.
+#[tauri::command]
+fn set_window_aspect(window: WebviewWindow, ratio: Option<f64>) -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        let hwnd = window
+            .hwnd()
+            .map_err(|e| format!("failed to get window HWND: {e}"))?
+            .0 as isize as windows_sys::Win32::Foundation::HWND;
+        miniwin::install(hwnd);
+        miniwin::set_aspect(ratio);
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = (window, ratio);
+    }
+    Ok(())
+}
+
 fn with_mpv<F>(state: &State<'_, AppState>, f: F) -> Result<Value, String>
 where
     F: FnOnce(&MpvController) -> Result<Value, String>,
@@ -193,6 +212,18 @@ fn ytdl_format_for(quality: Option<&str>) -> String {
             .filter(|h| (144..=4320).contains(h))
             .unwrap_or(1080),
     };
+    // Prefer YouTube HLS H.264 video when it exists (up to 1080p). Each HLS segment has its
+    // own URL, while the DASH fragmented MP4 makes mpv send a burst of around a hundred
+    // range requests to one signed URL after a seek. YouTube answers that burst with HTTP 401
+    // and mpv then drops the video stream as EOF while audio keeps playing. DASH H.264 and
+    // other formats stay as fallbacks for videos without HLS variants.
+    let hls = if height <= 1080 {
+        format!(
+            "bestvideo[height<=?{height}][vcodec^=avc1][protocol^=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][vcodec^=avc1][protocol^=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/"
+        )
+    } else {
+        String::new()
+    };
     let avc = if height <= 1080 {
         format!(
             "bestvideo[height<=?{height}][vcodec^=avc1][protocol!*=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][vcodec^=avc1][protocol!*=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/"
@@ -201,7 +232,7 @@ fn ytdl_format_for(quality: Option<&str>) -> String {
         String::new()
     };
     format!(
-        "{avc}bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio/best[height<=?{height}]/best"
+        "{hls}{avc}bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio/best[height<=?{height}]/best"
     )
 }
 
@@ -510,6 +541,100 @@ mod pipwin {
     }
 }
 
+/// Locks the main window to the active video aspect ratio while the mini player is open.
+#[cfg(windows)]
+mod miniwin {
+    use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+    use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
+    use windows_sys::Win32::UI::Shell::{DefSubclassProc, SetWindowSubclass};
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        GetClientRect, GetWindowRect, WMSZ_BOTTOM, WMSZ_BOTTOMLEFT, WMSZ_BOTTOMRIGHT, WMSZ_LEFT,
+        WMSZ_RIGHT, WMSZ_TOP, WMSZ_TOPLEFT, WMSZ_TOPRIGHT, WM_SIZING,
+    };
+
+    const SUBCLASS_ID: usize = 0x52594E41;
+    static ASPECT_BITS: AtomicU64 = AtomicU64::new(0);
+    static INSTALLED: AtomicBool = AtomicBool::new(false);
+
+    pub fn set_aspect(ratio: Option<f64>) {
+        let bits = match ratio {
+            Some(r) if r.is_finite() && r > 0.05 && r < 20.0 => r.to_bits(),
+            _ => 0,
+        };
+        ASPECT_BITS.store(bits, Ordering::Relaxed);
+    }
+
+    pub fn install(hwnd: HWND) {
+        if INSTALLED.swap(true, Ordering::Relaxed) {
+            return;
+        }
+        let ok = unsafe { SetWindowSubclass(hwnd, Some(subclass_proc), SUBCLASS_ID, 0) };
+        if ok == 0 {
+            INSTALLED.store(false, Ordering::Relaxed);
+        }
+    }
+
+    unsafe extern "system" fn subclass_proc(
+        hwnd: HWND,
+        msg: u32,
+        wparam: WPARAM,
+        lparam: LPARAM,
+        _id: usize,
+        _data: usize,
+    ) -> LRESULT {
+        if msg == WM_SIZING && lparam != 0 {
+            let bits = ASPECT_BITS.load(Ordering::Relaxed);
+            if bits != 0 {
+                let aspect = f64::from_bits(bits);
+                if aspect.is_finite() && aspect > 0.05 && aspect < 20.0 {
+                    constrain(hwnd, lparam as *mut RECT, wparam as u32, aspect);
+                }
+            }
+        }
+        DefSubclassProc(hwnd, msg, wparam, lparam)
+    }
+
+    unsafe fn constrain(hwnd: HWND, rect: *mut RECT, edge: u32, aspect: f64) {
+        let mut wr: RECT = std::mem::zeroed();
+        let mut cr: RECT = std::mem::zeroed();
+        if GetWindowRect(hwnd, &mut wr) == 0 || GetClientRect(hwnd, &mut cr) == 0 {
+            return;
+        }
+        let mx = ((wr.right - wr.left) - (cr.right - cr.left)).max(0) as f64;
+        let my = ((wr.bottom - wr.top) - (cr.bottom - cr.top)).max(0) as f64;
+        let rect = &mut *rect;
+        let ow = (rect.right - rect.left).max(1) as f64;
+        let oh = (rect.bottom - rect.top).max(1) as f64;
+        let cw = (ow - mx).max(1.0);
+        let ch = (oh - my).max(1.0);
+        match edge {
+            WMSZ_LEFT | WMSZ_RIGHT => {
+                let nh = (cw / aspect).round().max(1.0) + my;
+                let cy = (rect.top as f64 + rect.bottom as f64) / 2.0;
+                let top = (cy - nh / 2.0).round() as i32;
+                rect.top = top;
+                rect.bottom = top + nh.round() as i32;
+            }
+            WMSZ_TOP | WMSZ_BOTTOM => {
+                let nw = (ch * aspect).round().max(1.0) + mx;
+                let cx = (rect.left as f64 + rect.right as f64) / 2.0;
+                let left = (cx - nw / 2.0).round() as i32;
+                rect.left = left;
+                rect.right = left + nw.round() as i32;
+            }
+            WMSZ_TOPLEFT | WMSZ_TOPRIGHT => {
+                let nh = (cw / aspect).round().max(1.0) + my;
+                rect.top = rect.bottom - nh.round() as i32;
+            }
+            WMSZ_BOTTOMLEFT | WMSZ_BOTTOMRIGHT => {
+                let nh = (cw / aspect).round().max(1.0) + my;
+                rect.bottom = rect.top + nh.round() as i32;
+            }
+            _ => {}
+        }
+    }
+}
+
 #[cfg(windows)]
 fn tauri_window_hwnd(window: &WebviewWindow) -> Result<windows_sys::Win32::Foundation::HWND, String> {
     let h = window.hwnd().map_err(|e| e.to_string())?;
@@ -673,10 +798,37 @@ impl UpdateProgress {
     }
 }
 
+/// Pass the active app theme and language to the update installer UI.
+fn clean_update_token(value: Option<String>, fallback: &str) -> String {
+    let text = value.unwrap_or_default();
+    let cleaned: String = text
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_')
+        .take(32)
+        .collect();
+    if cleaned.is_empty() {
+        fallback.to_string()
+    } else {
+        cleaned
+    }
+}
+
+fn write_update_theme(theme: Option<String>, language: Option<String>) {
+    let t = clean_update_token(theme, "ion");
+    let l = clean_update_token(language, "en");
+    let path = std::env::temp_dir().join("ReynaUpdateTheme.txt");
+    let _ = std::fs::write(path, format!("{}\n{}\n", t, l));
+}
+
 /// Download and install the available signed update from GitHub.
 #[tauri::command(async)]
-async fn install_update(app: AppHandle) -> Result<(), String> {
+async fn install_update(
+    app: AppHandle,
+    theme: Option<String>,
+    language: Option<String>,
+) -> Result<(), String> {
     use tauri_plugin_updater::UpdaterExt;
+    write_update_theme(theme, language);
     let updater = app
         .updater_builder()
         .target("windows-x86_64-nsis")
@@ -1354,6 +1506,7 @@ pub fn run() {
             mpv_set_prop,
             mpv_simple_command,
             set_close_to_tray,
+            set_window_aspect,
             open_new_instance,
             copy_image_to_clipboard,
             copy_frame_to_clipboard,

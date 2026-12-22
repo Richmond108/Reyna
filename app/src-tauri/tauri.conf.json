@@ -73,7 +73,13 @@
       },
       "nsis": {
         "installMode": "currentUser",
-        "languages": ["English"]
+        "languages": ["English"],
+        "template": "nsis/installer.nsi",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "headerImage": "nsis/images/header.bmp",
+        "uninstallerHeaderImage": "nsis/images/header.bmp",
+        "sidebarImage": "nsis/images/sidebar.bmp"
       }
     }
   }

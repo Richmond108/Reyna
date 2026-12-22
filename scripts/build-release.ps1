@@ -11,6 +11,9 @@ if (-not (Test-Path $pwPath)) { Write-Output 'FATAL: missing .updater-key-passwo
 $env:TAURI_SIGNING_PRIVATE_KEY = ([IO.File]::ReadAllText($keyPath)).Trim()
 $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = ([IO.File]::ReadAllText($pwPath)).Trim()
 $env:CARGO_BUILD_JOBS = '2'
+$uiBuild = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'build-setup-ui.ps1') 2>&1
+$uiBuild | ForEach-Object { Write-Output $_ }
+if ($LASTEXITCODE -ne 0) { exit 1 }
 $wnCheck = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'check-whatsnew.ps1') 2>&1
 $wnCheck | ForEach-Object { Write-Output $_ }
 if ($LASTEXITCODE -ne 0) { exit 1 }

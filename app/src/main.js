@@ -87,7 +87,7 @@
       resume_label: 'Remember position', resume_desc: 'When you reopen a video you did not finish',
       resume_always: 'Continue', resume_always_d: 'Starts at the saved time.',
       resume_ask: 'Ask every time', resume_ask_d: 'Offers to resume when a saved file reopens.',
-      resume_never: 'Never', resume_never_d: 'Starts every file from the beginning.', resume_notice: 'Resumed at {t}', resume_from_start: 'From start',
+      resume_never: 'Never', resume_never_d: 'Starts every file from the beginning.',
       skip_label: 'Skip step', skip_desc: 'Used by the skip buttons and J / L keys',
       quit_label: 'Close player', quit_desc: 'When the queue ends.',
       style_label: 'Control style', style_desc: 'How buttons on the player bar look',
@@ -268,7 +268,7 @@
       resume_label: 'Збереження часу', resume_desc: 'Коли знову відкриваєте недодивлений файл',
       resume_always: 'Продовжувати', resume_always_d: 'Починає з того часу, де зупинили відтворення.',
       resume_ask: 'Питати щоразу', resume_ask_d: 'Пропонує продовжити, коли збережений файл відкривається знову.',
-      resume_never: 'Ніколи', resume_never_d: 'Починай кожен файл із початку.', resume_notice: 'Продовжено з {t}', resume_from_start: 'Спочатку',
+      resume_never: 'Ніколи', resume_never_d: 'Починай кожен файл із початку.',
       skip_label: 'Крок переходу', skip_desc: 'Для кнопок переходу та клавіш J / L',
       quit_label: 'Закривати програвач', quit_desc: 'Коли черед закінчиться.',
       style_label: 'Стиль управління', style_desc: 'Як виглядають кнопки на дошці управління',
@@ -300,7 +300,7 @@
       open_files_desc: 'Як саме відкривається новий файл?', same_window: 'Те саме вікно', new_window: 'Нове вікно',
       snap_desc: 'Де зберігатимуться знімки?', window_tray: 'Вікно і трей', tray_label: 'Закривати в лоток',
       tray_desc: 'Відтворення триває, коли вікно закрите; вихід через значок унизу праворуч.',
-      remember_label: 'Пам’ятати розмір і розміщення вікна', remember_desc: 'Відкривається того самого розміру й у тому самому розміщенні.',
+      remember_label: 'Пам’ятати розмір і розміщення вікна', remember_desc: 'Відкривається того самого розміру та в тому самому розміщенні.',
       minitop_label: 'Тримати малограй поверх інших вікон', minitop_desc: 'Малограй лишається поверх інших вікон і тоді, коли ви перемикаєте застосунки.',
       saved_auto: 'Збережено', theme_heading: 'Тло',
       theme_arc: 'Бузковий', theme_arc_d: '',
@@ -585,7 +585,7 @@
     resume_label: 'Збереження часу', resume_desc: 'Коли знову відкриваєте недодивлений файл',
     resume_always: 'Продовжувати', resume_always_d: 'Починає з того часу, де зупинили відтворення.',
     resume_ask: 'Питати щоразу', resume_ask_d: 'Питає, чи продовжити, коли файл відкривається знову.',
-    resume_never: 'Ніколи', resume_never_d: 'Починай кожен файл із початку.', resume_notice: 'Продовжено з {t}', resume_from_start: 'Спочатку',
+    resume_never: 'Ніколи', resume_never_d: 'Починай кожен файл із початку.',
     skip_label: 'Стрибок', skip_desc: 'Для кнопок стрибка та клавіш J / L',
     quit_label: 'Закривати програвач', quit_desc: 'Коли черед закінчиться.',
     style_label: 'Стиль управління', style_desc: 'Як виглядають кнопки на дошці управління',
@@ -617,7 +617,7 @@
     open_files_desc: 'Як саме відкривається новий файл?', same_window: 'Те саме вікно', new_window: 'Нове вікно',
     snap_desc: 'Де зберігатимуться знімки?', window_tray: 'Вікно й лоток', tray_label: 'Закривати в лоток',
     tray_desc: 'Відтворення триває, коли вікно закрите; вихід через значок унизу праворуч.',
-    remember_label: 'Пам’ятати розмір і розміщення вікна', remember_desc: 'Відкривається того самого розміру й у тому самому розміщенні.',
+    remember_label: 'Пам’ятати розмір і розміщення вікна', remember_desc: 'Відкривається того самого розміру та в тому самому розміщенні.',
     minitop_label: 'Тримати малограй поверх інших вікон', minitop_desc: 'Малограй лишається поверх інших вікон і тоді, коли ви перемикаєте додатки.',
     saved_auto: 'Збережено', theme_heading: 'Тло',
     theme_arc: 'Бузковий', theme_arc_d: '',
@@ -880,7 +880,7 @@
     profile_name_title: 'Ім’я обліковки', profile_name_edit: 'Змінити ім’я', profile_name_ph: 'Наприклад, Вечірня', profile_name_desc: 'Ім’я зберігається в обліковці та її файлі.',
     profile_name_empty: 'Введіть ім’я обліковки.', profile_name_reserved: 'Це ім’я зарезервоване.', profile_exists: 'Обліковка з таким ім’ям уже є.',
     profile_created: 'Обліковку збережено', profile_imported: 'Обліковку імпортовано', profile_exported: 'Обліковку збережено у файл', profile_bad_file: 'Це не обліковка Reyna', profile_reset_done: 'Обліковку скинуто', profile_deleted: 'Обліковку видалено', profile_renamed: 'Обліковку перейменовано',
-    profile_reset_confirm: 'Скинути цю обліковку до стандарту? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.', theme_mint: 'М’ятний', theme_mint_d: 'Прохолодна м’ята й аква', theme_emerald: 'Луговий', theme_emerald_d: 'Глибокий зелений луг і лайм', about_changes_view: 'Переглянути зміни'
+    profile_reset_confirm: 'Скинути цю обліковку до звичайної? Інші обліковки лишаться.', profile_delete_confirm: 'Видалити цю обліковку?', profile_default_protected: 'Звичайна обліковка лишається.', theme_mint: 'М’ятний', theme_mint_d: 'Прохолодна м’ята й аква', theme_emerald: 'Луговий', theme_emerald_d: 'Глибокий зелений луг і лайм', about_changes_view: 'Переглянути зміни'
   });
 
   I18N.pl = {
@@ -965,8 +965,6 @@
   "resume_ask_d": "Proponuje wznowienie po ponownym otwarciu zapisanego pliku.",
   "resume_never": "Nigdy",
   "resume_never_d": "Zawsze zaczyna plik od początku.",
-  "resume_notice": "Wznowiono na {t}",
-  "resume_from_start": "Od początku",
   "skip_label": "Krok przeskoku",
   "skip_desc": "Używany przez przyciski przeskoku i klawisze J / L",
   "quit_label": "Zamknij odtwarzacz",
@@ -1677,8 +1675,6 @@
       "resume_ask_d": "Menawarkan untuk melanjutkan saat file tersimpan dibuka lagi.",
       "resume_never": "Jangan",
       "resume_never_d": "Selalu memulai file dari awal.",
-      "resume_notice": "Dilanjutkan dari {t}",
-      "resume_from_start": "Dari awal",
       "skip_label": "Langkah lompat",
       "skip_desc": "Dipakai tombol lompat dan kunci J / L",
       "quit_label": "Tutup pemutar",
@@ -2301,8 +2297,6 @@
       "resume_ask_d": "Bietet das Fortsetzen an, wenn eine gespeicherte Datei erneut geöffnet wird.",
       "resume_never": "Nie",
       "resume_never_d": "Startet jede Datei von Anfang an.",
-      "resume_notice": "Bei {t} fortgesetzt",
-      "resume_from_start": "Von vorn",
       "skip_label": "Sprungweite",
       "skip_desc": "Für die Sprungtasten und die Tasten J / L",
       "quit_label": "Player schließen",
@@ -2932,8 +2926,6 @@
       "resume_ask_d": "Ofrece reanudar cuando se vuelve a abrir un archivo guardado.",
       "resume_never": "Nunca",
       "resume_never_d": "Empieza todos los archivos desde el principio.",
-      "resume_notice": "Reanudado en {t}",
-      "resume_from_start": "Desde el principio",
       "skip_label": "Paso de salto",
       "skip_desc": "Lo usan los botones de salto y las teclas J / L",
       "quit_label": "Cerrar reproductor",
@@ -3573,8 +3565,6 @@
       "resume_ask_d": "Propose de reprendre lorsqu’un fichier enregistré est rouvert.",
       "resume_never": "Jamais",
       "resume_never_d": "Démarre chaque fichier depuis le début.",
-      "resume_notice": "Reprise à {t}",
-      "resume_from_start": "Depuis le début",
       "skip_label": "Intervalle de saut",
       "skip_desc": "Utilisé par les boutons de saut et les touches J / L",
       "quit_label": "Fermer le lecteur",
@@ -4211,8 +4201,6 @@
       "resume_ask_d": "Chiede se riprendere quando un file salvato viene riaperto.",
       "resume_never": "Mai",
       "resume_never_d": "Inizia sempre ogni file dall'inizio.",
-      "resume_notice": "Ripreso da {t}",
-      "resume_from_start": "Dall'inizio",
       "skip_label": "Salto",
       "skip_desc": "Usato dai pulsanti di salto e dai tasti J / L",
       "quit_label": "Chiudi il lettore",
@@ -4849,8 +4837,6 @@
       "resume_ask_d": "Oferece continuar quando um arquivo salvo é reaberto.",
       "resume_never": "Nunca",
       "resume_never_d": "Inicia sempre do começo.",
-      "resume_notice": "Retomado em {t}",
-      "resume_from_start": "Do início",
       "skip_label": "Intervalo de avanço",
       "skip_desc": "Usado pelos botões de avanço e pelas teclas J / L",
       "quit_label": "Fechar reprodutor",
@@ -5487,8 +5473,6 @@
       "resume_ask_d": "Kayıtlı bir dosya yeniden açıldığında devam etmeyi önerir.",
       "resume_never": "Asla",
       "resume_never_d": "Her dosyayı baştan başlatır.",
-      "resume_notice": "{t} konumundan devam edildi",
-      "resume_from_start": "Baştan",
       "skip_label": "Atlama adımı",
       "skip_desc": "Atlama düğmeleri ve J / L tuşları için kullanılır",
       "quit_label": "Oynatıcıyı kapat",
@@ -6118,8 +6102,6 @@
       "resume_ask_d": "저장된 파일을 다시 열 때 이어 볼지 묻습니다.",
       "resume_never": "안 함",
       "resume_never_d": "항상 처음부터 시작합니다.",
-      "resume_notice": "{t}부터 이어서 재생",
-      "resume_from_start": "처음부터",
       "skip_label": "건너뛰기 간격",
       "skip_desc": "건너뛰기 버튼과 J / L 키에 사용",
       "quit_label": "플레이어 닫기",
@@ -6735,8 +6717,6 @@
       "resume_ask_d": "重新打开已保存的文件时询问是否继续。",
       "resume_never": "从不",
       "resume_never_d": "始终从头开始播放文件。",
-      "resume_notice": "已从 {t} 继续",
-      "resume_from_start": "从头开始",
       "skip_label": "快进步长",
       "skip_desc": "用于快进/快退按钮和 J / L 键",
       "quit_label": "关闭播放器",
@@ -7362,8 +7342,6 @@
       "resume_ask_d": "保存済みのファイルを再度開いたときに、続きから再生するか確認します。",
       "resume_never": "しない",
       "resume_never_d": "すべてのファイルを最初から再生します。",
-      "resume_notice": "{t} から再開しました",
-      "resume_from_start": "最初から",
       "skip_label": "スキップ幅",
       "skip_desc": "スキップボタンと J / L キーで使用します",
       "quit_label": "プレーヤーを閉じる",
@@ -7987,8 +7965,6 @@
       "resume_ask_d": "Biedt aan om verder te gaan wanneer een opgeslagen bestand opnieuw wordt geopend.",
       "resume_never": "Nooit",
       "resume_never_d": "Start elk bestand vanaf het begin.",
-      "resume_notice": "Verder bij {t}",
-      "resume_from_start": "Vanaf begin",
       "skip_label": "Stapgrootte",
       "skip_desc": "Gebruikt door de springknoppen en de toetsen J / L",
       "quit_label": "Speler sluiten",
@@ -8620,8 +8596,6 @@
       "resume_ask_d": "Propõe continuar quando um ficheiro guardado é reaberto.",
       "resume_never": "Nunca",
       "resume_never_d": "Começa sempre todos os ficheiros do início.",
-      "resume_notice": "Retomado em {t}",
-      "resume_from_start": "Do início",
       "skip_label": "Passo de salto",
       "skip_desc": "Utilizado pelos botões de salto e pelas teclas J / L",
       "quit_label": "Fechar reprodutor",
@@ -9258,8 +9232,6 @@
       "resume_ask_d": "Föreslår att fortsätta när en sparad fil öppnas igen.",
       "resume_never": "Aldrig",
       "resume_never_d": "Börjar varje fil från början.",
-      "resume_notice": "Återupptagen vid {t}",
-      "resume_from_start": "Från början",
       "skip_label": "Hoppsteg",
       "skip_desc": "Används av hoppknapparna och tangenterna J / L",
       "quit_label": "Stäng spelaren",
@@ -9889,8 +9861,6 @@
       "resume_ask_d": "Tilbyr å fortsette når en lagret fil åpnes på nytt.",
       "resume_never": "Aldri",
       "resume_never_d": "Starter hver fil fra begynnelsen.",
-      "resume_notice": "Fortsatte på {t}",
-      "resume_from_start": "Fra begynnelsen",
       "skip_label": "Hopplengde",
       "skip_desc": "Brukes av hoppknappene og J / L-tastene",
       "quit_label": "Lukk spilleren",
@@ -10522,8 +10492,6 @@
       "resume_ask_d": "Tilbyder at fortsætte, når en gemt fil åbnes igen.",
       "resume_never": "Aldrig",
       "resume_never_d": "Starter hver fil fra begyndelsen.",
-      "resume_notice": "Fortsat fra {t}",
-      "resume_from_start": "Fra begyndelsen",
       "skip_label": "Springtrin",
       "skip_desc": "Bruges af springknapperne og tasterne J / L",
       "quit_label": "Luk afspiller",
@@ -11153,8 +11121,6 @@
       "resume_ask_d": "Tarjoaa jatkamista, kun tallennettu tiedosto avataan uudelleen.",
       "resume_never": "Ei koskaan",
       "resume_never_d": "Aloittaa jokaisen tiedoston alusta.",
-      "resume_notice": "Jatkettu kohdasta {t}",
-      "resume_from_start": "Alusta",
       "skip_label": "Siirtoaskel",
       "skip_desc": "Käytetään siirtopainikkeissa ja J / L -näppäimissä",
       "quit_label": "Sulje soitin",
@@ -11784,8 +11750,6 @@
       "resume_ask_d": "Při opětovném otevření uloženého souboru nabídne pokračování.",
       "resume_never": "Nikdy",
       "resume_never_d": "Každý soubor spustí od začátku.",
-      "resume_notice": "Pokračování od {t}",
-      "resume_from_start": "Od začátku",
       "skip_label": "Krok přeskoku",
       "skip_desc": "Používají ho tlačítka přeskoku a klávesy J / L",
       "quit_label": "Zavřít přehrávač",
@@ -12429,8 +12393,6 @@
       "resume_ask_d": "Propune continuarea când un fișier salvat este redeschis.",
       "resume_never": "Niciodată",
       "resume_never_d": "Pornește fiecare fișier de la început.",
-      "resume_notice": "Reluat de la {t}",
-      "resume_from_start": "De la început",
       "skip_label": "Pas de salt",
       "skip_desc": "Folosit de butoanele de salt și tastele J / L",
       "quit_label": "Închide playerul",
@@ -13067,8 +13029,6 @@
       "resume_ask_d": "Felajánlja a folytatást, amikor egy mentett fájl újra megnyílik.",
       "resume_never": "Soha",
       "resume_never_d": "Minden fájl az elejétől indul.",
-      "resume_notice": "Folytatás innen: {t}",
-      "resume_from_start": "Az elejétől",
       "skip_label": "Ugrás lépése",
       "skip_desc": "Az ugrásgombok és a J / L billentyűk használják",
       "quit_label": "Lejátszó bezárása",
@@ -13700,8 +13660,6 @@
       "resume_ask_d": "Προσφέρει συνέχιση όταν ανοίγει ξανά ένα αποθηκευμένο αρχείο.",
       "resume_never": "Ποτέ",
       "resume_never_d": "Ξεκινά κάθε αρχείο από την αρχή.",
-      "resume_notice": "Συνέχιση από {t}",
-      "resume_from_start": "Από την αρχή",
       "skip_label": "Βήμα μετάβασης",
       "skip_desc": "Χρησιμοποιείται από τα κουμπιά μετάβασης και τα πλήκτρα J / L",
       "quit_label": "Κλείσιμο προγράμματος αναπαραγωγής",
@@ -14337,8 +14295,6 @@
       "resume_ask_d": "Yadda saxlanılan fayl yenidən açıldıqda davam etməyi təklif edir.",
       "resume_never": "Heç vaxt",
       "resume_never_d": "Hər faylı əvvəldən başladır.",
-      "resume_notice": "{t} vaxtından davam edildi",
-      "resume_from_start": "Əvvəldən",
       "skip_label": "Atlama addımı",
       "skip_desc": "Atlama düymələri və J / L açarları tərəfindən istifadə olunur",
       "quit_label": "Pleyeri bağla",
@@ -14964,8 +14920,6 @@
       "resume_ask_d": "Menawarkan untuk menyambung apabila fail yang disimpan dibuka semula.",
       "resume_never": "Jangan sekali-kali",
       "resume_never_d": "Sentiasa bermula dari awal untuk setiap fail.",
-      "resume_notice": "Disambung pada {t}",
-      "resume_from_start": "Dari awal",
       "skip_label": "Langkah langkau",
       "skip_desc": "Digunakan oleh butang langkau dan kekunci J / L",
       "quit_label": "Tutup pemain",
@@ -15588,8 +15542,6 @@
       "resume_ask_d": "Yn cynnig parhau pan fydd ffeil a gadwyd yn cael ei hailagor.",
       "resume_never": "Byth",
       "resume_never_d": "Yn dechrau pob ffeil o'r dechrau.",
-      "resume_notice": "Wedi parhau ar {t}",
-      "resume_from_start": "O'r dechrau",
       "skip_label": "Cam neidio",
       "skip_desc": "Defnyddir gan y botymau neidio a'r bysellau J / L",
       "quit_label": "Cau'r chwaraewr",
@@ -16247,8 +16199,6 @@
       "resume_ask_d": "Pakub jätkamist, kui salvestatud fail uuesti avaneb.",
       "resume_never": "Mitte kunagi",
       "resume_never_d": "Alustab iga faili algusest.",
-      "resume_notice": "Jätkatud kohast {t}",
-      "resume_from_start": "Algusest",
       "skip_label": "Hüppesamm",
       "skip_desc": "Kasutavad hüppenupud ja J / L klahvid",
       "quit_label": "Sulge pleier",
@@ -16878,8 +16828,6 @@
       "resume_ask_d": "Nagtatanong kung itutuloy kapag muling binuksan ang na-save na file.",
       "resume_never": "Huwag kailanman",
       "resume_never_d": "Nagsisimula sa simula ang bawat file.",
-      "resume_notice": "Itinuloy sa {t}",
-      "resume_from_start": "Mula sa simula",
       "skip_label": "Hakbang ng paglaktaw",
       "skip_desc": "Ginagamit ng mga button sa paglaktaw at ng J / L key",
       "quit_label": "Isara ang player",
@@ -17509,8 +17457,6 @@
       "resume_ask_d": "Tairgeann sé leanúint ar aghaidh nuair a athosclaítear comhad sábháilte.",
       "resume_never": "Riamh",
       "resume_never_d": "Tosaíonn gach comhad ón tús.",
-      "resume_notice": "Leanadh ar aghaidh ag {t}",
-      "resume_from_start": "Ón tús",
       "skip_label": "Céim léime",
       "skip_desc": "Úsáidtear é seo leis na cnaipí léime agus leis na heochracha J / L",
       "quit_label": "Dún an seinnteoir",
@@ -18169,8 +18115,6 @@
       "resume_ask_d": "Bheir e rogha dhut leanail air nuair a dh'fhosglas tu faidhle a bh' air a shàbhaladh.",
       "resume_never": "A-riamh",
       "resume_never_d": "Tòisichidh gach faidhle bhon toiseach.",
-      "resume_notice": "Chaidh leantainn air aig {t}",
-      "resume_from_start": "Bhon toiseach",
       "skip_label": "Ceum an leumaidh",
       "skip_desc": "Air a chleachdadh le putanan an leumaidh agus na h-iuchraichean J / L",
       "quit_label": "Dùin an cluicheadair",
@@ -18806,8 +18750,6 @@
       "resume_ask_d": "Nudi nastavak kad se spremljena datoteka ponovno otvori.",
       "resume_never": "Nikada",
       "resume_never_d": "Svaku datoteku počinje od početka.",
-      "resume_notice": "Nastavljeno na {t}",
-      "resume_from_start": "Od početka",
       "skip_label": "Korak preskakanja",
       "skip_desc": "Koriste ga gumbi za preskakanje i tipke J / L",
       "quit_label": "Zatvori reproduktor",
@@ -19444,8 +19386,6 @@
       "resume_ask_d": "Býður upp á að halda áfram þegar vistaðri skrá er opnað aftur.",
       "resume_never": "Aldrei",
       "resume_never_d": "Byrjar hverja skrá frá byrjun.",
-      "resume_notice": "Haldið áfram frá {t}",
-      "resume_from_start": "Frá byrjun",
       "skip_label": "Hoppstærð",
       "skip_desc": "Notað af hopphnöppunum og J / L lyklunum",
       "quit_label": "Loka spilaranum",
@@ -20081,8 +20021,6 @@
       "resume_ask_d": "Hupendekeza kuendelea faili lililohifadhiwa linapofunguliwa tena.",
       "resume_never": "Kamwe",
       "resume_never_d": "Huanza kila faili kutoka mwanzo.",
-      "resume_notice": "Imeendelea kutoka {t}",
-      "resume_from_start": "Kutoka mwanzo",
       "skip_label": "Hatua ya kuruka",
       "skip_desc": "Hutumika na vitufe vya kuruka na vitufe J / L",
       "quit_label": "Funga kicheza",
@@ -20708,8 +20646,6 @@
       "resume_ask_d": "Dema pelê tomarkirî dîsa were vekirin, pêşniyara domandinê dike.",
       "resume_never": "Qet",
       "resume_never_d": "Her pelê ji destpêkê dest pê dike.",
-      "resume_notice": "Ji {t} hate domandin",
-      "resume_from_start": "Ji destpêkê",
       "skip_label": "Gava derbasbûnê",
       "skip_desc": "Ji hêla bişkokên derbasbûnê û klavîşên J / L ve tê bikaranîn",
       "quit_label": "Lêder bigire",
@@ -21339,8 +21275,6 @@
       "resume_ask_d": "Piedāvā turpināt, kad saglabātais fails tiek atvērts atkārtoti.",
       "resume_never": "Nekad",
       "resume_never_d": "Katru failu sāk no sākuma.",
-      "resume_notice": "Turpināts no {t}",
-      "resume_from_start": "No sākuma",
       "skip_label": "Pārlēciena solis",
       "skip_desc": "Izmanto pārlēciena pogas un taustiņi J / L",
       "quit_label": "Aizvērt atskaņotāju",
@@ -21977,8 +21911,6 @@
       "resume_ask_d": "Siūlo tęsti, kai išsaugotas failas atidaromas iš naujo.",
       "resume_never": "Niekada",
       "resume_never_d": "Kiekvienas failas pradedamas nuo pradžių.",
-      "resume_notice": "Tęsiama nuo {t}",
-      "resume_from_start": "Nuo pradžių",
       "skip_label": "Šuolio žingsnis",
       "skip_desc": "Naudojamas šuolio mygtukams ir J / L klavišams",
       "quit_label": "Uždaryti leistuvą",
@@ -22636,8 +22568,6 @@
       "resume_ask_d": "Joffri li jkompli meta fajl salvat jerġa' jinfetaħ.",
       "resume_never": "Qatt",
       "resume_never_d": "Jibda kull fajl mill-bidu.",
-      "resume_notice": "Kompli minn {t}",
-      "resume_from_start": "Mill-bidu",
       "skip_label": "Pass tal-qbiż",
       "skip_desc": "Jintuża mill-buttuni tal-qbiż u t-tasti J / L",
       "quit_label": "Agħlaq il-plejer",
@@ -23278,8 +23208,6 @@
       "resume_ask_d": "Saqlangan fayl qayta ochilganda davom ettirishni taklif qiladi.",
       "resume_never": "Hech qachon",
       "resume_never_d": "Har bir faylni boshidan boshlaydi.",
-      "resume_notice": "{t} dan davom ettirildi",
-      "resume_from_start": "Boshidan",
       "skip_label": "O‘tkazish qadami",
       "skip_desc": "O‘tkazish tugmalari va J / L tugmalari uchun",
       "quit_label": "Pleerni yopish",
@@ -23911,8 +23839,6 @@
       "resume_ask_d": "Saqlanğan fayl yañıdan açılğanda devam etmege teklif eter.",
       "resume_never": "İç bir vaqıt",
       "resume_never_d": "Erbir faylnı başından başlatır.",
-      "resume_notice": "{t} vaqtından devam etildi",
-      "resume_from_start": "Başından",
       "skip_label": "Atlav adımı",
       "skip_desc": "Atlav dögme ve J / L tuşları ile qullanıla.",
       "quit_label": "Oynatıcını qapatmaq",
@@ -24560,8 +24486,6 @@
       "resume_ask_d": "Ofron të vazhdohet kur rihapet një skedar i ruajtur.",
       "resume_never": "Kurrë",
       "resume_never_d": "Çdo skedar fillon nga fillimi.",
-      "resume_notice": "U vazhdua nga {t}",
-      "resume_from_start": "Nga fillimi",
       "skip_label": "Hapi i kalimit",
       "skip_desc": "Përdoret nga butonat e kalimit dhe tastet J / L",
       "quit_label": "Mbyll luajtësin",
@@ -25191,8 +25115,6 @@
       "resume_ask_d": "Pri opätovnom otvorení uloženého súboru ponúkne pokračovanie.",
       "resume_never": "Nikdy",
       "resume_never_d": "Každý súbor spustí od začiatku.",
-      "resume_notice": "Pokračovanie od {t}",
-      "resume_from_start": "Od začiatku",
       "skip_label": "Krok preskočenia",
       "skip_desc": "Používajú ho tlačidlá preskočenia a klávesy J / L",
       "quit_label": "Zavrieť prehrávač",
@@ -25840,8 +25762,6 @@
       "resume_ask_d": "Ponudi nadaljevanje, ko znova odprete shranjeno datoteko.",
       "resume_never": "Nikoli",
       "resume_never_d": "Vsako datoteko začne od začetka.",
-      "resume_notice": "Nadaljevano pri {t}",
-      "resume_from_start": "Od začetka",
       "skip_label": "Korak preskoka",
       "skip_desc": "Uporabljata ga gumba za preskok in tipki J / L",
       "quit_label": "Zapri predvajalnik",
@@ -26485,8 +26405,6 @@
       "resume_ask_d": "Hỏi có tiếp tục không khi mở lại tệp đã lưu.",
       "resume_never": "Không bao giờ",
       "resume_never_d": "Luôn bắt đầu mỗi tệp từ đầu.",
-      "resume_notice": "Đã tiếp tục tại {t}",
-      "resume_from_start": "Từ đầu",
       "skip_label": "Bước tua",
       "skip_desc": "Dùng cho các nút tua và phím J / L",
       "quit_label": "Đóng trình phát",
@@ -27118,8 +27036,6 @@
       "resume_ask_d": "Прапануе працягнуць, калі захаваны файл адкрываецца зноў.",
       "resume_never": "Ніколі",
       "resume_never_d": "Пачынае кожны файл з пачатку.",
-      "resume_notice": "Працягнута з {t}",
-      "resume_from_start": "З пачатку",
       "skip_label": "Крок пераскоку",
       "skip_desc": "Выкарыстоўваецца кнопкамі пераскоку і клавішамі J / L",
       "quit_label": "Закрываць прайгравальнік",
@@ -27755,8 +27671,6 @@
       "resume_ask_d": "Предлага да продължите, когато запазен файл се отвори отново.",
       "resume_never": "Никога",
       "resume_never_d": "Започва всеки файл от началото.",
-      "resume_notice": "Продължено от {t}",
-      "resume_from_start": "От началото",
       "skip_label": "Стъпка за пропускане",
       "skip_desc": "Използва се от бутоните за пропускане и клавишите J / L",
       "quit_label": "Затваряне на плейъра",
@@ -28388,8 +28302,6 @@
       "resume_ask_d": "Сакталган файл кайра ачылганда улантууну сунуштайт.",
       "resume_never": "Эч качан",
       "resume_never_d": "Ар бир файлды башынан баштайт.",
-      "resume_notice": "{t} жеринен улантылды",
-      "resume_from_start": "Башынан",
       "skip_label": "Өткөрүү кадамы",
       "skip_desc": "Өткөрүү баскычтары жана J / L клавиштери үчүн колдонулат",
       "quit_label": "Ойноткучту жабуу",
@@ -29025,8 +28937,6 @@
       "resume_ask_d": "Сақталған файл қайта ашылғанда жалғастыруды ұсынады.",
       "resume_never": "Ешқашан",
       "resume_never_d": "Әр файлды басынан бастайды.",
-      "resume_notice": "{t} жерінен жалғастырылды",
-      "resume_from_start": "Басынан",
       "skip_label": "Өткізу қадамы",
       "skip_desc": "Өткізу түймелері мен J / L пернелері үшін",
       "quit_label": "Ойнатқышты жабу",
@@ -29652,8 +29562,6 @@
       "resume_ask_d": "Нуди продолжување кога зачувана датотека ќе се отвори повторно.",
       "resume_never": "Никогаш",
       "resume_never_d": "Секоја датотека започнува од почеток.",
-      "resume_notice": "Продолжено од {t}",
-      "resume_from_start": "Од почеток",
       "skip_label": "Чекор на прескок",
       "skip_desc": "Се користат со копчињата за прескокнување и тастерите J / L",
       "quit_label": "Затвори го плеерот",
@@ -30285,8 +30193,6 @@
       "resume_ask_d": "გთავაზობთ გაგრძელებას შენახული ფაილის ხელახლა გახსნისას.",
       "resume_never": "არასდროს",
       "resume_never_d": "ყოველ ფაილს თავიდან იწყებს.",
-      "resume_notice": "გაგრძელდა {t}-დან",
-      "resume_from_start": "თავიდან",
       "skip_label": "გადახტომის ნაბიჯი",
       "skip_desc": "გამოიყენება გადახტომის ღილაკებისა და J / L კლავიშებისთვის",
       "quit_label": "დამკვრელის დახურვა",
@@ -30916,8 +30822,6 @@
       "resume_ask_d": "Առաջարկում է շարունակել պահպանված ֆայլը նորից բացելիս։",
       "resume_never": "Երբեք",
       "resume_never_d": "Յուրաքանչյուր ֆայլ սկսվում է սկզբից։",
-      "resume_notice": "Շարունակված է {t}-ից",
-      "resume_from_start": "Սկզբից",
       "skip_label": "Անցման քայլ",
       "skip_desc": "Օգտագործվում է անցման կոճակների և J / L ստեղների կողմից",
       "quit_label": "Փակել նվագարկիչը",
@@ -31551,8 +31455,6 @@
       "resume_ask_d": "সংরক্ষিত ফাইল আবার খুললে চালিয়ে যেতে প্রস্তাব দেয়।",
       "resume_never": "কখনও না",
       "resume_never_d": "প্রতিটি ফাইল শুরু থেকে শুরু করে।",
-      "resume_notice": "{t} থেকে চালিয়ে যাওয়া হয়েছে",
-      "resume_from_start": "শুরু থেকে",
       "skip_label": "স্কিপ ধাপ",
       "skip_desc": "স্কিপ বোতাম ও J / L কী-তে ব্যবহৃত হয়",
       "quit_label": "প্লেয়ার বন্ধ করুন",
@@ -32178,8 +32080,6 @@
       "resume_ask_d": "सहेजी गई फ़ाइल फिर खोलने पर जारी रखने का विकल्प देता है।",
       "resume_never": "कभी नहीं",
       "resume_never_d": "हर फ़ाइल शुरुआत से शुरू होती है।",
-      "resume_notice": "{t} से जारी रखा गया",
-      "resume_from_start": "शुरुआत से",
       "skip_label": "स्किप चरण",
       "skip_desc": "स्किप बटन और J / L कुंजियों के लिए",
       "quit_label": "प्लेयर बंद करें",
@@ -32809,8 +32709,6 @@
       "resume_ask_d": "சேமித்த கோப்பு மீண்டும் திறக்கும்போது தொடர வழங்கும்.",
       "resume_never": "ஒருபோதும் வேண்டாம்",
       "resume_never_d": "ஒவ்வொரு கோப்பையும் ஆரம்பத்திலிருந்து தொடங்கும்.",
-      "resume_notice": "{t} இடத்தில் தொடரப்பட்டது",
-      "resume_from_start": "ஆரம்பத்திலிருந்து",
       "skip_label": "தாண்டல் அடி",
       "skip_desc": "தாண்டல் பொத்தான்கள் மற்றும் J / L விசைகளால் பயன்படுத்தப்படும்",
       "quit_label": "இயக்கியை மூடு",
@@ -33440,8 +33338,6 @@
       "resume_ask_d": "సేవ్ చేసిన ఫైల్ మళ్లీ తెరిచినప్పుడు కొనసాగించడానికి అడుగుతుంది.",
       "resume_never": "ఎప్పుడూ వద్దు",
       "resume_never_d": "ప్రతి ఫైల్ను ప్రారంభం నుండి ప్రారంభిస్తుంది.",
-      "resume_notice": "{t} వద్ద కొనసాగించబడింది",
-      "resume_from_start": "ప్రారంభం నుండి",
       "skip_label": "స్కిప్ స్టెప్",
       "skip_desc": "స్కిప్ బటన్లు మరియు J / L కీల ద్వారా ఉపయోగించబడుతుంది",
       "quit_label": "ప్లేయర్ను మూసివేయండి",
@@ -34071,8 +33967,6 @@
       "resume_ask_d": "แสดงตัวเลือกเล่นต่อเมื่อเปิดไฟล์ที่บันทึกไว้อีกครั้ง",
       "resume_never": "ไม่เลย",
       "resume_never_d": "เริ่มทุกไฟล์จากต้นเสมอ",
-      "resume_notice": "เล่นต่อที่ {t}",
-      "resume_from_start": "จากต้น",
       "skip_label": "ระยะข้าม",
       "skip_desc": "ใช้กับปุ่มข้ามและปุ่ม J / L",
       "quit_label": "ปิดโปรแกรมเล่น",
@@ -34695,8 +34589,6 @@
       "resume_ask_d": "重新開啟已儲存的檔案時，詢問是否繼續。",
       "resume_never": "從不",
       "resume_never_d": "每個檔案都從頭開始播放。",
-      "resume_notice": "已從 {t} 繼續",
-      "resume_from_start": "從頭開始",
       "skip_label": "快轉間隔",
       "skip_desc": "用於快轉／倒轉按鈕及 J / L 鍵",
       "quit_label": "關閉播放器",
@@ -35322,8 +35214,6 @@
       "resume_ask_d": "يعرض المتابعة عند إعادة فتح ملف محفوظ.",
       "resume_never": "أبدًا",
       "resume_never_d": "يبدأ كل ملف من البداية.",
-      "resume_notice": "تمت المتابعة من {t}",
-      "resume_from_start": "من البداية",
       "skip_label": "مقدار التخطي",
       "skip_desc": "يُستخدم لأزرار التخطي ومفتاحي J / L",
       "quit_label": "إغلاق المشغّل",
@@ -35987,8 +35877,6 @@
       "resume_ask_d": "מציע להמשיך כשקובץ שמור נפתח מחדש.",
       "resume_never": "אף פעם",
       "resume_never_d": "מתחיל כל קובץ מההתחלה.",
-      "resume_notice": "הניגון חודש מ־{t}",
-      "resume_from_start": "מההתחלה",
       "skip_label": "צעד דילוג",
       "skip_desc": "משמש את כפתורי הדילוג ומקשי J / L",
       "quit_label": "סגירת הנגן",
@@ -36619,8 +36507,6 @@
       "resume_ask_d": "محفوظ فائل دوبارہ کھلنے پر جاری رکھنے کی تجویز دیتا ہے۔",
       "resume_never": "کبھی نہیں",
       "resume_never_d": "ہر فائل شروع سے چلاتا ہے۔",
-      "resume_notice": "{t} سے جاری",
-      "resume_from_start": "شروع سے",
       "skip_label": "اسکیپ کا وقفہ",
       "skip_desc": "اسکیپ بٹنوں اور J / L کلیدوں کے لیے استعمال ہوتا ہے",
       "quit_label": "پلیئر بند کریں",
@@ -37250,8 +37136,6 @@
       "resume_ask_d": "هنگام باز شدن دوباره فایل ذخیره‌شده، پیشنهاد ادامه می‌دهد.",
       "resume_never": "هرگز",
       "resume_never_d": "هر فایل را از ابتدا شروع می‌کند.",
-      "resume_notice": "از {t} ادامه یافت",
-      "resume_from_start": "از ابتدا",
       "skip_label": "گام پرش",
       "skip_desc": "در دکمه‌های پرش و کلیدهای J / L استفاده می‌شود",
       "quit_label": "بستن پخش‌کننده",
@@ -39645,7 +39529,6 @@
     if (explicitStart !== undefined) { await doPlay(item, explicitStart); return; }
     if (settings.resume === 'never' || !saved) { await doPlay(item, 0); return; }
     await doPlay(item, saved.position);
-    showResumeNotice(saved.position);
   }
   async function doPlay(item, startAt, opts) {
     if (currentMode !== 'player') enterPlayer();
@@ -39745,6 +39628,37 @@
   let savedNormalBounds = null;
   let customWindowSize = false;
   const WIN_MIN_W = 960, WIN_MIN_H = 600;
+  let miniAspectApplied = 0;
+  function miniVideoAspect() {
+    const w = P.videoW || (P.file && P.file.width) || 0;
+    const h = P.videoH || (P.file && P.file.height) || 0;
+    return w > 0 && h > 0 ? w / h : 16 / 9;
+  }
+  function miniWindowSizeForAspect(aspect) {
+    aspect = Math.max(0.3, Math.min(4, aspect));
+    let w = 520, h = Math.round(w / aspect);
+    if (h > 520) { h = 520; w = Math.round(h * aspect); }
+    if (w < 360) { w = 360; h = Math.round(w / aspect); }
+    if (h < 230) { h = 230; w = Math.round(h * aspect); }
+    return { w, h };
+  }
+  function miniMinSizeForAspect(aspect) {
+    aspect = Math.max(0.3, Math.min(4, aspect));
+    if (360 / aspect >= 230) return { w: 360, h: Math.round(360 / aspect) };
+    return { w: Math.round(230 * aspect), h: 230 };
+  }
+  async function applyMiniAspect(forceSize) {
+    if (winMode !== 'mini') return;
+    const aspect = miniVideoAspect();
+    const changed = Math.abs(aspect - miniAspectApplied) > 0.002;
+    miniAspectApplied = aspect;
+    try { await invoke('set_window_aspect', { ratio: aspect }); } catch {}
+    if (!forceSize && !changed) return;
+    const min = miniMinSizeForAspect(aspect);
+    await setWindowMinSize(min.w, min.h);
+    const size = miniWindowSizeForAspect(aspect);
+    await setLogicalWindowSize(size.w, size.h);
+  }
   function validNormalBounds(b) {
     return !!(b && Number.isFinite(b.w) && Number.isFinite(b.h) && b.w >= WIN_MIN_W && b.h >= WIN_MIN_H);
   }
@@ -39809,10 +39723,9 @@
     if (mini) mini.hidden = false;
     closePopovers();
     renderMiniUi();
-    await setWindowMinSize(360, 230);
-    await setLogicalWindowSize(520, 320);
+    miniAspectApplied = 0;
+    await applyMiniAspect(true);
     try { if (appWindow && settings.keepMiniOnTop) await appWindow.setAlwaysOnTop(true); } catch {}
-    if (appWindow) { try { if (appWindow.setSize) await appWindow.setSize(new tauri.window.LogicalSize(520, 320)); } catch {} }
     try { await invoke('set_main_backdrop', { enabled: false }); } catch {}
     requestAnimationFrame(updateMiniIdleGeometry);
   }
@@ -39828,6 +39741,8 @@
     customWindowSize = false;
     await exitFullscreenForWindowChange();
     if (prev === 'mini') {
+      try { await invoke('set_window_aspect', { ratio: null }); } catch {}
+      miniAspectApplied = 0;
       try { await invoke('set_main_backdrop', { enabled: true }); } catch {}
       await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
       if (validNormalBounds(savedNormalBounds)) await setPhysicalWindowBounds(savedNormalBounds);
@@ -39838,7 +39753,6 @@
     applyAudioLayout();
   }
   async function leavePlayer() {
-    dismissResumeNotice();
     closePopovers();
     P.loading = false;
     hidePlayerSpinner(true);
@@ -40065,6 +39979,7 @@
           if (P.videoW > 0 && P.videoH > 0 && (P.file.width !== P.videoW || P.file.height !== P.videoH)) {
             P.file.width = P.videoW; P.file.height = P.videoH; saveLibrary();
           }
+          if (winMode === 'mini' && P.videoW > 0 && P.videoH > 0) applyMiniAspect(false);
         }
         break;
       case 'track-list':
@@ -40126,6 +40041,7 @@
               P.file.height = vh;
               saveLibrary();
             }
+            if (winMode === 'mini') applyMiniAspect(false);
           }
           if (!P.file.duration && P.duration) { P.file.duration = P.duration; saveLibrary(); }
         }
@@ -42370,28 +42286,6 @@
       return ok;
     } catch { return false; }
   }
-  let resumeNoteNode = null, resumeNoteTimer = null, resumeNoteOutTimer = null;
-  function dismissResumeNotice(immediate) {
-    if (resumeNoteTimer) { clearTimeout(resumeNoteTimer); resumeNoteTimer = null; }
-    if (resumeNoteOutTimer) { clearTimeout(resumeNoteOutTimer); resumeNoteOutTimer = null; }
-    const node = resumeNoteNode;
-    resumeNoteNode = null;
-    if (!node) return;
-    if (immediate) { node.remove(); return; }
-    node.classList.add('is-out');
-    resumeNoteOutTimer = setTimeout(() => node.remove(), 200);
-  }
-  function showResumeNotice(pos) {
-    dismissResumeNotice(true);
-    const host = $('#playerView');
-    if (!host) return;
-    const node = el('div', 'resume-note', `<span class="rn-tx">${esc(t('resume_notice', { t: fmtTime(pos) }))}</span><button class="rn-x" type="button" aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button>`);
-    node.addEventListener('click', (e) => e.stopPropagation());
-    node.querySelector('.rn-x').addEventListener('click', (e) => { e.stopPropagation(); dismissResumeNotice(); });
-    host.appendChild(node);
-    resumeNoteNode = node;
-    resumeNoteTimer = setTimeout(dismissResumeNotice, 6000);
-  }
   let pendingResume = null, pendingResumePos = 0;
   function showResumeDialog(item, pos, cb) {
     pendingResume = cb; pendingResumePos = pos;
@@ -44017,9 +43911,10 @@
     if (PREVIEW || updaterState.status === 'downloading') return;
     updaterState.status = 'downloading';
     updaterState.done = 0; updaterState.total = 0; updaterState.progress = 0;
-    updateAboutUi(); updateToastText(); updateHeadButton();
+    if (updateToastNode) { dismissToast(updateToastNode); updateToastNode = null; }
+    updateAboutUi(); updateHeadButton();
     try {
-      await invoke('install_update');
+      await invoke('install_update', { theme: settings.theme || 'ion', language: settings.language || 'en' });
       toast(esc(t('update_restart')));
     } catch (err) {
       updaterState.status = 'error';
@@ -44218,8 +44113,8 @@
         ['arc', 'theme_arc', 'theme_arc_d', '#0A0614', '#130D22', '#1D1533', '#F7F3FF', '#B9AFD0', '#7F9BFF', '#B882FF', '#FF72C2'],
         ['cobalt', 'theme_cobalt', 'theme_cobalt_d', '#050B1A', '#0B152A', '#12213F', '#F2F7FF', '#A9BAD9', '#56C8FF', '#8A96FF', '#E77FD8'],
         ['crimson', 'theme_crimson', '', '#100407', '#1B060B', '#2C0A12', '#FFF4F5', '#D3A7AE', '#FF8FA3', '#E6395A', '#9E1B3B'],
-        ['cloudberry', 'theme_cloudberry', '', '#08080A', '#111013', '#1D1517', '#FFF6EE', '#D3B49C', '#FFD166', '#FF9F43', '#FF6F61'],
-        ['gold', 'theme_gold', '', '#08080A', '#101012', '#1A1814', '#FFF9E8', '#C7B58C', '#FFE07A', '#F5C84C', '#FF9F43'],
+        ['cloudberry', 'theme_cloudberry', '', '#1A0F04', '#2E1907', '#46270B', '#FFF6EE', '#D3B49C', '#FFD166', '#FF9F43', '#FF6F61'],
+        ['gold', 'theme_gold', '', '#181104', '#2E2107', '#46330B', '#FFF9E8', '#C7B58C', '#FFE07A', '#F5C84C', '#FF9F43'],
         ['orchid', 'theme_orchid', 'theme_orchid_d', '#10060A', '#1C0B13', '#2E1220', '#FFF5F8', '#D1B0BE', '#FFA3C7', '#FF7BA8', '#D98BFF'],
         ['emerald', 'theme_emerald', 'theme_emerald_d', '#04110B', '#081A13', '#0D2B1F', '#F4FFF8', '#A8CDB9', '#34D399', '#6EE7B7', '#BEF264'],
         ['mint', 'theme_mint', 'theme_mint_d', '#04100C', '#091C16', '#0F2E23', '#F2FFF9', '#9EC9BB', '#3DDC97', '#5FE0D0', '#7AD8FF'],
