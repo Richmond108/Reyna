@@ -411,7 +411,7 @@
       pause: 'Призупинити', remove: 'Прибрати',
       skip_back_title: 'Назад на {n} сек.', skip_fwd_title: 'Уперед на {n} сек.',
       mpv_disconnected: 'Зв’язок із mpv втрачено', track_external: 'зовнішня',
-      osd_speed: 'Бистрота {v}', osd_volume: 'Гучність: {v}%', sec_short: '{n} сек.',
+      osd_speed: 'Бистрота {v}', osd_volume: 'Гучність: {v}%', sec_short: '{n} с',
       dur_hm: '{h} год {m} хв', dur_m: '{m} хв',
       now: 'Зараз', now_playing: 'Зараз відтворюється', sub_style_locked: 'стиль заблоковано',
       sub_colour_white: 'Білий', sub_colour_cream: 'Кремовий', sub_colour_yellow: 'М’яко-жовтий',
@@ -730,7 +730,7 @@
     pause: 'Призупинити', remove: 'Прибрати',
     skip_back_title: 'Назад на {n} сек.', skip_fwd_title: 'Уперед на {n} сек.',
     mpv_disconnected: 'Зв’язок із mpv втрачено', track_external: 'зовнішня',
-    osd_speed: 'Бистрота {v}', osd_volume: 'Гучність: {v}%', osd_muted: 'Звук вимкнено', sec_short: '{n} сек.',
+    osd_speed: 'Бистрота {v}', osd_volume: 'Гучність: {v}%', osd_muted: 'Звук вимкнено', sec_short: '{n} с',
     dur_hm: '{h} год {m} хв', dur_m: '{m} хв',
     now: 'Зараз', now_playing: 'Зараз відтворюється', sub_style_locked: 'стиль заблоковано',
     sub_colour_white: 'Білий', sub_colour_cream: 'Вершковий', sub_colour_yellow: 'Золотий',
@@ -39020,6 +39020,7 @@
       .sort((a, b) => (b.updated || 0) - (a.updated || 0));
   }
   let homeIndicatorsReady = false;
+  let homeRevealPlayed = false;
   function positionHomeIndicators() {
     const nav = $('#tabs');
     if (nav) {
@@ -39054,15 +39055,23 @@
   function primeHomeIndicators() {
     if (homeIndicatorsReady) return;
     homeIndicatorsReady = true;
-    requestAnimationFrame(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       $$('#tabs > .tabs-ind, #viewToggle > .vt-ind').forEach((n) => n.classList.remove('no-anim'));
-    });
+    }));
   }
   function refreshHomeIndicatorsInstant() {
     const nodes = $$('#tabs > .tabs-ind, #viewToggle > .vt-ind');
     nodes.forEach((n) => n.classList.add('no-anim'));
     positionHomeIndicators();
-    requestAnimationFrame(() => nodes.forEach((n) => n.classList.remove('no-anim')));
+    requestAnimationFrame(() => requestAnimationFrame(() => nodes.forEach((n) => n.classList.remove('no-anim'))));
+  }
+  function playHomeReveal() {
+    if (homeRevealPlayed) return;
+    const content = $('#homeContent');
+    if (!content) return;
+    homeRevealPlayed = true;
+    content.classList.add('home-enter');
+    setTimeout(() => content.classList.remove('home-enter'), 700);
   }
   function renderHome() {
     applyStaticI18n();
@@ -39109,6 +39118,7 @@
     $$('#viewToggle .vt').forEach((b) => b.classList.toggle('is-on', b.dataset.view === (settings.libraryView || 'list')));
     positionHomeIndicators();
     primeHomeIndicators();
+    if (currentMode === 'home' && currentTab === 'home') playHomeReveal();
   }
   function renderContinue(list) {
     const wrap = $('#continueCards');
@@ -39503,6 +39513,7 @@
     subStyle.delay = 0;
     if (isRemote) showPlayerSpinner(t('url_opening'));
     else showPlayerSpinner('', 160);
+    if (!mediaIsGif(item)) showPlayerBlack();
     $('#pEmpty').hidden = true;
     updatePlayerChrome();
     updatePlayIcon();
@@ -39522,6 +39533,7 @@
     } catch (e) {
       P.loading = false;
       hidePlayerSpinner(true);
+      revealPlayerFrame();
       toast(esc(t('play_failed') + ': ' + String(e)));
     }
   }
@@ -39853,6 +39865,7 @@
       else if (p.event === 'end-file' && p.reason === 'error') {
         P.loading = false;
         hidePlayerSpinner(true);
+        revealPlayerFrame();
         toast(esc(t('play_failed')));
       }
     }).catch(() => {});
@@ -39906,6 +39919,7 @@
   async function onFileLoaded() {
     P.loading = false;
     hidePlayerSpinner(false);
+    setTimeout(revealPlayerFrame, 50);
     try {
       const info = await invoke('mpv_get_info');
       if (info && typeof info === 'object') {
@@ -40005,6 +40019,16 @@
     osdTimer = setTimeout(hideOsd, 1200);
   }
   let playerSpinnerTimer = 0;
+  function showPlayerBlack() {
+    const fade = $('#playerFade');
+    if (!fade) return;
+    fade.classList.add('is-black');
+  }
+  function revealPlayerFrame() {
+    const fade = $('#playerFade');
+    if (!fade || !fade.classList.contains('is-black')) return;
+    requestAnimationFrame(() => fade.classList.remove('is-black'));
+  }
   function showPlayerSpinner(label, delay = 0) {
     const node = $('#pSpinner');
     if (!node) return;
@@ -40038,8 +40062,8 @@
     pv.classList.remove('ui-idle');
     clearTimeout(P.idleTimer);
     if (!P.active) return;
-    if (P.paused || P.loading || anyOverlayOpen()) return;
-    P.idleTimer = setTimeout(() => { if (P.active && !P.paused && !P.loading && !anyOverlayOpen()) pv.classList.add('ui-idle'); }, 650);
+    if (P.paused || P.loading || P.seeking || anyOverlayOpen()) return;
+    P.idleTimer = setTimeout(() => { if (P.active && !P.paused && !P.loading && !P.seeking && !anyOverlayOpen()) pv.classList.add('ui-idle'); }, 650);
   }
   function scheduleIdle() { wakeUi(); }
   function openPopoverNode(n) {
@@ -41148,7 +41172,7 @@
   }
   function idleMiniUi() {
     const root = $('#miniUi');
-    if (!root || root.classList.contains('mini-idle')) return;
+    if (!root || root.classList.contains('mini-idle') || P.seeking) return;
     updateMiniIdleGeometry();
     root.classList.add('mini-idle');
   }
@@ -41195,6 +41219,8 @@
       drag = true;
       P.seeking = true; P.seekHoldUntil = 0;
       bar.classList.add('is-drag');
+      wakeUi();
+      wakeMiniUi();
       try { bar.setPointerCapture(e.pointerId); } catch {}
       preview(ratio(e));
       e.preventDefault();
@@ -41215,7 +41241,7 @@
       wakeUi();
     };
     bar.addEventListener('pointerup', end);
-    bar.addEventListener('pointercancel', () => { drag = false; P.seeking = false; P.seekHoldUntil = Date.now() + 200; bar.classList.remove('is-drag'); updateTimes(); updateSeek(); });
+    bar.addEventListener('pointercancel', () => { drag = false; P.seeking = false; P.seekHoldUntil = Date.now() + 200; bar.classList.remove('is-drag'); updateTimes(); updateSeek(); wakeUi(); });
     bar.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       if (mediaIsGif() || !P.duration) return;
@@ -41265,7 +41291,7 @@
     const pv = $('#playerView');
     pv.addEventListener('mousemove', () => { if (P.active) wakeUi(); });
     pv.addEventListener('mouseleave', () => {
-      if (!P.active || P.paused || anyOverlayOpen()) return;
+      if (!P.active || P.paused || P.seeking || anyOverlayOpen()) return;
       clearTimeout(P.idleTimer);
       pv.classList.add('ui-idle');
     });
@@ -41443,6 +41469,7 @@
       seekDrag = true;
       P.seeking = true; P.seekHoldUntil = 0;
       seekBar.classList.add('is-drag');
+      wakeUi();
       try { seekBar.setPointerCapture(e.pointerId); } catch {}
       seekPreview(seekRatio(e));
       showSeekTip(e);
@@ -41464,7 +41491,7 @@
       wakeUi();
     };
     seekBar.addEventListener('pointerup', endSeek);
-    seekBar.addEventListener('pointercancel', () => { seekDrag = false; P.seeking = false; P.seekHoldUntil = Date.now() + 200; seekBar.classList.remove('is-drag'); updateTimes(); updateSeek(); });
+    seekBar.addEventListener('pointercancel', () => { seekDrag = false; P.seeking = false; P.seekHoldUntil = Date.now() + 200; seekBar.classList.remove('is-drag'); updateTimes(); updateSeek(); wakeUi(); });
 
     // volume slider
     bindVolumeRail($('#volTrack'));
