@@ -77,15 +77,16 @@ pub fn resolve_ytdlp(app: &AppHandle) -> Option<PathBuf> {
     find_bundled(app, "ytdlp/yt-dlp.exe")
 }
 
-/// Ask yt-dlp which video heights YouTube actually offers for a link.
-/// Prints only a compact JSON array of formats so the lookup stays small.
+/// Ask yt-dlp for link metadata and the video heights a link actually offers.
+/// Prints a small JSON object for the title and duration plus a compact JSON
+/// array of formats so the lookup stays light.
 #[tauri::command(async)]
-pub async fn ytdl_qualities(app: AppHandle, url: String) -> Result<Vec<u32>, String> {
+pub async fn ytdl_info(app: AppHandle, url: String) -> Result<serde_json::Value, String> {
     let url = url.trim().to_string();
     if !(url.starts_with("http://") || url.starts_with("https://")) {
         return Err("invalid URL".into());
     }
-    offload("ytdl_qualities", move || {
+    offload("ytdl_info", move || {
         let exe = resolve_ytdlp(&app).ok_or_else(|| "yt-dlp not found".to_string())?;
         let mut cmd = Command::new(exe);
         cmd.args([
@@ -98,6 +99,8 @@ pub async fn ytdl_qualities(app: AppHandle, url: String) -> Result<Vec<u32>, Str
             "0",
             "--extractor-retries",
             "0",
+            "--print",
+            "%(.{id,title,duration,thumbnail})j",
             "--print",
             "%(formats.:.{height,vcodec,acodec})j",
             &url,
@@ -118,8 +121,17 @@ pub async fn ytdl_qualities(app: AppHandle, url: String) -> Result<Vec<u32>, Str
             });
         }
         let text = String::from_utf8_lossy(&out.stdout);
+        let mut lines = text.lines().map(str::trim).filter(|line| !line.is_empty());
+        let meta_line = lines
+            .next()
+            .ok_or_else(|| "yt-dlp returned no metadata".to_string())?;
+        let formats_line = lines
+            .next()
+            .ok_or_else(|| "yt-dlp returned no formats".to_string())?;
+        let meta: serde_json::Value =
+            serde_json::from_str(meta_line).map_err(|e| format!("parse metadata failed: {e}"))?;
         let parsed: serde_json::Value =
-            serde_json::from_str(text.trim()).map_err(|e| format!("parse qualities failed: {e}"))?;
+            serde_json::from_str(formats_line).map_err(|e| format!("parse qualities failed: {e}"))?;
         let mut heights: Vec<u32> = Vec::new();
         if let Some(arr) = parsed.as_array() {
             for f in arr {
@@ -139,7 +151,17 @@ pub async fn ytdl_qualities(app: AppHandle, url: String) -> Result<Vec<u32>, Str
         if heights.is_empty() {
             return Err("no video qualities found".into());
         }
-        Ok(heights)
+        let title = meta.get("title").and_then(|v| v.as_str()).unwrap_or("").trim().to_string();
+        let duration = meta.get("duration").and_then(|v| v.as_f64()).unwrap_or(0.0);
+        let thumbnail = meta.get("thumbnail").and_then(|v| v.as_str()).unwrap_or("").to_string();
+        let id = meta.get("id").and_then(|v| v.as_str()).unwrap_or("").to_string();
+        Ok(json!({
+            "heights": heights,
+            "title": title,
+            "duration": duration,
+            "thumbnail": thumbnail,
+            "id": id,
+        }))
     })
     .await
 }

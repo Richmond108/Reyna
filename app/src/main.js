@@ -37856,6 +37856,8 @@
   Object.keys(QUALITY_AUDIO_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].quality_audio_only = QUALITY_AUDIO_I18N[lang]; });
   const QUALITY_PROBE_FAILED_I18N = {"en":"Could not detect video quality","uk":"Не вдалося визначити якість відео","pl":"Nie udało się ustalić jakości wideo","az":"Videonun keyfiyyətini müəyyən etmək mümkün olmadı","id":"Tidak dapat mendeteksi kualitas video","ms":"Tidak dapat mengesan kualiti video","cs":"Nepodařilo se zjistit kvalitu videa","cy":"Ni ellid canfod ansawdd y fideo","da":"Kunne ikke registrere videokvaliteten","de":"Videqualität konnte nicht ermittelt werden","et":"Video kvaliteeti ei õnnestunud tuvastada","es":"No se pudo determinar la calidad del vídeo","fil":"Hindi matukoy ang kalidad ng video","fr":"Impossible de déterminer la qualité de la vidéo","ga":"Níorbh fhéidir cáilíocht an fhíseáin a chinneadh","gd":"Cha b' urrainn dhuinn càileachd a' bhidio a dhearbhadh","hr":"Nije moguće utvrditi kvalitetu videa","is":"Ekki tókst að finna gæði myndbandsins","it":"Impossibile rilevare la qualità del video","sw":"Imeshindwa kubaini ubora wa video","ku":"Kalîteya vîdyoyê nehat diyarkirin","lv":"Neizdevās noteikt video kvalitāti","lt":"Nepavyko nustatyti vaizdo įrašo kokybės","hu":"Nem sikerült meghatározni a videó minőségét","mt":"Ma nistgħux niddeterminaw il-kwalità tal-video","nl":"Videokwaliteit kon niet worden bepaald","nb":"Kunne ikke fastslå videokvaliteten","uz":"Video sifati aniqlanmadi","pt-BR":"Não foi possível detectar a qualidade do vídeo","pt-PT":"Não foi possível determinar a qualidade do vídeo","crh":"Videonıñ sıfatını belgilemek mümkün olmadı","ro":"Nu s-a putut determina calitatea videoclipului","sq":"Nuk mund të përcaktohej cilësia e videos","sk":"Nepodarilo sa zistiť kvalitu videa","sl":"Kakovosti videa ni bilo mogoče ugotoviti","fi":"Videon laatua ei voitu määrittää","sv":"Kunde inte fastställa videokvaliteten","vi":"Không thể xác định chất lượng video","tr":"Video kalitesi belirlenemedi","el":"Δεν ήταν δυνατός ο προσδιορισμός της ποιότητας του βίντεο","be":"Не ўдалося вызначыць якасць відэа","bg":"Неуспешно определяне на качеството на видеото","ky":"Видеонун сапатын аныктоо мүмкүн болбоди","kk":"Бейне сапасын анықтау мүмкін болмады","mk":"Не можеше да се утврди квалитетот на видеото","ka":"ვიდეოს ხარისხის დადგენა ვერ მოხერხდა","hy":"Չհաջողվեց որոշել տեսանյութի որակը","he":"לא ניתן היה לקבוע את איכות הווידאו","ur":"ویڈیو کا معیار معلوم نہیں ہو سکا","ar":"تعذر تحديد جودة الفيديو","fa":"کیفیت ویدیو مشخص نشد","bn":"ভিডিওর গুণমান নির্ধারণ করা যায়নি","hi":"वीडियो की गुणवत्ता निर्धारित नहीं हो सकी","ta":"வீடியோ தரத்தைத் தீர்மானிக்க முடியவில்லை","te":"వీడియో నాణ్యతను గుర్తించలేకపోయాము","th":"ไม่สามารถตรวจสอบคุณภาพวิดีโอได้","ko":"동영상 화질을 확인할 수 없습니다","zh-Hans":"无法检测视频质量","zh-Hant":"無法偵測影片品質","ja":"動画の画質を特定できませんでした"};
   Object.keys(QUALITY_PROBE_FAILED_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].quality_probe_failed = QUALITY_PROBE_FAILED_I18N[lang]; });
+  const REMOVE_LINK_I18N = {"en":"Remove from list","uk":"Прибрати зі списку","pl":"Usuń z listy","az":"Siyahıdan silin","id":"Hapus dari daftar","ms":"Alih keluar daripada senarai","cs":"Odebrat ze seznamu","cy":"Tynnu oddi ar y rhestr","da":"Fjern fra listen","de":"Aus Liste entfernen","et":"Eemalda loendist","es":"Eliminar de la lista","fil":"Alisin sa listahan","fr":"Supprimer de la liste","ga":"Bain den liosta","gd":"Thoir air falbh bhon liosta","hr":"Ukloni s popisa","is":"Fjarlægja af lista","it":"Rimuovi dall'elenco","sw":"Ondoa kwenye orodha","ku":"Ji navnîşê derxistin","lv":"Noņemt no saraksta","lt":"Pašalinti iš sąrašo","hu":"Eltávolítás a listáról","mt":"Neħħi mil-lista","nl":"Verwijderen uit de lijst","nb":"Fjern fra listen","uz":"Roʻyxatdan oʻchirish","pt-BR":"Remover da lista","pt-PT":"Remover da lista","crh":"Тизмеден чыгъармакъ","ro":"Eliminați din listă","sq":"Hiq nga lista","sk":"Odstrániť zo zoznamu","sl":"Odstrani s seznama","fi":"Poista luettelosta","sv":"Ta bort från listan","vi":"Xóa khỏi danh sách","tr":"Listeden kaldır","el":"Αφαίρεση από τη λίστα","be":"Выдаліць са спісу","bg":"Премахване от списъка","ky":"Тизмеден алып салуу","kk":"Тізімнен жою","mk":"Отстрани од списокот","ka":"ამოღება სიიდან","hy":"Հեռացնել ցանկից","he":"הסר מהרשימה","ur":"فہرست سے ہٹا دیں۔","ar":"إزالة من القائمة","fa":"حذف از لیست","bn":"তালিকা থেকে সরান","hi":"सूची से हटाएँ","ta":"பட்டியலில் இருந்து நீக்கு","te":"జాబితా నుండి తీసివేయండి","th":"ลบออกจากรายการ","ko":"목록에서 제거","zh-Hans":"从列表中删除","zh-Hant":"從清單中刪除","ja":"リストから削除"};
+  Object.keys(REMOVE_LINK_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].remove_link = REMOVE_LINK_I18N[lang]; });
 
   function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
@@ -37888,12 +37890,16 @@
     if (cmd === 'media_probe') return { duration: 0, width: 0, height: 0, videoCodec: '', audioCodec: '', fps: 0, bitrate: 0, size: 0, container: '' };
     if (cmd === 'mpv_get_info') return { data: {} };
     if (cmd === 'mpv_get_tracks') return [];
-    if (cmd === 'ytdl_qualities') {
+    if (cmd === 'ytdl_info') {
       const u = String((args && args.url) || '');
-      if (/fail|private|unavailable/i.test(u)) throw new Error('mock quality probe failed');
-      if (/8k|4320/i.test(u)) return [4320, 2160, 1440, 1080, 720, 480, 360, 240, 144];
-      if (/144p|low144/i.test(u)) return [144];
-      return [2160, 1440, 1080, 720, 480, 360, 240, 144];
+      if (/fail|private|unavailable/i.test(u)) throw new Error('mock metadata probe failed');
+      let heights;
+      if (/8k|4320/i.test(u)) heights = [4320, 2160, 1440, 1080, 720, 480, 360, 240, 144];
+      else if (/144p|low144/i.test(u)) heights = [144];
+      else heights = [2160, 1440, 1080, 720, 480, 360, 240, 144];
+      const m = u.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      const id = m ? m[1] : 'demoVideo';
+      return { heights, title: 'Demo YouTube video', duration: 2286, thumbnail: `https://i.ytimg.com/vi/${id}/maxresdefault.webp`, id };
     }
     if (cmd === 'recording_path') return 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
     if (cmd === 'finalize_recording') return (args && args.recording) || 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
@@ -37988,6 +37994,12 @@
     get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
   };
+  const hadPriorAppData = (() => {
+    try {
+      return ['reyna.settings', 'reyna.library', 'reyna.recent', 'reyna.profiles', 'reyna.continue']
+        .some((key) => !!localStorage.getItem(key));
+    } catch { return false; }
+  })();
   const DEFAULT_SETTINGS = { language: 'en', resume: 'always', skipStep: 10, quitWhenQueueEnds: false, snapshotDir: '', controlStyle: 'clean', theme: 'ion', uiScale: 100, libraryView: 'list', openFiles: 'same', closeToTray: false, rememberWindow: true, keepMiniOnTop: true, controlsOpacity: 100, miniOpacity: 100, spotlightPreferred: false, toolbarPreset: 'default', toolbarHidden: [], toolbarLayout: null, urlQuality: '1080', subLang: 'original', subAuto: 'foreign', subSidecar: true };
   const YT_QUALITY_MIN = 144;
   const YT_QUALITY_MAX = 4320;
@@ -38434,6 +38446,9 @@
   if (!Array.isArray(recentList)) recentList = [];
   recentList = recentList.filter((p) => typeof p === 'string' && p);
   const saveRecent = () => store.set('reyna.recent', recentList);
+  let urlMetaMap = store.get('reyna.urlmeta', {});
+  if (!urlMetaMap || typeof urlMetaMap !== 'object' || Array.isArray(urlMetaMap)) urlMetaMap = {};
+  const saveUrlMeta = () => store.set('reyna.urlmeta', urlMetaMap);
   function pushRecent(path) {
     if (!path) return;
     recentList = [path].concat(recentList.filter((p) => p !== path)).slice(0, 24);
@@ -38441,13 +38456,15 @@
   }
   function itemFromPathFallback(path, duration, name) {
     const clean = String(path || '');
+    const remote = isRemotePath(clean);
+    const meta = remote ? urlMetaFor(clean) : null;
     return {
       path: clean,
-      name: name || baseName(clean) || clean,
+      name: remote ? urlItemName(clean) : (name || baseName(clean) || clean),
       kind: kindOf(clean),
       size: 0,
-      folder: clean.replace(/[\\/][^\\/]+$/, ''),
-      duration: duration || 0,
+      folder: remote ? '' : clean.replace(/[\\/][^\\/]+$/, ''),
+      duration: (meta && meta.duration) || duration || 0,
       width: 0,
       height: 0,
     };
@@ -38457,6 +38474,97 @@
   }
   const saveAll = () => { saveSettings(); saveLibrary(); saveResume(); };
   const isRemotePath = (p) => typeof p === 'string' && /^https?:/i.test(p);
+  function urlMetaFor(path) {
+    if (!path) return null;
+    const key = isYouTubeUrl(path) ? youtubeVideoKey(path) : ('url:' + String(path));
+    const meta = key ? urlMetaMap[key] : null;
+    return meta && typeof meta === 'object' ? meta : null;
+  }
+  function urlMetaSave(path, info) {
+    if (!path) return false;
+    const key = isYouTubeUrl(path) ? youtubeVideoKey(path) : ('url:' + String(path));
+    if (!key) return false;
+    const prev = urlMetaMap[key] && typeof urlMetaMap[key] === 'object' ? urlMetaMap[key] : {};
+    const title = info && info.title ? String(info.title).trim() : (prev.title || '');
+    const duration = Number(info && info.duration) > 0 ? Number(info.duration) : (prev.duration || 0);
+    const thumbnail = info && info.thumbnail ? String(info.thumbnail) : (prev.thumbnail || '');
+    const changed = !urlMetaMap[key] || prev.title !== title || prev.duration !== duration || prev.thumbnail !== thumbnail;
+    urlMetaMap[key] = { title, duration, thumbnail };
+    if (changed) {
+      const keys = Object.keys(urlMetaMap);
+      if (keys.length > 200) keys.slice(0, keys.length - 200).forEach((k) => delete urlMetaMap[k]);
+      saveUrlMeta();
+    }
+    return changed;
+  }
+  function urlItemName(path) {
+    const meta = urlMetaFor(path);
+    if (meta && meta.title) return String(meta.title).slice(0, 120) + '.url';
+    if (isYouTubeUrl(path)) {
+      const key = youtubeVideoKey(path) || '';
+      const id = key.startsWith('yt:') ? key.slice(3) : '';
+      return 'YouTube' + (id ? ': ' + id : '') + '.url';
+    }
+    return (urlTitle(path) || String(path || '')).slice(0, 100) + '.url';
+  }
+  function remoteThumbSrc(path) {
+    if (isYouTubeUrl(path)) {
+      const key = youtubeVideoKey(path) || '';
+      const id = key.startsWith('yt:') ? key.slice(3) : '';
+      if (id) return `https://i.ytimg.com/vi/${id}/hq720.jpg`;
+    }
+    const meta = urlMetaFor(path);
+    if (meta && meta.thumbnail && /^https?:/i.test(meta.thumbnail)) return meta.thumbnail;
+    return '';
+  }
+  function applyRemoteMeta(path, info) {
+    if (!path) return;
+    let changed = info ? urlMetaSave(path, info) : false;
+    const meta = urlMetaFor(path);
+    if (!meta) return;
+    const titleName = meta.title ? String(meta.title).slice(0, 120) + '.url' : '';
+    library.forEach((it) => {
+      if (!it || it.path !== path) return;
+      if (titleName && it.name !== titleName) { it.name = titleName; changed = true; }
+      if (meta.duration > 0 && Math.abs((it.duration || 0) - meta.duration) > 1) { it.duration = meta.duration; changed = true; }
+    });
+    if (changed) saveLibrary();
+    const resume = resumeMap[path];
+    if (resume) {
+      let rChanged = false;
+      if (titleName && resume.name !== titleName) { resume.name = titleName; rChanged = true; }
+      if (meta.duration > 0 && Math.abs((resume.duration || 0) - meta.duration) > 1) { resume.duration = meta.duration; rChanged = true; }
+      if (rChanged) { saveResume(); changed = true; }
+    }
+    if (P && Array.isArray(P.queue)) {
+      P.queue.forEach((entry) => {
+        if (!entry || entry.path !== path) return;
+        if (titleName && entry.name !== titleName) { entry.name = titleName; changed = true; }
+        if (meta.duration > 0 && Math.abs((entry.duration || 0) - meta.duration) > 1) { entry.duration = meta.duration; changed = true; }
+      });
+    }
+    if (P && P.file && P.file.path === path) {
+      if (titleName && P.file.name !== titleName) { P.file.name = titleName; changed = true; }
+      if (meta.duration > 0 && !P.duration) P.duration = meta.duration;
+      if (typeof updatePlayerChrome === 'function') updatePlayerChrome();
+    }
+    if (changed && currentMode === 'home') renderHome();
+  }
+  function syncStoredRemoteMeta() {
+    const paths = new Set();
+    library.forEach((it) => { if (it && isRemotePath(it.path)) paths.add(it.path); });
+    Object.keys(resumeMap).forEach((p) => { if (isRemotePath(p)) paths.add(p); });
+    paths.forEach((p) => applyRemoteMeta(p));
+  }
+  function prefetchMissingUrlMeta() {
+    const seen = new Set();
+    const list = [];
+    const add = (p) => { if (!p || seen.has(p) || !isYouTubeUrl(p) || urlMetaFor(p)) return; seen.add(p); list.push(p); };
+    recentList.slice(0, 6).forEach(add);
+    Object.keys(resumeMap).forEach((p) => { if (resumeMap[p] && isYouTubeUrl(p)) add(p); });
+    library.forEach((it) => { if (it && isYouTubeUrl(it.path)) add(it.path); });
+    list.slice(0, 4).forEach((p, i) => { setTimeout(() => { prefetchYtInfo(p); }, 900 + i * 450); });
+  }
   async function pruneMissingFiles() {
     if (PREVIEW) return false;
     const checkPaths = new Set();
@@ -38578,6 +38686,15 @@
     if (typeof time === 'number' && isFinite(time) && time > 0) key += `|t=${Math.floor(time)}`;
     return key;
   }
+  function cachedThumbFor(path, key) {
+    if (thumbCache.has(key)) return thumbCache.get(key);
+    const remote = path && isRemotePath(path) ? remoteThumbSrc(path) : '';
+    if (remote) {
+      thumbCache.set(key, remote);
+      return remote;
+    }
+    return null;
+  }
   function isAudioItem(path, item) {
     return !!((item && item.kind === 'audio') || kindOf(path) === 'audio');
   }
@@ -38662,7 +38779,7 @@
     if (!nodes.size) durNodes.delete(item.path);
   }
   function enqueueThumb(path, key, item, time) {
-    if (!path || !key || isAudioItem(path, item) || thumbCache.has(key) || thumbPending.has(key) || PREVIEW) return;
+    if (!path || !key || isRemotePath(path) || isAudioItem(path, item) || thumbCache.has(key) || thumbPending.has(key) || PREVIEW) return;
     thumbPending.add(key);
     const at = typeof time === 'number' && isFinite(time) && time > 0 ? Math.floor(time) : undefined;
     thumbQueue.push({ path, key, time: at });
@@ -38692,7 +38809,7 @@
   }
   function requestProbe(item) {
     if (typeof item === 'string') item = library.find((i) => i.path === item);
-    if (!item || probeDone.has(item.path) || probeQueued.has(item.path) || PREVIEW) return;
+    if (!item || isRemotePath(item.path) || probeDone.has(item.path) || probeQueued.has(item.path) || PREVIEW) return;
     probeQueued.add(item.path);
     probeQueue.push(item.path);
     pumpProbes();
@@ -38829,6 +38946,7 @@
   function lazyThumbAttr(item, time) {
     if (!item) return '';
     const path = item.path;
+    if (isRemotePath(path)) return '';
     if (isAudioItem(path, item)) return '';
     const key = thumbKey(path, item, time);
     if (thumbCache.has(key)) return '';
@@ -38855,8 +38973,9 @@
   function libItem(path, rawName) {
     const existing = library.find((i) => i.path === path);
     if (existing) return existing;
-    const name = rawName || baseName(path);
-    const folder = path.replace(/[\\/][^\\/]+$/, '');
+    const remote = isRemotePath(path);
+    const name = rawName || (remote ? urlItemName(path) : baseName(path));
+    const folder = remote ? '' : path.replace(/[\\/][^\\/]+$/, '');
     const item = { path, name, kind: kindOf(path), size: 0, folder, duration: 0, width: 0, height: 0, added: Date.now() };
     library.push(item);
     return item;
@@ -39143,7 +39262,7 @@
       const item = resumeItem(r);
       const seek = r.position > 1 ? Math.floor(r.position) : 0;
       const key = thumbKey(r.path, item, seek);
-      const thumb = thumbCache.get(key);
+      const thumb = cachedThumbFor(r.path, key);
       const total = r.duration || item.duration || 0;
       const pct = total > 0 ? Math.min(100, Math.max(0, (r.position / total) * 100)) : 0;
       const remaining = total > 0 ? Math.max(1, Math.round((total - r.position) / 60)) : 0;
@@ -39172,7 +39291,7 @@
     unindexThumbNodes(wrap);
     wrap.innerHTML = list.map((item) => {
       const key = thumbKey(item.path, item);
-      const thumb = thumbCache.get(key);
+      const thumb = cachedThumbFor(item.path, key);
       const metaParts = [];
       const folder = item.folder ? baseName(item.folder) : '';
       if (folder) metaParts.push(folder);
@@ -39192,7 +39311,7 @@
   }
   function rowHtml(item) {
     const key = thumbKey(item.path, item);
-    const thumb = thumbCache.get(key);
+    const thumb = cachedThumbFor(item.path, key);
     return `<div class="row" data-play="${escAttr(item.path)}" role="button" tabindex="0"${lazyRowAttrs(item)}>
       <div class="rthumb"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg><img class="thumb-fade" data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}><button class="row-x" type="button" data-row-remove="${escAttr(item.path)}" title="${escAttr(t('remove_library'))}" aria-label="${escAttr(t('remove_library'))}"><svg class="ic"><use href="#i-close"/></svg></button></div>
       <div class="rt"><div class="n">${esc(stemOf(item.name))}</div><div class="m" data-dur-path="${escAttr(item.path)}">${esc(itemMeta(item))}</div></div>
@@ -39238,15 +39357,20 @@
   function showHomeMenu(path, x, y) {
     closeHomeMenu();
     const unseen = !!resumeMap[path];
+    const remoteLink = /^https?:/i.test(String(path || ''));
+    const topItems = [];
+    if (unseen) topItems.push(`<button class="menu-item" data-hm="unseen" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-refresh"/></svg><span>${esc(t('mark_unseen'))}</span></button>`);
+    if (!remoteLink) topItems.push(`<button class="menu-item" data-hm="folder" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-folder-open"/></svg><span>${esc(t('open_containing'))}</span></button>`);
+    const removeBtn = remoteLink
+      ? `<button class="menu-item" data-hm="delete" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-close"/></svg><span>${esc(t('remove_link'))}</span></button>`
+      : `<button class="menu-item danger" data-hm="delete" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-trash"/></svg><span>${esc(t('delete_file'))}</span></button>`;
     const node = el('div', 'ctx-menu', `
       <button class="menu-item" data-hm="play" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-play"/></svg><span>${esc(t('play'))}</span></button>
       <button class="menu-item" data-hm="play-audio" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-volume"/></svg><span>${esc(t('play_as_audio'))}</span></button>
       <button class="menu-item" data-hm="enqueue" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-queue"/></svg><span>${esc(t('enqueue'))}</span></button>
+      ${topItems.length ? `<div class="menu-sep"></div>${topItems.join('')}` : ''}
       <div class="menu-sep"></div>
-      ${unseen ? `<button class="menu-item" data-hm="unseen" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-refresh"/></svg><span>${esc(t('mark_unseen'))}</span></button>` : ''}
-      <button class="menu-item" data-hm="folder" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-folder-open"/></svg><span>${esc(t('open_containing'))}</span></button>
-      <div class="menu-sep"></div>
-      <button class="menu-item danger" data-hm="delete" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-trash"/></svg><span>${esc(t('delete_file'))}</span></button>
+      ${removeBtn}
       <button class="menu-item" data-hm="info" data-path="${escAttr(path)}"><svg class="mi-ic"><use href="#i-info"/></svg><span>${esc(t('media_info'))}</span></button>
     `);
     node.style.position = 'fixed';
@@ -39292,6 +39416,16 @@
     }
     if (a === 'folder') { invoke('open_in_explorer', { path }).catch(() => {}); return; }
     if (a === 'delete') {
+      if (/^https?:/i.test(String(path || ''))) {
+        library = library.filter((i) => i && i.path !== path);
+        recentList = recentList.filter((p) => p !== path);
+        delete resumeMap[path];
+        saveLibrary();
+        saveRecent();
+        saveResume();
+        renderHome();
+        return;
+      }
       showConfirm(t('delete_confirm'), t('delete_btn'), async () => {
         try {
           await invoke('delete_to_recycle_bin', { path });
@@ -39544,6 +39678,7 @@
       await invoke('mpv_start');
       const quality = isYouTubeUrl(item.path) ? normalizeUrlQuality(item.quality || settings.urlQuality) : null;
       await invoke('mpv_load', { file: item.path, start: startAt && startAt > 4 ? startAt : null, paused: pausedStart, quality });
+      if (isYouTubeUrl(item.path)) prefetchYtInfo(item.path);
       await invoke('mpv_set_speed', { speed: P.speed || 1 });
       resetSubStyleIpcCache();
       applySubStyle();
@@ -39920,6 +40055,15 @@
       case 'sid': P.sid = normTrackId(data); updateCC(); syncSubDelayForCurrent(); break;
       case 'aid': P.aid = normTrackId(data); break;
       case 'vid': P.vid = normTrackId(data); break;
+      case 'width':
+      case 'height':
+        if (typeof data === 'number' && data > 0 && P.file && P.file.kind !== 'audio') {
+          if (name === 'width') P.videoW = data; else P.videoH = data;
+          if (P.videoW > 0 && P.videoH > 0 && (P.file.width !== P.videoW || P.file.height !== P.videoH)) {
+            P.file.width = P.videoW; P.file.height = P.videoH; saveLibrary();
+          }
+        }
+        break;
       case 'track-list':
         P.tracks = normalizeTracks(data);
         const selSub = P.tracks.find((tr) => tr.type === 'sub' && tr.selected);
@@ -39966,12 +40110,20 @@
         P.aid = currentTrackId(info, 'audio');
         P.vid = currentTrackId(info, 'video');
         if (P.file) {
-          if (P.file.isUrl && P.file.kind !== 'audio' && typeof info['media-title'] === 'string' && info['media-title'].trim()) {
-            P.file.name = info['media-title'].trim().slice(0, 120) + '.url';
+          const knownTitle = (isRemotePath(P.file.path) && urlMetaFor(P.file.path) && urlMetaFor(P.file.path).title) || '';
+          if (P.file.isUrl && P.file.kind !== 'audio' && (knownTitle || (typeof info['media-title'] === 'string' && info['media-title'].trim()))) {
+            P.file.name = (knownTitle || info['media-title'].trim()).slice(0, 120) + '.url';
           }
-          const dw = info.dwidth, dh = info.dheight;
-          if (dw && dh) { P.videoW = dw; P.videoH = dh; }
-          if (dw && dh && (!P.file.width || !P.file.height) && P.file.kind !== 'audio') { P.file.width = dw; P.file.height = dh; saveLibrary(); }
+          const vw = Number(info.width) || 0, vh = Number(info.height) || 0;
+          if (vw && vh) {
+            P.videoW = vw;
+            P.videoH = vh;
+            if (P.file.kind !== 'audio' && (P.file.width !== vw || P.file.height !== vh)) {
+              P.file.width = vw;
+              P.file.height = vh;
+              saveLibrary();
+            }
+          }
           if (!P.file.duration && P.duration) { P.file.duration = P.duration; saveLibrary(); }
         }
         if (P.qIndex >= 0 && P.queue[P.qIndex] && P.duration) P.queue[P.qIndex].duration = P.duration;
@@ -40517,7 +40669,7 @@
     const remoteNow = mediaIsRemote(P.file);
     const ytNow = mediaIsYouTube(P.file);
     const gifNow = !audioNow && mediaIsGif(P.file);
-    const qLabel = urlQualityLabel((P.file && P.file.quality) || settings.urlQuality);
+    const qLabel = urlQualityShortLabel((P.file && P.file.quality) || settings.urlQuality);
     const canRecord = !!P.file && !audioNow && !gifNow && (!remoteNow || !!P.recording);
     const canFrame = !!P.file && !audioNow;
     const mi = (icon, label, act, cls = '', key = '', disabled = false) => `<button class="menu-item${disabled ? ' is-disabled' : ''}" type="button" data-act="${act}" ${disabled ? 'disabled aria-disabled="true"' : ''}><svg class="mi-ic${cls ? ' ' + cls : ''}"><use href="#${icon}"/></svg><span>${esc(label)}</span>${key ? `<span class="mi-key">${esc(key)}</span>` : ''}</button>`;
@@ -40533,8 +40685,8 @@
       <div class="menu-sep"></div>
       ${mi('i-volume', t('tracks'), 'ctx-tracks', '', 'T')}
       ${mi('i-cc', t('subtitles'), 'ctx-cc', '', 'C', audioNow || gifNow)}
-      ${mi('i-sliders', t('extras_menu'), 'ctx-tools')}
       ${mi('i-gear', t('settings'), 'ctx-settings')}
+      ${mi('i-sliders', t('extras_menu'), 'ctx-tools')}
       <div class="menu-sep"></div>
       <button class="menu-item${loopOn ? ' is-on' : ''}" type="button" data-act="ctx-loop-toggle"><svg class="mi-ic"><use href="#i-loop"/></svg><span>${esc(t('loop'))}</span><svg class="mi-check"><use href="#i-check"/></svg><span class="mi-key">R</span></button>
       ${mi('i-copy', t('copy_frame'), 'ctx-copy', '', 'Ctrl + C', !canFrame)}
@@ -40674,8 +40826,8 @@
     try { if (target) probe = await invoke('media_probe', { path: target.path }) || {}; } catch {}
     const unk = t('unknown');
     const dur = info.duration || probe.duration || (target && target.duration) || 0;
-    const w = info.dwidth || probe.width || (target && target.width) || 0;
-    const h = info.dheight || probe.height || (target && target.height) || 0;
+    const w = info.width || probe.width || (target && target.width) || 0;
+    const h = info.height || probe.height || (target && target.height) || 0;
     const vcodec = info['video-codec'] || probe.videoCodec || '';
     const acodec = info['audio-codec'] || probe.audioCodec || '';
     const fileName = target ? baseName(target.name || target.path) : unk;
@@ -40925,7 +41077,7 @@
         const item = libByPath.get(entry.path);
         const thumbItem = item || entry;
         const key = thumbKey(entry.path, thumbItem);
-        const thumb = thumbCache.get(key);
+        const thumb = cachedThumbFor(entry.path, key);
         const dur = entry.duration || (item && item.duration) || 0;
         const active = i === P.qIndex;
         return `<div class="qrow ${active ? 'is-active' : ''} ${i === P.dragSrc ? 'is-drag-src' : ''} ${i === P.dropTarget ? 'is-drop-target' + (P.dropAfter ? ' is-drop-after' : '') : ''}" role="option" aria-selected="${active ? 'true' : 'false'}"${active ? ' aria-current="true"' : ''} data-qi="${i}" draggable="true"${lazyThumbAttr(thumbItem)}>
@@ -41173,10 +41325,10 @@
     img.setAttribute('data-thumb-path', path || '');
     if (key) { img.setAttribute('data-thumb-key', key); registerThumbNode(img, key); }
     else img.removeAttribute('data-thumb-key');
-    const data = key ? thumbCache.get(key) : '';
+    const data = key ? cachedThumbFor(path, key) : '';
     if (data) { img.src = data; img.style.display = 'block'; fadeThumbNode(img); if (holder) holder.classList.add('has-thumb'); }
     else { img.removeAttribute('src'); img.style.display = 'none'; img.classList.remove('thumb-fade'); if (holder) holder.classList.remove('has-thumb'); }
-    if (key && !thumbCache.has(key)) requestThumb(path, item);
+    if (key && !thumbCache.has(key) && !isRemotePath(path)) requestThumb(path, item);
   }
   function setAudioTab(tab) {
     audioTab = tab === 'lyrics' ? 'lyrics' : 'queue';
@@ -41215,7 +41367,7 @@
       const info = trackInfo(entry);
       const dur = entry.duration || info.duration || 0;
       const key = thumbKey(entry.path, entry);
-      const thumb = thumbCache.get(key);
+      const thumb = cachedThumbFor(entry.path, key);
       return `<div class="ao-row ${active ? 'is-current' : ''}" role="button" tabindex="${active ? '-1' : '0'}" data-aqi="${i}"${active ? ' aria-current="true"' : ''}>
         <div class="ao-row-thumb ${thumb ? 'has-thumb' : ''}"><svg class="ic"><use href="#i-volume"/></svg><img class="thumb-fade" data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></div>
         <div class="ao-row-text"><div class="ao-row-title">${esc(info.title)}</div><div class="ao-row-sub">${esc(info.sub || t('tracks_audio'))}</div></div>
@@ -42257,7 +42409,39 @@
     </section>`;
     openModal(html);
   }
+  function markWhatsNewSeen() {
+    try { store.set('reyna.whatsnew.seen', String(APP_VERSION || APP_VERSION_FALLBACK || '')); } catch {}
+  }
+  function scheduleAutoWhatsNew() {
+    setTimeout(() => {
+      if (IS_SETTINGS_WINDOW) return;
+      const root = $('#modalRoot');
+      if (root && root.children.length) {
+        setTimeout(() => { if (root && !root.children.length) showWhatsNew(); }, 1200);
+      } else {
+        showWhatsNew();
+      }
+    }, 500);
+  }
+  function maybeShowWhatsNewAfterUpdate() {
+    try {
+      if (IS_SETTINGS_WINDOW) return;
+      const current = String(APP_VERSION || APP_VERSION_FALLBACK || '');
+      if (!current) return;
+      const seenRaw = store.get('reyna.whatsnew.seen', '');
+      const seen = typeof seenRaw === 'string' ? seenRaw : '';
+      if (!seen) {
+        store.set('reyna.whatsnew.seen', current);
+        if (hadPriorAppData) scheduleAutoWhatsNew();
+        return;
+      }
+      if (seen === current) return;
+      store.set('reyna.whatsnew.seen', current);
+      scheduleAutoWhatsNew();
+    } catch {}
+  }
   function showWhatsNew() {
+    markWhatsNewSeen();
     const sections = [
       ['wn_player', ['wn_p1', 'wn_p2', 'wn_p3']],
       ['wn_subtitles', ['wn_s1', 'wn_s2', 'wn_s3']],
@@ -42915,6 +43099,11 @@
     const tag = urlQualityTag(v);
     return v + 'p' + (tag ? ' ' + tag : '');
   }
+  function urlQualityShortLabel(q) {
+    const v = normalizeUrlQuality(q);
+    if (v === 'audio') return t('quality_audio_only');
+    return v + 'p';
+  }
   function urlQualityHtml(q) {
     const v = normalizeUrlQuality(q);
     if (v === 'audio') return esc(t('quality_audio_only'));
@@ -42969,7 +43158,7 @@
   }
   const ytQualityCache = new Map();
   const ytQualityPending = new Map();
-  function ytQualityCacheGet(url) {
+  function ytCacheEntry(url) {
     const key = youtubeVideoKey(url);
     if (!key) return null;
     const e = ytQualityCache.get(key);
@@ -42977,44 +43166,74 @@
     if (Date.now() - e.at > YT_QUALITY_TTL) { ytQualityCache.delete(key); return null; }
     ytQualityCache.delete(key);
     ytQualityCache.set(key, e);
-    return e.heights.slice();
+    return e;
   }
-  function ytQualityCacheSet(url, heights) {
+  function ytQualityCacheGet(url) {
+    const e = ytCacheEntry(url);
+    return e ? e.heights.slice() : null;
+  }
+  function ytInfoCacheGet(url) {
+    const e = ytCacheEntry(url);
+    if (!e) return null;
+    return { heights: e.heights.slice(), title: e.title || '', duration: e.duration || 0, thumbnail: e.thumbnail || '', id: e.id || '' };
+  }
+  function normalizeYtInfo(res) {
+    const src = res && typeof res === 'object' && !Array.isArray(res) ? res : { heights: res };
+    const heights = normalizeQualityHeights(src.heights);
+    if (!heights.length) return null;
+    return {
+      heights,
+      title: src.title ? String(src.title).trim() : '',
+      duration: Number(src.duration) > 0 ? Number(src.duration) : 0,
+      thumbnail: src.thumbnail ? String(src.thumbnail) : '',
+      id: src.id ? String(src.id) : '',
+    };
+  }
+  function ytQualityCacheSet(url, info) {
     const key = youtubeVideoKey(url);
-    const list = normalizeQualityHeights(heights);
-    if (!key || !list.length) return;
+    const norm = normalizeYtInfo(info);
+    if (!key || !norm) return;
     if (ytQualityCache.has(key)) ytQualityCache.delete(key);
-    ytQualityCache.set(key, { heights: list, at: Date.now() });
+    ytQualityCache.set(key, Object.assign({}, norm, { at: Date.now() }));
     while (ytQualityCache.size > YT_QUALITY_CACHE_MAX) {
       const oldest = ytQualityCache.keys().next().value;
       if (oldest === undefined) break;
       ytQualityCache.delete(oldest);
     }
   }
-  function getYtQualities(url) {
+  function getYtInfo(url) {
     if (!isYouTubeUrl(url)) return Promise.reject(new Error('not youtube'));
-    const hit = ytQualityCacheGet(url);
+    const hit = ytInfoCacheGet(url);
     if (hit) return Promise.resolve(hit);
     const key = youtubeVideoKey(url) || String(url);
     if (ytQualityPending.has(key)) return ytQualityPending.get(key);
     let p;
     p = Promise.resolve()
-      .then(() => invoke('ytdl_qualities', { url }))
+      .then(() => invoke('ytdl_info', { url }))
       .then((res) => {
-        const list = normalizeQualityHeights(res);
-        if (!list.length) throw new Error('no qualities');
-        ytQualityCacheSet(url, list);
-        return list;
+        const info = normalizeYtInfo(res);
+        if (!info) throw new Error('no qualities');
+        ytQualityCacheSet(url, info);
+        applyRemoteMeta(url, info);
+        return info;
       })
       .finally(() => { if (ytQualityPending.get(key) === p) ytQualityPending.delete(key); });
     ytQualityPending.set(key, p);
     return p;
   }
+  function getYtQualities(url) {
+    return getYtInfo(url).then((info) => info.heights);
+  }
+  function prefetchYtInfo(url) {
+    if (!isYouTubeUrl(url)) return null;
+    return getYtInfo(url).catch(() => null);
+  }
   function urlTitle(url) {
     try { const u = new URL(url); const last = u.pathname.split('/').filter(Boolean).pop() || u.hostname; return decodeURIComponent(last).slice(0, 80); } catch { return url.slice(0, 80); }
   }
   async function playUrl(url, quality) {
-    const item = { path: url, name: urlTitle(url), kind: 'video', duration: 0, folder: '', isUrl: true };
+    const meta = urlMetaFor(url);
+    const item = { path: url, name: urlItemName(url), kind: 'video', duration: (meta && meta.duration) || 0, folder: '', isUrl: true };
     if (isYouTubeUrl(url)) item.quality = normalizeUrlQuality(quality || settings.urlQuality);
     audioOnlyPath = null;
     P.queue = [queueEntry(item)];
@@ -44913,6 +45132,16 @@
       if (btn) positionLangMenu(menu, btn);
     }
   }
+  function bindRemoteThumbFallback() {
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (!img || img.tagName !== 'IMG') return;
+      const src = img.currentSrc || img.src || '';
+      if (!/i\.ytimg\.com\/vi\/[^/]+\/hq720\.jpg/.test(src) || img.dataset.ytFallback === '1') return;
+      img.dataset.ytFallback = '1';
+      img.src = src.replace('/hq720.jpg', '/mqdefault.jpg');
+    }, true);
+  }
   async function init() {
     await loadAppVersion();
     await loadSettingsFile();
@@ -44945,6 +45174,7 @@
     } catch { settings.snapshotDir = settings.snapshotDir || 'Pictures\\Reyna\\Snapshots'; }
     applyStaticI18n();
     bindHome(); bindPlayer(); bindSettings(); bindModalRoot(); bindWindowControls(); bindKeyboard(); bindDocument();
+    bindRemoteThumbFallback();
     restoreWindowBounds();
     let resizeIdleTimer = 0, moveIdleTimer = 0;
     const beginResizeFx = () => {
@@ -44985,6 +45215,9 @@
     if (PREVIEW && !recentList.length) recentList = library.map((i) => i.path).slice(0, 6);
     await pruneMissingFiles();
     renderHome();
+    syncStoredRemoteMeta();
+    maybeShowWhatsNewAfterUpdate();
+    prefetchMissingUrlMeta();
     if (!tauriResizeHooked) window.addEventListener('resize', beginResizeFx);
     try {
       const files = await invoke('startup_files');

@@ -182,7 +182,7 @@ fn mpv_start(
 fn ytdl_format_for(quality: Option<&str>) -> String {
     let q = quality.unwrap_or("1080");
     if q == "audio" {
-        return "bestaudio[acodec^=mp4a]/bestaudio/best".to_string();
+        return "bestaudio[acodec^=opus][protocol!*=m3u8]/bestaudio[acodec^=mp4a][protocol!*=m3u8]/bestaudio/best".to_string();
     }
     let height = match q {
         "8k" => 4320,
@@ -193,8 +193,15 @@ fn ytdl_format_for(quality: Option<&str>) -> String {
             .filter(|h| (144..=4320).contains(h))
             .unwrap_or(1080),
     };
+    let avc = if height <= 1080 {
+        format!(
+            "bestvideo[height<=?{height}][vcodec^=avc1][protocol!*=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][vcodec^=avc1][protocol!*=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/"
+        )
+    } else {
+        String::new()
+    };
     format!(
-        "bestvideo[height<=?{height}][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?{height}]+bestaudio/best[height<=?{height}]/best"
+        "{avc}bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio/best[height<=?{height}]/best"
     )
 }
 
@@ -875,8 +882,8 @@ fn mpv_get_info(state: State<'_, AppState>) -> Result<Value, String> {
         "path",
         "playlist-pos",
         "playlist-count",
-        "dwidth",
-        "dheight",
+        "width",
+        "height",
         "track-list",
         "current-tracks/sub",
         "current-tracks/audio",
@@ -1386,7 +1393,7 @@ pub fn run() {
             tools::tool_mp3,
             tools::tool_transcribe,
             tools::tool_cancel,
-            tools::ytdl_qualities,
+            tools::ytdl_info,
             tools::recording_path,
             tools::finalize_recording
         ])
