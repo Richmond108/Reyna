@@ -3639,3 +3639,15 @@ html[dir="rtl"] .p-rec-pill { right: auto; left: 148px; }
   .settings .ic.dl-ic { animation: none !important; }
   .tabs-ind, .vt-ind { transition: none !important; }
 }
+
+/* 22.12.2026: adaptive library columns and thumbnail fade in. */
+.lib-wrap { container-type: inline-size; }
+.lib-list:not(.as-grid) { column-gap: 24px; }
+@container (min-width: 1380px) {
+  .lib-list:not(.as-grid) { columns: 3; }
+}
+@keyframes thumbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+img.thumb-fade { animation: thumbFadeIn .26s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  img.thumb-fade { animation: none; }
+}

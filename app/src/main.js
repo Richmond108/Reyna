@@ -38614,6 +38614,12 @@
       if (!set.size) durNodes.delete(path);
     });
   }
+  function fadeThumbNode(node) {
+    if (!node || !node.classList) return;
+    node.classList.remove('thumb-fade');
+    void node.offsetWidth;
+    node.classList.add('thumb-fade');
+  }
   function applyThumb(key) {
     const data = thumbCache.get(key);
     if (!data) return;
@@ -38624,6 +38630,7 @@
       if (node.tagName !== 'IMG') continue;
       node.src = data;
       node.style.display = 'block';
+      fadeThumbNode(node);
       if (node.parentElement) node.parentElement.classList.add('has-thumb');
     }
     if (!nodes.size) thumbNodes.delete(key);
@@ -39120,7 +39127,7 @@
       const res = resLabel(item);
       if (res) metaParts.push(res);
       return `<div class="card" data-card-play="${escAttr(r.path)}" role="button" tabindex="0"${lazyRowAttrs(item, true, seek)}>
-        <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img data-thumb-path="${escAttr(r.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
+        <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img class="thumb-fade" data-thumb-path="${escAttr(r.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
           <button class="card-x" data-card-x="${escAttr(r.path)}" title="${escAttr(t('remove'))}"><svg class="ic"><use href="#i-close"/></svg></button>
         </div>
         <div class="cbody">
@@ -39146,7 +39153,7 @@
       if (folder) metaParts.push(folder);
       if (item.duration) metaParts.push(fmtDurShort(item.duration));
       return `<div class="card recent-card" data-recent-play="${escAttr(item.path)}" role="button" tabindex="0"${lazyRowAttrs(item)}>
-        <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
+        <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img class="thumb-fade" data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
           <button class="card-x" data-recent-x="${escAttr(item.path)}" title="${escAttr(t('remove'))}" aria-label="${escAttr(t('remove'))}"><svg class="ic"><use href="#i-close"/></svg></button>
         </div>
         <div class="cbody">
@@ -39162,7 +39169,7 @@
     const key = thumbKey(item.path, item);
     const thumb = thumbCache.get(key);
     return `<div class="row" data-play="${escAttr(item.path)}" role="button" tabindex="0"${lazyRowAttrs(item)}>
-      <div class="rthumb"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}><button class="row-x" type="button" data-row-remove="${escAttr(item.path)}" title="${escAttr(t('remove_library'))}" aria-label="${escAttr(t('remove_library'))}"><svg class="ic"><use href="#i-close"/></svg></button></div>
+      <div class="rthumb"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg><img class="thumb-fade" data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}><button class="row-x" type="button" data-row-remove="${escAttr(item.path)}" title="${escAttr(t('remove_library'))}" aria-label="${escAttr(t('remove_library'))}"><svg class="ic"><use href="#i-close"/></svg></button></div>
       <div class="rt"><div class="n">${esc(stemOf(item.name))}</div><div class="m" data-dur-path="${escAttr(item.path)}">${esc(itemMeta(item))}</div></div>
       <span class="rdur" data-dur-path="${escAttr(item.path)}">${item.duration ? fmtTime(item.duration) : ''}</span>
       <span class="rbtns">
@@ -40741,7 +40748,7 @@
         return `<div class="qrow ${active ? 'is-active' : ''} ${i === P.dragSrc ? 'is-drag-src' : ''} ${i === P.dropTarget ? 'is-drop-target' + (P.dropAfter ? ' is-drop-after' : '') : ''}" role="option" aria-selected="${active ? 'true' : 'false'}"${active ? ' aria-current="true"' : ''} data-qi="${i}" draggable="true"${lazyThumbAttr(thumbItem)}>
           <span class="bar" aria-hidden="true"></span>
           <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="qthumb"><svg class="ic"><use href="#i-${entry.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></span>
+          <span class="qthumb"><svg class="ic"><use href="#i-${entry.kind === 'audio' ? 'volume' : 'play'}"/></svg><img class="thumb-fade" data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></span>
           <span class="qname"><span class="qtitle">${esc(stemOf(entry.name))}</span>${active ? '<span class="now">' + esc(t('now')) + '</span>' : ''}</span>
           <span class="qdur">${dur ? fmtTime(dur) : ''}</span>
           <button class="qmore" type="button" draggable="false" data-qmore="${i}" aria-label="${escAttr(t('more'))}"><svg class="ic"><use href="#i-more"/></svg></button>
@@ -40984,8 +40991,8 @@
     if (key) { img.setAttribute('data-thumb-key', key); registerThumbNode(img, key); }
     else img.removeAttribute('data-thumb-key');
     const data = key ? thumbCache.get(key) : '';
-    if (data) { img.src = data; img.style.display = 'block'; if (holder) holder.classList.add('has-thumb'); }
-    else { img.removeAttribute('src'); img.style.display = 'none'; if (holder) holder.classList.remove('has-thumb'); }
+    if (data) { img.src = data; img.style.display = 'block'; fadeThumbNode(img); if (holder) holder.classList.add('has-thumb'); }
+    else { img.removeAttribute('src'); img.style.display = 'none'; img.classList.remove('thumb-fade'); if (holder) holder.classList.remove('has-thumb'); }
     if (key && !thumbCache.has(key)) requestThumb(path, item);
   }
   function setAudioTab(tab) {
@@ -41027,7 +41034,7 @@
       const key = thumbKey(entry.path, entry);
       const thumb = thumbCache.get(key);
       return `<div class="ao-row ${active ? 'is-current' : ''}" role="button" tabindex="${active ? '-1' : '0'}" data-aqi="${i}"${active ? ' aria-current="true"' : ''}>
-        <div class="ao-row-thumb ${thumb ? 'has-thumb' : ''}"><svg class="ic"><use href="#i-volume"/></svg><img data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></div>
+        <div class="ao-row-thumb ${thumb ? 'has-thumb' : ''}"><svg class="ic"><use href="#i-volume"/></svg><img class="thumb-fade" data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></div>
         <div class="ao-row-text"><div class="ao-row-title">${esc(info.title)}</div><div class="ao-row-sub">${esc(info.sub || t('tracks_audio'))}</div></div>
         <div class="ao-row-dur">${dur ? fmtTime(dur) : ''}</div>
         <div class="ao-row-slot"${active ? ' aria-label="' + escAttr(t('now_playing')) + '"' : ''}>${active ? '<svg class="ic"><use href="#i-speaker"/></svg>' : ''}</div>
