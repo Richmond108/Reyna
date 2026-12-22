@@ -927,6 +927,17 @@ fn set_main_backdrop(app: AppHandle, enabled: bool) -> Result<(), String> {
     .map_err(|e| e.to_string())
 }
 
+/// Show the main window once the frontend has fully painted its first frame.
+#[tauri::command]
+fn show_main_window(app: AppHandle) -> Result<(), String> {
+    let Some(win) = app.get_webview_window("main") else {
+        return Ok(());
+    };
+    win.show().map_err(|e| e.to_string())?;
+    let _ = win.set_focus();
+    Ok(())
+}
+
 /// Force the main window to the foreground even when Windows would otherwise
 /// keep a second process or a helper window active.
 #[cfg(windows)]
@@ -1535,6 +1546,7 @@ pub fn run() {
             open_settings_window,
             settings_to_main,
             set_main_backdrop,
+            show_main_window,
             set_wallpaper,
             check_update,
             install_update,

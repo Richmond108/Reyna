@@ -37736,6 +37736,10 @@
   Object.assign(I18N.uk, {"about_version":"0.1.35","whats_sub":"Reyna 0.1.35","whats_date":"v0.1.35 · 22 грудня 2026","wn_player":"Посилання YouTube, якість і меню плеєра","wn_p1":"Посилання YouTube тепер показують справжню назву, тривалість і мініатюру в «Нещодавніх» і «Продовжити перегляд», а роздільність береться з відтворюваного відео замість хибного значення 540p.","wn_p2":"Зворотне перемотування в посиланнях YouTube зі стартом за t= тепер працює: плеєр надає перевагу звуку Opus і більше не відкидає позицію назад, коли змінюється аудіопотік.","wn_p3":"Список якостей для посилання YouTube загружається одразу після відкриття відео, тож меню якості готове з першої миті. Контекстне меню плеєра ставить «Якість» між «Знаряддям» і «Настройками» та показує короткий підпис, наприклад «Якість: 2160p».","wn_subtitles":"Посилання та «Що нового»","wn_s1":"Контекстне меню будь-якого посилання http чи https тепер не показує «Відкрити теку з файлом» і «Видалити файл» та натомість має «Прибрати зі списку», не торкаючись файлів на диску.","wn_s2":"Іконка муту в плеєрі має коротку червону риску, що пасує білим елементам керування у стилі VLC.","wn_s3":"Після оновлення до нової версії вікно «Що нового» відкривається один раз під час першого запуску. Свіжа установка його досі не показує.","wn_settings":"Випуск і репозиторій","wn_f1":"Версія 0.1.35 опублікована в публічній стрічці оновлень для вбудованого оновлювача.","wn_f2":"README тепер має розділ Screenshots із шістьма зображеннями 2560x1440: Головна, відеоплеєр, музичний плеєр, меню мов, Appearance і настройки субтитрів.","wn_f3":"Соцпрев'ю репозиторію GitHub тепер показує головний екран застосунку, тож посилання одразу візуально розкривають Reyna."});
   Object.assign(I18N.pl, {"about_version":"0.1.35","whats_sub":"Reyna 0.1.35","whats_date":"v0.1.35 · 22 grudnia 2026","wn_player":"Linki do YouTube, jakość i menu odtwarzacza","wn_p1":"Linki do YouTube pokazują teraz ich prawdziwy tytuł, czas trwania i miniaturę w obszarze Ostatnie i Kontynuuj oglądanie, a rozdzielczość pochodzi z odtwarzanego wideo, a nie z nieprawidłowej wartości 540p.","wn_p2":"Wyszukiwanie wstecz w YouTube za pomocą linków rozpoczynających się od sygnatury czasowej teraz działa: odtwarzacz preferuje dźwięk Opus i nie resetuje się już do starej pozycji po zmianie strumienia dźwięku.","wn_p3":"Lista jakości linku do YouTube ładuje się natychmiast po otwarciu filmu, więc menu jakości jest gotowe od razu. W menu kontekstowym odtwarzacza opcja Jakość znajduje się pomiędzy Narzędziami i Ustawieniami i jest opatrzona krótką etykietą, np. Jakość: 2160p.","wn_subtitles":"Linki i nowości","wn_s1":"Menu kontekstowe dowolnego łącza http lub https ukrywa teraz opcję Otwórz zawierający folder i Usuń plik, a zamiast tego pokazuje opcję Usuń z listy, pozostawiając pliki na dysku nietknięte.","wn_s2":"Ikona wyciszenia w odtwarzaczu ma teraz krótki czerwony ukośnik pasujący do białych elementów sterujących w stylu VLC.","wn_s3":"Po aktualizacji do nowej wersji okno Co nowego otwiera się samoczynnie przy pierwszym uruchomieniu. Nowa instalacja nadal tego nie pokazuje.","wn_settings":"Wydanie i repozytorium","wn_f1":"Wersja 0.1.35 została opublikowana w publicznym kanale wydań dołączonego aktualizatora.","wn_f2":"Plik README zawiera teraz sekcję Zrzuty ekranu zawierającą sześć obrazów w rozdzielczości 2560x1440: Strona główna, odtwarzacz wideo, odtwarzacz muzyki, menu językowe, ustawienia wyglądu i napisów.","wn_f3":"Społecznościowa wersja zapoznawcza repozytorium GitHub korzysta teraz z obrazu ekranu głównego, więc udostępnione łącza pozwalają szybko wyświetlić aplikację."});
 
+  Object.assign(I18N.en, {"about_version":"0.1.36","whats_sub":"Reyna 0.1.36","whats_date":"v0.1.36 · 22 December 2026","wn_player":"Installer and themes","wn_p1":"The Windows setup and update screens now have a custom dark UI in 60 languages with flags, search, and the language taken from Windows. The update screen follows the current theme and language of the app.","wn_p2":"Gold and Cloudberry backgrounds are rebuilt from the Crimson palette by changing only the hue, keeping the same saturation and lightness on Home, Settings, setup, and update screens.","wn_p3":"Reyna starts cleanly: the window waits until settings, theme, and content are loaded, then appears complete without flashing, and visible thumbnails load before the window shows.","wn_subtitles":"Player and files","wn_s1":"Mini player now locks to the active video aspect ratio and opens at a size that fits the video without black bars.","wn_s2":"YouTube links prefer HLS H.264 streams up to 1080p, so seeking keeps both the picture and the sound.","wn_s3":"The separate resume notice is removed; Continue Watching still resumes from the saved time.","wn_settings":"Release and files","wn_f1":"Version 0.1.36 is published on the public release feed for the built-in updater.","wn_f2":"The installed app folder now uses capitalized names Reyna.exe and Uninstall.exe, and the uninstaller icon carries a red prohibition mark.","wn_f3":"What's New text is translated for all 60 interface languages."});
+  Object.assign(I18N.uk, {"about_version":"0.1.36","whats_sub":"Reyna 0.1.36","whats_date":"v0.1.36 · 22 грудня 2026","wn_player":"Інсталятор і теми","wn_p1":"Вікна встановлення й оновлення Windows тепер мають власний темний інтерфейс 60 мовами з прапорцями, пошуком і мовою з Windows. Екран оновлення бере поточну тему й мову застосунку.","wn_p2":"Золоте й морошкове тло перебудоване з палітри Багряного: змінено лише відтінок, а насиченість і світлість лишилися такі самі на Головній, у Настройках, в інсталяторі й на екрані оновлення.","wn_p3":"Рейна тепер запускається чисто: вікно чекає, поки завантажуються настройки, тема й вміст, а потім з'являється одразу цілим, без порожнього блимання; видимі мініатюри завантажуються ще до показу вікна.","wn_subtitles":"Плеєр і файли","wn_s1":"Малограй тепер тримає пропорцію поточного відео: відкривається під його форму й не дає чорних смуг під час зміни розміру.","wn_s2":"Посилання YouTube віддають перевагу HLS H.264 до 1080p, тож перемотування зберігає зображення й звук.","wn_s3":"Окреме повідомлення про продовження прибрано; «Продовжити перегляд» так само відтворює зі збереженого часу.","wn_settings":"Випуск і файли","wn_f1":"Версія 0.1.36 опублікована в публічній стрічці оновлень для вбудованого оновлювача.","wn_f2":"Тека встановлення тепер має назви Reyna.exe й Uninstall.exe з великої літери, а іконка видалення отримала червону заборону.","wn_f3":"Текст «Що нового» оновлено всіма 60 мовами інтерфейсу."});
+  Object.assign(I18N.pl, {"about_version":"0.1.36","whats_sub":"Reyna 0.1.36","whats_date":"v0.1.36 · 22 grudnia 2026","wn_player":"Instalator i motywy","wn_p1":"Okna instalacji i aktualizacji Windows mają teraz własny ciemny interfejs w 60 językach z flagami, wyszukiwaniem i językiem pobranym z Windows. Ekran aktualizacji korzysta z bieżącego motywu i języka aplikacji.","wn_p2":"Tła motywów Złoty i Malina arktyczna są zbudowane z palety Szkarłatnego przez zmianę tylko odcienia, z tym samym nasyceniem i jasnością na stronie głównej, w ustawieniach, instalatorze i ekranie aktualizacji.","wn_p3":"Reyna uruchamia się czysto: okno czeka na wczytanie ustawień, motywu i treści, a potem pokazuje się od razu w całości, bez pustego mignięcia; widoczne miniatury ładują się jeszcze przed pokazaniem okna.","wn_subtitles":"Odtwarzacz i pliki","wn_s1":"Mały odtwarzacz trzyma proporcje bieżącego wideo: otwiera się w jego kształcie i nie zostawia czarnych pasów przy zmianie rozmiaru.","wn_s2":"Linki YouTube preferują strumienie HLS H.264 do 1080p, więc przewijanie zachowuje obraz i dźwięk.","wn_s3":"Osobne powiadomienie o wznowieniu zostało usunięte; Kontynuuj oglądanie nadal wznawia od zapisanego czasu.","wn_settings":"Wydanie i pliki","wn_f1":"Wersja 0.1.36 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora.","wn_f2":"Folder instalacji używa teraz nazw Reyna.exe i Uninstall.exe wielkimi literami, a ikona deinstalatora ma czerwony znak zakazu.","wn_f3":"Tekst Co nowego jest przetłumaczony na wszystkie 60 języków interfejsu."});
+
   Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates', clear_video_confirm: 'Clear video? Files on disk are not touched.', clear_music_confirm: 'Clear music? Files on disk are not touched.' });
   Object.assign(I18N.uk, { style_glass: 'Скло', style_glass_d2: 'Темні скляні плитки', clear_video_confirm: 'Очистити відео? Файли на диску не зміняться.', clear_music_confirm: 'Очистити музику? Файли на диску не зміняться.' });
   Object.assign(I18N.pl, { style_glass: 'Szkło', style_glass_d2: 'Ciemne szklane płytki', clear_video_confirm: 'Wyczyścić wideo? Pliki na dysku nie zostaną zmienione.', clear_music_confirm: 'Wyczyścić muzykę? Pliki na dysku nie zostaną zmienione.' });
@@ -38633,12 +38637,6 @@
       if (!set.size) durNodes.delete(path);
     });
   }
-  function fadeThumbNode(node) {
-    if (!node || !node.classList) return;
-    node.classList.remove('thumb-fade');
-    void node.offsetWidth;
-    node.classList.add('thumb-fade');
-  }
   function applyThumb(key) {
     const data = thumbCache.get(key);
     if (!data) return;
@@ -38649,7 +38647,6 @@
       if (node.tagName !== 'IMG') continue;
       node.src = data;
       node.style.display = 'block';
-      fadeThumbNode(node);
       if (node.parentElement) node.parentElement.classList.add('has-thumb');
     }
     if (!nodes.size) thumbNodes.delete(key);
@@ -39020,7 +39017,14 @@
   function setMode(mode) {
     currentMode = mode;
     document.documentElement.setAttribute('data-mode', mode === 'settings' ? 'home' : mode);
-    $('#homeView').hidden = mode !== 'home';
+    const homeView = $('#homeView');
+    const homeWasHidden = homeView.hidden;
+    homeView.hidden = mode !== 'home';
+    if (mode === 'home' && homeWasHidden) {
+      homeView.classList.remove('view-in');
+      void homeView.offsetWidth;
+      homeView.classList.add('view-in');
+    }
     $('#playerView').hidden = mode !== 'player';
     $('#settingsView').hidden = mode !== 'settings';
   }
@@ -39041,7 +39045,7 @@
       .sort((a, b) => (b.updated || 0) - (a.updated || 0));
   }
   let homeIndicatorsReady = false;
-  let homeRevealPlayed = false;
+  let mainWindowRevealed = false;
   function positionHomeIndicators() {
     const nav = $('#tabs');
     if (nav) {
@@ -39085,14 +39089,6 @@
     nodes.forEach((n) => n.classList.add('no-anim'));
     positionHomeIndicators();
     requestAnimationFrame(() => requestAnimationFrame(() => nodes.forEach((n) => n.classList.remove('no-anim'))));
-  }
-  function playHomeReveal() {
-    if (homeRevealPlayed) return;
-    const content = $('#homeContent');
-    if (!content) return;
-    homeRevealPlayed = true;
-    content.classList.add('home-enter');
-    setTimeout(() => content.classList.remove('home-enter'), 700);
   }
   function renderHome() {
     applyStaticI18n();
@@ -39139,7 +39135,6 @@
     $$('#viewToggle .vt').forEach((b) => b.classList.toggle('is-on', b.dataset.view === (settings.libraryView || 'list')));
     positionHomeIndicators();
     primeHomeIndicators();
-    if (currentMode === 'home' && currentTab === 'home') playHomeReveal();
   }
   function renderContinue(list) {
     const wrap = $('#continueCards');
@@ -39158,7 +39153,7 @@
       const res = resLabel(item);
       if (res) metaParts.push(res);
       return `<div class="card" data-card-play="${escAttr(r.path)}" role="button" tabindex="0"${lazyRowAttrs(item, true, seek)}>
-        <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img class="thumb-fade" data-thumb-path="${escAttr(r.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
+        <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img data-thumb-path="${escAttr(r.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
           <button class="card-x" data-card-x="${escAttr(r.path)}" title="${escAttr(t('remove'))}"><svg class="ic"><use href="#i-close"/></svg></button>
         </div>
         <div class="cbody">
@@ -39184,7 +39179,7 @@
       if (folder) metaParts.push(folder);
       if (item.duration) metaParts.push(fmtDurShort(item.duration));
       return `<div class="card recent-card" data-recent-play="${escAttr(item.path)}" role="button" tabindex="0"${lazyRowAttrs(item)}>
-        <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img class="thumb-fade" data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
+        <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
           <button class="card-x" data-recent-x="${escAttr(item.path)}" title="${escAttr(t('remove'))}" aria-label="${escAttr(t('remove'))}"><svg class="ic"><use href="#i-close"/></svg></button>
         </div>
         <div class="cbody">
@@ -39200,7 +39195,7 @@
     const key = thumbKey(item.path, item);
     const thumb = cachedThumbFor(item.path, key);
     return `<div class="row" data-play="${escAttr(item.path)}" role="button" tabindex="0"${lazyRowAttrs(item)}>
-      <div class="rthumb"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg><img class="thumb-fade" data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}><button class="row-x" type="button" data-row-remove="${escAttr(item.path)}" title="${escAttr(t('remove_library'))}" aria-label="${escAttr(t('remove_library'))}"><svg class="ic"><use href="#i-close"/></svg></button></div>
+      <div class="rthumb"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}><button class="row-x" type="button" data-row-remove="${escAttr(item.path)}" title="${escAttr(t('remove_library'))}" aria-label="${escAttr(t('remove_library'))}"><svg class="ic"><use href="#i-close"/></svg></button></div>
       <div class="rt"><div class="n">${esc(stemOf(item.name))}</div><div class="m" data-dur-path="${escAttr(item.path)}">${esc(itemMeta(item))}</div></div>
       <span class="rdur" data-dur-path="${escAttr(item.path)}">${item.duration ? fmtTime(item.duration) : ''}</span>
       <span class="rbtns">
@@ -41002,7 +40997,7 @@
         return `<div class="qrow ${active ? 'is-active' : ''} ${i === P.dragSrc ? 'is-drag-src' : ''} ${i === P.dropTarget ? 'is-drop-target' + (P.dropAfter ? ' is-drop-after' : '') : ''}" role="option" aria-selected="${active ? 'true' : 'false'}"${active ? ' aria-current="true"' : ''} data-qi="${i}" draggable="true"${lazyThumbAttr(thumbItem)}>
           <span class="bar" aria-hidden="true"></span>
           <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="qthumb"><svg class="ic"><use href="#i-${entry.kind === 'audio' ? 'volume' : 'play'}"/></svg><img class="thumb-fade" data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></span>
+          <span class="qthumb"><svg class="ic"><use href="#i-${entry.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></span>
           <span class="qname"><span class="qtitle">${esc(stemOf(entry.name))}</span>${active ? '<span class="now">' + esc(t('now')) + '</span>' : ''}</span>
           <span class="qdur">${dur ? fmtTime(dur) : ''}</span>
           <button class="qmore" type="button" draggable="false" data-qmore="${i}" aria-label="${escAttr(t('more'))}"><svg class="ic"><use href="#i-more"/></svg></button>
@@ -41245,8 +41240,8 @@
     if (key) { img.setAttribute('data-thumb-key', key); registerThumbNode(img, key); }
     else img.removeAttribute('data-thumb-key');
     const data = key ? cachedThumbFor(path, key) : '';
-    if (data) { img.src = data; img.style.display = 'block'; fadeThumbNode(img); if (holder) holder.classList.add('has-thumb'); }
-    else { img.removeAttribute('src'); img.style.display = 'none'; img.classList.remove('thumb-fade'); if (holder) holder.classList.remove('has-thumb'); }
+    if (data) { img.src = data; img.style.display = 'block'; if (holder) holder.classList.add('has-thumb'); }
+    else { img.removeAttribute('src'); img.style.display = 'none'; if (holder) holder.classList.remove('has-thumb'); }
     if (key && !thumbCache.has(key) && !isRemotePath(path)) requestThumb(path, item);
   }
   function setAudioTab(tab) {
@@ -41288,7 +41283,7 @@
       const key = thumbKey(entry.path, entry);
       const thumb = cachedThumbFor(entry.path, key);
       return `<div class="ao-row ${active ? 'is-current' : ''}" role="button" tabindex="${active ? '-1' : '0'}" data-aqi="${i}"${active ? ' aria-current="true"' : ''}>
-        <div class="ao-row-thumb ${thumb ? 'has-thumb' : ''}"><svg class="ic"><use href="#i-volume"/></svg><img class="thumb-fade" data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></div>
+        <div class="ao-row-thumb ${thumb ? 'has-thumb' : ''}"><svg class="ic"><use href="#i-volume"/></svg><img data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></div>
         <div class="ao-row-text"><div class="ao-row-title">${esc(info.title)}</div><div class="ao-row-sub">${esc(info.sub || t('tracks_audio'))}</div></div>
         <div class="ao-row-dur">${dur ? fmtTime(dur) : ''}</div>
         <div class="ao-row-slot"${active ? ' aria-label="' + escAttr(t('now_playing')) + '"' : ''}>${active ? '<svg class="ic"><use href="#i-speaker"/></svg>' : ''}</div>
@@ -44113,8 +44108,8 @@
         ['arc', 'theme_arc', 'theme_arc_d', '#0A0614', '#130D22', '#1D1533', '#F7F3FF', '#B9AFD0', '#7F9BFF', '#B882FF', '#FF72C2'],
         ['cobalt', 'theme_cobalt', 'theme_cobalt_d', '#050B1A', '#0B152A', '#12213F', '#F2F7FF', '#A9BAD9', '#56C8FF', '#8A96FF', '#E77FD8'],
         ['crimson', 'theme_crimson', '', '#100407', '#1B060B', '#2C0A12', '#FFF4F5', '#D3A7AE', '#FF8FA3', '#E6395A', '#9E1B3B'],
-        ['cloudberry', 'theme_cloudberry', '', '#1A0F04', '#2E1907', '#46270B', '#FFF6EE', '#D3B49C', '#FFD166', '#FF9F43', '#FF6F61'],
-        ['gold', 'theme_gold', '', '#181104', '#2E2107', '#46330B', '#FFF9E8', '#C7B58C', '#FFE07A', '#F5C84C', '#FF9F43'],
+        ['cloudberry', 'theme_cloudberry', '', '#100A04', '#1B1006', '#2C1B0A', '#FFF6EE', '#D3B49C', '#FFD166', '#FF9F43', '#FF6F61'],
+        ['gold', 'theme_gold', '', '#100D04', '#1B1506', '#2C230A', '#FFF9E8', '#C7B58C', '#FFE07A', '#F5C84C', '#FF9F43'],
         ['orchid', 'theme_orchid', 'theme_orchid_d', '#10060A', '#1C0B13', '#2E1220', '#FFF5F8', '#D1B0BE', '#FFA3C7', '#FF7BA8', '#D98BFF'],
         ['emerald', 'theme_emerald', 'theme_emerald_d', '#04110B', '#081A13', '#0D2B1F', '#F4FFF8', '#A8CDB9', '#34D399', '#6EE7B7', '#BEF264'],
         ['mint', 'theme_mint', 'theme_mint_d', '#04100C', '#091C16', '#0F2E23', '#F2FFF9', '#9EC9BB', '#3DDC97', '#5FE0D0', '#7AD8FF'],
@@ -45040,7 +45035,27 @@
       img.src = src.replace('/hq720.jpg', '/mqdefault.jpg');
     }, true);
   }
+  function revealMainWindow() {
+    if (mainWindowRevealed || PREVIEW || IS_SETTINGS_WINDOW) return;
+    mainWindowRevealed = true;
+    const show = () => requestAnimationFrame(() => requestAnimationFrame(async () => {
+      try {
+        await invoke('show_main_window');
+      } catch {
+        try { if (appWindow && typeof appWindow.show === 'function') await appWindow.show(); } catch {}
+      }
+    }));
+    const started = Date.now();
+    const waitThumbs = () => {
+      try { scanLazyFallback(); } catch {}
+      const pending = thumbRunning > 0 || thumbQueue.length > 0 || thumbPending.size > 0;
+      if (!pending || Date.now() - started > 500) { show(); return; }
+      setTimeout(waitThumbs, 30);
+    };
+    waitThumbs();
+  }
   async function init() {
+    if (!IS_SETTINGS_WINDOW) setTimeout(revealMainWindow, 3000);
     await loadAppVersion();
     await loadSettingsFile();
     if (!hadSavedProfiles) {
@@ -45121,6 +45136,7 @@
       const files = await invoke('startup_files');
       if (files && files.length) await handleFiles(files, { play: true });
     } catch {}
+    revealMainWindow();
     if (PREVIEW) {
       const qs = location.search;
       if (qs.includes('demo=player')) demoPlayer(qs.includes('queue=1'));

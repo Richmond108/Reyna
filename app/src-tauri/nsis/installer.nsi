@@ -446,6 +446,9 @@ Section Install
 
   !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
 
+  ; Remove an existing binary first so the installed file gets the new name casing
+  Delete "$INSTDIR\${MAINBINARYNAME}.exe"
+
   ; Copy main executable
   File "${MAINBINARYSRCPATH}"
 
@@ -480,7 +483,8 @@ Section Install
   {{/each}}
 
   ; Create uninstaller
-  WriteUninstaller "$INSTDIR\uninstall.exe"
+  Delete "$INSTDIR\uninstall.exe"
+  WriteUninstaller "$INSTDIR\Uninstall.exe"
 
   ; Save $INSTDIR in registry for future installations
   WriteRegStr SHCTX "${MANUPRODUCTKEY}" "" $INSTDIR
@@ -495,6 +499,7 @@ Section Install
   ReadRegStr $OldMainBinaryName SHCTX "${UNINSTKEY}" "MainBinaryName"
   ${If} $OldMainBinaryName != ""
   ${AndIf} $OldMainBinaryName != "${MAINBINARYNAME}.exe"
+  ${AndIf} $OldMainBinaryName != "reyna.exe"
     Delete "$INSTDIR\$OldMainBinaryName"
   ${EndIf}
 
@@ -507,11 +512,11 @@ Section Install
   WriteRegStr SHCTX "${UNINSTKEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr SHCTX "${UNINSTKEY}" "Publisher" "${MANUFACTURER}"
   WriteRegStr SHCTX "${UNINSTKEY}" "InstallLocation" "$\"$INSTDIR$\""
-  WriteRegStr SHCTX "${UNINSTKEY}" "UninstallString" "$\"$INSTDIR\uninstall.exe$\""
+  WriteRegStr SHCTX "${UNINSTKEY}" "UninstallString" "$\"$INSTDIR\Uninstall.exe$\""
   WriteRegDWORD SHCTX "${UNINSTKEY}" "NoModify" "1"
   WriteRegDWORD SHCTX "${UNINSTKEY}" "NoRepair" "1"
 
-  ${GetSize} "$INSTDIR" "/M=uninstall.exe /S=0K /G=0" $InstalledSize $InstalledFileCount $InstalledDirCount
+  ${GetSize} "$INSTDIR" "/M=Uninstall.exe /S=0K /G=0" $InstalledSize $InstalledFileCount $InstalledDirCount
   IntOp $InstalledSize $InstalledSize + ${ESTIMATEDSIZE}
   IntFmt $InstalledSize "0x%08X" $InstalledSize
   WriteRegDWORD SHCTX "${UNINSTKEY}" "EstimatedSize" "$InstalledSize"
@@ -640,7 +645,7 @@ Section Uninstall
 
 
   ; Delete uninstaller
-  Delete "$INSTDIR\uninstall.exe"
+  Delete "$INSTDIR\Uninstall.exe"
 
   {{#each resources_ancestors}}
   RMDir /REBOOTOK "$INSTDIR\\{{this}}"

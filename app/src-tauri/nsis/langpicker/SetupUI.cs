@@ -211,8 +211,8 @@ namespace ReynaSetup
             if (k == "arc") p = new string[] { "0A0614", "130D22", "1D1533", "F7F3FF", "B9AFD0", "7F9BFF", "B882FF", "FF72C2" };
             else if (k == "cobalt") p = new string[] { "050B1A", "0B152A", "12213F", "F2F7FF", "A9BAD9", "56C8FF", "8A96FF", "E77FD8" };
             else if (k == "crimson") p = new string[] { "100407", "1B060B", "2C0A12", "FFF4F5", "D3A7AE", "FF8FA3", "E6395A", "9E1B3B" };
-            else if (k == "cloudberry") p = new string[] { "1A0F04", "2E1907", "46270B", "FFF6EE", "D3B49C", "FFD166", "FF9F43", "FF6F61" };
-            else if (k == "gold") p = new string[] { "181104", "2E2107", "46330B", "FFF9E8", "C7B58C", "FFE07A", "F5C84C", "FF9F43" };
+            else if (k == "cloudberry") p = new string[] { "100A04", "1B1006", "2C1B0A", "FFF6EE", "D3B49C", "FFD166", "FF9F43", "FF6F61" };
+            else if (k == "gold") p = new string[] { "100D04", "1B1506", "2C230A", "FFF9E8", "C7B58C", "FFE07A", "F5C84C", "FF9F43" };
             else if (k == "orchid") p = new string[] { "10060A", "1C0B13", "2E1220", "FFF5F8", "D1B0BE", "FFA3C7", "FF7BA8", "D98BFF" };
             else if (k == "emerald") p = new string[] { "04110B", "081A13", "0D2B1F", "F4FFF8", "A8CDB9", "34D399", "6EE7B7", "BEF264" };
             else if (k == "mint") p = new string[] { "04100C", "091C16", "0F2E23", "F2FFF9", "9EC9BB", "3DDC97", "5FE0D0", "7AD8FF" };
