@@ -3582,7 +3582,7 @@ html.settings-window.is-maximized #settingsView {
 .url-qspin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .22); border-top-color: #fff; display: block; animation: spin 1s linear infinite; }
 .url-qerr { font-size: 12.5px; line-height: 17px; font-weight: 600; color: var(--text); opacity: .8; }
 .q-val { display: inline; white-space: nowrap; }
-.q-tag { margin-left: 4px; font-size: .66em; font-weight: 700; letter-spacing: .02em; line-height: 0; opacity: .72; vertical-align: super; }
+.q-tag { margin-left: 4px; font-size: .66em; font-weight: 700; letter-spacing: .02em; line-height: 0; opacity: .72; vertical-align: super; white-space: nowrap; }
 .qg-opt { display: inline-flex; align-items: center; }
 .qg-msg { min-height: 36px; display: flex; align-items: center; justify-content: center; padding: 6px 9px; color: var(--muted); font-size: 12px; line-height: 17px; }
 .qg-msg.qg-err { color: var(--text); opacity: .8; font-weight: 600; white-space: normal; text-align: center; }
