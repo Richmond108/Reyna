@@ -68,6 +68,7 @@ pub const OBSERVED_PROPERTIES: &[&str] = &[
     "playlist-pos",
     "playlist-count",
     "paused-for-cache",
+    "cache-buffering-state",
     "hwdec-current",
     "video-params",
     "dwidth",

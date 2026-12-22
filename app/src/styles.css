@@ -253,11 +253,16 @@ html[dir="rtl"] .p-osd-icon { right: auto; left: 24px; }
 .p-spinner { position: absolute; inset: 0; z-index: 19; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; pointer-events: none; transition: opacity .16s ease, transform .16s ease; }
 .p-spinner[hidden] { display: none; }
 .p-spinner.is-out { opacity: 0; transform: scale(.96); }
-.p-spinner-ring { width: 64px; height: 64px; display: block; flex: none; filter: drop-shadow(0 8px 22px rgb(0 0 0 / .46)); }
+.p-spinner-ring { position: relative; width: 64px; height: 64px; display: block; flex: none; filter: drop-shadow(0 8px 22px rgb(0 0 0 / .46)); }
 .p-spinner-ring svg { width: 100%; height: 100%; display: block; animation: pSpinnerSpin 1.05s linear infinite; }
 .p-spinner-track { fill: none; stroke: rgb(255 255 255 / .2); stroke-width: 4; }
 .p-spinner-arc { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; animation: pSpinnerDash 1.55s ease-in-out infinite; }
+.p-spinner.is-buffer .p-spinner-ring svg { animation: none; transform: rotate(-90deg); }
+.p-spinner.is-buffer .p-spinner-arc { animation: none; transition: stroke-dashoffset .18s linear; }
+.p-spinner-pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgb(0 0 0 / .55); }
+.p-spinner-pct[hidden], .p-spinner-time[hidden] { display: none; }
 .p-spinner-text { max-width: min(72vw, 340px); font-size: 12.5px; line-height: 17px; font-weight: 600; color: rgb(255 255 255 / .9); text-align: center; text-shadow: 0 1px 6px rgb(0 0 0 / .74); }
+.p-spinner-time { margin-top: -8px; font-size: 11.5px; line-height: 15px; font-weight: 600; color: rgb(255 255 255 / .68); text-shadow: 0 1px 6px rgb(0 0 0 / .74); font-variant-numeric: tabular-nums; }
 @keyframes pSpinnerSpin { to { transform: rotate(360deg); } }
 @keyframes pSpinnerDash {
   0% { stroke-dasharray: 24 146; stroke-dashoffset: 0; }

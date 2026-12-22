@@ -39391,7 +39391,7 @@
     speed: 1, tracks: [], sid: null, aid: null, vid: null,
     queue: [], qIndex: -1, loop: 'off', shuffle: false, loading: false, ended: false, qSearch: '', qSortDir: 'asc', dropAfter: false,
     idleTimer: null, lastSave: 0, saveTimer: null, dragSrc: -1, dropTarget: -1, isFs: false,
-    view: null, videoW: 0, videoH: 0, recording: null, recordingSource: null, seeking: false, seekHoldUntil: 0,
+    view: null, videoW: 0, videoH: 0, recording: null, recordingSource: null, seeking: false, seekHoldUntil: 0, buffer: 0, pausedForCache: false,
   };
   let audioOnlyPath = null;
   function queueEntry(item) {
@@ -39503,6 +39503,8 @@
     P.ended = false;
     P.loading = true;
     P.loadingSilent = !!(opts && opts.qualityChange);
+    P.buffer = 0;
+    P.pausedForCache = false;
     P.paused = pausedStart;
     const isRemote = /^https?:/i.test(item.path || '');
     P.time = startAt || 0;
@@ -39512,7 +39514,7 @@
     P.speed = 1;
     P.view = null; P.videoW = 0; P.videoH = 0;
     subStyle.delay = 0;
-    if (isRemote) showPlayerSpinner(P.loadingSilent ? '' : t('url_opening'));
+    if (isRemote) showPlayerSpinner(P.loadingSilent ? '' : t('url_opening'), 0, { timer: !P.loadingSilent, restartTimer: true });
     else showPlayerSpinner('', 160);
     if (!mediaIsGif(item)) showPlayerBlack();
     $('#pEmpty').hidden = true;
@@ -39913,8 +39915,18 @@
         break;
       case 'current-tracks/sub': { const prevSid = P.sid; P.sid = data && data.id ? data.id : null; updateCC(); if (prevSid !== P.sid) syncSubDelayForCurrent(); break; }
       case 'paused-for-cache':
-        if (data) showPlayerSpinner(P.loading ? (P.loadingSilent ? '' : t('url_opening')) : '');
-        else if (!P.loading) hidePlayerSpinner(false);
+        P.pausedForCache = !!data;
+        if (data) {
+          if (P.loading) showPlayerSpinner(P.loadingSilent ? '' : t('url_opening'), 0, { timer: !P.loadingSilent });
+          else showPlayerSpinner('', 0, { buffer: true });
+        } else if (!P.loading) hidePlayerSpinner(false);
+        break;
+      case 'cache-buffering-state':
+        if (typeof data === 'number' && isFinite(data)) {
+          P.buffer = Math.max(0, Math.min(100, data));
+          const sp = $('#pSpinner');
+          if (sp && !sp.hidden && sp.classList.contains('is-buffer')) updatePlayerSpinnerBuffer(P.buffer);
+        }
         break;
       default: break;
     }
@@ -39922,7 +39934,8 @@
   async function onFileLoaded() {
     P.loading = false;
     P.loadingSilent = false;
-    hidePlayerSpinner(false);
+    if (P.pausedForCache) showPlayerSpinner('', 0, { buffer: true });
+    else hidePlayerSpinner(false);
     setTimeout(revealPlayerFrame, 50);
     try {
       const info = await invoke('mpv_get_info');
@@ -40036,6 +40049,8 @@
     }, 570);
   }
   let playerSpinnerTimer = 0;
+  let playerSpinnerClock = 0;
+  let playerSpinnerStartedAt = 0;
   function showPlayerBlack() {
     const fade = $('#playerFade');
     if (!fade) return;
@@ -40046,17 +40061,88 @@
     if (!fade || !fade.classList.contains('is-black')) return;
     requestAnimationFrame(() => fade.classList.remove('is-black'));
   }
-  function showPlayerSpinner(label, delay = 0) {
+  function resetPlayerSpinnerModes() {
+    clearInterval(playerSpinnerClock);
+    playerSpinnerClock = 0;
+    playerSpinnerStartedAt = 0;
+    const node = $('#pSpinner');
+    if (node) {
+      node.classList.remove('is-buffer');
+      node.removeAttribute('aria-valuenow');
+    }
+    const pct = $('#pSpinnerPct');
+    if (pct) pct.hidden = true;
+    const tm = $('#pSpinnerTime');
+    if (tm) { tm.hidden = true; tm.textContent = ''; }
+    const arc = node && node.querySelector('.p-spinner-arc');
+    if (arc) { arc.style.strokeDasharray = ''; arc.style.strokeDashoffset = ''; }
+  }
+  function startPlayerSpinnerClock() {
+    const tm = $('#pSpinnerTime');
+    if (!tm) return;
+    if (!playerSpinnerStartedAt) playerSpinnerStartedAt = Date.now();
+    const tick = () => {
+      if (!playerSpinnerStartedAt) return;
+      const sec = Math.max(0, Math.floor((Date.now() - playerSpinnerStartedAt) / 1000));
+      tm.textContent = t('sec_short', { n: sec });
+      tm.hidden = false;
+    };
+    tick();
+    if (!playerSpinnerClock) playerSpinnerClock = setInterval(tick, 250);
+  }
+  function updatePlayerSpinnerBuffer(pct) {
+    const node = $('#pSpinner');
+    if (!node) return;
+    const p = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    const pe = $('#pSpinnerPct');
+    if (pe) { pe.textContent = p + '%'; pe.hidden = false; }
+    const arc = node.querySelector('.p-spinner-arc');
+    if (arc) {
+      const len = 169.65;
+      arc.style.strokeDasharray = String(len);
+      arc.style.strokeDashoffset = String(len * (1 - p / 100));
+    }
+    node.setAttribute('aria-valuenow', String(p));
+    node.setAttribute('aria-valuetext', p + '%');
+  }
+  function showPlayerSpinner(label, delay = 0, opts = {}) {
     const node = $('#pSpinner');
     if (!node) return;
     const text = String(label || '');
+    const bufferMode = !!opts.buffer;
+    const useTimer = !!opts.timer && !bufferMode;
+    if (opts.restartTimer) playerSpinnerStartedAt = 0;
     clearTimeout(playerSpinnerTimer);
     const show = () => {
       const tx = $('#pSpinnerText');
       if (tx) { tx.textContent = text; tx.hidden = !text; }
-      const aria = text || t('url_opening');
-      node.setAttribute('aria-label', aria);
-      node.setAttribute('aria-valuetext', aria);
+      node.classList.toggle('is-buffer', bufferMode);
+      if (bufferMode) {
+        clearInterval(playerSpinnerClock);
+        playerSpinnerClock = 0;
+        playerSpinnerStartedAt = 0;
+        const tm = $('#pSpinnerTime');
+        if (tm) { tm.hidden = true; tm.textContent = ''; }
+        node.setAttribute('aria-label', t('about_downloading'));
+        updatePlayerSpinnerBuffer(P.buffer || 0);
+      } else {
+        const pe = $('#pSpinnerPct');
+        if (pe) pe.hidden = true;
+        node.removeAttribute('aria-valuenow');
+        const arc = node.querySelector('.p-spinner-arc');
+        if (arc) { arc.style.strokeDasharray = ''; arc.style.strokeDashoffset = ''; }
+        const aria = text || t('url_opening');
+        node.setAttribute('aria-label', aria);
+        node.setAttribute('aria-valuetext', aria);
+        if (useTimer) startPlayerSpinnerClock();
+        else {
+          clearInterval(playerSpinnerClock);
+          playerSpinnerClock = 0;
+          playerSpinnerStartedAt = 0;
+          const tm = $('#pSpinnerTime');
+          if (tm) { tm.hidden = true; tm.textContent = ''; }
+        }
+      }
       node.classList.remove('is-out');
       node.hidden = false;
     };
@@ -40065,11 +40151,16 @@
   }
   function hidePlayerSpinner(immediate = true) {
     clearTimeout(playerSpinnerTimer);
+    clearInterval(playerSpinnerClock);
+    playerSpinnerClock = 0;
+    playerSpinnerStartedAt = 0;
     const node = $('#pSpinner');
     if (!node) return;
-    if (immediate) { node.hidden = true; node.classList.remove('is-out'); return; }
+    const tm = $('#pSpinnerTime');
+    if (tm) { tm.hidden = true; tm.textContent = ''; }
+    if (immediate) { node.hidden = true; node.classList.remove('is-out'); resetPlayerSpinnerModes(); return; }
     node.classList.add('is-out');
-    playerSpinnerTimer = setTimeout(() => { node.hidden = true; node.classList.remove('is-out'); }, 170);
+    playerSpinnerTimer = setTimeout(() => { node.hidden = true; node.classList.remove('is-out'); resetPlayerSpinnerModes(); }, 170);
   }
   function anyOverlayOpen() {
     return !$('#queuePanel').hidden || !$('#tracksPop').hidden || !$('#speedMenu').hidden || !$('#ccMenu').hidden || !$('#moreMenu').hidden || !$('#ctxMenu').hidden || !$('#qItemMenu').hidden || !$('#snapMenu').hidden || !$('#qualityPop').hidden || $('#modalRoot').children.length > 0;
