@@ -3578,6 +3578,14 @@ html.settings-window.is-maximized #settingsView {
 .url-qrow .tool-pick { flex: 1 1 auto; width: auto !important; }
 .url-qrow .tool-pick-btn { height: 42px !important; font-size: 13.5px !important; border-radius: 10px !important; }
 .url-qrow .tool-pick-menu { min-width: 100% !important; width: 100% !important; max-height: 340px !important; }
+.url-qhost { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+.url-qspin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .22); border-top-color: #fff; display: block; animation: spin 1s linear infinite; }
+.url-qerr { font-size: 12.5px; line-height: 17px; font-weight: 600; color: var(--text); opacity: .8; }
+.q-val { display: inline; white-space: nowrap; }
+.q-tag { margin-left: 4px; font-size: .66em; font-weight: 700; letter-spacing: .02em; line-height: 0; opacity: .72; vertical-align: super; }
+.qg-opt { display: inline-flex; align-items: center; }
+.qg-msg { min-height: 36px; display: flex; align-items: center; justify-content: center; padding: 6px 9px; color: var(--muted); font-size: 12px; line-height: 17px; }
+.qg-msg.qg-err { color: var(--text); opacity: .8; font-weight: 600; white-space: normal; text-align: center; }
 .quality-pop { width: 224px; min-width: 224px; padding: 5px; border-radius: 14px; background: #131318; border: 1px solid rgb(var(--glow-2) / .34); box-shadow: 0 24px 60px rgb(0 0 0 / .62), 0 8px 20px rgb(0 0 0 / .42), inset 0 1px 0 rgb(255 255 255 / .06); }
 .quality-pop .qg-row { width: 100%; height: 36px; padding: 0 9px; border-radius: 9px; display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 12.5px; font-weight: 600; text-align: left; white-space: nowrap; }
 .quality-pop .qg-row:hover { background: rgb(var(--glow-2) / .16); }

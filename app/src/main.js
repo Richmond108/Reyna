@@ -37851,6 +37851,8 @@
   Object.assign(I18N.pl, { style_glass: 'Szkło', style_glass_d2: 'Ciemne szklane płytki', clear_video_confirm: 'Wyczyścić wideo? Pliki na dysku nie zostaną zmienione.', clear_music_confirm: 'Wyczyścić muzykę? Pliki na dysku nie zostaną zmienione.' });
   const QUALITY_AUDIO_I18N = {"en":"Audio only","uk":"Лише звук","pl":"Tylko dźwięk","az":"Yalnız audio","id":"Hanya audio","ms":"Audio sahaja","cs":"Pouze zvuk","cy":"Sain yn unig","da":"Kun lyd","de":"Nur Ton","et":"Ainult heli","es":"Solo audio","fil":"Audio lang","fr":"Audio uniquement","ga":"Fuaim amháin","gd":"Fuaim a-mhàin","hr":"Samo zvuk","is":"Aðeins hljóð","it":"Solo audio","sw":"Sauti pekee","ku":"Tenê deng","lv":"Tikai skaņa","lt":"Tik garsas","hu":"Csak hang","mt":"Awdjo biss","nl":"Alleen audio","nb":"Bare lyd","uz":"Faqat audio","pt-BR":"Somente áudio","pt-PT":"Só áudio","crh":"Tek davuş","ro":"Doar audio","sq":"Vetëm audio","sk":"Len zvuk","sl":"Samo zvok","fi":"Vain ääni","sv":"Endast ljud","vi":"Chỉ âm thanh","tr":"Yalnızca ses","el":"Μόνο ήχος","be":"Толькі гук","bg":"Само звук","ky":"Факат аудио","kk":"Тек дыбыс","mk":"Само звук","ka":"მხოლოდ ხმა","hy":"Միայն ձայն","he":"שמע בלבד","ur":"صرف آواز","ar":"صوت فقط","fa":"فقط صدا","bn":"শুধু অডিও","hi":"केवल ऑडियो","ta":"ஒலி மட்டும்","te":"ఆడియో మాత్రమే","th":"เฉพาะเสียง","ko":"오디오만","zh-Hans":"仅音频","zh-Hant":"僅音訊","ja":"音声のみ"};
   Object.keys(QUALITY_AUDIO_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].quality_audio_only = QUALITY_AUDIO_I18N[lang]; });
+  const QUALITY_PROBE_FAILED_I18N = {"en":"Could not detect video quality","uk":"Не вдалося визначити якість відео","pl":"Nie udało się ustalić jakości wideo","az":"Videonun keyfiyyətini müəyyən etmək mümkün olmadı","id":"Tidak dapat mendeteksi kualitas video","ms":"Tidak dapat mengesan kualiti video","cs":"Nepodařilo se zjistit kvalitu videa","cy":"Ni ellid canfod ansawdd y fideo","da":"Kunne ikke registrere videokvaliteten","de":"Videqualität konnte nicht ermittelt werden","et":"Video kvaliteeti ei õnnestunud tuvastada","es":"No se pudo determinar la calidad del vídeo","fil":"Hindi matukoy ang kalidad ng video","fr":"Impossible de déterminer la qualité de la vidéo","ga":"Níorbh fhéidir cáilíocht an fhíseáin a chinneadh","gd":"Cha b' urrainn dhuinn càileachd a' bhidio a dhearbhadh","hr":"Nije moguće utvrditi kvalitetu videa","is":"Ekki tókst að finna gæði myndbandsins","it":"Impossibile rilevare la qualità del video","sw":"Imeshindwa kubaini ubora wa video","ku":"Kalîteya vîdyoyê nehat diyarkirin","lv":"Neizdevās noteikt video kvalitāti","lt":"Nepavyko nustatyti vaizdo įrašo kokybės","hu":"Nem sikerült meghatározni a videó minőségét","mt":"Ma nistgħux niddeterminaw il-kwalità tal-video","nl":"Videokwaliteit kon niet worden bepaald","nb":"Kunne ikke fastslå videokvaliteten","uz":"Video sifati aniqlanmadi","pt-BR":"Não foi possível detectar a qualidade do vídeo","pt-PT":"Não foi possível determinar a qualidade do vídeo","crh":"Videonıñ sıfatını belgilemek mümkün olmadı","ro":"Nu s-a putut determina calitatea videoclipului","sq":"Nuk mund të përcaktohej cilësia e videos","sk":"Nepodarilo sa zistiť kvalitu videa","sl":"Kakovosti videa ni bilo mogoče ugotoviti","fi":"Videon laatua ei voitu määrittää","sv":"Kunde inte fastställa videokvaliteten","vi":"Không thể xác định chất lượng video","tr":"Video kalitesi belirlenemedi","el":"Δεν ήταν δυνατός ο προσδιορισμός της ποιότητας του βίντεο","be":"Не ўдалося вызначыць якасць відэа","bg":"Неуспешно определяне на качеството на видеото","ky":"Видеонун сапатын аныктоо мүмкүн болбоди","kk":"Бейне сапасын анықтау мүмкін болмады","mk":"Не можеше да се утврди квалитетот на видеото","ka":"ვიდეოს ხარისხის დადგენა ვერ მოხერხდა","hy":"Չհաջողվեց որոշել տեսանյութի որակը","he":"לא ניתן היה לקבוע את איכות הווידאו","ur":"ویڈیو کا معیار معلوم نہیں ہو سکا","ar":"تعذر تحديد جودة الفيديو","fa":"کیفیت ویدیو مشخص نشد","bn":"ভিডিওর গুণমান নির্ধারণ করা যায়নি","hi":"वीडियो की गुणवत्ता निर्धारित नहीं हो सकी","ta":"வீடியோ தரத்தைத் தீர்மானிக்க முடியவில்லை","te":"వీడియో నాణ్యతను గుర్తించలేకపోయాము","th":"ไม่สามารถตรวจสอบคุณภาพวิดีโอได้","ko":"동영상 화질을 확인할 수 없습니다","zh-Hans":"无法检测视频质量","zh-Hant":"無法偵測影片品質","ja":"動画の画質を特定できませんでした"};
+  Object.keys(QUALITY_PROBE_FAILED_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].quality_probe_failed = QUALITY_PROBE_FAILED_I18N[lang]; });
 
   function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
@@ -37883,6 +37885,13 @@
     if (cmd === 'media_probe') return { duration: 0, width: 0, height: 0, videoCodec: '', audioCodec: '', fps: 0, bitrate: 0, size: 0, container: '' };
     if (cmd === 'mpv_get_info') return { data: {} };
     if (cmd === 'mpv_get_tracks') return [];
+    if (cmd === 'ytdl_qualities') {
+      const u = String((args && args.url) || '');
+      if (/fail|private|unavailable/i.test(u)) throw new Error('mock quality probe failed');
+      if (/8k|4320/i.test(u)) return [4320, 2160, 1440, 1080, 720, 480, 360, 240, 144];
+      if (/144p|low144/i.test(u)) return [144];
+      return [2160, 1440, 1080, 720, 480, 360, 240, 144];
+    }
     if (cmd === 'recording_path') return 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
     if (cmd === 'finalize_recording') return (args && args.recording) || 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
     if (cmd === 'tool_gif') return 'C:\\Users\\Richard\\Desktop\\sample.gif';
@@ -37977,11 +37986,14 @@
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
   };
   const DEFAULT_SETTINGS = { language: 'en', resume: 'always', skipStep: 10, quitWhenQueueEnds: false, snapshotDir: '', controlStyle: 'clean', theme: 'ion', uiScale: 100, libraryView: 'list', openFiles: 'same', closeToTray: false, rememberWindow: true, keepMiniOnTop: true, controlsOpacity: 100, miniOpacity: 100, spotlightPreferred: false, toolbarPreset: 'default', toolbarHidden: [], toolbarLayout: null, urlQuality: '1080', subLang: 'original', subAuto: 'foreign', subSidecar: true };
-  const URL_QUALITY_VALUES = ['4k', '1440', '1080', '720', '480', '360', 'audio'];
+  const YT_QUALITY_MIN = 144;
+  const YT_QUALITY_MAX = 4320;
+  const YT_QUALITY_TTL = 30 * 60 * 1000;
+  const YT_QUALITY_CACHE_MAX = 50;
   let settings = Object.assign({}, DEFAULT_SETTINGS, store.get('reyna.settings', {}));
   function normalizeSettings() {
     settings.language = normalizeLang(settings.language);
-    if (!URL_QUALITY_VALUES.includes(settings.urlQuality)) settings.urlQuality = '1080';
+    settings.urlQuality = normalizeUrlQuality(settings.urlQuality);
     if (settings.subLang == null || settings.subLang === '' || settings.subLang === 'any') settings.subLang = 'original';
     if (!settings.subAuto) settings.subAuto = 'foreign';
     if (typeof settings.subSidecar !== 'boolean') settings.subSidecar = true;
@@ -39398,7 +39410,7 @@
     const entry = { path: item.path, name: item.name, kind: item.kind || kindOf(item.path), duration: item.duration || 0, size: item.size || 0 };
     if (item.mtime !== undefined && item.mtime !== null) entry.mtime = item.mtime;
     if (item.isUrl) entry.isUrl = true;
-    if (item.quality && URL_QUALITY_VALUES.includes(item.quality)) entry.quality = item.quality;
+    if (item.quality && isValidUrlQuality(item.quality)) entry.quality = normalizeUrlQuality(item.quality);
     return entry;
   }
   const LANG_NAMES = { eng: 'English', en: 'English', ukr: 'Українська', uk: 'Українська', pol: 'Polski', deu: 'Deutsch', ger: 'Deutsch', fra: 'Français', fre: 'Français', spa: 'Español', ita: 'Italiano', por: 'Português', jpn: '日本語', kor: '한국어', zho: '中文', chi: '中文', ara: 'العربية', tur: 'Türkçe', nld: 'Nederlands', dut: 'Nederlands', ces: 'Čeština', cze: 'Čeština', swe: 'Svenska', rus: 'русский' };
@@ -40231,24 +40243,57 @@
   }
   let qualityPopMode = 'menu';
   let qualityPopOrigin = 'gear';
+  let qualityPopProbeKey = '';
+  let qualityPopProbeState = 'idle';
+  function loadQualityPopHeights(url, key) {
+    if (qualityPopProbeState !== 'idle') return;
+    qualityPopProbeState = 'loading';
+    getYtQualities(url).then(() => {
+      if (!P.file || youtubeVideoKey(P.file.path) !== key) return;
+      qualityPopProbeState = 'idle';
+      const nd = $('#qualityPop');
+      if (nd && !nd.hidden && qualityPopMode === 'quality') renderQualityPopover();
+    }).catch(() => {
+      if (!P.file || youtubeVideoKey(P.file.path) !== key) return;
+      qualityPopProbeState = 'error';
+      const nd = $('#qualityPop');
+      if (nd && !nd.hidden && qualityPopMode === 'quality') renderQualityPopover();
+    });
+  }
   function renderQualityPopover() {
     const node = $('#qualityPop');
     if (!node) return;
     const cur = normalizeUrlQuality(P.file && P.file.quality ? P.file.quality : settings.urlQuality);
+    let html = '';
     if (qualityPopMode === 'quality') {
       const head = qualityPopOrigin === 'gear'
         ? `<button class="qg-back" type="button" data-qact="back" aria-label="${escAttr(t('back'))}">‹</button>`
         : '';
-      let rows = '';
-      URL_QUALITY_VALUES.forEach((v) => {
-        if (v === 'audio') rows += '<div class="qg-sep"></div>';
-        const on = v === cur;
-        rows += `<button class="qg-row${on ? ' is-on' : ''}" type="button" data-qact="pick" data-qval="${v}"><span>${esc(urlQualityLabel(v))}</span>${on ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>`;
-      });
-      node.innerHTML = `<div class="qg-head">${head}<span>${esc(t('compress_quality'))}</span></div>${rows}`;
+      const ytNow = !!(P.file && mediaIsYouTube(P.file));
+      const heights = ytNow ? ytQualityCacheGet(P.file.path) : null;
+      if (ytNow && !heights) {
+        const key = youtubeVideoKey(P.file.path);
+        if (qualityPopProbeKey !== key) { qualityPopProbeKey = key; qualityPopProbeState = 'idle'; }
+        if (qualityPopProbeState === 'idle') loadQualityPopHeights(P.file.path, key);
+        if (qualityPopProbeState === 'error') {
+          html = `<div class="qg-head">${head}<span>${esc(t('compress_quality'))}</span></div><div class="qg-msg qg-err">${esc(t('quality_probe_failed'))}</div>`;
+        } else {
+          html = `<div class="qg-head">${head}<span>${esc(t('compress_quality'))}</span></div><div class="qg-msg"><span class="url-qspin" aria-hidden="true"></span></div>`;
+        }
+      } else {
+        const values = heights ? qualityValuesForHeights(heights) : [normalizeUrlQuality(settings.urlQuality), 'audio'];
+        let rows = '';
+        values.forEach((v) => {
+          if (v === 'audio') rows += '<div class="qg-sep"></div>';
+          const on = v === cur;
+          rows += `<button class="qg-row${on ? ' is-on' : ''}" type="button" data-qact="pick" data-qval="${v}"><span class="qg-opt">${urlQualityHtml(v)}</span>${on ? '<svg class="mi-check"><use href="#i-check"/></svg>' : ''}</button>`;
+        });
+        html = `<div class="qg-head">${head}<span>${esc(t('compress_quality'))}</span></div>${rows}`;
+      }
     } else {
-      node.innerHTML = `<button class="qg-row" type="button" data-qact="quality"><svg class="ic qg-ic"><use href="#i-quality"/></svg><span>${esc(t('compress_quality'))}</span><span class="qg-val">${esc(urlQualityLabel(cur))}</span><span class="qg-chev">›</span></button><div class="qg-sep"></div><button class="qg-row" type="button" data-qact="settings"><svg class="ic qg-ic"><use href="#i-gear"/></svg><span>${esc(t('settings'))}</span></button>`;
+      html = `<button class="qg-row" type="button" data-qact="quality"><svg class="ic qg-ic"><use href="#i-quality"/></svg><span>${esc(t('compress_quality'))}</span><span class="qg-val">${urlQualityHtml(cur)}</span><span class="qg-chev">›</span></button><div class="qg-sep"></div><button class="qg-row" type="button" data-qact="settings"><svg class="ic qg-ic"><use href="#i-gear"/></svg><span>${esc(t('settings'))}</span></button>`;
     }
+    node.innerHTML = html;
     node.classList.toggle('qlist', qualityPopMode === 'quality');
     const anchor = node._anchor;
     if (!node.hidden && anchor && anchor.isConnected) placePop(node, anchor);
@@ -40260,6 +40305,7 @@
     closePopovers('qualityPop');
     qualityPopMode = 'menu';
     qualityPopOrigin = 'gear';
+    if (qualityPopProbeState === 'error') qualityPopProbeState = 'idle';
     node._anchor = anchor;
     node.dataset.anchorId = anchor.id || '';
     renderQualityPopover();
@@ -40273,6 +40319,7 @@
     closePopovers('qualityPop');
     qualityPopMode = 'quality';
     qualityPopOrigin = 'ctx';
+    if (qualityPopProbeState === 'error') qualityPopProbeState = 'idle';
     node._anchor = null;
     delete node.dataset.anchorId;
     renderQualityPopover();
@@ -41994,8 +42041,10 @@
         const wrap = modalPickOpt.closest('.pb-pick');
         if (!wrap) return;
         const val = modalPickOpt.dataset.pickOpt || '';
-        const label = modalPickOpt.dataset.pickLabel || modalPickOpt.querySelector('.pb-opt-main')?.textContent || val;
-        setPickValue(wrap, val, label);
+        const main = modalPickOpt.querySelector('.pb-opt-main');
+        const label = modalPickOpt.dataset.pickLabel || main?.textContent || val;
+        const optHtml = main && main.querySelector('.q-val') ? main.innerHTML : '';
+        setPickValue(wrap, val, label, optHtml);
         if (wrap.dataset.disp) {
           const v = viewState();
           v[wrap.dataset.disp] = val;
@@ -42758,16 +42807,18 @@
     return NaN;
   }
   function pickHtml(id, options, value, extraClass, attrs) {
-    const opts = (options || []).map(([v, l]) => [String(v), String(l)]);
+    const opts = (options || []).map(([v, l, h]) => [String(v), String(l), h ? String(h) : '']);
     const val = opts.some((o) => o[0] === String(value)) ? String(value) : (opts[0] ? opts[0][0] : '');
-    const cur = (opts.find((o) => o[0] === val) || ['', ''])[1];
-    return `<div class="pb-pick tool-pick${extraClass ? ' ' + extraClass : ''}" id="${escAttr(id)}" data-value="${escAttr(val)}"${attrs ? ' ' + attrs : ''}><button class="pb-select pb-pick-btn tool-pick-btn" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="pb-pick-val">${esc(cur)}</span><svg class="ic chev"><use href="#i-chevron"/></svg></button><div class="pb-pick-menu tool-pick-menu" role="listbox" hidden>${opts.map(([v, l]) => `<button type="button" class="pb-pick-opt ${v === val ? 'is-on' : ''}" data-pick-opt="${escAttr(v)}" data-pick-label="${escAttr(l)}" role="option" aria-selected="${v === val ? 'true' : 'false'}"><span class="pb-opt-main">${esc(l)}</span>${v === val ? '<svg class="ic pb-opt-check"><use href="#i-check"/></svg>' : ''}</button>`).join('')}</div></div>`;
+    const curOpt = opts.find((o) => o[0] === val);
+    const cur = curOpt ? curOpt[1] : '';
+    const curHtml = curOpt && curOpt[2] ? curOpt[2] : '';
+    return `<div class="pb-pick tool-pick${extraClass ? ' ' + extraClass : ''}" id="${escAttr(id)}" data-value="${escAttr(val)}"${attrs ? ' ' + attrs : ''}><button class="pb-select pb-pick-btn tool-pick-btn" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="pb-pick-val">${curHtml || esc(cur)}</span><svg class="ic chev"><use href="#i-chevron"/></svg></button><div class="pb-pick-menu tool-pick-menu" role="listbox" hidden>${opts.map(([v, l, h]) => `<button type="button" class="pb-pick-opt ${v === val ? 'is-on' : ''}" data-pick-opt="${escAttr(v)}" data-pick-label="${escAttr(l)}" role="option" aria-selected="${v === val ? 'true' : 'false'}"><span class="pb-opt-main">${h || esc(l)}</span>${v === val ? '<svg class="ic pb-opt-check"><use href="#i-check"/></svg>' : ''}</button>`).join('')}</div></div>`;
   }
   function toolPickValue(id) {
     const w = document.getElementById(id);
     return w && w.dataset ? String(w.dataset.value || '') : '';
   }
-  function setPickValue(wrap, value, label) {
+  function setPickValue(wrap, value, label, html) {
     if (!wrap) return;
     const opts = Array.from(wrap.querySelectorAll('.pb-pick-opt'));
     const target = String(value);
@@ -42776,7 +42827,7 @@
     wrap.dataset.value = val;
     const text = label || (match ? (match.dataset.pickLabel || match.textContent.trim()) : val);
     const valNode = wrap.querySelector('.pb-pick-val');
-    if (valNode) valNode.textContent = text;
+    if (valNode) { if (html) valNode.innerHTML = html; else valNode.textContent = text; }
     opts.forEach((o) => {
       const on = o.dataset.pickOpt === val;
       o.classList.toggle('is-on', on);
@@ -42824,14 +42875,136 @@
     } catch { return false; }
   }
   function mediaIsYouTube(item) { const it = item || P.file; return !!(it && isYouTubeUrl(it.path)); }
-  function normalizeUrlQuality(q) { return URL_QUALITY_VALUES.includes(q) ? q : '1080'; }
+  function isValidUrlQuality(q) {
+    if (q === 'audio' || q === '4k' || q === '8k') return true;
+    const s = String(q == null ? '' : q);
+    if (!/^\d{3,4}$/.test(s)) return false;
+    const n = Number(s);
+    return Number.isInteger(n) && n >= YT_QUALITY_MIN && n <= YT_QUALITY_MAX;
+  }
+  function normalizeUrlQuality(q) {
+    if (q === 'audio') return 'audio';
+    if (q === '4k') return '2160';
+    if (q === '8k') return '4320';
+    const s = String(q == null ? '' : q);
+    if (/^\d{3,4}$/.test(s)) {
+      const n = Number(s);
+      if (Number.isInteger(n) && n >= YT_QUALITY_MIN && n <= YT_QUALITY_MAX) return String(n);
+    }
+    return '1080';
+  }
+  function urlQualityHeight(q) {
+    const v = normalizeUrlQuality(q);
+    return v === 'audio' ? null : Number(v);
+  }
+  function urlQualityTag(q) {
+    const h = urlQualityHeight(q);
+    if (h === 4320) return '8K';
+    if (h === 2160) return '4K';
+    if (h === 1440 || h === 1080 || h === 720) return 'HD';
+    return '';
+  }
   function urlQualityLabel(q) {
     const v = normalizeUrlQuality(q);
-    if (v === '4k') return '4K';
     if (v === 'audio') return t('quality_audio_only');
-    return v + 'p';
+    const tag = urlQualityTag(v);
+    return v + 'p' + (tag ? ' ' + tag : '');
   }
-  function urlQualityOptions() { return URL_QUALITY_VALUES.map((v) => [v, urlQualityLabel(v)]); }
+  function urlQualityHtml(q) {
+    const v = normalizeUrlQuality(q);
+    if (v === 'audio') return esc(t('quality_audio_only'));
+    const tag = urlQualityTag(v);
+    return `<span class="q-val"><span class="q-num">${v}p</span>${tag ? `<sup class="q-tag">${tag}</sup>` : ''}</span>`;
+  }
+  function normalizeQualityHeights(list) {
+    const out = [];
+    (Array.isArray(list) ? list : []).forEach((v) => {
+      const n = Number(v);
+      if (Number.isInteger(n) && n >= YT_QUALITY_MIN && n <= YT_QUALITY_MAX && !out.includes(n)) out.push(n);
+    });
+    out.sort((a, b) => b - a);
+    return out;
+  }
+  function qualityValuesForHeights(heights) {
+    const vals = normalizeQualityHeights(heights).map(String);
+    vals.push('audio');
+    return vals;
+  }
+  function qualityOptionsForHeights(heights) {
+    return qualityValuesForHeights(heights).map((v) => [v, urlQualityLabel(v), urlQualityHtml(v)]);
+  }
+  function preferredQualityForHeights(q, heights) {
+    const want = normalizeUrlQuality(q);
+    const list = normalizeQualityHeights(heights);
+    if (want === 'audio') return 'audio';
+    if (!list.length) return 'audio';
+    const w = Number(want);
+    const under = list.find((h) => h <= w);
+    if (under) return String(under);
+    return String(list[list.length - 1]);
+  }
+  function youtubeVideoKey(url) {
+    try {
+      const u = new URL(String(url || ''));
+      if (!/^https?:$/i.test(u.protocol)) return '';
+      const host = u.hostname.toLowerCase();
+      if (!/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i.test(host)) return '';
+      let id = '';
+      if (/(^|\.)youtu\.be$/i.test(host)) {
+        id = u.pathname.split('/').filter(Boolean)[0] || '';
+      } else if (u.searchParams.get('v')) {
+        id = u.searchParams.get('v');
+      } else {
+        const parts = u.pathname.split('/').filter(Boolean);
+        if (parts.length >= 2 && /^(shorts|live|embed|v)$/i.test(parts[0])) id = parts[1];
+      }
+      if (/^[A-Za-z0-9_-]{6,}$/.test(id)) return 'yt:' + id;
+      return 'url:' + host.replace(/^www\./, '') + u.pathname + '?' + (u.searchParams.get('v') || '');
+    } catch { return ''; }
+  }
+  const ytQualityCache = new Map();
+  const ytQualityPending = new Map();
+  function ytQualityCacheGet(url) {
+    const key = youtubeVideoKey(url);
+    if (!key) return null;
+    const e = ytQualityCache.get(key);
+    if (!e) return null;
+    if (Date.now() - e.at > YT_QUALITY_TTL) { ytQualityCache.delete(key); return null; }
+    ytQualityCache.delete(key);
+    ytQualityCache.set(key, e);
+    return e.heights.slice();
+  }
+  function ytQualityCacheSet(url, heights) {
+    const key = youtubeVideoKey(url);
+    const list = normalizeQualityHeights(heights);
+    if (!key || !list.length) return;
+    if (ytQualityCache.has(key)) ytQualityCache.delete(key);
+    ytQualityCache.set(key, { heights: list, at: Date.now() });
+    while (ytQualityCache.size > YT_QUALITY_CACHE_MAX) {
+      const oldest = ytQualityCache.keys().next().value;
+      if (oldest === undefined) break;
+      ytQualityCache.delete(oldest);
+    }
+  }
+  function getYtQualities(url) {
+    if (!isYouTubeUrl(url)) return Promise.reject(new Error('not youtube'));
+    const hit = ytQualityCacheGet(url);
+    if (hit) return Promise.resolve(hit);
+    const key = youtubeVideoKey(url) || String(url);
+    if (ytQualityPending.has(key)) return ytQualityPending.get(key);
+    let p;
+    p = Promise.resolve()
+      .then(() => invoke('ytdl_qualities', { url }))
+      .then((res) => {
+        const list = normalizeQualityHeights(res);
+        if (!list.length) throw new Error('no qualities');
+        ytQualityCacheSet(url, list);
+        return list;
+      })
+      .finally(() => { if (ytQualityPending.get(key) === p) ytQualityPending.delete(key); });
+    ytQualityPending.set(key, p);
+    return p;
+  }
   function urlTitle(url) {
     try { const u = new URL(url); const last = u.pathname.split('/').filter(Boolean).pop() || u.hostname; return decodeURIComponent(last).slice(0, 80); } catch { return url.slice(0, 80); }
   }
@@ -42874,16 +43047,56 @@
     swapModal(html);
   }
   function showUrlDialog() {
-    const qOptions = urlQualityOptions();
-    const qVal = normalizeUrlQuality(settings.urlQuality);
     const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="urlTitle2">
       <header class="tools-head"><div><h2 id="urlTitle2">${esc(t('url_title'))}</h2><p class="helper">${esc(t('url_desc'))}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
-      <div class="tool-body"><input class="fld-input" id="urlInput" type="url" placeholder="${escAttr(t('url_placeholder'))}" autocomplete="off" spellcheck="false"><div class="url-qrow" id="urlQualityRow" hidden><span class="url-qlab">${esc(t('compress_quality'))}</span>${pickHtml('urlQualityPick', qOptions, qVal)}</div><div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button><button class="btn primary" type="button" data-url-open>${esc(t('url_open'))}</button></div></div>
+      <div class="tool-body"><input class="fld-input" id="urlInput" type="url" placeholder="${escAttr(t('url_placeholder'))}" autocomplete="off" spellcheck="false"><div class="url-qrow" id="urlQualityRow" hidden><span class="url-qlab">${esc(t('compress_quality'))}</span><div class="url-qhost" id="urlQualityHost"></div></div><div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button><button class="btn primary" type="button" data-url-open>${esc(t('url_open'))}</button></div></div>
     </section>`;
     swapModal(html);
     const input = $('#urlInput');
     const qrow = $('#urlQualityRow');
-    const syncQualityRow = () => { if (qrow) qrow.hidden = !(input && isYouTubeUrl(input.value.trim())); };
+    const host = $('#urlQualityHost');
+    let probeTimer = 0;
+    let probeSeq = 0;
+    let probeUrl = '';
+    const showLoading = () => { if (host) host.innerHTML = '<span class="url-qspin" aria-hidden="true"></span>'; };
+    const showError = () => { if (host) host.innerHTML = `<span class="url-qerr">${esc(t('quality_probe_failed'))}</span>`; };
+    const mountPicker = (heights, wanted) => {
+      if (!host) return;
+      const selected = preferredQualityForHeights(wanted, heights);
+      host.innerHTML = pickHtml('urlQualityPick', qualityOptionsForHeights(heights), selected);
+    };
+    const syncQualityRow = () => {
+      if (!qrow || !input) return;
+      const url = input.value.trim();
+      const yt = isYouTubeUrl(url);
+      qrow.hidden = !yt;
+      if (!yt) {
+        clearTimeout(probeTimer); probeTimer = 0;
+        probeSeq++;
+        probeUrl = '';
+        if (host) host.innerHTML = '';
+        return;
+      }
+      if (url === probeUrl) return;
+      probeUrl = url;
+      probeSeq++;
+      clearTimeout(probeTimer); probeTimer = 0;
+      const seq = probeSeq;
+      const wanted = host && host.querySelector('#urlQualityPick') ? toolPickValue('urlQualityPick') : normalizeUrlQuality(settings.urlQuality);
+      const cached = ytQualityCacheGet(url);
+      if (cached) { mountPicker(cached, wanted); return; }
+      showLoading();
+      probeTimer = setTimeout(() => {
+        probeTimer = 0;
+        getYtQualities(url).then((heights) => {
+          if (seq !== probeSeq || !host || !host.isConnected || !input || input.value.trim() !== url) return;
+          mountPicker(heights, wanted);
+        }).catch(() => {
+          if (seq !== probeSeq || !host || !host.isConnected || !input || input.value.trim() !== url) return;
+          showError();
+        });
+      }, 300);
+    };
     if (input) {
       setTimeout(() => input.focus(), 30);
       input.addEventListener('input', syncQualityRow);
@@ -42897,7 +43110,8 @@
     if (!/^https?:\/\/\S+$/i.test(url)) { toast(esc(t('url_failed'))); return; }
     let q = null;
     if (isYouTubeUrl(url)) {
-      q = normalizeUrlQuality(toolPickValue('urlQualityPick'));
+      const pickerVal = toolPickValue('urlQualityPick');
+      q = normalizeUrlQuality(pickerVal || settings.urlQuality);
       settings.urlQuality = q;
       saveSettings();
     }

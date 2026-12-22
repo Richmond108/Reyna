@@ -77,6 +77,76 @@ pub fn resolve_ytdlp(app: &AppHandle) -> Option<PathBuf> {
     find_bundled(app, "ytdlp/yt-dlp.exe")
 }
 
+/// Ask yt-dlp which video heights YouTube actually offers for a link.
+/// Prints only a compact JSON array of formats so the lookup stays small.
+#[tauri::command(async)]
+pub async fn ytdl_qualities(app: AppHandle, url: String) -> Result<Vec<u32>, String> {
+    let url = url.trim().to_string();
+    if !(url.starts_with("http://") || url.starts_with("https://")) {
+        return Err("invalid URL".into());
+    }
+    offload("ytdl_qualities", move || {
+        let exe = resolve_ytdlp(&app).ok_or_else(|| "yt-dlp not found".to_string())?;
+        let mut cmd = Command::new(exe);
+        cmd.args([
+            "--no-playlist",
+            "--skip-download",
+            "--no-warnings",
+            "--socket-timeout",
+            "10",
+            "--retries",
+            "0",
+            "--extractor-retries",
+            "0",
+            "--print",
+            "%(formats.:.{height,vcodec,acodec})j",
+            &url,
+        ])
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+        hide_window(&mut cmd);
+        let out = cmd
+            .output()
+            .map_err(|e| format!("cannot start yt-dlp: {e}"))?;
+        if !out.status.success() {
+            let detail = String::from_utf8_lossy(&out.stderr).trim().to_string();
+            return Err(if detail.is_empty() {
+                "yt-dlp failed".to_string()
+            } else {
+                detail
+            });
+        }
+        let text = String::from_utf8_lossy(&out.stdout);
+        let parsed: serde_json::Value =
+            serde_json::from_str(text.trim()).map_err(|e| format!("parse qualities failed: {e}"))?;
+        let mut heights: Vec<u32> = Vec::new();
+        if let Some(arr) = parsed.as_array() {
+            for f in arr {
+                let vcodec = f.get("vcodec").and_then(|v| v.as_str()).unwrap_or("");
+                if vcodec.is_empty() || vcodec == "none" {
+                    continue;
+                }
+                if let Some(h) = f.get("height").and_then(|v| v.as_u64()) {
+                    if (YTDL_QUALITY_MIN..=YTDL_QUALITY_MAX).contains(&h) {
+                        heights.push(h as u32);
+                    }
+                }
+            }
+        }
+        heights.sort_unstable_by(|a, b| b.cmp(a));
+        heights.dedup();
+        if heights.is_empty() {
+            return Err("no video qualities found".into());
+        }
+        Ok(heights)
+    })
+    .await
+}
+
+const YTDL_QUALITY_MIN: u64 = 144;
+const YTDL_QUALITY_MAX: u64 = 4320;
+
 fn stem_and_parent(path: &Path) -> (PathBuf, String) {
     let parent = path.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| PathBuf::from("."));
     let stem = path

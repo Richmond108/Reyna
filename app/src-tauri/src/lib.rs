@@ -179,16 +179,23 @@ fn mpv_start(
     Ok(status)
 }
 
-fn ytdl_format_for(quality: Option<&str>) -> &'static str {
-    match quality {
-        Some("4k") => "bestvideo[height<=?2160][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?2160]+bestaudio/best[height<=?2160]/best",
-        Some("1440") => "bestvideo[height<=?1440][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?1440]+bestaudio/best[height<=?1440]/best",
-        Some("720") => "bestvideo[height<=?720][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?720]+bestaudio/best[height<=?720]/best",
-        Some("480") => "bestvideo[height<=?480][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?480]+bestaudio/best[height<=?480]/best",
-        Some("360") => "bestvideo[height<=?360][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?360]+bestaudio/best[height<=?360]/best",
-        Some("audio") => "bestaudio[acodec^=mp4a]/bestaudio/best",
-        _ => "bestvideo[height<=?1080][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?1080]+bestaudio/best[height<=?1080]/best",
+fn ytdl_format_for(quality: Option<&str>) -> String {
+    let q = quality.unwrap_or("1080");
+    if q == "audio" {
+        return "bestaudio[acodec^=mp4a]/bestaudio/best".to_string();
     }
+    let height = match q {
+        "8k" => 4320,
+        "4k" => 2160,
+        other => other
+            .parse::<u32>()
+            .ok()
+            .filter(|h| (144..=4320).contains(h))
+            .unwrap_or(1080),
+    };
+    format!(
+        "bestvideo[height<=?{height}][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=?{height}]+bestaudio/best[height<=?{height}]/best"
+    )
 }
 
 #[tauri::command(async)]
@@ -205,7 +212,7 @@ fn mpv_load(
     }
     let ytdl_fmt = ytdl_format_for(quality.as_deref());
     with_mpv(&state, |controller| {
-        let _ = controller.command_strs(&["set_property", "ytdl-format", ytdl_fmt]);
+        let _ = controller.command_strs(&["set_property", "ytdl-format", &ytdl_fmt]);
         let mut command = vec![
             serde_json::Value::String("loadfile".into()),
             serde_json::Value::String(file),
@@ -1379,6 +1386,7 @@ pub fn run() {
             tools::tool_mp3,
             tools::tool_transcribe,
             tools::tool_cancel,
+            tools::ytdl_qualities,
             tools::recording_path,
             tools::finalize_recording
         ])
