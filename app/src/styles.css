@@ -2113,7 +2113,7 @@ html.is-resizing .player *, html.is-resizing .p-top, html.is-resizing .p-bottom 
 .topbar .up-head { margin-left: 0 !important; margin-right: 2px !important; width: 30px !important; height: 30px !important; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 50%; background: var(--saved); color: #fff; cursor: pointer; transition: background .15s ease, transform .12s ease; position: relative; }
 .topbar .up-head:hover { background: #15803d; }
 .topbar .up-head:active { transform: scale(.94); }
-.topbar .up-head .update-arrow { display: block; flex: 0 0 auto; transform: translateY(2px); }
+.topbar .up-head .update-arrow { display: block; flex: 0 0 auto; transform: translate(-0.5px, 2px); }
 .topbar .up-head .update-label { position: absolute; right: 100%; top: 50%; transform: translate(16px, -50%); opacity: 0; pointer-events: none; white-space: nowrap; padding: 3px 9px; border-radius: 11px; background: #26262f; color: #ececf4; font-size: 11px; font-weight: 600; line-height: 1.2; box-shadow: 0 2px 8px rgb(0 0 0 / .3); transition: transform .18s ease, opacity .18s ease; z-index: 6; }
 .topbar .up-head:hover .update-label, .topbar .up-head:focus-visible .update-label { transform: translate(0, -50%); opacity: 1; }
 .topbar .up-head.downloading { opacity: .75; cursor: progress; }
@@ -2125,7 +2125,7 @@ html.is-resizing .player *, html.is-resizing .p-top, html.is-resizing .p-bottom 
 .topbar .up-head { margin-left: 0 !important; margin-right: 2px !important; width: 30px !important; height: 30px !important; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 50%; background: var(--saved); color: #fff; cursor: pointer; transition: background .15s ease, transform .12s ease; position: relative; }
 .topbar .up-head:hover { background: #15803d; }
 .topbar .up-head:active { transform: scale(.94); }
-.topbar .up-head .update-arrow { display: block; flex: 0 0 auto; transform: translateY(2px); }
+.topbar .up-head .update-arrow { display: block; flex: 0 0 auto; transform: translate(-0.5px, 2px); }
 .topbar .up-head .update-label { position: absolute; right: 100%; top: 50%; transform: translate(16px, -50%); opacity: 0; pointer-events: none; white-space: nowrap; padding: 3px 9px; border-radius: 11px; background: #26262f; color: #ececf4; font-size: 11px; font-weight: 600; line-height: 1.2; box-shadow: 0 2px 8px rgb(0 0 0 / .3); transition: transform .18s ease, opacity .18s ease; z-index: 6; }
 .topbar .up-head:hover .update-label, .topbar .up-head:focus-visible .update-label { transform: translate(0, -50%); opacity: 1; }
 .topbar .up-head.downloading { opacity: .75; cursor: progress; }
@@ -3487,9 +3487,9 @@ html[dir="rtl"] .player.style-glass .vol {
 
 /* ==== 21.12.2026 night batch: updater animation, clipped flag outline, maximized settings ==== */
 @keyframes upArrowDrop {
-  0% { transform: translateY(-3px); opacity: .35; }
-  35% { transform: translateY(2px); opacity: 1; }
-  100% { transform: translateY(6px); opacity: 0; }
+  0% { transform: translate(-0.5px, -3px); opacity: .35; }
+  35% { transform: translate(-0.5px, 2px); opacity: 1; }
+  100% { transform: translate(-0.5px, 6px); opacity: 0; }
 }
 .ic.spin { animation: spin 1s linear infinite; transform-origin: 50% 50%; }
 .topbar .up-head.downloading .update-arrow { animation: upArrowDrop 1.15s cubic-bezier(.35, .05, .35, 1) infinite; transform-origin: 50% 50%; position: relative; z-index: 2; }
