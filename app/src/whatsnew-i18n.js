@@ -9,7 +9,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Keyfiyyət sətri cari dəyəri, məsələn 1080p göstərir və geri oxu olan kiçik siyahı açır. Parametrlər onun altında qalır.",
     "wn_s3": "Videoya sağ klik dişli düyməsinin gizləndiyi düzümlər üçün Keyfiyyət elementini saxlayır.",
     "wn_settings": "Buraxılış",
-    "wn_f1": "0.1.32 versiyası daxili yeniləyici üçün ictimai buraxılış lentində dərc edilib.",
+    "wn_f1": "0.1.33 versiyası daxili yeniləyici üçün ictimai buraxılış lentində dərc edilib.",
     "wn_f2": "Keyfiyyət menyusu yalnız YouTube keçidləri üçün işləyir; yerli fayllar və audio adi davranışını saxlayır.",
     "wn_f3": "Bütün 60 interfeys dili yeni Yeniliklər mətnini alır."
   },
@@ -23,7 +23,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Baris Kualitas menampilkan nilai saat ini, misalnya 1080p, dan membuka daftar kecil dengan panah kembali. Pengaturan tetap di bawahnya.",
     "wn_s3": "Klik kanan pada video mempertahankan item Kualitas untuk tata letak yang menyembunyikan tombol roda gigi.",
     "wn_settings": "Rilis",
-    "wn_f1": "Versi 0.1.32 diterbitkan pada feed rilis publik untuk pembaru bawaan.",
+    "wn_f1": "Versi 0.1.33 diterbitkan pada feed rilis publik untuk pembaru bawaan.",
     "wn_f2": "Menu kualitas hanya berfungsi untuk tautan YouTube; file lokal dan audio mempertahankan perilaku biasa.",
     "wn_f3": "Semua 60 bahasa antarmuka menerima teks Yang Baru yang baru."
   },
@@ -37,7 +37,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Baris Kualiti menunjukkan nilai semasa, contohnya 1080p, dan membuka senarai kecil dengan anak panah kembali. Tetapan kekal di bawahnya.",
     "wn_s3": "Klik kanan pada video mengekalkan item Kualiti untuk susun atur yang menyembunyikan butang gear.",
     "wn_settings": "Keluaran",
-    "wn_f1": "Versi 0.1.32 diterbitkan pada suapan keluaran awam untuk pengemas kini terbina dalam.",
+    "wn_f1": "Versi 0.1.33 diterbitkan pada suapan keluaran awam untuk pengemas kini terbina dalam.",
     "wn_f2": "Menu kualiti berfungsi hanya untuk pautan YouTube; fail tempatan dan audio mengekalkan tingkah laku biasa.",
     "wn_f3": "Kesemua 60 bahasa antara muka menerima teks baharu Apa yang baharu."
   },
@@ -51,7 +51,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Řádek Kvalita zobrazuje aktuální hodnotu, například 1080p, a otevírá malý seznam se šipkou zpět. Nastavení zůstává pod ním.",
     "wn_s3": "Kliknutí pravým tlačítkem na video ponechává položku Kvalita pro rozložení, kde je tlačítko ozubeného kola skryté.",
     "wn_settings": "Vydání",
-    "wn_f1": "Verze 0.1.32 je publikována ve veřejném kanálu vydání pro vestavěný aktualizátor.",
+    "wn_f1": "Verze 0.1.33 je publikována ve veřejném kanálu vydání pro vestavěný aktualizátor.",
     "wn_f2": "Nabídka kvality funguje pouze pro odkazy YouTube; místní soubory a zvuk si zachovávají obvyklé chování.",
     "wn_f3": "Všech 60 jazyků rozhraní dostává nový text Co je nového."
   },
@@ -65,7 +65,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Mae'r rhes Ansawdd yn dangos y gwerth cyfredol, fel 1080p, ac yn agor rhestr fach gyda saeth yn ôl. Mae Gosodiadau yn aros oddi tano.",
     "wn_s3": "Mae clicio â'r botwm deheuig ar y fideo yn cadw eitem Ansawdd ar gyfer cynlluniau lle mae'r botwm gêr wedi'i guddio.",
     "wn_settings": "Rhyddhau",
-    "wn_f1": "Mae fersiwn 0.1.32 wedi'i chyhoeddi ar y porthiant rhyddhau cyhoeddus ar gyfer y diweddarwr adeiledig.",
+    "wn_f1": "Mae fersiwn 0.1.33 wedi'i chyhoeddi ar y porthiant rhyddhau cyhoeddus ar gyfer y diweddarwr adeiledig.",
     "wn_f2": "Mae'r ddewislen ansawdd yn gweithio ar gyfer dolenni YouTube yn unig; mae ffeiliau lleol a sain yn cadw eu hymddygiad arferol.",
     "wn_f3": "Mae'r holl 60 iaith rhyngwyneb yn cael y testun newydd Beth sy'n newydd."
   },
@@ -79,7 +79,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Rækken Kvalitet viser den aktuelle værdi, f.eks. 1080p, og åbner en lille liste med en tilbagepil. Indstillinger bliver nedenunder.",
     "wn_s3": "Højreklik på videoen beholder et Kvalitet-element til layouts, hvor tandhjulsknappen er skjult.",
     "wn_settings": "Udgivelse",
-    "wn_f1": "Version 0.1.32 er udgivet på den offentlige udgivelsesfeed til den indbyggede opdatering.",
+    "wn_f1": "Version 0.1.33 er udgivet på den offentlige udgivelsesfeed til den indbyggede opdatering.",
     "wn_f2": "Kvalitetsmenuen virker kun for YouTube-links; lokale filer og lyd beholder deres sædvanlige adfærd.",
     "wn_f3": "Alle 60 grænsefladesprog får den nye tekst til Hvad er nyt."
   },
@@ -93,7 +93,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Die Zeile Qualität zeigt den aktuellen Wert, etwa 1080p, und öffnet eine kleine Liste mit einem Zurück-Pfeil. Einstellungen bleibt darunter.",
     "wn_s3": "Ein Rechtsklick auf das Video behält einen Eintrag Qualität für Layouts, in denen die Zahnradschaltfläche ausgeblendet ist.",
     "wn_settings": "Veröffentlichung",
-    "wn_f1": "Version 0.1.32 wird im öffentlichen Release-Feed für den integrierten Updater veröffentlicht.",
+    "wn_f1": "Version 0.1.33 wird im öffentlichen Release-Feed für den integrierten Updater veröffentlicht.",
     "wn_f2": "Das Qualitätsmenü funktioniert nur für YouTube-Links; lokale Dateien und Audio behalten ihr gewohntes Verhalten.",
     "wn_f3": "Alle 60 Oberflächensprachen erhalten den neuen Text für Was ist neu."
   },
@@ -107,7 +107,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Rida Kvaliteet näitab praegust väärtust, näiteks 1080p, ja avab väikese loendi tagasinoolikuga. Seaded jääb selle alla.",
     "wn_s3": "Paremklõps videol säilitab üksuse Kvaliteet paigutuste jaoks, kus hammasratta nupp on peidetud.",
     "wn_settings": "Väljalase",
-    "wn_f1": "Versioon 0.1.32 on avaldatud sisseehitatud värskendaja avalikus väljalaskevoos.",
+    "wn_f1": "Versioon 0.1.33 on avaldatud sisseehitatud värskendaja avalikus väljalaskevoos.",
     "wn_f2": "Kvaliteedimenüü töötab ainult YouTube'i linkidel; kohalikud failid ja heli säilitavad tavapärase käitumise.",
     "wn_f3": "Kõik 60 liidese keelt saavad uue teksti Mis on uut."
   },
@@ -121,7 +121,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "La fila Calidad muestra el valor actual, como 1080p, y abre una lista pequeña con una flecha atrás. Ajustes permanece debajo.",
     "wn_s3": "El clic derecho en el vídeo conserva un elemento Calidad para diseños donde se oculta el botón de engranaje.",
     "wn_settings": "Lanzamiento",
-    "wn_f1": "La versión 0.1.32 se publica en el feed de lanzamiento público del actualizador integrado.",
+    "wn_f1": "La versión 0.1.33 se publica en el feed de lanzamiento público del actualizador integrado.",
     "wn_f2": "El menú de calidad solo funciona para enlaces de YouTube; los archivos locales y el audio mantienen su comportamiento habitual.",
     "wn_f3": "Los 60 idiomas de la interfaz reciben el nuevo texto de Novedades."
   },
@@ -135,7 +135,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Ipinapakita ng row na Kalidad ang kasalukuyang halaga, gaya ng 1080p, at nagbubukas ng maliit na listahan na may back arrow. Nananatili sa ilalim nito ang Mga setting.",
     "wn_s3": "Ang right click sa video ay nagpapanatili ng item na Kalidad para sa mga layout kung saan nakatago ang gear button.",
     "wn_settings": "Release",
-    "wn_f1": "Nai-publish ang bersyon 0.1.32 sa pampublikong release feed para sa built-in na updater.",
+    "wn_f1": "Nai-publish ang bersyon 0.1.33 sa pampublikong release feed para sa built-in na updater.",
     "wn_f2": "Gumagana lang ang menu ng kalidad para sa mga link ng YouTube; ang mga lokal na file at audio ay nananatili sa dating gawi.",
     "wn_f3": "Natatanggap ng lahat ng 60 wika ng interface ang bagong teksto ng Ano ang bago."
   },
@@ -149,7 +149,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "La ligne Qualité affiche la valeur actuelle, par exemple 1080p, et ouvre une petite liste avec une flèche de retour. Paramètres reste en dessous.",
     "wn_s3": "Le clic droit sur la vidéo conserve un élément Qualité pour les dispositions où le bouton en forme d’engrenage est masqué.",
     "wn_settings": "Libération",
-    "wn_f1": "La version 0.1.32 est publiée sur le flux de versions publiques pour le programme de mise à jour intégré.",
+    "wn_f1": "La version 0.1.33 est publiée sur le flux de versions publiques pour le programme de mise à jour intégré.",
     "wn_f2": "Le menu de qualité fonctionne uniquement pour les liens YouTube ; les fichiers locaux et l’audio gardent leur comportement habituel.",
     "wn_f3": "Les 60 langues de l’interface reçoivent le nouveau texte Nouveautés."
   },
@@ -163,7 +163,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Taispeánann an tsraith Cáilíocht an luach reatha, mar 1080p, agus osclaíonn sí liosta beag le saighead siar. Fanann Socruithe faoina bhun.",
     "wn_s3": "Coinníonn cliceáil dheas ar an bhfíseán mír Cáilíocht do leaganacha amach ina bhfuil cnaipe an ghiar i bhfolach.",
     "wn_settings": "Scaoileadh",
-    "wn_f1": "Foilsítear leagan 0.1.32 ar an bhfotha scaoileadh poiblí don nuashonróir ionsuite.",
+    "wn_f1": "Foilsítear leagan 0.1.33 ar an bhfotha scaoileadh poiblí don nuashonróir ionsuite.",
     "wn_f2": "Ní oibríonn an roghchlár cáilíochta ach do naisc YouTube; coinníonn comhaid áitiúla agus fuaim a ngnáth-iompar.",
     "wn_f3": "Faigheann na 60 teanga comhéadain ar fad an téacs nua Cad atá nua."
   },
@@ -177,7 +177,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Bidh an sreath Càileachd a’ sealltainn an luach làithreach, leithid 1080p, agus a’ fosgladh liosta bheag le saighead air ais. Bidh Roghainnean a’ fuireach fodha.",
     "wn_s3": "Bidh briogadh deas air a’ bhidio a’ cumail nì Càileachd airson dhealbhaidhean far a bheil putan a’ ghèar falaichte.",
     "wn_settings": "Sgaoil",
-    "wn_f1": "Tha dreach 0.1.32 air fhoillseachadh air a’ bhiadhadh foillseachaidh poblach airson an ùrachaidh togte.",
+    "wn_f1": "Tha dreach 0.1.33 air fhoillseachadh air a’ bhiadhadh foillseachaidh poblach airson an ùrachaidh togte.",
     "wn_f2": "Cha bhith an clàr càileachd ag obair ach airson ceanglaichean YouTube; bidh faidhlichean ionadail agus fuaim a’ cumail an giùlain àbhaistich.",
     "wn_f3": "Gheibh na 60 cànan eadar-aghaidh gu lèir an teacsa ùr Dè tha ùr."
   },
@@ -191,7 +191,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Redak Kvaliteta prikazuje trenutnu vrijednost, poput 1080p, i otvara mali popis sa strelicom natrag. Postavke ostaju ispod njega.",
     "wn_s3": "Desni klik na video zadržava stavku Kvaliteta za rasporede u kojima je gumb zupčanika skriven.",
     "wn_settings": "Otpuštanje",
-    "wn_f1": "Verzija 0.1.32 objavljena je na javnom feedu izdanja za ugrađeni program za ažuriranje.",
+    "wn_f1": "Verzija 0.1.33 objavljena je na javnom feedu izdanja za ugrađeni program za ažuriranje.",
     "wn_f2": "Izbornik kvalitete radi samo za YouTube veze; lokalne datoteke i zvuk zadržavaju uobičajeno ponašanje.",
     "wn_f3": "Svih 60 jezika sučelja dobiva novi tekst Što je novo."
   },
@@ -205,7 +205,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Röðin Gæði sýnir núverandi gildi, til dæmis 1080p, og opnar lítan lista með bakaör. Stillingar haldast fyrir neðan hana.",
     "wn_s3": "Hægrismelling á myndbandið heldur atriðinu Gæði fyrir útlit þar sem tannhjalshnappurinn er faldur.",
     "wn_settings": "Gefa út",
-    "wn_f1": "Útgáfa 0.1.32 er birt á opinbera útgáfustraumnum fyrir innbyggða uppfærsluforritið.",
+    "wn_f1": "Útgáfa 0.1.33 er birt á opinbera útgáfustraumnum fyrir innbyggða uppfærsluforritið.",
     "wn_f2": "Gæðavalmyndin virkar aðeins fyrir YouTube-tengla; staðbundnar skrár og hljóð halda venjulegri hegðun.",
     "wn_f3": "Öll 60 tungumál viðmótsins fá nýja textann Hvað er nýtt."
   },
@@ -219,7 +219,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "La riga Qualità mostra il valore attuale, ad esempio 1080p, e apre un piccolo elenco con una freccia indietro. Impostazioni resta sotto.",
     "wn_s3": "Il clic destro sul video mantiene una voce Qualità per i layout in cui il pulsante a ingranaggio è nascosto.",
     "wn_settings": "Rilascio",
-    "wn_f1": "La versione 0.1.32 è pubblicata sul feed di rilascio pubblico per l'updater integrato.",
+    "wn_f1": "La versione 0.1.33 è pubblicata sul feed di rilascio pubblico per l'updater integrato.",
     "wn_f2": "Il menu della qualità funziona solo per i link di YouTube; i file locali e l'audio mantengono il solito comportamento.",
     "wn_f3": "Tutte le 60 lingue dell'interfaccia ricevono il nuovo testo Novità."
   },
@@ -233,7 +233,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Mstari wa Ubora unaonyesha thamani ya sasa, kama 1080p, na hufungua orodha ndogo yenye mshale wa kurudi nyuma. Mipangilio hubaki chini yake.",
     "wn_s3": "Kubofya kulia kwenye video kunabaki na kipengele cha Ubora kwa mipangilio ambapo kitufe cha gia kimefichwa.",
     "wn_settings": "Toleo",
-    "wn_f1": "Toleo la 0.1.32 limechapishwa kwenye mipasho ya kutolewa kwa umma kwa kiboreshaji kilichojumuishwa.",
+    "wn_f1": "Toleo la 0.1.33 limechapishwa kwenye mipasho ya kutolewa kwa umma kwa kiboreshaji kilichojumuishwa.",
     "wn_f2": "Menyu ya ubora inafanya kazi kwa viungo vya YouTube pekee; faili za ndani na sauti hubaki na tabia yao ya kawaida.",
     "wn_f3": "Lugha zote 60 za kiolesura hupokea maandishi mapya ya Nini Kipya."
   },
@@ -247,7 +247,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Rêza Qalîteyê nirxa niha, wek 1080p, nîşan dide û lîsteyeke biçûk bi tîra paş ve vedike. Mîhengar li jêrê wê dimîne.",
     "wn_s3": "Klîka rastê li ser vîdyoyê ji bo rêzikan ku bişkoja gêrê veşartî ye, hêmaneke Qalîteyê diparêze.",
     "wn_settings": "Weşan",
-    "wn_f1": "Guhertoya 0.1.32 li ser pêveka weşana gelemperî ji bo nûvekerê çêkirî tê weşandin.",
+    "wn_f1": "Guhertoya 0.1.33 li ser pêveka weşana gelemperî ji bo nûvekerê çêkirî tê weşandin.",
     "wn_f2": "Menûya qalîteyê tenê ji bo girêdanên YouTube-ê dixebite; pelên herêmî û deng tevgera xwe ya asayî diparêzin.",
     "wn_f3": "Hemû 60 zimanên navrûyê nivîsa nû ya Çi Nû ye werdigirin."
   },
@@ -261,7 +261,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Kvalitātes rinda rāda pašreizējo vērtību, piemēram, 1080p, un atver nelielu sarakstu ar atpakaļvērses bultiņu. Iestatījumi paliek zem tā.",
     "wn_s3": "Ar labo peles pogu uz video tiek saglabāta Kvalitātes vienuma izvēle izkārtojumiem, kuros zobrata poga ir paslēpta.",
     "wn_settings": "Izlaidums",
-    "wn_f1": "Versija 0.1.32 ir publicēta iebūvētā atjauninātāja publiskajā izlaiduma plūsmā.",
+    "wn_f1": "Versija 0.1.33 ir publicēta iebūvētā atjauninātāja publiskajā izlaiduma plūsmā.",
     "wn_f2": "Kvalitātes izvēlne darbojas tikai YouTube saitēm; vietējie faili un audio saglabā ierasto uzvedību.",
     "wn_f3": "Visas 60 saskarnes valodas saņem jauno Kas jauns tekstu."
   },
@@ -275,7 +275,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Kokybės eilutė rodo dabartinę reikšmę, pvz., 1080p, ir atidaro nedidelį sąrašą su atgaline rodykle. Nustatymai lieka po ja.",
     "wn_s3": "Dešiniuoju pelės mygtuku spustelėjus vaizdo įrašą išsaugomas Kokybės elementas maketams, kuriuose krumpliaračio mygtukas paslėptas.",
     "wn_settings": "Leidimas",
-    "wn_f1": "Versija 0.1.32 paskelbta viešajame įtaisytosios naujinimo priemonės leidimo sklaidos kanale.",
+    "wn_f1": "Versija 0.1.33 paskelbta viešajame įtaisytosios naujinimo priemonės leidimo sklaidos kanale.",
     "wn_f2": "Kokybės meniu veikia tik YouTube nuorodoms; vietiniai failai ir garsas išlaiko įprastą elgesį.",
     "wn_f3": "Visos 60 sąsajos kalbų gauna naują tekstą Kas naujo."
   },
@@ -289,7 +289,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "A Minőség sor megjeleníti az aktuális értéket, például 1080p, és egy kis listát nyit visszanyíllal. A Beállítások alatta marad.",
     "wn_s3": "A videóra való jobb klikk megtart egy Minőség elemet azokhoz az elrendezésekhez, ahol a fogaskerék gomb rejtett.",
     "wn_settings": "Kiadás",
-    "wn_f1": "A 0.1.32-es verzió megjelent a beépített frissítő nyilvános kiadási hírfolyamában.",
+    "wn_f1": "A 0.1.33-es verzió megjelent a beépített frissítő nyilvános kiadási hírfolyamában.",
     "wn_f2": "A minőségmenü csak YouTube-hivatkozásoknál működik; a helyi fájlok és a hang megtartják szokásos viselkedésüket.",
     "wn_f3": "Mind a 60 felületi nyelv megkapja az új Mi újság szöveget."
   },
@@ -303,7 +303,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Ir-ringiela Kwalità turi l-valur attwali, bħal 1080p, u tiftaħ lista żgħira b'vleġġa lura. Settings jibqa' taħtha.",
     "wn_s3": "Il-klikk lemin fuq il-video iżomm element Kwalità għal layouts fejn il-buttuna tal-gear hija moħbija.",
     "wn_settings": "Rilaxx",
-    "wn_f1": "Il-verżjoni 0.1.32 hija ppubblikata fuq il-feed tar-rilaxx pubbliku għall-aġġornament inkorporat.",
+    "wn_f1": "Il-verżjoni 0.1.33 hija ppubblikata fuq il-feed tar-rilaxx pubbliku għall-aġġornament inkorporat.",
     "wn_f2": "Il-menu tal-kwalità jaħdem biss għal-linkijiet ta' YouTube; fajls lokali u awdjo jżommu l-imġiba tas-soltu tagħhom.",
     "wn_f3": "Is-60 lingwa kollha tal-interface jirċievu t-test ġdid X'Inhu Ġdid."
   },
@@ -317,7 +317,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "De rij Kwaliteit toont de huidige waarde, zoals 1080p, en opent een kleine lijst met een pijl terug. Instellingen blijft eronder.",
     "wn_s3": "Rechtsklikken op de video behoudt een item Kwaliteit voor indelingen waarin de tandwielknop verborgen is.",
     "wn_settings": "Uitgave",
-    "wn_f1": "Versie 0.1.32 is gepubliceerd op de publieke releasefeed voor de ingebouwde updater.",
+    "wn_f1": "Versie 0.1.33 is gepubliceerd op de publieke releasefeed voor de ingebouwde updater.",
     "wn_f2": "Het kwaliteitsmenu werkt alleen voor YouTube-links; lokale bestanden en audio behouden hun gebruikelijke gedrag.",
     "wn_f3": "Alle 60 talen van de interface krijgen de nieuwe tekst Wat is er nieuw."
   },
@@ -331,7 +331,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Kvalitet-raden viser gjeldende verdi, for eksempel 1080p, og åpner en liten liste med en tilbake-pil. Innstillinger ligger under.",
     "wn_s3": "Høyreklikk på videoen beholder et Kvalitet-element for oppsett der tannhjulsknappen er skjult.",
     "wn_settings": "Utgivelse",
-    "wn_f1": "Versjon 0.1.32 er publisert på den offentlige utgivelsesfeeden for den innebygde oppdateringen.",
+    "wn_f1": "Versjon 0.1.33 er publisert på den offentlige utgivelsesfeeden for den innebygde oppdateringen.",
     "wn_f2": "Kvalitetsmenyen fungerer bare for YouTube-lenker; lokale filer og lyd beholder sin vanlige oppførsel.",
     "wn_f3": "Alle 60 grensesnittspråkene får den nye teksten Nyheter."
   },
@@ -345,7 +345,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Sifat qatori joriy qiymatni, masalan 1080p ni ko‘rsatadi va orqaga strelka bilan kichik ro‘yxat ochadi. Sozlamalar uning ostida qoladi.",
     "wn_s3": "Videoga o‘ng tugma bilan bosish tishli g‘ildirak tugmasi yashirin joylashuvlar uchun Sifat bandini saqlaydi.",
     "wn_settings": "Chiqarish",
-    "wn_f1": "0.1.32 versiyasi o‘rnatilgan yangilovchi uchun ommaviy relizlar tasmasida nashr etilgan.",
+    "wn_f1": "0.1.33 versiyasi o‘rnatilgan yangilovchi uchun ommaviy relizlar tasmasida nashr etilgan.",
     "wn_f2": "Sifat menyusi faqat YouTube havolalari uchun ishlaydi; mahalliy fayllar va ovoz odatdagi xatti-harakatini saqlaydi.",
     "wn_f3": "Barcha 60 interfeys tili yangi 'Yangiliklar' matnini oladi."
   },
@@ -359,7 +359,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "A linha Qualidade mostra o valor atual, como 1080p, e abre uma pequena lista com uma seta de voltar. Configurações fica abaixo dela.",
     "wn_s3": "O clique direito no vídeo mantém um item Qualidade para layouts em que o botão de engrenagem está oculto.",
     "wn_settings": "Lançamento",
-    "wn_f1": "A versão 0.1.32 é publicada no feed de lançamento público do atualizador integrado.",
+    "wn_f1": "A versão 0.1.33 é publicada no feed de lançamento público do atualizador integrado.",
     "wn_f2": "O menu de qualidade funciona apenas para links do YouTube; arquivos locais e áudio mantêm o comportamento usual.",
     "wn_f3": "Todos os 60 idiomas da interface recebem o novo texto Novidades."
   },
@@ -373,7 +373,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "A linha Qualidade mostra o valor atual, como 1080p, e abre uma pequena lista com uma seta de voltar. Definições fica por baixo.",
     "wn_s3": "O clique direito no vídeo mantém um item Qualidade para disposições em que o botão de engrenagem está oculto.",
     "wn_settings": "Lançamento",
-    "wn_f1": "A versão 0.1.32 está publicada no feed de lançamento público do atualizador integrado.",
+    "wn_f1": "A versão 0.1.33 está publicada no feed de lançamento público do atualizador integrado.",
     "wn_f2": "O menu de qualidade funciona apenas para ligações do YouTube; ficheiros locais e áudio mantêm o comportamento habitual.",
     "wn_f3": "Todas as 60 línguas da interface recebem o novo texto Novidades."
   },
@@ -387,7 +387,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Сифат сатыры шимдики къыйметни, месела 1080p, костерир ве кери стрелка иле кичик джизме ачар. Сазламалар онынъ астында къалар.",
     "wn_s3": "Видеогъа сагъ тюйме иле басув чарх тюймеси яшырылгъан тертиплер ичюн Сифат пунктыны сакълар.",
     "wn_settings": "Чыкъарма",
-    "wn_f1": "0.1.32 версиясы ичине къоюлгъан янъыландырыджы ичюн джемаат чыкъыш лентасында дердж этильди.",
+    "wn_f1": "0.1.33 версиясы ичине къоюлгъан янъыландырыджы ичюн джемаат чыкъыш лентасында дердж этильди.",
     "wn_f2": "Сифат менюси тек YouTube багълантылары ичюн чалыша; ерли файллар ве сес адеттеки тюрушуны сакълар.",
     "wn_f3": "Бутюн 60 интерфейс тили янъы 'Не янгы' метнини ала."
   },
@@ -401,7 +401,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Rândul Calitate arată valoarea curentă, cum ar fi 1080p, și deschide o listă mică cu o săgeată înapoi. Setări rămâne dedesubt.",
     "wn_s3": "Clicul dreapta pe videoclip păstrează un element Calitate pentru machete în care butonul roții dințate este ascuns.",
     "wn_settings": "Lansare",
-    "wn_f1": "Versiunea 0.1.32 este publicată în fluxul de lansare publică pentru actualizatorul încorporat.",
+    "wn_f1": "Versiunea 0.1.33 este publicată în fluxul de lansare publică pentru actualizatorul încorporat.",
     "wn_f2": "Meniul de calitate funcționează doar pentru linkurile YouTube; fișierele locale și audioul își păstrează comportamentul obișnuit.",
     "wn_f3": "Toate cele 60 de limbi ale interfeței primesc noul text Ce e nou."
   },
@@ -415,7 +415,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Rreshti Cilësia tregon vlerën aktuale, si 1080p, dhe hap një listë të vogël me një shigjetë prapa. Cilësimet mbetet poshtë saj.",
     "wn_s3": "Klikimi i djathtë mbi videon mban një element Cilësia për planimetritë ku butoni i rrotës së dhëmbëzuar është i fshehur.",
     "wn_settings": "Publikimi",
-    "wn_f1": "Versioni 0.1.32 është publikuar në burimin publik të publikimeve për përditësuesin e integruar.",
+    "wn_f1": "Versioni 0.1.33 është publikuar në burimin publik të publikimeve për përditësuesin e integruar.",
     "wn_f2": "Menyja e cilësisë funksionon vetëm për lidhjet e YouTube; skedarët lokalë dhe audioja mbajnë sjelljen e tyre të zakonshme.",
     "wn_f3": "Të 60 gjuhët e ndërfaqes marrin tekstin e ri Çfarë ka të re."
   },
@@ -429,7 +429,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Riadok Kvalita zobrazuje aktuálnu hodnotu, napríklad 1080p, a otvorí malý zoznam so šípkou späť. Nastavenia zostávajú pod ním.",
     "wn_s3": "Kliknutie pravým tlačidlom na video ponecháva položku Kvalita pre rozloženia, kde je tlačidlo s ozubeným kolieskom skryté.",
     "wn_settings": "Vydanie",
-    "wn_f1": "Verzia 0.1.32 je zverejnená vo verejnom kanáli vydaní pre vstavaný aktualizátor.",
+    "wn_f1": "Verzia 0.1.33 je zverejnená vo verejnom kanáli vydaní pre vstavaný aktualizátor.",
     "wn_f2": "Ponuka kvality funguje len pre odkazy na YouTube; miestne súbory a zvuk si zachovávajú zvyčajné správanie.",
     "wn_f3": "Všetkých 60 jazykov rozhrania dostáva nový text Čo je nové."
   },
@@ -443,7 +443,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Vrstica Kakovost prikazuje trenutno vrednost, na primer 1080p, in odpre majhen seznam s puščico nazaj. Nastavitve ostanejo pod njo.",
     "wn_s3": "Desni klik na video ohrani element Kakovost za postavitve, kjer je gumb z zobnikom skrit.",
     "wn_settings": "Izdaja",
-    "wn_f1": "Različica 0.1.32 je objavljena v javnem viru izdaj za vgrajeni program za posodabljanje.",
+    "wn_f1": "Različica 0.1.33 je objavljena v javnem viru izdaj za vgrajeni program za posodabljanje.",
     "wn_f2": "Meni kakovosti deluje samo za povezave YouTube; lokalne datoteke in zvok ohranjajo običajno delovanje.",
     "wn_f3": "Vseh 60 jezikov vmesnika prejme novo besedilo Kaj je novega."
   },
@@ -457,7 +457,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Laatu-rivi näyttää nykyisen arvon, esimerkiksi 1080p, ja avaa pienen luettelon, jossa on takaisin-nuoli. Asetukset pysyy sen alapuolella.",
     "wn_s3": "Videon oikea klikkaus säilyttää Laatu-kohteen asetteluissa, joissa hammasrataspainike on piilotettu.",
     "wn_settings": "Julkaisu",
-    "wn_f1": "Versio 0.1.32 on julkaistu sisäänrakennetun päivittäjän julkisessa julkaisusyötteessä.",
+    "wn_f1": "Versio 0.1.33 on julkaistu sisäänrakennetun päivittäjän julkisessa julkaisusyötteessä.",
     "wn_f2": "Laatuvalikko toimii vain YouTube-linkeille; paikalliset tiedostot ja ääni säilyttävät tavallisen toimintansa.",
     "wn_f3": "Kaikki 60 käyttöliittymäkieltä saavat uuden Mitä uutta -tekstin."
   },
@@ -471,7 +471,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Kvalitet-raden visar det aktuella värdet, till exempel 1080p, och öppnar en liten lista med en bakåtpil. Inställningar stannar under den.",
     "wn_s3": "Högerklick på videon behåller ett Kvalitet-alternativ för layouter där kugghjulsknappen är dold.",
     "wn_settings": "Utgåva",
-    "wn_f1": "Version 0.1.32 publiceras på det offentliga utgivningsflödet för den inbyggda uppdateraren.",
+    "wn_f1": "Version 0.1.33 publiceras på det offentliga utgivningsflödet för den inbyggda uppdateraren.",
     "wn_f2": "Kvalitetsmenyn fungerar bara för YouTube-länkar; lokala filer och ljud behåller sitt vanliga beteende.",
     "wn_f3": "Alla 60 gränssnittsspråk får den nya texten Nyheter."
   },
@@ -485,7 +485,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Hàng Chất lượng hiển thị giá trị hiện tại, chẳng hạn 1080p, và mở một danh sách nhỏ có mũi tên quay lại. Cài đặt vẫn ở bên dưới.",
     "wn_s3": "Nhấp chuột phải vào video vẫn giữ mục Chất lượng cho các bố cục mà nút bánh răng bị ẩn.",
     "wn_settings": "Phát hành",
-    "wn_f1": "Phiên bản 0.1.32 được xuất bản trên nguồn cấp phát hành công khai cho trình cập nhật tích hợp.",
+    "wn_f1": "Phiên bản 0.1.33 được xuất bản trên nguồn cấp phát hành công khai cho trình cập nhật tích hợp.",
     "wn_f2": "Menu chất lượng chỉ hoạt động với liên kết YouTube; tệp cục bộ và âm thanh giữ hành vi thường lệ.",
     "wn_f3": "Tất cả 60 ngôn ngữ giao diện đều nhận văn bản Có gì mới."
   },
@@ -499,7 +499,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Kalite satırı 1080p gibi geçerli değeri gösterir ve geri oklu küçük bir liste açar. Ayarlar altında kalır.",
     "wn_s3": "Videoya sağ tıklamak, dişli düğmesinin gizli olduğu düzenler için bir Kalite öğesi tutar.",
     "wn_settings": "Sürüm",
-    "wn_f1": "Sürüm 0.1.32, yerleşik güncelleyici için genel yayın akışında yayınlandı.",
+    "wn_f1": "Sürüm 0.1.33, yerleşik güncelleyici için genel yayın akışında yayınlandı.",
     "wn_f2": "Kalite menüsü yalnızca YouTube bağlantılarında çalışır; yerel dosyalar ve ses olağan davranışını korur.",
     "wn_f3": "60 arayüz dilinin tümü yeni Yenilikler metnini alıyor."
   },
@@ -513,7 +513,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Η γραμμή Ποιότητα δείχνει την τρέχουσα τιμή, όπως 1080p, και ανοίγει μια μικρή λίστα με βέλος πίσω. Οι Ρυθμίσεις παραμένουν από κάτω.",
     "wn_s3": "Το δεξί κλικ στο βίντεο διατηρεί ένα στοιχείο Ποιότητα για διατάξεις όπου το κουμπί γραναζιού είναι κρυφό.",
     "wn_settings": "Έκδοση",
-    "wn_f1": "Η έκδοση 0.1.32 δημοσιεύεται στη δημόσια ροή εκδόσεων για το ενσωματωμένο πρόγραμμα ενημέρωσης.",
+    "wn_f1": "Η έκδοση 0.1.33 δημοσιεύεται στη δημόσια ροή εκδόσεων για το ενσωματωμένο πρόγραμμα ενημέρωσης.",
     "wn_f2": "Το μενού ποιότητας λειτουργεί μόνο για συνδέσμους YouTube· τα τοπικά αρχεία και ο ήχος διατηρούν τη συνηθισμένη συμπεριφορά.",
     "wn_f3": "Και οι 60 γλώσσες διεπαφής λαμβάνουν το νέο κείμενο Τι νέο υπάρχει."
   },
@@ -527,7 +527,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Радок Якасць паказвае бягучае значэнне, напрыклад 1080p, і адкрывае невялікі спіс са стрэлкай назад. Налады застаюцца ніжэй.",
     "wn_s3": "Правае пстрыканне па відэа захоўвае пункт Якасць для разметак, дзе кнопка шасцярні схаваная.",
     "wn_settings": "Выпуск",
-    "wn_f1": "Версія 0.1.32 апублікавана на публічнай стужцы выпускаў для ўбудаванай праграмы абнаўлення.",
+    "wn_f1": "Версія 0.1.33 апублікавана на публічнай стужцы выпускаў для ўбудаванай праграмы абнаўлення.",
     "wn_f2": "Меню якасці працуе толькі для спасылак YouTube; лакальныя файлы і гук захоўваюць звычайныя паводзіны.",
     "wn_f3": "Усе 60 моў інтэрфейсу атрымліваюць новы тэкст Што новае."
   },
@@ -541,7 +541,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Редът Качество показва текущата стойност, например 1080p, и отваря малък списък със стрелка назад. Настройки остава под него.",
     "wn_s3": "Десният клик върху видеото запазва елемент Качество за оформления, където бутонът със зъбно колело е скрит.",
     "wn_settings": "Издание",
-    "wn_f1": "Версия 0.1.32 е публикувана в публичната емисия за версии за вградената програма за актуализиране.",
+    "wn_f1": "Версия 0.1.33 е публикувана в публичната емисия за версии за вградената програма за актуализиране.",
     "wn_f2": "Менюто за качество работи само за връзки към YouTube; локалните файлове и звукът запазват обичайното си поведение.",
     "wn_f3": "Всички 60 езика на интерфейса получават новия текст Какво е ново."
   },
@@ -555,7 +555,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Сапат сабы учурдагы маанини, мисалы 1080p, көрсөтөт жана артка жебеси бар кичинекей тизмени ачат. Жөндөөлөр анын астында калат.",
     "wn_s3": "Видеону оң баскыч менен басуу тишкек баскычы жашырылган жайгашуулар үчүн Сапат пунктун сактап калат.",
     "wn_settings": "Чыгарылыш",
-    "wn_f1": "0.1.32 версиясы орнотулган жаңырткыч үчүн коомдук чыгарылыш лентасында жарыяланды.",
+    "wn_f1": "0.1.33 версиясы орнотулган жаңырткыч үчүн коомдук чыгарылыш лентасында жарыяланды.",
     "wn_f2": "Сапат менюсу YouTube шилтемелери үчүн гана иштейт; жергиликтүү файлдар жана үн кадимки жүрүм-турумун сактайт.",
     "wn_f3": "Бардык 60 интерфейс тили жаңы Жаңылыктар текстин алат."
   },
@@ -569,7 +569,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Сапа жолы ағымдағы мәнді, мысалы 1080p, көрсетеді және артқа көрсеткісі бар шағын тізімді ашады. Параметрлер оның астында қалады.",
     "wn_s3": "Бейнеге оң жақ батырмамен басу тісті дөңгелек батырмасы жасырылған орналасулар үшін Сапа тармағын сақтайды.",
     "wn_settings": "Шығарылым",
-    "wn_f1": "0.1.32 нұсқасы кірістірілген жаңартушыға арналған жалпы шығарылым арнасында жарияланды.",
+    "wn_f1": "0.1.33 нұсқасы кірістірілген жаңартушыға арналған жалпы шығарылым арнасында жарияланды.",
     "wn_f2": "Сапа мәзірі тек YouTube сілтемелері үшін жұмыс істейді; жергілікті файлдар мен дыбыс әдеттегі мінез-құлқын сақтайды.",
     "wn_f3": "Барлық 60 интерфейс тілі жаңа Жаңалықтар мәтінін алады."
   },
@@ -583,7 +583,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Редот Квалитет ја прикажува тековната вредност, на пример 1080p, и отвора мала листа со стрелка назад. Поставки остануваат под него.",
     "wn_s3": "Десно кликнување на видеото го задржува елементот Квалитет за распореди каде што копчето со запченик е скриено.",
     "wn_settings": "Издание",
-    "wn_f1": "Верзијата 0.1.32 е објавена на јавниот извор за изданија за вградениот ажурирач.",
+    "wn_f1": "Верзијата 0.1.33 е објавена на јавниот извор за изданија за вградениот ажурирач.",
     "wn_f2": "Менито за квалитет работи само за YouTube линкови; локалните датотеки и звукот го задржуваат вообичаеното однесување.",
     "wn_f3": "Сите 60 јазици на интерфејсот го добиваат новиот текст Што е ново."
   },
@@ -597,7 +597,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "ხარისხის რიგი აჩვენებს მიმდინარე მნიშვნელობას, მაგალითად 1080p, და ხსნის პატარა სიას უკან დაბრუნების ისრით. პარამეტრები მის ქვემოთ რჩება.",
     "wn_s3": "ვიდეოზე მარჯვენა ღილაკით დაჭერა ინარჩუნებს ხარისხი პუნქტს განლაგებისთვის, სადაც კბილის ღილაკი დამალულია.",
     "wn_settings": "გამოშვება",
-    "wn_f1": "ვერსია 0.1.32 გამოქვეყნებულია ჩაშენებული განახლების საჯარო გამოშვების არხზე.",
+    "wn_f1": "ვერსია 0.1.33 გამოქვეყნებულია ჩაშენებული განახლების საჯარო გამოშვების არხზე.",
     "wn_f2": "ხარისხის მენიუ მხოლოდ YouTube-ის ბმულებზე მუშაობს; ლოკალური ფაილები და აუდიო ჩვეულ ქცევას ინარჩუნებს.",
     "wn_f3": "60-ვე ინტერფეისის ენა იღებს ახალ ტექსტს რა არის ახალი."
   },
@@ -611,7 +611,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "Որակ տողը ցույց է տալիս ընթացիկ արժեքը, օրինակ՝ 1080p, և բացում է փոքր ցանկ՝ հետ գնալու սլաքով։ Կարգավորումները մնում են դրա տակ։",
     "wn_s3": "Վիդեոյի վրա աջ սեղմումը պահպանում է Որակ տարրը այն դասավորությունների համար, որտեղ ատամնանիվի կոճակը թաքնված է։",
     "wn_settings": "Թողարկում",
-    "wn_f1": "0.1.32 տարբերակը հրապարակված է ներկառուցված թարմացնողի հանրային թողարկումների հոսքում։",
+    "wn_f1": "0.1.33 տարբերակը հրապարակված է ներկառուցված թարմացնողի հանրային թողարկումների հոսքում։",
     "wn_f2": "Որակի ցանկը աշխատում է միայն YouTube հղումների համար; տեղական ֆայլերը և ձայնը պահպանում են իրենց սովորական վարքը։",
     "wn_f3": "Միջերեսի բոլոր 60 լեզուները ստանում են «Ինչ նորություն կա» նոր տեքստը։"
   },
@@ -625,7 +625,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "שורת האיכות מציגה את הערך הנוכחי, כגון 1080p, ופותחת רשימה קטנה עם חץ חזרה. הגדרות נשארת מתחתיה.",
     "wn_s3": "לחיצה ימנית על הווידאו שומרת על פריט איכות בפריסות שבהן כפתור גלגל השיניים מוסתר.",
     "wn_settings": "שחרור",
-    "wn_f1": "גרסה 0.1.32 מפורסמת בפיד השחרור הציבורי עבור המעדכן המובנה.",
+    "wn_f1": "גרסה 0.1.33 מפורסמת בפיד השחרור הציבורי עבור המעדכן המובנה.",
     "wn_f2": "תפריט האיכות פועל רק לקישורי YouTube; קבצים מקומיים ושמע שומרים על ההתנהגות הרגילה שלהם.",
     "wn_f3": "כל 60 שפות הממשק מקבלות את טקסט What's New החדש."
   },
@@ -639,7 +639,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "معیار کی قطار موجودہ ویلیو دکھاتی ہے، جیسے 1080p، اور واپسی تیر کے ساتھ ایک چھوٹی فہرست کھولتی ہے۔ ترتیبات اس کے نیچے رہتی ہیں۔",
     "wn_s3": "ویڈیو پر دائیں کلک ان لے آؤٹس کے لیے معیار کا آئٹم رکھتا ہے جہاں گیئر بٹن چھپا ہوتا ہے۔",
     "wn_settings": "ریلیز",
-    "wn_f1": "ورژن 0.1.32 بلٹ ان اپڈیٹر کے عوامی ریلیز فیڈ پر شائع کیا گیا ہے۔",
+    "wn_f1": "ورژن 0.1.33 بلٹ ان اپڈیٹر کے عوامی ریلیز فیڈ پر شائع کیا گیا ہے۔",
     "wn_f2": "معیار کا مینو صرف YouTube لنکس کے لیے کام کرتا ہے؛ مقامی فائلیں اور آڈیو اپنا معمول کا رویہ رکھتے ہیں۔",
     "wn_f3": "تمام 60 انٹرفیس زبانیں نئی What's New تحریر حاصل کرتی ہیں۔"
   },
@@ -653,7 +653,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "يعرض صف الجودة القيمة الحالية، مثل 1080p، ويفتح قائمة صغيرة بسهم رجوع. تبقى الإعدادات أسفله.",
     "wn_s3": "النقر بزر الفأرة الأيمن على الفيديو يُبقي عنصر الجودة للتخطيطات التي يكون فيها زر الترس مخفيًا.",
     "wn_settings": "الإصدار",
-    "wn_f1": "تم نشر الإصدار 0.1.32 في موجز الإصدار العام للمُحدِّث المضمن.",
+    "wn_f1": "تم نشر الإصدار 0.1.33 في موجز الإصدار العام للمُحدِّث المضمن.",
     "wn_f2": "تعمل قائمة الجودة فقط لروابط YouTube؛ تحتفظ الملفات المحلية والصوت بسلوكها المعتاد.",
     "wn_f3": "تتلقى جميع لغات الواجهة الـ 60 نص What's New الجديد."
   },
@@ -667,7 +667,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "ردیف کیفیت مقدار فعلی را نشان می‌دهد، مانند 1080p، و فهرست کوچکی با فلش بازگشت باز می‌کند. تنظیمات در زیر آن می‌ماند.",
     "wn_s3": "کلیک راست روی ویدیو یک گزینه کیفیت را برای چیدمان‌هایی که دکمه چرخ‌دنده در آن‌ها پنهان است نگه می‌دارد.",
     "wn_settings": "انتشار",
-    "wn_f1": "نسخه 0.1.32 در فید انتشار عمومی برای به‌روزرسان داخلی منتشر شده است.",
+    "wn_f1": "نسخه 0.1.33 در فید انتشار عمومی برای به‌روزرسان داخلی منتشر شده است.",
     "wn_f2": "منوی کیفیت فقط برای پیوندهای YouTube کار می‌کند؛ فایل‌های محلی و صدا رفتار معمول خود را حفظ می‌کنند.",
     "wn_f3": "همه 60 زبان رابط کاربری متن جدید What's New را دریافت می‌کنند."
   },
@@ -681,7 +681,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "গুণমান সারি বর্তমান মান দেখায়, যেমন 1080p, এবং পিছনের তীরসহ একটি ছোট তালিকা খোলে। সেটিংস তার নিচে থাকে।",
     "wn_s3": "ভিডিওতে ডান ক্লিক গিয়ার বোতাম লুকানো এমন লেআউটের জন্য গুণমান আইটেম রাখে।",
     "wn_settings": "রিলিজ",
-    "wn_f1": "সংস্করণ 0.1.32 বিল্ট-ইন আপডেটারের পাবলিক রিলিজ ফিডে প্রকাশিত হয়েছে।",
+    "wn_f1": "সংস্করণ 0.1.33 বিল্ট-ইন আপডেটারের পাবলিক রিলিজ ফিডে প্রকাশিত হয়েছে।",
     "wn_f2": "গুণমান মেনু শুধু YouTube লিঙ্কের জন্য কাজ করে; স্থানীয় ফাইল ও অডিও তাদের স্বাভাবিক আচরণ বজায় রাখে।",
     "wn_f3": "সব 60টি ইন্টারফেস ভাষা নতুন What's New লেখা পায়।"
   },
@@ -695,7 +695,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "गुणवत्ता पंक्ति मौजूदा मान दिखाती है, जैसे 1080p, और वापस तीर वाली छोटी सूची खोलती है। सेटिंग्स उसके नीचे रहती है।",
     "wn_s3": "वीडियो पर राइट क्लिक उन लेआउट के लिए गुणवत्ता आइटम रखता है जहाँ गियर बटन छिपा होता है।",
     "wn_settings": "रिलीज़",
-    "wn_f1": "संस्करण 0.1.32 अंतर्निहित अद्यतनकर्ता के सार्वजनिक रिलीज़ फ़ीड पर प्रकाशित है।",
+    "wn_f1": "संस्करण 0.1.33 अंतर्निहित अद्यतनकर्ता के सार्वजनिक रिलीज़ फ़ीड पर प्रकाशित है।",
     "wn_f2": "गुणवत्ता मेन्यू केवल YouTube लिंक के लिए काम करता है; स्थानीय फ़ाइलें और ऑडियो अपना सामान्य व्यवहार रखते हैं।",
     "wn_f3": "सभी 60 इंटरफ़ेस भाषाओं को नया What's New पाठ मिलता है।"
   },
@@ -709,7 +709,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "தர வரிசை தற்போதைய மதிப்பைக் காட்டும், எடுத்துக்காட்டாக 1080p, மற்றும் பின்செல் அம்புடன் ஒரு சிறிய பட்டியலைத் திறக்கும். அமைப்புகள் அதற்குக் கீழே இருக்கும்.",
     "wn_s3": "வீடியோவில் வலது கிளிக் செய்வது கியர் பொத்தான் மறைந்திருக்கும் தளவமைப்புகளுக்காக தர உருப்படியை வைத்திருக்கும்.",
     "wn_settings": "வெளியீடு",
-    "wn_f1": "உள்ளமைக்கப்பட்ட அப்டேட்டருக்கான பொது வெளியீட்டு ஊட்டத்தில் பதிப்பு 0.1.32 வெளியிடப்பட்டுள்ளது.",
+    "wn_f1": "உள்ளமைக்கப்பட்ட அப்டேட்டருக்கான பொது வெளியீட்டு ஊட்டத்தில் பதிப்பு 0.1.33 வெளியிடப்பட்டுள்ளது.",
     "wn_f2": "தர மெனு YouTube இணைப்புகளுக்கு மட்டுமே செயல்படும்; உள்ளூர் கோப்புகளும் ஒலியும் வழக்கமான நடத்தையைத் தக்கவைக்கும்.",
     "wn_f3": "அனைத்து 60 இடைமுக மொழிகளும் புதிய What's New உரையைப் பெறுகின்றன."
   },
@@ -723,7 +723,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "నాణ్యత వరుస ప్రస్తుత విలువను చూపుతుంది, ఉదాహరణకు 1080p, మరియు వెనుక బాణంతో చిన్న జాబితాను తెరుస్తుంది. సెట్టింగ్‌లు దాని కిందే ఉంటాయి.",
     "wn_s3": "వీడియోపై కుడి క్లిక్, గేర్ బటన్ దాగి ఉన్న లేఅవుట్‌ల కోసం నాణ్యత అంశాన్ని ఉంచుతుంది.",
     "wn_settings": "విడుదల",
-    "wn_f1": "అంతర్నిర్మిత అప్‌డేటర్ కోసం పబ్లిక్ రిలీజ్ ఫీడ్‌లో వెర్షన్ 0.1.32 ప్రచురించబడింది.",
+    "wn_f1": "అంతర్నిర్మిత అప్‌డేటర్ కోసం పబ్లిక్ రిలీజ్ ఫీడ్‌లో వెర్షన్ 0.1.33 ప్రచురించబడింది.",
     "wn_f2": "నాణ్యత మెనూ YouTube లింక్‌లకు మాత్రమే పనిచేస్తుంది; స్థానిక ఫైల్‌లు మరియు ఆడియో తమ సాధారణ ప్రవర్తనను నిలుపుకుంటాయి.",
     "wn_f3": "అన్ని 60 ఇంటర్‌ఫేస్ భాషలు కొత్త What's New వచనాన్ని పొందుతాయి."
   },
@@ -737,7 +737,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "แถวคุณภาพแสดงค่าปัจจุบัน เช่น 1080p และเปิดรายการเล็ก ๆ พร้อมลูกศรย้อนกลับ การตั้งค่าจะอยู่ด้านล่าง",
     "wn_s3": "การคลิกขวาบนวิดีโอจะคงรายการคุณภาพไว้สำหรับเลย์เอาต์ที่ซ่อนปุ่มเฟือง",
     "wn_settings": "การเผยแพร่",
-    "wn_f1": "เวอร์ชัน 0.1.32 เผยแพร่บนฟีดเผยแพร่สาธารณะสำหรับตัวอัปเดตในตัว",
+    "wn_f1": "เวอร์ชัน 0.1.33 เผยแพร่บนฟีดเผยแพร่สาธารณะสำหรับตัวอัปเดตในตัว",
     "wn_f2": "เมนูคุณภาพทำงานเฉพาะลิงก์ YouTube เท่านั้น ไฟล์ในเครื่องและเสียงยังคงทำงานตามปกติ",
     "wn_f3": "ทั้ง 60 ภาษาในอินเทอร์เฟซได้รับข้อความ What's New ใหม่"
   },
@@ -751,7 +751,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "품질 행에는 1080p 같은 현재 값이 표시되며, 뒤로 화살표가 있는 작은 목록이 열립니다. 설정은 그 아래에 유지됩니다.",
     "wn_s3": "동영상을 마우스 오른쪽 버튼으로 클릭하면 톱니바퀴 버튼이 숨겨진 레이아웃을 위해 품질 항목이 유지됩니다.",
     "wn_settings": "출시",
-    "wn_f1": "버전 0.1.32가 내장 업데이트 프로그램의 공개 릴리스 피드에 게시되었습니다.",
+    "wn_f1": "버전 0.1.33가 내장 업데이트 프로그램의 공개 릴리스 피드에 게시되었습니다.",
     "wn_f2": "품질 메뉴는 YouTube 링크에서만 작동하며, 로컬 파일과 오디오는 기존 동작을 유지합니다.",
     "wn_f3": "모든 60개 인터페이스 언어에 새로운 What's New 텍스트가 제공됩니다."
   },
@@ -765,7 +765,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "画质行显示当前值（如 1080p），并打开带返回箭头的小列表。设置仍在其下方。",
     "wn_s3": "右键点击视频可为隐藏齿轮按钮的布局保留画质选项。",
     "wn_settings": "发布",
-    "wn_f1": "版本 0.1.32 已发布在内置更新程序的公共发布源上。",
+    "wn_f1": "版本 0.1.33 已发布在内置更新程序的公共发布源上。",
     "wn_f2": "画质菜单仅适用于 YouTube 链接；本地文件和音频保持原有行为。",
     "wn_f3": "全部 60 种界面语言都会获得新的 What's New 文本。"
   },
@@ -779,7 +779,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "畫質列顯示目前的值（例如 1080p），並開啟帶返回箭頭的小清單。設定仍在其下方。",
     "wn_s3": "在影片上按右鍵，會為齒輪按鈕隱藏的版面保留畫質選項。",
     "wn_settings": "發布",
-    "wn_f1": "版本 0.1.32 已發佈在內建更新程式的公共發布來源上。",
+    "wn_f1": "版本 0.1.33 已發佈在內建更新程式的公共發布來源上。",
     "wn_f2": "畫質選單僅適用於 YouTube 連結；本機檔案和音訊維持原有行為。",
     "wn_f3": "全部 60 種介面語言都會取得新的 What's New 文字。"
   },
@@ -793,7 +793,7 @@ window.__REYNA_WN_I18N = {
     "wn_s2": "画質の行には 1080p などの現在の値が表示され、戻る矢印付きの小さなリストを開きます。設定はその下に残ります。",
     "wn_s3": "動画を右クリックすると、歯車ボタンが隠れているレイアウト向けに画質項目が残ります。",
     "wn_settings": "リリース",
-    "wn_f1": "バージョン 0.1.32 が組み込みアップデータの公開リリース フィードで公開されました。",
+    "wn_f1": "バージョン 0.1.33 が組み込みアップデータの公開リリース フィードで公開されました。",
     "wn_f2": "画質メニューは YouTube リンクでのみ動作します。ローカル ファイルと音声は従来の動作を維持します。",
     "wn_f3": "全 60 のインターフェイス言語に新しい What's New テキストが届きます。"
   }
