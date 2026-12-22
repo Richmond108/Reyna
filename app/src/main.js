@@ -39502,6 +39502,7 @@
     pushRecent(item.path);
     P.ended = false;
     P.loading = true;
+    P.loadingSilent = !!(opts && opts.qualityChange);
     P.paused = pausedStart;
     const isRemote = /^https?:/i.test(item.path || '');
     P.time = startAt || 0;
@@ -39511,7 +39512,7 @@
     P.speed = 1;
     P.view = null; P.videoW = 0; P.videoH = 0;
     subStyle.delay = 0;
-    if (isRemote) showPlayerSpinner(t('url_opening'));
+    if (isRemote) showPlayerSpinner(P.loadingSilent ? '' : t('url_opening'));
     else showPlayerSpinner('', 160);
     if (!mediaIsGif(item)) showPlayerBlack();
     $('#pEmpty').hidden = true;
@@ -39532,6 +39533,7 @@
       applyDisplayView();
     } catch (e) {
       P.loading = false;
+      P.loadingSilent = false;
       hidePlayerSpinner(true);
       revealPlayerFrame();
       toast(esc(t('play_failed') + ': ' + String(e)));
@@ -39864,6 +39866,7 @@
       else if (p.event === 'end-file' && p.reason === 'eof') onEndFile();
       else if (p.event === 'end-file' && p.reason === 'error') {
         P.loading = false;
+        P.loadingSilent = false;
         hidePlayerSpinner(true);
         revealPlayerFrame();
         toast(esc(t('play_failed')));
@@ -39910,7 +39913,7 @@
         break;
       case 'current-tracks/sub': { const prevSid = P.sid; P.sid = data && data.id ? data.id : null; updateCC(); if (prevSid !== P.sid) syncSubDelayForCurrent(); break; }
       case 'paused-for-cache':
-        if (data) showPlayerSpinner(P.loading ? t('url_opening') : '');
+        if (data) showPlayerSpinner(P.loading ? (P.loadingSilent ? '' : t('url_opening')) : '');
         else if (!P.loading) hidePlayerSpinner(false);
         break;
       default: break;
@@ -39918,6 +39921,7 @@
   }
   async function onFileLoaded() {
     P.loading = false;
+    P.loadingSilent = false;
     hidePlayerSpinner(false);
     setTimeout(revealPlayerFrame, 50);
     try {
@@ -40017,6 +40021,19 @@
     node.hidden = false;
     clearTimeout(osdTimer);
     osdTimer = setTimeout(hideOsd, 1200);
+  }
+  let playerOsdIconTimer = 0;
+  function showPlayerOsdIcon(symbol) {
+    const node = $('#pOsdIcon');
+    if (!node) return;
+    const use = node.querySelector('use');
+    if (use) use.setAttribute('href', '#' + symbol);
+    clearTimeout(playerOsdIconTimer);
+    node.classList.add('is-on');
+    playerOsdIconTimer = setTimeout(() => {
+      node.classList.remove('is-on');
+      playerOsdIconTimer = 0;
+    }, 570);
   }
   let playerSpinnerTimer = 0;
   function showPlayerBlack() {
@@ -40410,6 +40427,7 @@
     if (P.ended) { doPlay(P.file, 0); return; }
     P.paused = !P.paused;
     updatePlayIcon();
+    showPlayerOsdIcon(P.paused ? 'i-pause' : 'i-play');
     invoke('mpv_toggle_pause').catch(() => {});
     wakeUi();
   }
@@ -40438,7 +40456,7 @@
     P.muted = !P.muted;
     updateVolumeUI();
     invoke('mpv_set_mute', { mute: P.muted }).catch(() => {});
-    osd(P.muted ? t('osd_muted') : t('osd_volume', { v: Math.round(P.volume) }));
+    showPlayerOsdIcon(P.muted ? 'i-mute-slash' : 'i-volume');
   }
   function setTrack(kind, track) {
     const val = (track === 'no' || track === null || track === undefined || track === 'off') ? 'no' : track;
@@ -42745,7 +42763,7 @@
     if (idx >= 0) { P.queue[idx].quality = next; P.queue[idx].isUrl = true; }
     const pos = Number(P.time) || 0;
     const wasPaused = !!P.paused;
-    await doPlay(P.file, pos, { paused: wasPaused });
+    await doPlay(P.file, pos, { paused: wasPaused, qualityChange: true });
   }
   function showToolsDialog() {
     const local = currentLocalFile();
