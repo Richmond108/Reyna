@@ -768,11 +768,14 @@ impl MpvController {
             .app_log_dir()
             .unwrap_or_else(|_| std::env::temp_dir().join("reyna-logs"));
         let _ = std::fs::create_dir_all(&log_dir);
-        let log_file = std::fs::File::create(log_dir.join("mpv.log")).ok();
-        let stderr = match log_file {
-            Some(f) => Stdio::from(f),
-            None => Stdio::null(),
-        };
+        let log_path = log_dir.join("mpv.log");
+        let prev_log_path = log_dir.join("mpv.prev.log");
+        if log_path.exists() {
+            let _ = std::fs::remove_file(&prev_log_path);
+            let _ = std::fs::rename(&log_path, &prev_log_path);
+        }
+        let log_arg = format!("--log-file={}", log_path.display());
+        let stderr = Stdio::null();
 
         let wid_arg = format!("--wid={hwnd}");
         let ipc_arg = format!("--input-ipc-server={pipe_name}");
@@ -798,6 +801,10 @@ impl MpvController {
             "--auto-window-resize=no".into(),
             "--hwdec=auto-safe".into(),
             "--volume-max=200".into(),
+            "--curl-http-version=2".into(),
+            "--curl-max-request-size=10485760".into(),
+            "--stream-lavf-o=request_size=10485760".into(),
+            "--msg-level=all=info,cplayer=debug,curl=debug,timeline=v".into(),
             "--sub-auto=fuzzy".into(),
             "--embeddedfonts=yes".into(),
             "--audio-display=no".into(),
@@ -805,6 +812,7 @@ impl MpvController {
             "--screenshot-png-compression=3".into(),
             wid_arg,
             ipc_arg,
+            log_arg,
         ];
         if let Some(ref ytdlp_path) = ytdlp {
             args.push(format!("--script-opts=ytdl_hook-ytdl_path={}", ytdlp_path.display()));

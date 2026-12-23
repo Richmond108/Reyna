@@ -37741,6 +37741,9 @@
   Object.assign(I18N.en, {"about_version":"0.1.37","whats_sub":"Reyna 0.1.37","whats_date":"v0.1.37 · 23 December 2026","wn_player":"Player and toolbar","wn_p1":"Toolbar buttons now fit in one row.","wn_p2":"The toolbar preview scrolls each block separately.","wn_p3":"The mini player shows time beside the seek line.","wn_subtitles":"Queue and home","wn_s1":"Queue search fits all languages.","wn_s2":"The queue panel is wider, and its menu opens from the time label.","wn_s3":"Home cards can be dragged into the queue.","wn_settings":"Settings and fixes","wn_f1":"The toolbar editor caption is shorter in every language.","wn_f2":"The Settings window updates toolbar scrolling when resized.","wn_f3":"This build installs version 0.1.37."});
   Object.assign(I18N.uk, {"about_version":"0.1.37","whats_sub":"Reyna 0.1.37","whats_date":"v0.1.37 · 23 грудня 2026","wn_player":"Плеєр і дошка","wn_p1":"Кнопки дошки тепер в один ряд.","wn_p2":"Перегляд дошки гортає кожен блок окремо.","wn_p3":"Малограй показує час біля лінії перемотування.","wn_subtitles":"Черга й Головна","wn_s1":"Пошук у череді вміщається в усіх мовах.","wn_s2":"Панель череду ширша, меню відкривається з часу.","wn_s3":"Картки Головної перетягуються в черед.","wn_settings":"Налаштування й виправлення","wn_f1":"Підпис у Настроїти дошку коротший в усіх мовах.","wn_f2":"Вікно Налаштувань оновлює прокрутку дошки після зміни розміру.","wn_f3":"Ця збірка ставить версію 0.1.37."});
   Object.assign(I18N.pl, {"about_version":"0.1.37","whats_sub":"Reyna 0.1.37","whats_date":"v0.1.37 · 23 grudnia 2026","wn_player":"Odtwarzacz i pasek","wn_p1":"Przyciski paska mieszczą się teraz w jednym rzędzie.","wn_p2":"Podgląd paska przewija każdy blok osobno.","wn_p3":"Mini odtwarzacz pokazuje czas przy linii przewijania.","wn_subtitles":"Kolejka i strona główna","wn_s1":"Wyszukiwanie kolejki mieści się we wszystkich językach.","wn_s2":"Panel kolejki jest szerszy, a menu otwiera się z etykiety czasu.","wn_s3":"Karty strony głównej można przeciągać do kolejki.","wn_settings":"Ustawienia i poprawki","wn_f1":"Podpis w edytorze paska jest krótszy we wszystkich językach.","wn_f2":"Okno ustawień aktualizuje przewijanie paska po zmianie rozmiaru.","wn_f3":"Ta kompilacja instaluje wersję 0.1.37."});
+  Object.assign(I18N.en, {"about_version":"0.1.38","whats_sub":"Reyna 0.1.38","whats_date":"v0.1.38 · 23 December 2026","wn_player":"YouTube and player","wn_p1":"YouTube videos at 1440p and above now use the VP9 WebM stream, so seeking backward no longer freezes the picture or jumps to the previous position.","wn_p2":"Videos up to 1080p keep the HLS H.264 stream, which also seeks reliably.","wn_p3":"Player controls no longer flash after leaving fullscreen or the mini player; they now appear only when you move the mouse.","wn_subtitles":"Playback and fixes","wn_s1":"The player stays in place after seeking in YouTube videos of any quality, including backward jumps.","wn_s2":"The mpv player now writes a diagnostic log that helps find playback problems faster.","wn_s3":"Video stream requests to YouTube use HTTP/2, avoiding unstable HTTP/3 connections.","wn_settings":"Release","wn_f1":"Version 0.1.38 is published on the public release feed for the built in updater.","wn_f2":"All playback fixes in this update come in one installer and work after restart.","wn_f3":"The What's New text for this release is available in all 60 interface languages."});
+  Object.assign(I18N.uk, {"about_version":"0.1.38","whats_sub":"Reyna 0.1.38","whats_date":"v0.1.38 · 23 грудня 2026","wn_player":"YouTube і плеєр","wn_p1":"Відео YouTube у 1440p і вище тепер відтворюються потоком VP9 WebM, тому перемотування назад більше не застигає і не стрибає на попередню позицію.","wn_p2":"Відео до 1080p лишаються на потоці HLS H.264, який теж надійно перемотується.","wn_p3":"Інтерфейс плеєра більше не блимає після виходу з повного екрана чи малограю; тепер він з'являється лише тоді, коли ти рухаєш мишкою.","wn_subtitles":"Відтворення й виправлення","wn_s1":"Плеєр зберігає місце після перемотування в усіх видах якості відео YouTube, зокрема після стрибка назад.","wn_s2":"Програвач mpv тепер пише діагностичний журнал, який допомагає швидше знаходити проблеми відтворення.","wn_s3":"Запити до потоків YouTube тепер ідуть через HTTP/2, що уникає нестабільних з'єднань HTTP/3.","wn_settings":"Випуск","wn_f1":"Версія 0.1.38 опублікована в публічній стрічці оновлень для вбудованого оновлювача.","wn_f2":"Усі виправлення відтворення з цього оновлення входять в один інсталятор і працюють після перезапуску.","wn_f3":"Опис цього випуску в «Що нового» доступний усіма 60 мовами інтерфейсу."});
+  Object.assign(I18N.pl, {"about_version":"0.1.38","whats_sub":"Reyna 0.1.38","whats_date":"v0.1.38 · 23 grudnia 2026","wn_player":"YouTube i odtwarzacz","wn_p1":"Wideo YouTube w 1440p i wyżej korzysta teraz ze strumienia VP9 WebM, więc przewijanie w tył nie zawiesza obrazu ani nie przeskakuje do poprzedniej pozycji.","wn_p2":"Wideo do 1080p zachowuje strumień HLS H.264, który również przewija się niezawodnie.","wn_p3":"Sterowanie odtwarzacza nie błyska już po wyjściu z pełnego ekranu lub małego odtwarzacza; pojawia się teraz tylko po ruchu myszy.","wn_subtitles":"Odtwarzanie i poprawki","wn_s1":"Odtwarzacz zachowuje miejsce po przewijaniu wideo YouTube w każdej jakości, także po skoku w tył.","wn_s2":"Odtwarzacz mpv zapisuje teraz dziennik diagnostyczny, który pomaga szybciej znaleźć problemy z odtwarzaniem.","wn_s3":"Żądania strumieni wideo do YouTube korzystają z HTTP/2, unikając niestabilnych połączeń HTTP/3.","wn_settings":"Wydanie","wn_f1":"Wersja 0.1.38 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora.","wn_f2":"Wszystkie poprawki odtwarzania z tej aktualizacji są w jednym instalatorze i działają po ponownym uruchomieniu.","wn_f3":"Opis tego wydania w sekcji Co nowego jest dostępny we wszystkich 60 językach interfejsu."});
 
   Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates', clear_video_confirm: 'Clear video? Files on disk are not touched.', clear_music_confirm: 'Clear music? Files on disk are not touched.' });
   Object.assign(I18N.uk, { style_glass: 'Скло', style_glass_d2: 'Темні скляні плитки', clear_video_confirm: 'Очистити відео? Файли на диску не зміняться.', clear_music_confirm: 'Очистити музику? Файли на диску не зміняться.' });
@@ -39453,6 +39456,7 @@
     view: null, videoW: 0, videoH: 0, recording: null, recordingSource: null, seeking: false, seekHoldUntil: 0, buffer: 0, pausedForCache: false,
   };
   let audioOnlyPath = null;
+  let lastPointerScreen = null, resizeQuietUntil = 0, pointerWakePending = false;
   function queueEntry(item) {
     const entry = { path: item.path, name: item.name, kind: item.kind || kindOf(item.path), duration: item.duration || 0, size: item.size || 0 };
     if (item.mtime !== undefined && item.mtime !== null) entry.mtime = item.mtime;
@@ -39645,6 +39649,7 @@
       applySubStyle();
       applyDisplayView();
     } catch (e) {
+      if (isYouTubeUrl(item.path)) ytStreamCacheDrop(item.path, item.quality || settings.urlQuality);
       P.loading = false;
       P.loadingSilent = false;
       P.failed = true;
@@ -39832,16 +39837,17 @@
       else await resetWindowToNormalBounds();
     }
     if (pv) {
-      pv.classList.remove('ui-idle', 'mini-entering', 'mini-mode');
+      pv.classList.remove('mini-entering', 'mini-mode', 'mini-restoring');
       if (prev === 'mini') {
-        pv.classList.remove('mini-restoring');
-        void pv.offsetWidth;
-        pv.classList.add('mini-restoring');
-        clearTimeout(miniAnimTimer);
-        miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-restoring'); miniAnimTimer = 0; }, 260);
+        syncIdleAfterModeChange();
+        if (!pv.classList.contains('ui-idle')) {
+          void pv.offsetWidth;
+          pv.classList.add('mini-restoring');
+          clearTimeout(miniAnimTimer);
+          miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-restoring'); miniAnimTimer = 0; }, 260);
+        }
       }
     }
-    if (prev === 'mini') wakeUi();
     await syncFullscreenState();
     applyAudioLayout();
   }
@@ -40032,6 +40038,7 @@
       else if (p.event === 'file-loaded') onFileLoaded();
       else if (p.event === 'end-file' && p.reason === 'eof') onEndFile();
       else if (p.event === 'end-file' && p.reason === 'error') {
+        if (P.file && isYouTubeUrl(P.file.path)) ytStreamCacheDrop(P.file.path, P.file.quality || settings.urlQuality);
         P.loading = false;
         P.loadingSilent = false;
         P.failed = true;
@@ -40359,13 +40366,23 @@
   function anyOverlayOpen() {
     return !$('#queuePanel').hidden || !$('#tracksPop').hidden || !$('#speedMenu').hidden || !$('#ccMenu').hidden || !$('#moreMenu').hidden || !$('#ctxMenu').hidden || !$('#qItemMenu').hidden || !$('#snapMenu').hidden || !$('#qualityPop').hidden || $('#modalRoot').children.length > 0;
   }
+  function playerIdleAllowed() {
+    return P.active && !P.paused && !P.loading && !P.seeking && !anyOverlayOpen();
+  }
   function wakeUi() {
     const pv = $('#playerView');
     pv.classList.remove('ui-idle');
     clearTimeout(P.idleTimer);
-    if (!P.active) return;
-    if (P.paused || P.loading || P.seeking || anyOverlayOpen()) return;
-    P.idleTimer = setTimeout(() => { if (P.active && !P.paused && !P.loading && !P.seeking && !anyOverlayOpen()) pv.classList.add('ui-idle'); }, 650);
+    P.idleTimer = null;
+    if (!playerIdleAllowed()) return;
+    P.idleTimer = setTimeout(() => { if (playerIdleAllowed()) pv.classList.add('ui-idle'); }, 650);
+  }
+  function syncIdleAfterModeChange() {
+    const pv = $('#playerView');
+    clearTimeout(P.idleTimer);
+    P.idleTimer = null;
+    if (playerIdleAllowed()) pv.classList.add('ui-idle');
+    else pv.classList.remove('ui-idle');
   }
   function scheduleIdle() { wakeUi(); }
   function openPopoverNode(n) {
@@ -40762,6 +40779,7 @@
     if (!P.file || mediaIsGif() || !P.duration) return;
     const target = Math.max(0, Math.min(P.duration - 0.2, P.time + sec));
     P.time = target;
+    P.seekHoldUntil = Date.now() + 320;
     updateTimes(); updateSeek();
     invoke('mpv_seek', { pos: target }).catch(() => {});
     osd(t('sec_short', { n: (sec >= 0 ? '+' : '') + Math.round(sec) }));
@@ -41992,7 +42010,15 @@
   // ---------------------------------------------------------------- player binding
   function bindPlayer() {
     const pv = $('#playerView');
-    pv.addEventListener('mousemove', () => { if (P.active) wakeUi(); });
+    pv.addEventListener('mousemove', (e) => {
+      if (!P.active) return;
+      const sx = e.screenX, sy = e.screenY;
+      const moved = !lastPointerScreen || lastPointerScreen.x !== sx || lastPointerScreen.y !== sy;
+      lastPointerScreen = { x: sx, y: sy };
+      if (!moved) return;
+      if (performance.now() < resizeQuietUntil) { pointerWakePending = true; return; }
+      wakeUi();
+    });
     pv.addEventListener('mouseleave', () => {
       if (!P.active || P.paused || P.seeking || anyOverlayOpen()) return;
       clearTimeout(P.idleTimer);
@@ -42375,7 +42401,6 @@
     setTimeout(repositionOpenPopovers, 60);
     requestAnimationFrame(fitToolbarClusters);
     setTimeout(() => { syncFullscreenState(); fitToolbarClusters(); }, 90);
-    wakeUi();
   }
   function applyFullscreenUi() {
     const pv = $('#playerView');
@@ -43706,7 +43731,23 @@
         if (typeof res.headers[key] === 'string' && res.headers[key]) headers[key] = res.headers[key];
       }
     }
-    return { urls, headers };
+    const kinds = urls.map((_, i) => {
+      const k = Array.isArray(res.kinds) ? res.kinds[i] : '';
+      return k === 'video' || k === 'audio' ? k : '';
+    });
+    const meta = urls.map((_, i) => {
+      const src = Array.isArray(res.meta) ? res.meta[i] : null;
+      if (!src || typeof src !== 'object' || Array.isArray(src)) return {};
+      const out = {};
+      for (const k of ['codec', 'width', 'height', 'fps', 'samplerate']) {
+        const v = src[k];
+        if (typeof v === 'string' && v) out[k] = v;
+        else if (typeof v === 'number' && v > 0) out[k] = v;
+      }
+      return out;
+    });
+    const duration = Number(res.duration) > 0 ? Number(res.duration) : 0;
+    return { urls, headers, kinds, meta, duration };
   }
   function ytStreamCacheGet(key) {
     const e = ytStreamCache.get(key);
@@ -43729,6 +43770,10 @@
     ytStreamEpoch++;
     ytStreamCache.clear();
     ytStreamPending.clear();
+  }
+  function ytStreamCacheDrop(url, quality) {
+    if (!isYouTubeUrl(url)) return;
+    ytStreamCache.delete(ytStreamKey(url, quality || settings.urlQuality));
   }
   function resolveYtStream(url, quality) {
     if (!isYouTubeUrl(url)) return Promise.reject(new Error('not youtube'));
@@ -45588,7 +45633,7 @@
       if (is('t')) { e.preventDefault(); const b = $('#tracksBtn'); if (b) b.click(); wakeUi(); return; }
       if (is('r')) { e.preventDefault(); P.loop = P.loop === 'off' ? 'all' : 'off'; renderQueue(); renderMoreMenu(); osd(t(P.loop === 'all' ? 'loop_all' : 'loop_off')); wakeUi(); return; }
       if (is('m')) { e.preventDefault(); toggleMuted(); wakeUi(); return; }
-      if (is('f')) { e.preventDefault(); toggleFullscreen(); wakeUi(); return; }
+      if (is('f')) { e.preventDefault(); toggleFullscreen(); return; }
       if (is('c')) {
         e.preventDefault();
         if (!hasSubs()) { const cb = $('#ccBtn'); if (cb) togglePopover('ccMenu', cb, renderCCMenu); }
@@ -45809,11 +45854,13 @@
     restoreWindowBounds();
     let resizeIdleTimer = 0, moveIdleTimer = 0;
     const beginResizeFx = () => {
+      resizeQuietUntil = performance.now() + 420;
       document.documentElement.classList.add('is-resizing');
       requestAnimationFrame(fitToolbarClusters);
       clearTimeout(resizeIdleTimer);
       resizeIdleTimer = setTimeout(() => {
         document.documentElement.classList.remove('is-resizing');
+        resizeQuietUntil = performance.now() + 220;
         applyAudioLayout();
         repositionOpenPopovers();
         repositionQueueItemMenu();
@@ -45821,6 +45868,13 @@
         syncFullscreenState();
         refreshSegIndicators();
         fitToolbarClusters();
+        if (pointerWakePending) {
+          pointerWakePending = false;
+          if (currentMode === 'player' && P.active) {
+            void document.documentElement.offsetWidth;
+            wakeUi();
+          }
+        }
       }, 140);
     };
     const finishMoveFx = () => {

@@ -7,7 +7,7 @@ use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::{Mutex, OnceLock};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use serde_json::json;
 use tauri::{AppHandle, Emitter, Manager};
@@ -77,6 +77,83 @@ pub fn resolve_ytdlp(app: &AppHandle) -> Option<PathBuf> {
     find_bundled(app, "ytdlp/yt-dlp.exe")
 }
 
+fn curl_exe() -> PathBuf {
+    let sys = std::env::var_os("SystemRoot")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("C:\\Windows"));
+    let p = sys.join("System32").join("curl.exe");
+    if p.is_file() {
+        p
+    } else {
+        PathBuf::from("curl.exe")
+    }
+}
+
+fn probe_stream_url(
+    curl: &Path,
+    url: &str,
+    headers: &serde_json::Map<String, serde_json::Value>,
+) -> Option<u16> {
+    let mut cmd = Command::new(curl);
+    cmd.args([
+        "-s",
+        "-o",
+        "NUL",
+        "-w",
+        "%{http_code}",
+        "--max-time",
+        "4",
+        "--range",
+        "0-1023",
+    ]);
+    for key in ["User-Agent", "Cookie", "Referer", "X-Forwarded-For"] {
+        if let Some(v) = headers.get(key).and_then(|v| v.as_str()) {
+            if !v.is_empty() {
+                if key == "User-Agent" {
+                    cmd.arg("-A").arg(v);
+                } else {
+                    cmd.arg("-H").arg(format!("{key}: {v}"));
+                }
+            }
+        }
+    }
+    cmd.arg("--").arg(url);
+    cmd.stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null());
+    hide_window(&mut cmd);
+    let out = cmd.output().ok()?;
+    String::from_utf8_lossy(&out.stdout)
+        .trim()
+        .parse::<u16>()
+        .ok()
+}
+
+/// Fresh YouTube DASH audio URLs answer HTTP 403 for the first ~2 s after
+/// yt-dlp exits, then switch to 206. mpv would play silent video if the audio
+/// entry fails, so poll the URLs with a tiny range request until they answer.
+fn wait_stream_urls_ready(
+    urls: &[String],
+    headers: &serde_json::Map<String, serde_json::Value>,
+) {
+    let curl = curl_exe();
+    if !curl.is_file() {
+        std::thread::sleep(Duration::from_millis(1900));
+        return;
+    }
+    let deadline = Instant::now() + Duration::from_millis(5000);
+    let mut pending: Vec<usize> = (0..urls.len()).collect();
+    while !pending.is_empty() {
+        pending.retain(|&i| {
+            !matches!(probe_stream_url(&curl, &urls[i], headers), Some(200) | Some(206))
+        });
+        if pending.is_empty() || Instant::now() >= deadline {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(250));
+    }
+}
+
 /// Ask yt-dlp for link metadata and the video heights a link actually offers.
 /// Prints a small JSON object for the title and duration plus a compact JSON
 /// array of formats so the lookup stays light.
@@ -94,11 +171,11 @@ pub async fn ytdl_info(app: AppHandle, url: String) -> Result<serde_json::Value,
             "--skip-download",
             "--no-warnings",
             "--socket-timeout",
-            "10",
+            "15",
             "--retries",
-            "0",
+            "1",
             "--extractor-retries",
-            "0",
+            "2",
             "--print",
             "%(.{id,title,duration,thumbnail})j",
             "--print",
@@ -192,11 +269,11 @@ pub async fn ytdl_resolve(
             "--no-warnings",
             "--no-cache-dir",
             "--socket-timeout",
-            "10",
+            "15",
             "--retries",
-            "0",
+            "2",
             "--extractor-retries",
-            "0",
+            "2",
             "--format",
             &format,
             "--dump-single-json",
@@ -224,11 +301,69 @@ pub async fn ytdl_resolve(
             .or_else(|| info.get("requested_downloads"))
             .and_then(|v| v.as_array());
         let mut urls: Vec<String> = Vec::new();
+        let mut kinds: Vec<String> = Vec::new();
+        let mut metas: Vec<serde_json::Value> = Vec::new();
+        let kind_of = |f: &serde_json::Value| -> String {
+            let vcodec = f.get("vcodec").and_then(|v| v.as_str()).unwrap_or("");
+            let acodec = f.get("acodec").and_then(|v| v.as_str()).unwrap_or("");
+            let has_v = !vcodec.is_empty() && vcodec != "none";
+            let has_a = !acodec.is_empty() && acodec != "none";
+            let kind = if has_v && has_a {
+                "av"
+            } else if has_v {
+                "video"
+            } else if has_a {
+                "audio"
+            } else {
+                ""
+            };
+            kind.to_string()
+        };
+        let meta_of = |f: &serde_json::Value| -> serde_json::Value {
+            let mut m = serde_json::Map::new();
+            let vcodec = f.get("vcodec").and_then(|v| v.as_str()).unwrap_or("");
+            let acodec = f.get("acodec").and_then(|v| v.as_str()).unwrap_or("");
+            let has_v = !vcodec.is_empty() && vcodec != "none";
+            let has_a = !acodec.is_empty() && acodec != "none";
+            let codec = if has_v {
+                vcodec
+            } else if has_a {
+                acodec
+            } else {
+                ""
+            };
+            if !codec.is_empty() && codec != "none" {
+                m.insert("codec".into(), json!(codec));
+            }
+            if has_v {
+                for key in ["width", "height", "fps"] {
+                    if let Some(v) = f.get(key).and_then(|v| v.as_f64()) {
+                        if v > 0.0 {
+                            m.insert(key.into(), json!(v));
+                        }
+                    }
+                }
+            }
+            if has_a {
+                let sr = f
+                    .get("samplerate")
+                    .and_then(|v| v.as_f64())
+                    .or_else(|| f.get("asr").and_then(|v| v.as_f64()));
+                if let Some(v) = sr {
+                    if v > 0.0 {
+                        m.insert("samplerate".into(), json!(v));
+                    }
+                }
+            }
+            serde_json::Value::Object(m)
+        };
         if let Some(formats) = requested {
             for f in formats {
                 if let Some(u) = f.get("url").and_then(|v| v.as_str()) {
                     if !u.is_empty() {
                         urls.push(u.to_string());
+                        kinds.push(kind_of(f));
+                        metas.push(meta_of(f));
                     }
                 }
             }
@@ -237,6 +372,8 @@ pub async fn ytdl_resolve(
             if let Some(u) = info.get("url").and_then(|v| v.as_str()) {
                 if !u.is_empty() {
                     urls.push(u.to_string());
+                    kinds.push(kind_of(&info));
+                    metas.push(meta_of(&info));
                 }
             }
         }
@@ -260,8 +397,13 @@ pub async fn ytdl_resolve(
                 }
             }
         }
+        let duration = info.get("duration").and_then(|v| v.as_f64()).unwrap_or(0.0);
+        wait_stream_urls_ready(&urls, &headers);
         Ok(json!({
             "urls": urls,
+            "kinds": kinds,
+            "meta": metas,
+            "duration": duration,
             "headers": serde_json::Value::Object(headers),
         }))
     })

@@ -213,10 +213,11 @@ pub(crate) fn ytdl_format_for(quality: Option<&str>) -> String {
             .unwrap_or(1080),
     };
     // Prefer YouTube HLS H.264 video when it exists (up to 1080p). Each HLS segment has its
-    // own URL, while the DASH fragmented MP4 makes mpv send a burst of around a hundred
-    // range requests to one signed URL after a seek. YouTube answers that burst with HTTP 401
-    // and mpv then drops the video stream as EOF while audio keeps playing. DASH H.264 and
-    // other formats stay as fallbacks for videos without HLS variants.
+    // own URL, so it avoids the DASH fragmented MP4 demuxer. For 1440p and above HLS H.264
+    // does not exist, and this mpv/FFmpeg build loses its place after a backward seek in a
+    // fragmented MP4 DASH stream: playback jumps to the previous seek keyframe nearby and
+    // freezes. The VP9 WebM DASH stream does not have that seek bug, so prefer it before the
+    // MP4 formats.
     let hls = if height <= 1080 {
         format!(
             "bestvideo[height<=?{height}][vcodec^=avc1][protocol^=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][vcodec^=avc1][protocol^=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/"
@@ -224,15 +225,11 @@ pub(crate) fn ytdl_format_for(quality: Option<&str>) -> String {
     } else {
         String::new()
     };
-    let avc = if height <= 1080 {
-        format!(
-            "bestvideo[height<=?{height}][vcodec^=avc1][protocol!*=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][vcodec^=avc1][protocol!*=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/"
-        )
-    } else {
-        String::new()
-    };
+    let webm = format!(
+        "bestvideo[height<=?{height}][vcodec^=vp9][protocol!*=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][vcodec^=vp9][protocol!*=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/bestvideo[height<=?{height}][ext=webm][protocol!*=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][ext=webm][protocol!*=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/"
+    );
     format!(
-        "{hls}{avc}bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio/best[height<=?{height}]/best"
+        "{hls}{webm}bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio[acodec^=opus][protocol!*=m3u8]/bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio[acodec^=mp4a][protocol!*=m3u8]/bestvideo[height<=?{height}][protocol!*=m3u8]+bestaudio/best[height<=?{height}]/best"
     )
 }
 
@@ -259,6 +256,14 @@ fn is_youtube_url(url: &str) -> bool {
         || host.ends_with(".youtube-nocookie.com")
 }
 
+fn edl_num(v: f64) -> String {
+    if (v - v.round()).abs() < 0.001 {
+        format!("{}", v.round() as i64)
+    } else {
+        format!("{v:.3}")
+    }
+}
+
 /// Build an mpv EDL URL from cached direct YouTube stream URLs. Wrapping them
 /// in edl:// keeps mpv's ytdl_hook from resolving the link a second time.
 fn resolved_youtube_target(stream: &Value) -> Option<(String, Value)> {
@@ -274,13 +279,60 @@ fn resolved_youtube_target(stream: &Value) -> Option<(String, Value)> {
     if list.is_empty() || list.len() > 2 {
         return None;
     }
+    let headers = stream.get("headers").cloned().unwrap_or(Value::Null);
+    if list.len() == 1 {
+        return Some((list[0].to_string(), headers));
+    }
+    let kinds = stream.get("kinds").and_then(|v| v.as_array());
+    let metas = stream.get("meta").and_then(|v| v.as_array());
+    let duration = stream.get("duration").and_then(|v| v.as_f64()).unwrap_or(0.0);
+    // Every entry needs an explicit length; without it mpv's timeline treats the
+    // stream as open ended, duration grows after each seek and playback breaks.
+    let length = if duration > 0.0 {
+        format!(",length={}", edl_num(duration))
+    } else {
+        String::new()
+    };
     let mut parts = Vec::with_capacity(list.len());
-    for u in list {
-        // mpv EDL quoted-string syntax: %<byte length>%<url>.
-        parts.push(format!("!new_stream;!no_clip;!no_chapters;%{}%{}", u.len(), u));
+    for (i, u) in list.iter().enumerate() {
+        let kind = kinds
+            .and_then(|a| a.get(i))
+            .and_then(|v| v.as_str())
+            .unwrap_or(if i == 0 { "video" } else { "audio" });
+        let mut delay = String::new();
+        if kind == "video" || kind == "audio" {
+            delay.push_str(&format!("!delay_open,media_type={kind}"));
+            if let Some(m) = metas.and_then(|a| a.get(i)).and_then(|v| v.as_object()) {
+                if let Some(codec) = m.get("codec").and_then(|v| v.as_str()) {
+                    if !codec.is_empty() {
+                        delay.push_str(&format!(",codec=%{}%{}", codec.len(), codec));
+                    }
+                }
+                if kind == "video" {
+                    for (key, opt) in [("width", "w"), ("height", "h"), ("fps", "fps")] {
+                        if let Some(v) = m.get(key).and_then(|v| v.as_f64()) {
+                            if v > 0.0 {
+                                delay.push_str(&format!(",{opt}={}", edl_num(v)));
+                            }
+                        }
+                    }
+                } else if let Some(v) = m.get("samplerate").and_then(|v| v.as_f64()) {
+                    if v > 0.0 {
+                        delay.push_str(&format!(",samplerate={}", edl_num(v)));
+                    }
+                }
+            }
+            delay.push(';');
+        }
+        parts.push(format!(
+            "!new_stream;!no_clip;!no_chapters;{}%{}%{}{}",
+            delay,
+            u.len(),
+            u,
+            length
+        ));
     }
     let target = format!("edl://{}", parts.join(";"));
-    let headers = stream.get("headers").cloned().unwrap_or(Value::Null);
     Some((target, headers))
 }
 
