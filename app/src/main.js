@@ -75,8 +75,8 @@
       saved: 'Saved', s_general: 'General', s_playback: 'Playback', s_controls: 'Controls',
       s_appearance: 'Appearance', s_about: 'About', made_in_ukraine: 'Made in Ukraine',
       search: 'Search', snapshot_saved: 'Snapshot saved', open_folder_small: 'Open folder',
-      min_left: '{n} min left', items: '{n} items', item: '{n} item', queue_empty: 'Your queue is empty',
-      queue_no_match: 'No titles match your search', queue_remove: 'Remove from queue', search_queue: 'Search',
+      min_left: '{n} min left', items: '{n} items', item: '{n} item', queue_empty: 'Empty',
+      queue_no_match: 'Nothing found', queue_remove: 'Remove from queue', search_queue: 'Search',
       subtitles_hidden: 'Subtitles hidden', load_subtitle: 'Load subtitle', delay: 'Delay',
       off_audio_only: 'Off (audio only)', background_playback: 'Background playback', default_label: 'Default',
       sort_queue: 'Sort queue', repeat: 'Repeat', clear_queue: 'Clear queue', sort_az: 'Sorted A to Z', sort_za: 'Sorted Z to A',
@@ -260,8 +260,8 @@
       saved: 'Збережено', s_general: 'Загальні', s_playback: 'Відтворення', s_controls: 'Управління',
       s_appearance: 'Вигляд', s_about: 'Про застосунок', made_in_ukraine: 'Зроблено в Україні',
       search: 'Пошук', snapshot_saved: 'Знімок збережено', open_folder_small: 'Відкрити теку',
-      min_left: 'залишилось {n} хв', items: '{n} об\'єктів', item: '{n} об\'єкт', queue_empty: 'Черед порожній',
-      media_info: 'Відомості', save_snapshot: 'Зберегти знімок', open_containing: 'Відкрити теку з файлом',
+      min_left: 'залишилось {n} хв', items: '{n} позицій', item: '{n} позиція', queue_empty: 'Порожньо',
+      media_info: 'Відомості', save_snapshot: 'Зберегти знімок', open_containing: 'Відкрити путь',
       loop: 'Повтор', add_subtitle: 'Додати файл субтитрів...', off: 'Вимкнено', unknown: 'Невідомо',
       resume_from: 'Продовжити з {t}', start_beginning: 'Почати спочатку', resume_title: 'Продовжити перегляд?',
       lang_label: 'Мова', lang_desc: 'Мова інтерфейсу', snap_label: 'Тека знімків', change: 'Змінити',
@@ -340,12 +340,12 @@
       sub_external: 'Зовнішні', sub_locked_image: 'Ця доріжка растрова. Вона зберігає власний вигляд і розміщення; час змінювати можна.',
       sub_locked_ass: 'Ця доріжка має власний вигляд.', on: 'Увімк',
       key_frame: 'Кліпанок назад / уперед', key_position: 'Розміщення субтитрів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
-      play_as_audio: 'Відтворити як аудіо', enqueue: 'Додати в черед', queued: 'Додано в черед', add_favorite: 'Додати в улюблені',
-      add_playlist: 'Додати в плейліст', add_video_playlist: 'Додати у відеоплейліст', mark_unseen: 'Позначити як небачений',
-      delete_file: 'Видалити файл', delete_btn: 'Видалити', delete_confirm: 'Видалити файл? Він переміститься в кошик.',
+      play_as_audio: 'Лише звук', enqueue: 'Додати в черед', queued: 'Додано в черед', add_favorite: 'Додати в улюблені',
+      add_playlist: 'Додати в плейліст', add_video_playlist: 'Додати у відеоплейліст', mark_unseen: 'Позначити небаченим',
+      delete_file: 'Видалити', delete_btn: 'Видалити', delete_confirm: 'Видалити файл? Він переміститься в кошик.',
       delete_needs_backend: 'Для видалення файлів потрібна команда бекенду. Нічого не видалено.',
       fav_added: 'Додано в улюблені', fav_removed: 'Прибрано з улюблених',
-      playlist_added: 'Додано в плейліст', video_playlist_added: 'Додано у відеоплейліст', unseen_done: 'Позначено як небачений',
+      playlist_added: 'Додано в плейліст', video_playlist_added: 'Додано у відеоплейліст', unseen_done: 'Позначено небаченим',
       resume_continue: 'Продовжити', esc_dismiss: 'щоб закрити', esc_close: 'щоб закрити',
       whats_date: 'v1.0.0-alpha.1.1 · 19 грудня 2026',
       wn_player: 'Програвач', wn_subtitles: 'Субтитри', wn_settings: 'Налаштування і файли',
@@ -383,7 +383,7 @@
       lic_source_mpv: 'Вихідний код і скрипти збірки для Windows:',
       lic_source_ffmpeg: 'Вихідний код і скрипти збірки для Windows:',
       lic_copy_link: 'Копіювати посилання', lic_link_copied: 'Посилання скопійовано в буфер обміну',      copy_frame: 'Копіювати знімок', save_frame: 'Зберегти знімок', frame_copied: 'Знімок скопійовано в буфер обміну',
-      search_queue: 'Пошук у череді', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череду',
+      search_queue: 'Пошук у череді', queue_no_match: 'Немає збігів', queue_remove: 'Прибрати з череду',
       subtitles_hidden: 'Субтитри приховано', load_subtitle: 'Загрузити субтитри', delay: 'Затримка',
       off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Фонове відтворення', default_label: 'Типово',
       sort_queue: 'Упорядкування', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Від А до Я', sort_za: 'Від Я до А',
@@ -422,7 +422,7 @@
       aria_library_sections: 'Розділи збірки', aria_az: 'Від А до Я', aria_audio_player: 'Звуковий програвач',
       aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
       aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
-      aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Управління чередом відтворення',
+      aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Позиції череду', aria_queue_controls: 'Управління чередом відтворення',
       kbd_to: 'до.', about_version: 'Альфа 1', about_build: 'збірка 2026.12.19',
       lic_app_title: 'Медіапрогравач', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
       lic_copyright_app: 'Авторське право © 2026 учасники проєкту «Медіапрогравач»',
@@ -577,8 +577,8 @@
     saved: 'Збережено', s_general: 'Загальні', s_playback: 'Відтворення', s_controls: 'Управління',
     s_appearance: 'Вигляд', s_about: 'Про додаток', made_in_ukraine: 'Зроблено в Україні',
     search: 'Пошук', snapshot_saved: 'Знімок збережено', open_folder_small: 'Відкрити теку',
-    min_left: 'залишилось {n} хв', items: '{n} елементів', item: '{n} елемент', queue_empty: 'Черед порожній',
-    media_info: 'Відомості', save_snapshot: 'Зберегти знімок', open_containing: 'Відкрити теку з файлом',
+    min_left: 'залишилось {n} хв', items: '{n} позицій', item: '{n} позиція', queue_empty: 'Порожньо',
+    media_info: 'Відомості', save_snapshot: 'Зберегти знімок', open_containing: 'Відкрити путь',
     loop: 'Повтор', add_subtitle: 'Додати файл підписів...', off: 'Вимкнено', unknown: 'Невідомо',
     resume_from: 'Продовжити з {t}', start_beginning: 'Почати спочатку', resume_title: 'Продовжити перегляд?',
     lang_label: 'Мова', lang_desc: 'Мова інтерфейсу', snap_label: 'Тека знімків', change: 'Змінити',
@@ -658,12 +658,12 @@
     sub_external: 'Зовнішня', sub_locked_image: 'Ця доріжка растрова. Вона зберігає власний вигляд і розміщення; час змінювати можна.',
     sub_locked_ass: 'Ця доріжка має власний вигляд.', on: 'Увімк',
     key_frame: 'Кліпанок назад / уперед', key_position: 'Розміщення підписів', key_percent: 'Перехід до відсотка', key_shortcuts: 'Список скорочень',
-    play_as_audio: 'Відтворити як звук', enqueue: 'Додати в черед', queued: 'Додано в черед', add_favorite: 'Додати в обрані',
-    add_playlist: 'Додати в список', add_video_playlist: 'Додати у відеосписок', mark_unseen: 'Позначити як небачений',
-    delete_file: 'Видалити файл', delete_btn: 'Видалити', delete_confirm: 'Видалити файл? Він переміститься в кошик.',
+    play_as_audio: 'Лише звук', enqueue: 'Додати в черед', queued: 'Додано в черед', add_favorite: 'Додати в обрані',
+    add_playlist: 'Додати в список', add_video_playlist: 'Додати у відеосписок', mark_unseen: 'Позначити небаченим',
+    delete_file: 'Видалити', delete_btn: 'Видалити', delete_confirm: 'Видалити файл? Він переміститься в кошик.',
     delete_needs_backend: 'Для видалення файлів потрібна команда бекенду. Нічого не видалено.',
     fav_added: 'Додано в обрані', fav_removed: 'Прибрано з обраних',
-    playlist_added: 'Додано в список', video_playlist_added: 'Додано у відеосписок', unseen_done: 'Позначено як небачений',
+    playlist_added: 'Додано в список', video_playlist_added: 'Додано у відеосписок', unseen_done: 'Позначено небаченим',
     resume_continue: 'Продовжити', esc_dismiss: 'щоб закрити', esc_close: 'щоб закрити',
     whats_date: 'v1.0.0-alpha.1.2 · 20 грудня 2026',
     wn_player: 'Програвач', wn_subtitles: 'Підписи', wn_settings: 'Настройки і файли',
@@ -702,7 +702,7 @@
     lic_source_ffmpeg: 'Вихідний код і скрипти збірки для Windows:',
     lic_copy_link: 'Копіювати посилання', lic_link_copied: 'Посилання скопійовано в кишеньку',
     copy_frame: 'Копіювати знімок', save_frame: 'Зберегти знімок', frame_copied: 'Знімок скопійовано в кишеньку',
-    search_queue: 'Пошук', queue_no_match: 'Немає назв за вашим пошуком', queue_remove: 'Прибрати з череду',
+    search_queue: 'Пошук', queue_no_match: 'Немає збігів', queue_remove: 'Прибрати з череду',
     subtitles_hidden: 'Підписи приховано', load_subtitle: 'Загрузити підписи', delay: 'Затримка',
     off_audio_only: 'Вимкнено (лише звук)', background_playback: 'Тлове відтворення', default_label: 'Звичайно',
     sort_queue: 'Упорядкування', repeat: 'Повтор', clear_queue: 'Очистити черед', sort_az: 'Від А до Я', sort_za: 'Від Я до А',
@@ -741,7 +741,7 @@
     aria_library_sections: 'Розділи збірки', aria_az: 'Від А до Я', aria_audio_player: 'Звуковий програвач',
     aria_open_spotlight: 'Відкрити зосередження', seek: 'Перемотування', aria_playback_controls: 'Управління відтворенням',
     aria_up_next_queue: 'Черед «Далі»', aria_supporting_pane: 'Додаткова область',
-    aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Елементи череду', aria_queue_controls: 'Управління чередом відтворення',
+    aria_close_queue: 'Закрити черед відтворення', aria_queue_items: 'Позиції череду', aria_queue_controls: 'Управління чередом відтворення',
     kbd_to: 'до.', about_version: '0.1.19', about_build: 'збірка 2026.12.20',
     lic_app_title: 'Програвач Reyna', lic_ffmpeg_title: 'FFmpeg 9.1, збірка', lic_ffmpeg_ver: '9.1, збірка',
     lic_copyright_app: 'Авторське право © 2026 учасники Reyna',
@@ -1551,10 +1551,10 @@
   "min_left_few": "залишилось {n} хв",
   "min_left_many": "залишилось {n} хв",
   "min_left_other": "залишилось {n} хв",
-  "items_one": "{n} елемент",
-  "items_few": "{n} елементи",
-  "items_many": "{n} елементів",
-  "items_other": "{n} елемента",
+  "items_one": "{n} позиція",
+  "items_few": "{n} позиції",
+  "items_many": "{n} позицій",
+  "items_other": "{n} позиції",
   "tracks_count_one": "{n} доріжка",
   "tracks_count_few": "{n} доріжки",
   "tracks_count_many": "{n} доріжок",
@@ -37749,6 +37749,12 @@
   Object.keys(QUALITY_PROBE_FAILED_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].quality_probe_failed = QUALITY_PROBE_FAILED_I18N[lang]; });
   const REMOVE_LINK_I18N = {"en":"Remove from list","uk":"Прибрати зі списку","pl":"Usuń z listy","az":"Siyahıdan silin","id":"Hapus dari daftar","ms":"Alih keluar daripada senarai","cs":"Odebrat ze seznamu","cy":"Tynnu oddi ar y rhestr","da":"Fjern fra listen","de":"Aus Liste entfernen","et":"Eemalda loendist","es":"Eliminar de la lista","fil":"Alisin sa listahan","fr":"Supprimer de la liste","ga":"Bain den liosta","gd":"Thoir air falbh bhon liosta","hr":"Ukloni s popisa","is":"Fjarlægja af lista","it":"Rimuovi dall'elenco","sw":"Ondoa kwenye orodha","ku":"Ji navnîşê derxistin","lv":"Noņemt no saraksta","lt":"Pašalinti iš sąrašo","hu":"Eltávolítás a listáról","mt":"Neħħi mil-lista","nl":"Verwijderen uit de lijst","nb":"Fjern fra listen","uz":"Roʻyxatdan oʻchirish","pt-BR":"Remover da lista","pt-PT":"Remover da lista","crh":"Тизмеден чыгъармакъ","ro":"Eliminați din listă","sq":"Hiq nga lista","sk":"Odstrániť zo zoznamu","sl":"Odstrani s seznama","fi":"Poista luettelosta","sv":"Ta bort från listan","vi":"Xóa khỏi danh sách","tr":"Listeden kaldır","el":"Αφαίρεση από τη λίστα","be":"Выдаліць са спісу","bg":"Премахване от списъка","ky":"Тизмеден алып салуу","kk":"Тізімнен жою","mk":"Отстрани од списокот","ka":"ამოღება სიიდან","hy":"Հեռացնել ցանկից","he":"הסר מהרשימה","ur":"فہرست سے ہٹا دیں۔","ar":"إزالة من القائمة","fa":"حذف از لیست","bn":"তালিকা থেকে সরান","hi":"सूची से हटाएँ","ta":"பட்டியலில் இருந்து நீக்கு","te":"జాబితా నుండి తీసివేయండి","th":"ลบออกจากรายการ","ko":"목록에서 제거","zh-Hans":"从列表中删除","zh-Hant":"從清單中刪除","ja":"リストから削除"};
   Object.keys(REMOVE_LINK_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].remove_link = REMOVE_LINK_I18N[lang]; });
+  const QUEUE_START_I18N = {"en":"Start","uk":"Запустити","pl":"Uruchom","az":"Başlat","id":"Mulai","ms":"Mula","cs":"Spustit","cy":"Dechrau","da":"Start","de":"Starten","et":"Alusta","es":"Iniciar","fil":"Simulan","fr":"Démarrer","ga":"Tosaigh","gd":"Tòisich","hr":"Pokreni","is":"Byrja","it":"Avvia","sw":"Anza","ku":"Dest pê bike","lv":"Sākt","lt":"Pradėti","hu":"Indítás","mt":"Ibda","nl":"Starten","nb":"Start","uz":"Boshlash","pt-BR":"Iniciar","pt-PT":"Iniciar","crh":"Başla","ro":"Pornește","sq":"Nis","sk":"Spustiť","sl":"Zaženi","fi":"Aloita","sv":"Starta","vi":"Bắt đầu","tr":"Başlat","el":"Έναρξη","be":"Запусціць","bg":"Стартиране","ky":"Баштоо","kk":"Бастау","mk":"Започни","ka":"დაწყება","hy":"Սկսել","he":"הפעל","ur":"شروع کریں","ar":"تشغيل","fa":"شروع","bn":"শুরু করুন","hi":"शुरू करें","ta":"தொடங்கு","te":"ప్రారంభించు","th":"เริ่ม","ko":"시작","zh-Hans":"开始","zh-Hant":"開始","ja":"開始"};
+  Object.keys(QUEUE_START_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].queue_start = QUEUE_START_I18N[lang]; });
+  const QUEUE_ADDED_I18N = {"en":"Added","uk":"Додано","pl":"Dodano","az":"Əlavə edildi","id":"Ditambahkan","ms":"Ditambah","cs":"Přidáno","cy":"Ychwanegwyd","da":"Tilføjet","de":"Hinzugefügt","et":"Lisatud","es":"Añadido","fil":"Idinagdag","fr":"Ajouté","ga":"Curtha leis","gd":"Air a chur ris","hr":"Dodano","is":"Bætt við","it":"Aggiunto","sw":"Imeongezwa","ku":"Zêde kirin","lv":"Pievienots","lt":"Pridėta","hu":"Hozzáadva","mt":"Miżjud","nl":"Toegevoegd","nb":"Lagt til","uz":"Qoʻshildi","pt-BR":"Adicionado","pt-PT":"Adicionado","crh":"Qoşuldı","ro":"Adăugat","sq":"U shtua","sk":"Pridané","sl":"Dodano","fi":"Lisätty","sv":"Tillagd","vi":"Đã thêm","tr":"Eklendi","el":"Προστέθηκε","be":"Дададзена","bg":"Добавено","ky":"Кошулду","kk":"Қосылды","mk":"Додадено","ka":"დაემატა","hy":"Ավելացվեց","he":"נוסף","ur":"شامل","ar":"أضيف","fa":"اضافه شد","bn":"যোগ হয়েছে","hi":"जोड़ा गया","ta":"சேர்க்கப்பட்டது","te":"జోడించబడింది","th":"เพิ่มแล้ว","ko":"추가됨","zh-Hans":"已添加","zh-Hant":"已新增","ja":"追加しました"};
+  Object.keys(QUEUE_ADDED_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].queue_added = QUEUE_ADDED_I18N[lang]; });
+  const QUEUE_COLLAPSE_I18N = {"en":"Collapse","uk":"Згорнути","pl":"Zwiń","az":"Yığ","id":"Ciutkan","ms":"Runtuhkan","cs":"Sbalit","cy":"Cwympo","da":"Skjul","de":"Einklappen","et":"Ahenda","es":"Contraer","fil":"Isara","fr":"Réduire","ga":"Laghdaigh","gd":"Co-dhùin","hr":"Sažmi","is":"Fella saman","it":"Comprimi","sw":"Kunja","ku":"Çiqandin","lv":"Sakļaut","lt":"Sutraukti","hu":"Összecsukás","mt":"Iġbor","nl":"Inklappen","nb":"Lukk sammen","uz":"Yigʻish","pt-BR":"Recolher","pt-PT":"Recolher","crh":"Qatla","ro":"Restrânge","sq":"Mbyll","sk":"Zbaliť","sl":"Strni","fi":"Pienennä","sv":"Fäll ihop","vi":"Thu gọn","tr":"Daralt","el":"Σύμπτυξη","be":"Згарнуць","bg":"Свиване","ky":"Жыйноо","kk":"Жию","mk":"Собери","ka":"ჩაკეცვა","hy":"Ծալել","he":"כווץ","ur":"سمیٹیں","ar":"طي","fa":"جمع کردن","bn":"সংকুচিত করুন","hi":"समेटें","ta":"சுருக்கு","te":"కుదించు","th":"ย่อ","ko":"접기","zh-Hans":"折叠","zh-Hant":"摺疊","ja":"折りたたむ"};
+  Object.keys(QUEUE_COLLAPSE_I18N).forEach((lang) => { if (I18N[lang]) I18N[lang].queue_collapse = QUEUE_COLLAPSE_I18N[lang]; });
 
   function t(key, vars) {
     const lang = (settings && settings.language) || 'en';
@@ -37791,6 +37797,13 @@
       const m = u.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       const id = m ? m[1] : 'demoVideo';
       return { heights, title: 'Demo YouTube video', duration: 2286, thumbnail: `https://i.ytimg.com/vi/${id}/maxresdefault.webp`, id };
+    }
+    if (cmd === 'ytdl_resolve') {
+      const u = String((args && args.url) || '');
+      if (/fail|private|unavailable/i.test(u)) throw new Error('mock stream resolve failed');
+      const m = u.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      const id = m ? m[1] : 'demoVideo';
+      return { urls: [`https://mock.googlevideo.example/videoplayback?id=${id}`], headers: {} };
     }
     if (cmd === 'recording_path') return 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
     if (cmd === 'finalize_recording') return (args && args.recording) || 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
@@ -39003,6 +39016,7 @@
     $$('[data-i18n-tip]').forEach((n) => { n.setAttribute('data-tip', t(n.getAttribute('data-i18n-tip'))); });
     $$('[data-i18n-ph]').forEach((n) => { n.placeholder = t(n.getAttribute('data-i18n-ph')); });
     if (IS_SETTINGS_WINDOW) syncSettingsWindowTitle();
+    try { if (currentMode === 'home') renderQueuePill(); } catch {}
   }
   function syncSettingsWindowTitle() {
     const title = t('settings') + ' · Reyna';
@@ -39027,6 +39041,11 @@
     }
     $('#playerView').hidden = mode !== 'player';
     $('#settingsView').hidden = mode !== 'settings';
+    const qCollapseBtn = $('#qCollapse');
+    if (qCollapseBtn) qCollapseBtn.hidden = mode !== 'home';
+    const qStartBtn = $('#qStart');
+    if (qStartBtn) qStartBtn.hidden = mode !== 'home' || !P.queue.length;
+    renderQueuePill();
   }
 
   // ---------------------------------------------------------------- home render
@@ -39284,9 +39303,7 @@
     if (a === 'enqueue') {
       const item = library.find((i) => i.path === path) || libItem(path);
       saveLibrary();
-      P.queue.push(queueEntry(item));
-      renderQueue();
-      toast(esc(t('queued')));
+      queueAppendItems([item]);
       return;
     }
     if (a === 'unseen') {
@@ -39366,10 +39383,19 @@
       const all = clean.map((p) => library.find((i) => i.path === p)).filter(Boolean);
       if (!all.length) return;
       await focusPlayerWindow();
-      P.queue = all.map(queueEntry);
-      P.qIndex = 0;
-      renderQueue();
-      await playQueueIndex(0);
+      closeQueuePanel(true);
+      if (all.length === 1) {
+        audioOnlyPath = null;
+        resetQueueForStandalone();
+        await playItem(all[0]);
+      } else {
+        ytStreamCacheClear();
+        queueCollapsed = true;
+        P.queue = all.map(queueEntry);
+        P.qIndex = 0;
+        renderQueue();
+        await playQueueIndex(0);
+      }
     } else {
       if (opts.tab) currentTab = opts.tab;
       else {
@@ -39390,14 +39416,14 @@
   async function handleForwardedFiles(paths) {
     const clean = (paths || []).filter((p) => typeof p === 'string' && p);
     if (!clean.length) return;
-    if (await openInNewWindowIfNeeded(clean)) return;
+    if (!P.queue.length && !P.active && await openInNewWindowIfNeeded(clean)) return;
     await handleFiles(clean, { play: true });
   }
   async function openFileDialog() {
     try {
       const files = await invoke('dialog_open_media');
       if (files && files.length) {
-        if (await openInNewWindowIfNeeded(files)) return;
+        if (!P.queue.length && !P.active && await openInNewWindowIfNeeded(files)) return;
         await handleFiles(files, { play: true });
       }
     } catch (e) { toast(esc(String(e))); }
@@ -39418,7 +39444,7 @@
   }
   // ---------------------------------------------------------------- player state
   const P = {
-    active: false, file: null, paused: true, time: 0, duration: 0, volume: 100, muted: false,
+    active: false, file: null, paused: true, failed: false, time: 0, duration: 0, volume: 100, muted: false,
     speed: 1, tracks: [], sid: null, aid: null, vid: null,
     queue: [], qIndex: -1, loop: 'off', shuffle: false, loading: false, ended: false, qSearch: '', qSortDir: 'asc', dropAfter: false,
     idleTimer: null, lastSave: 0, saveTimer: null, dragSrc: -1, dropTarget: -1, isFs: false,
@@ -39431,6 +39457,51 @@
     if (item.isUrl) entry.isUrl = true;
     if (item.quality && isValidUrlQuality(item.quality)) entry.quality = normalizeUrlQuality(item.quality);
     return entry;
+  }
+  function resetQueueForStandalone() {
+    P.queue = [];
+    P.qIndex = -1;
+    queueCollapsed = true;
+    ytStreamCacheClear();
+    closeQueuePanel(true);
+    renderQueue();
+  }
+  function queueAppendItems(items, quiet) {
+    const list = Array.isArray(items) ? items : [items];
+    const wasEmpty = P.queue.length === 0;
+    let added = 0;
+    let last = null;
+    for (const item of list) {
+      if (!item || !item.path) continue;
+      P.queue.push(queueEntry(item));
+      last = item;
+      added++;
+    }
+    if (!added) return 0;
+    if (wasEmpty) queueCollapsed = true;
+    ytStreamCacheClear();
+    renderQueue();
+    if (!quiet) queueAddedFeedback(added, last);
+    return added;
+  }
+  async function queueAddPaths(paths) {
+    const clean = (Array.isArray(paths) ? paths : [paths]).filter((p) => typeof p === 'string' && p && !p.startsWith('-'));
+    if (!clean.length) return 0;
+    const media = await expandPaths(clean);
+    if (!media.length) return 0;
+    addToLibrary(media);
+    const items = media.map((p) => library.find((i) => i.path === p)).filter(Boolean);
+    return queueAppendItems(items);
+  }
+  function queueAddLink(url) {
+    const item = libItem(url);
+    item.kind = 'video';
+    item.isUrl = true;
+    if (isYouTubeUrl(url)) item.quality = normalizeUrlQuality(settings.urlQuality);
+    saveLibrary();
+    const added = queueAppendItems([item]);
+    if (added && isYouTubeUrl(url)) prefetchYtInfo(url);
+    return added;
   }
   const LANG_NAMES = { eng: 'English', en: 'English', ukr: 'Українська', uk: 'Українська', pol: 'Polski', deu: 'Deutsch', ger: 'Deutsch', fra: 'Français', fre: 'Français', spa: 'Español', ita: 'Italiano', por: 'Português', jpn: '日本語', kor: '한국어', zho: '中文', chi: '中文', ara: 'العربية', tur: 'Türkçe', nld: 'Nederlands', dut: 'Nederlands', ces: 'Čeština', cze: 'Čeština', swe: 'Svenska', rus: 'русский' };
   function normTrackId(v) { return (v === false || v === null || v === undefined || v === 'no' || v === 0) ? null : v; }
@@ -39531,6 +39602,7 @@
     P.file = item;
     pushRecent(item.path);
     P.ended = false;
+    P.failed = false;
     P.loading = true;
     P.loadingSilent = !!(opts && opts.qualityChange);
     P.buffer = 0;
@@ -39557,9 +39629,15 @@
     closePopovers();
     try {
       await invoke('mpv_start');
-      const quality = isYouTubeUrl(item.path) ? normalizeUrlQuality(item.quality || settings.urlQuality) : null;
-      await invoke('mpv_load', { file: item.path, start: startAt && startAt > 4 ? startAt : null, paused: pausedStart, quality });
-      if (isYouTubeUrl(item.path)) prefetchYtInfo(item.path);
+      const yt = isYouTubeUrl(item.path);
+      const quality = yt ? normalizeUrlQuality(item.quality || settings.urlQuality) : null;
+      let stream = null;
+      if (yt) {
+        prefetchNextYoutube(item.path);
+        stream = await resolveYtStream(item.path, quality).catch(() => null);
+      }
+      await invoke('mpv_load', { file: item.path, start: startAt && startAt > 4 ? startAt : null, paused: pausedStart, quality, stream });
+      if (yt) prefetchYtInfo(item.path);
       await invoke('mpv_set_speed', { speed: P.speed || 1 });
       resetSubStyleIpcCache();
       applySubStyle();
@@ -39567,7 +39645,10 @@
     } catch (e) {
       P.loading = false;
       P.loadingSilent = false;
+      P.failed = true;
+      P.paused = true;
       hidePlayerSpinner(true);
+      updatePlayIcon();
       revealPlayerFrame();
       toast(esc(t('play_failed') + ': ' + String(e)));
     }
@@ -39584,25 +39665,24 @@
     if (!$('#queuePanel').hidden) renderQueue();
     await playItem(item, explicitStart);
   }
+  async function startQueuePlayback() {
+    if (!P.queue.length) return;
+    closeQueuePanel(true);
+    const pill = $('#queuePill');
+    if (pill) pill.hidden = true;
+    await focusPlayerWindow();
+    await playQueueIndex(0);
+  }
   function playFromList(items, index) {
-    audioOnlyPath = null;
-    P.queue = items.map(queueEntry);
-    P.qIndex = index;
-    renderQueue();
-    focusPlayerWindow();
-    playQueueIndex(index);
+    const clicked = items && items[index];
+    if (!clicked) return;
+    playPath(clicked.path);
   }
   function playPath(path, explicitStart, opts) {
     let item = library.find((i) => i.path === path);
     if (!item) { item = libItem(path); saveLibrary(); }
     audioOnlyPath = opts && opts.audioOnly ? path : null;
-    if (P.queue.length === 0 || !P.queue.some((q) => q.path === path)) {
-      P.queue = [queueEntry(item)];
-      P.qIndex = 0;
-    } else {
-      P.qIndex = P.queue.findIndex((q) => q.path === path);
-    }
-    renderQueue();
+    resetQueueForStandalone();
     focusPlayerWindow();
     playItem(item, explicitStart);
   }
@@ -39624,6 +39704,7 @@
   let customWindowSize = false;
   const WIN_MIN_W = 960, WIN_MIN_H = 600;
   let miniAspectApplied = 0;
+  let miniAnimTimer = 0;
   function miniVideoAspect() {
     const w = P.videoW || (P.file && P.file.width) || 0;
     const h = P.videoH || (P.file && P.file.height) || 0;
@@ -39713,10 +39794,15 @@
     if (validNormalBounds(cur)) savedNormalBounds = cur;
     customWindowSize = false;
     winMode = 'mini';
-    $('#playerView').classList.add('mini-mode');
+    const pv = $('#playerView');
+    pv.classList.remove('ui-idle', 'mini-entering', 'mini-restoring');
+    pv.classList.add('mini-mode', 'mini-entering');
+    clearTimeout(miniAnimTimer);
+    miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-entering'); miniAnimTimer = 0; }, 260);
     const mini = $('#miniUi');
     if (mini) mini.hidden = false;
     closePopovers();
+    closeQueuePanel(true);
     renderMiniUi();
     miniAspectApplied = 0;
     await applyMiniAspect(true);
@@ -39729,13 +39815,19 @@
     const prev = winMode;
     winMode = 'normal';
     const pv = $('#playerView');
-    if (pv) pv.classList.remove('mini-mode');
+    clearTimeout(miniAnimTimer); miniAnimTimer = 0;
+    if (pv) pv.classList.remove('ui-idle', 'mini-entering', 'mini-mode');
     const mini = $('#miniUi');
     if (mini) mini.hidden = true;
     try { if (appWindow) await appWindow.setAlwaysOnTop(false); } catch {}
     customWindowSize = false;
     await exitFullscreenForWindowChange();
     if (prev === 'mini') {
+      if (pv) {
+        pv.classList.add('mini-restoring');
+        clearTimeout(miniAnimTimer);
+        miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-restoring'); miniAnimTimer = 0; }, 260);
+      }
       try { await invoke('set_window_aspect', { ratio: null }); } catch {}
       miniAspectApplied = 0;
       try { await invoke('set_main_backdrop', { enabled: true }); } catch {}
@@ -39749,6 +39841,7 @@
   }
   async function leavePlayer() {
     closePopovers();
+    closeQueuePanel(true);
     P.loading = false;
     hidePlayerSpinner(true);
     saveProgress(true);
@@ -39773,6 +39866,7 @@
     }
     P.active = false;
     P.paused = true;
+    P.failed = false;
     P.file = null;
     setMode('home');
     document.title = 'Reyna';
@@ -39931,7 +40025,10 @@
       else if (p.event === 'end-file' && p.reason === 'error') {
         P.loading = false;
         P.loadingSilent = false;
+        P.failed = true;
+        P.paused = true;
         hidePlayerSpinner(true);
+        updatePlayIcon();
         revealPlayerFrame();
         toast(esc(t('play_failed')));
       }
@@ -40006,6 +40103,7 @@
   async function onFileLoaded() {
     P.loading = false;
     P.loadingSilent = false;
+    P.failed = false;
     if (P.pausedForCache) showPlayerSpinner('', 0, { buffer: true });
     else hidePlayerSpinner(false);
     setTimeout(revealPlayerFrame, 50);
@@ -40059,9 +40157,15 @@
     if (P.file) { delete resumeMap[P.file.path]; saveResume(); }
     if (mediaIsGif(P.file)) { doPlay(P.file, 0); return; }
     if (P.loop === 'one') { doPlay(P.file, 0); return; }
+    const len = P.queue.length;
+    if (P.loop === 'all' && len <= 1) {
+      if (len === 1 && P.qIndex !== 0) { playQueueIndex(0); return; }
+      doPlay(P.file, 0);
+      return;
+    }
     let next = P.qIndex + 1;
-    if (next >= P.queue.length) {
-      if (P.loop === 'all' && P.queue.length > 1) next = 0;
+    if (next >= len) {
+      if (P.loop === 'all') next = 0;
       else {
         if (settings.quitWhenQueueEnds) { setTimeout(quitApp, 400); }
         return;
@@ -40631,6 +40735,13 @@
   }
   function togglePlay() {
     if (!P.file) return;
+    if (P.failed) {
+      P.failed = false;
+      P.ended = false;
+      const pos = Number(P.time) > 4 ? Number(P.time) : 0;
+      doPlay(P.file, pos).catch(() => {});
+      return;
+    }
     if (P.ended) { doPlay(P.file, 0); return; }
     P.paused = !P.paused;
     updatePlayIcon();
@@ -40895,13 +41006,30 @@
   let qSearchTimer = 0;
   let qDragRow = null;
   let qDropRow = null;
+  let qPointerDrag = null;
+  let qSuppressClickUntil = 0;
   let qListBound = false;
   function bindQueueList() {
     if (qListBound) return;
     const wrap = $('#qList');
     if (!wrap) return;
     qListBound = true;
+    const qim = $('#qItemMenu');
+    if (qim) {
+      qim.addEventListener('click', (e) => {
+        const act = e.target.closest('[data-act]');
+        if (!act) return;
+        e.stopPropagation();
+        const qi = parseInt(act.dataset.idx, 10);
+        const a = act.dataset.act;
+        closeQueueItemMenu();
+        if (!Number.isFinite(qi)) return;
+        if (a === 'qmenu-play') playQueueIndex(qi);
+        else if (a === 'qmenu-remove') removeQueueItem(qi);
+      });
+    }
     wrap.addEventListener('click', (e) => {
+      if (Date.now() < qSuppressClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
       const row = e.target.closest('.qrow');
       if (!row) return;
       const clickedMore = e.target.closest('[data-qmore]');
@@ -40911,6 +41039,86 @@
       closeQueueItemMenu();
       playQueueIndex(idx);
     });
+    wrap.addEventListener('contextmenu', (e) => {
+      const row = e.target.closest('.qrow');
+      if (!row) return;
+      const idx = parseInt(row.dataset.qi, 10);
+      if (!Number.isFinite(idx)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openQueueItemMenu(idx, row.querySelector('[data-qmore]') || row);
+    });
+    wrap.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const row = e.target.closest('.qrow');
+      if (!row) return;
+      if (e.target.closest('button, input, [data-qmore]')) return;
+      if (e.pointerType !== 'mouse' && !e.target.closest('.grip')) return;
+      if ((P.qSearch || '').trim()) return;
+      const idx = parseInt(row.dataset.qi, 10);
+      if (!Number.isFinite(idx)) return;
+      const rows = $$('#qList .qrow');
+      const rects = rows.map((r) => {
+        const b = r.getBoundingClientRect();
+        return { row: r, idx: parseInt(r.dataset.qi, 10), top: b.top, bottom: b.bottom, height: b.height };
+      }).filter((r) => Number.isFinite(r.idx));
+      const self = rects.find((r) => r.idx === idx);
+      if (!self) return;
+      const gap = parseFloat(getComputedStyle(wrap).rowGap) || 0;
+      qPointerDrag = {
+        idx, row, self, rects, active: false, startX: e.clientX, startY: e.clientY,
+        grabOffsetY: e.clientY - self.top, step: self.height + gap, insertPos: idx,
+      };
+    });
+    document.addEventListener('pointermove', (e) => {
+      const d = qPointerDrag;
+      if (!d) return;
+      if (!d.active) {
+        if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 6) return;
+        d.active = true;
+        closeQueueItemMenu();
+        P.dragSrc = d.idx; P.dropTarget = -1; P.dropAfter = false;
+        qDragRow = d.row;
+        d.row.classList.add('is-drag-src');
+        wrap.classList.add('is-reordering');
+        document.documentElement.classList.add('q-reordering');
+      }
+      e.preventDefault();
+      const dy = e.clientY - d.startY;
+      d.row.style.transform = `translate3d(0, ${dy.toFixed(2)}px, 0) scale(1.01)`;
+      const centerY = e.clientY - d.grabOffsetY + d.self.height / 2;
+      const others = d.rects.filter((r) => r.idx !== d.idx);
+      let insertPos = others.length;
+      for (let k = 0; k < others.length; k++) {
+        if (centerY < others[k].top + others[k].height / 2) { insertPos = k; break; }
+      }
+      d.insertPos = insertPos;
+      const order = others.slice();
+      order.splice(insertPos, 0, d.self);
+      order.forEach((r, newPos) => {
+        if (r.idx === d.idx) return;
+        const delta = newPos - r.idx;
+        r.row.style.transform = delta ? `translate3d(0, ${(delta * d.step).toFixed(2)}px, 0)` : 'translate3d(0, 0px, 0)';
+      });
+    }, { passive: false });
+    const endQueuePointerDrag = () => {
+      const d = qPointerDrag;
+      qPointerDrag = null;
+      if (!d || !d.active) return;
+      qSuppressClickUntil = Date.now() + 250;
+      document.documentElement.classList.remove('q-reordering');
+      wrap.classList.remove('is-reordering');
+      const from = d.idx;
+      const final = d.insertPos;
+      P.dragSrc = -1; P.dropTarget = -1; P.dropAfter = false;
+      if (qDragRow) qDragRow.classList.remove('is-drag-src', 'is-drop-target', 'is-drop-after');
+      if (qDropRow) qDropRow.classList.remove('is-drop-target', 'is-drop-after');
+      qDragRow = null; qDropRow = null;
+      if (Number.isFinite(final) && final !== from) moveQueueItemTo(from, final);
+      else renderQueue();
+    };
+    document.addEventListener('pointerup', endQueuePointerDrag);
+    document.addEventListener('pointercancel', endQueuePointerDrag);
     wrap.addEventListener('dragstart', (e) => {
       const row = e.target.closest('.qrow');
       if (!row) return;
@@ -40994,7 +41202,7 @@
         const thumb = cachedThumbFor(entry.path, key);
         const dur = entry.duration || (item && item.duration) || 0;
         const active = i === P.qIndex;
-        return `<div class="qrow ${active ? 'is-active' : ''} ${i === P.dragSrc ? 'is-drag-src' : ''} ${i === P.dropTarget ? 'is-drop-target' + (P.dropAfter ? ' is-drop-after' : '') : ''}" role="option" aria-selected="${active ? 'true' : 'false'}"${active ? ' aria-current="true"' : ''} data-qi="${i}" draggable="true"${lazyThumbAttr(thumbItem)}>
+        return `<div class="qrow ${active ? 'is-active' : ''} ${i === P.dragSrc ? 'is-drag-src' : ''} ${i === P.dropTarget ? 'is-drop-target' + (P.dropAfter ? ' is-drop-after' : '') : ''}" role="option" aria-selected="${active ? 'true' : 'false'}"${active ? ' aria-current="true"' : ''} data-qi="${i}" draggable="false"${lazyThumbAttr(thumbItem)}>
           <span class="bar" aria-hidden="true"></span>
           <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="qthumb"><svg class="ic"><use href="#i-${entry.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></span>
@@ -41021,14 +41229,30 @@
       loop.setAttribute('aria-label', loopLabel);
       loop.title = loopLabel;
     }
+    const tbLoop = document.querySelector('#playerView .controls [data-tb-item="loop"]');
+    if (tbLoop) {
+      const on = P.loop !== 'off';
+      tbLoop.classList.toggle('is-on', on);
+      tbLoop.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const tbUse = tbLoop.querySelector('use');
+      if (tbUse) tbUse.setAttribute('href', P.loop === 'one' ? '#i-repeat-one' : '#i-loop');
+      const tbLabelText = P.loop === 'one' ? t('loop_one') : P.loop === 'all' ? t('loop_all') : t('repeat');
+      tbLoop.setAttribute('aria-label', tbLabelText);
+      tbLoop.title = tbLabelText;
+    }
     const sortBtn = $('#qSort');
     if (sortBtn) { sortBtn.setAttribute('aria-label', t('sort_queue')); sortBtn.title = t('sort_queue'); }
     const clearBtn = $('#qClear');
     if (clearBtn) { clearBtn.setAttribute('aria-label', t('clear_queue')); clearBtn.title = t('clear_queue'); }
     const shufBtn = $('#qShuffle');
     if (shufBtn) { shufBtn.setAttribute('aria-label', t('shuffle')); shufBtn.title = t('shuffle'); }
+    const qCollapseBtn = $('#qCollapse');
+    if (qCollapseBtn) qCollapseBtn.hidden = currentMode !== 'home';
+    const startBtn = $('#qStart');
+    if (startBtn) startBtn.hidden = !q.length || currentMode !== 'home';
     if (isAudioMode()) renderAudioOnly();
     updatePrevNextState();
+    renderQueuePill();
   }
   function openQueueItemMenu(idx, anchor) {
     const node = $('#qItemMenu');
@@ -41037,7 +41261,7 @@
     node.dataset.idx = String(idx);
     node.innerHTML = `
       <button class="menu-item" type="button" data-act="qmenu-play" data-idx="${idx}"><svg class="mi-ic"><use href="#i-play"/></svg><span>${esc(t('play'))}</span></button>
-      <button class="menu-item" type="button" data-act="qmenu-remove" data-idx="${idx}"><svg class="mi-ic"><use href="#i-trash"/></svg><span>${esc(t('queue_remove'))}</span></button>`;
+      <button class="menu-item danger" type="button" data-act="qmenu-remove" data-idx="${idx}"><svg class="mi-ic"><use href="#i-trash"/></svg><span>${esc(t('queue_remove'))}</span></button>`;
     openPopoverNode(node);
     node._anchor = anchor;
     const k = uiK();
@@ -41059,6 +41283,19 @@
     const node = $('#qItemMenu');
     if (node) closePopoverNode(node);
   }
+  function moveQueueItemTo(from, final) {
+    const arr = P.queue;
+    if (from < 0 || from >= arr.length) { renderQueue(); return; }
+    final = Math.max(0, Math.min(arr.length - 1, final));
+    if (final === from) { renderQueue(); return; }
+    const [moved] = arr.splice(from, 1);
+    arr.splice(final, 0, moved);
+    if (P.qIndex === from) P.qIndex = final;
+    else if (from < P.qIndex && final >= P.qIndex) P.qIndex--;
+    else if (from > P.qIndex && final <= P.qIndex) P.qIndex++;
+    ytStreamCacheClear();
+    renderQueue();
+  }
   function reorderQueue(from, idx, after) {
     const arr = P.queue;
     if (from < 0 || from >= arr.length || idx < 0 || idx >= arr.length) return;
@@ -41071,6 +41308,7 @@
     if (P.qIndex === from) P.qIndex = final;
     else if (from < P.qIndex && final >= P.qIndex) P.qIndex--;
     else if (from > P.qIndex && final <= P.qIndex) P.qIndex++;
+    ytStreamCacheClear();
     renderQueue();
   }
   function sortQueue() {
@@ -41080,6 +41318,7 @@
     P.queue = P.queue.slice().sort((a, b) => stemOf(a.name).localeCompare(stemOf(b.name), undefined, { numeric: true, sensitivity: 'base' }) * dir);
     if (current) P.qIndex = P.queue.findIndex((e) => e.path === current);
     P.qSortDir = dir === 1 ? 'desc' : 'asc';
+    ytStreamCacheClear();
     renderQueue();
     osd(t(dir === 1 ? 'sort_az' : 'sort_za'));
   }
@@ -41088,6 +41327,7 @@
     P.queue.splice(i, 1);
     if (i === P.qIndex) P.qIndex = -1;
     else if (i < P.qIndex) P.qIndex--;
+    ytStreamCacheClear();
     renderQueue();
   }
   function nextTrack(delta) {
@@ -41108,12 +41348,15 @@
     }
     P.queue = arr;
     P.qIndex = current ? arr.findIndex((e) => e.path === current) : 0;
+    ytStreamCacheClear();
     renderQueue();
     osd(t('shuffle'));
   }
   function clearQueue() {
     P.queue = [];
     P.qIndex = -1;
+    queueCollapsed = true;
+    ytStreamCacheClear();
     renderQueue();
   }
   function cycleLoop() {
@@ -41121,27 +41364,209 @@
     renderQueue();
     osd(t(P.loop === 'one' ? 'loop_one' : P.loop === 'all' ? 'loop_all' : 'loop_off'));
   }
+  let queueCollapsed = true;
   let queueCloseTimer = 0;
-  function toggleQueue(force) {
+  let queueAddedTimer = 0;
+  let queueAddedOutTimer = 0;
+  let queueMorphAnim = null;
+  let queueAnimSeq = 0;
+  function queueReduceMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
+  }
+  function queuePillClip(panel) {
+    const w = panel.offsetWidth || 360;
+    const h = panel.offsetHeight || 600;
+    const top = 12;
+    const bottom = Math.max(0, h - 60);
+    const side = Math.max(0, w - 220);
+    if (document.documentElement.dir === 'rtl') return `inset(${top}px ${side}px ${bottom}px 0px round 14px)`;
+    return `inset(${top}px 0px ${bottom}px ${side}px round 14px)`;
+  }
+  function renderQueuePill() {
+    const pill = $('#queuePill');
+    if (!pill) return;
+    const panel = $('#queuePanel');
+    const n = P.queue.length;
+    const panelOpen = !!(panel && !panel.hidden);
+    const show = n > 0 && queueCollapsed && currentMode === 'home' && !panelOpen;
+    if (!show) {
+      if (!pill.hidden) {
+        pill.hidden = true;
+        pill.classList.remove('is-pill-in');
+      }
+      return;
+    }
+    const title = $('#qPillTitle');
+    if (title && !pill.classList.contains('is-added')) title.textContent = t('playqueue');
+    const count = $('#qPillCount');
+    if (count) count.textContent = n > 99 ? '99+' : String(n);
+    const main = $('#qPillMain');
+    if (main) {
+      main.setAttribute('aria-expanded', 'false');
+      const countLabel = n === 1 ? t('item', { n: 1 }) : t('items', { n });
+      main.setAttribute('aria-label', t('playqueue') + ', ' + countLabel);
+    }
+    const play = $('#qPillPlay');
+    if (play) {
+      const playLabel = t('queue_start');
+      play.title = playLabel;
+      play.setAttribute('aria-label', playLabel);
+    }
+    if (pill.hidden) {
+      pill.hidden = false;
+      pill.classList.remove('is-pill-in');
+      if (!queueReduceMotion()) {
+        void pill.offsetWidth;
+        pill.classList.add('is-pill-in');
+      }
+    }
+  }
+  function queueAddedFeedback(added, last) {
+    if (!added) return;
+    const panel = $('#queuePanel');
+    const head = $('.drawer-head .head-text');
+    const pill = $('#queuePill');
+    const panelOpen = !!(panel && !panel.hidden);
+    clearTimeout(queueAddedTimer);
+    clearTimeout(queueAddedOutTimer);
+    queueAddedOutTimer = 0;
+    if (head) head.classList.remove('is-added-out');
+    if (pill) pill.classList.remove('is-added-out');
+    if (panelOpen) {
+      if (head) head.classList.add('is-added');
+      $$('#qList .qrow').forEach((r) => r.classList.remove('is-added'));
+      const start = Math.max(0, P.queue.length - added);
+      $$('#qList .qrow').forEach((r) => { if (Number(r.dataset.qi) >= start) r.classList.add('is-added'); });
+    }
+    if (pill && !pill.hidden) {
+      pill.classList.add('is-added');
+      const title = $('#qPillTitle');
+      if (title) title.textContent = t('queue_added');
+      const icon = $('#qPillIcon use');
+      if (icon) icon.setAttribute('href', '#i-checkcircle');
+    }
+    queueAddedTimer = setTimeout(() => {
+      queueAddedTimer = 0;
+      if (pill && !pill.hidden && pill.classList.contains('is-added')) pill.classList.add('is-added-out');
+      if (head && head.classList.contains('is-added')) head.classList.add('is-added-out');
+      queueAddedOutTimer = setTimeout(() => {
+        queueAddedOutTimer = 0;
+        if (pill) {
+          pill.classList.remove('is-added', 'is-added-out');
+          const title = $('#qPillTitle');
+          if (title) title.textContent = t('playqueue');
+          const icon = $('#qPillIcon use');
+          if (icon) icon.setAttribute('href', '#i-queue');
+        }
+        if (head) head.classList.remove('is-added', 'is-added-out');
+        $$('#qList .qrow.is-added').forEach((r) => r.classList.remove('is-added'));
+      }, 160);
+    }, 1800);
+  }
+  function openQueuePanel() {
     const panel = $('#queuePanel');
     if (!panel) return;
-    const closing = panel.classList.contains('is-closing');
-    const show = force !== undefined ? force : (panel.hidden || closing);
     clearTimeout(queueCloseTimer);
-    if (show) {
+    queueCloseTimer = 0;
+    queueAnimSeq++;
+    if (queueMorphAnim) { try { queueMorphAnim.cancel(); } catch {} queueMorphAnim = null; }
+    const pill = $('#queuePill');
+    const openerInPill = !!(pill && !pill.hidden && pill.contains(document.activeElement));
+    queueCollapsed = false;
+    panel.classList.remove('is-closing', 'is-collapsing', 'is-morphing');
+    panel.style.clipPath = '';
+    if (pill) { pill.hidden = true; pill.classList.remove('is-pill-in'); }
+    renderQueue();
+    if (!panel.hidden) { wakeUi(); return; }
+    panel.hidden = false;
+    if (currentMode === 'home' && !queueReduceMotion()) {
+      panel.classList.add('is-morphing');
+      const from = queuePillClip(panel);
+      try {
+        queueMorphAnim = panel.animate(
+          [{ clipPath: from, opacity: .92 }, { clipPath: 'inset(0px 0px 0px 0px round 16px)', opacity: 1 }],
+          { duration: 220, easing: 'cubic-bezier(.22,.8,.22,1)' }
+        );
+        const anim = queueMorphAnim;
+        anim.onfinish = () => { if (queueMorphAnim === anim) queueMorphAnim = null; };
+        anim.oncancel = () => { if (queueMorphAnim === anim) queueMorphAnim = null; };
+      } catch { panel.classList.remove('is-morphing'); }
+    } else if (currentMode === 'home') {
+      panel.classList.add('is-morphing');
+    }
+    scheduleLazyFallback();
+    renderQueuePill();
+    if (openerInPill) {
+      const qc = $('#qCollapse');
+      if (qc) { try { qc.focus({ preventScroll: true }); } catch {} }
+    }
+    wakeUi();
+  }
+  function collapseQueuePanel(immediate) {
+    const panel = $('#queuePanel');
+    if (!panel) return;
+    const returnFocus = !immediate && panel.contains(document.activeElement);
+    queueCollapsed = true;
+    clearTimeout(queueCloseTimer);
+    queueCloseTimer = 0;
+    queueAnimSeq++;
+    const seq = queueAnimSeq;
+    if (queueMorphAnim) { try { queueMorphAnim.cancel(); } catch {} queueMorphAnim = null; }
+    const finish = () => {
+      panel.hidden = true;
+      panel.classList.remove('is-closing', 'is-collapsing', 'is-morphing');
+      panel.style.clipPath = '';
+      renderQueuePill();
+      if (returnFocus) {
+        const target = currentMode === 'home' ? $('#qPillMain') : $('#queueBtn');
+        if (target && !target.closest('[hidden]')) { try { target.focus({ preventScroll: true }); } catch {} }
+      }
+    };
+    if (panel.hidden) { finish(); wakeUi(); return; }
+    if (immediate || queueReduceMotion()) { finish(); wakeUi(); return; }
+    if (currentMode === 'home') {
       panel.classList.remove('is-closing');
-      renderQueue();
-      panel.hidden = false;
-      scheduleLazyFallback();
-    } else if (!panel.hidden && !closing) {
+      panel.classList.add('is-collapsing');
+      const to = queuePillClip(panel);
+      try {
+        const anim = panel.animate(
+          [{ clipPath: 'inset(0px 0px 0px 0px round 16px)', opacity: 1 }, { clipPath: to, opacity: .72 }],
+          { duration: 180, easing: 'cubic-bezier(.22,.8,.22,1)' }
+        );
+        queueMorphAnim = anim;
+        anim.onfinish = () => {
+          if (queueMorphAnim === anim) queueMorphAnim = null;
+          if (seq !== queueAnimSeq || !queueCollapsed) return;
+          finish();
+          wakeUi();
+        };
+        anim.oncancel = () => { if (queueMorphAnim === anim) queueMorphAnim = null; };
+      } catch { finish(); }
+    } else {
       panel.classList.add('is-closing');
       queueCloseTimer = setTimeout(() => {
-        panel.hidden = true;
-        panel.classList.remove('is-closing');
-        queueCloseTimer = 0;
+        if (seq !== queueAnimSeq || !queueCollapsed) return;
+        finish();
+        wakeUi();
       }, 180);
     }
     wakeUi();
+  }
+  function toggleQueue(force) {
+    const panel = $('#queuePanel');
+    if (!panel) return;
+    const closing = panel.classList.contains('is-closing') || panel.classList.contains('is-collapsing');
+    const show = force !== undefined ? force : (panel.hidden || closing);
+    if (show) openQueuePanel(); else collapseQueuePanel();
+  }
+  function closeQueuePanel(immediate) {
+    const panel = $('#queuePanel');
+    if (!panel) return;
+    if (!panel.hidden) collapseQueuePanel(immediate);
+    else {
+      if (!queueCollapsed) queueCollapsed = true;
+      renderQueuePill();
+    }
   }
   function repositionQueueItemMenu() {
     const node = $('#qItemMenu');
@@ -41386,6 +41811,18 @@
     bar.style.setProperty('--idle-dy', (sr.top - (rr.bottom - bh)).toFixed(2) + 'px');
     bar.style.setProperty('--idle-sx', Math.max(0.001, sr.width / bw).toFixed(4));
     bar.style.setProperty('--idle-sy', Math.max(0.001, sr.height / bh).toFixed(4));
+    const top = root.querySelector('.mini-top'), dock = root.querySelector('.mini-dock');
+    const tr = top ? top.getBoundingClientRect() : null;
+    const dr = dock ? dock.getBoundingClientRect() : null;
+    const topH = Math.max(0, tr ? tr.bottom - rr.top : 42);
+    const dockH = dr ? Math.max(0, rr.bottom - dr.top) : 96;
+    const fadeTop = Math.max(20, Math.min(64, rr.height * 0.12));
+    const fadeBottom = Math.max(24, Math.min(72, rr.height * 0.14));
+    root.style.setProperty('--mini-w', Math.round(rr.width) + 'px');
+    root.style.setProperty('--mini-h', Math.round(rr.height) + 'px');
+    root.style.setProperty('--mini-dock-h', Math.ceil(dockH) + 'px');
+    root.style.setProperty('--mini-scrim-top-h', Math.ceil(topH + fadeTop) + 'px');
+    root.style.setProperty('--mini-scrim-bottom-h', Math.ceil(dockH + fadeBottom) + 'px');
   }
   function wakeMiniUi() {
     const root = $('#miniUi');
@@ -41537,10 +41974,21 @@
     $('#prevBtn').addEventListener('click', () => nextTrack(-1));
     $('#nextBtn').addEventListener('click', () => nextTrack(1));
     $('#queueBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleQueue(); });
-    $('#qClose').addEventListener('click', () => toggleQueue(false));
+    $('#qClose').addEventListener('click', () => collapseQueuePanel());
+    $('#qCollapse').addEventListener('click', () => collapseQueuePanel());
+    $('#qPillMain').addEventListener('click', (e) => { e.stopPropagation(); openQueuePanel(); });
+    $('#qPillPlay').addEventListener('click', (e) => { e.stopPropagation(); startQueuePlayback(); });
     $('#qLoop').addEventListener('click', cycleLoop);
     $('#qShuffle').addEventListener('click', shuffleQueue);
     $('#qSort').addEventListener('click', sortQueue);
+    $('#qAddFile').addEventListener('click', async () => {
+      try {
+        const files = await invoke('dialog_open_media');
+        if (files && files.length) await queueAddPaths(files);
+      } catch (e) { toast(esc(String(e))); }
+    });
+    $('#qAddLink').addEventListener('click', showQueueLinkDialog);
+    $('#qStart').addEventListener('click', startQueuePlayback);
     $('#qClear').addEventListener('click', () => showConfirm(t('clear_queue') + '?', t('clear'), clearQueue));
     bindQueueList();
     const qSearch = $('#qSearch');
@@ -41657,6 +42105,12 @@
       let clickTimer = null;
       node.addEventListener('click', (e) => {
         if (e.button !== 0) return;
+        const qp = $('#queuePanel');
+        if (qp && !qp.hidden) {
+          if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; }
+          closeQueuePanel();
+          return;
+        }
         if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; toggleFullscreen(); return; }
         clickTimer = setTimeout(() => { clickTimer = null; if (P.active) togglePlay(); }, 210);
       });
@@ -42426,7 +42880,6 @@
       else if (id === 'openfile') openFileDialog();
       else if (id === 'loop') {
         P.loop = P.loop === 'off' ? 'all' : 'off';
-        btn.classList.toggle('is-on', P.loop !== 'off');
         renderQueue(); renderMoreMenu(); osd(t(P.loop === 'off' ? 'loop_off' : 'loop_all'));
       }
     });
@@ -43120,6 +43573,104 @@
     if (!isYouTubeUrl(url)) return null;
     return getYtInfo(url).catch(() => null);
   }
+  // In-memory YouTube stream cache. Cleared on queue changes; never persisted.
+  const YT_STREAM_TTL = 30 * 60 * 1000;
+  const YT_STREAM_CACHE_MAX = 16;
+  const ytStreamCache = new Map();
+  const ytStreamPending = new Map();
+  let ytStreamEpoch = 0;
+  function ytStreamKey(url, quality) {
+    return (youtubeVideoKey(url) || String(url)) + '|' + normalizeUrlQuality(quality);
+  }
+  function normalizeYtStream(res) {
+    if (!res || typeof res !== 'object' || !Array.isArray(res.urls)) return null;
+    const urls = res.urls.filter((u) => typeof u === 'string' && /^https?:\/\//i.test(u));
+    if (!urls.length || urls.length > 2) return null;
+    const headers = {};
+    if (res.headers && typeof res.headers === 'object' && !Array.isArray(res.headers)) {
+      for (const key of ['User-Agent', 'Cookie', 'Referer', 'X-Forwarded-For']) {
+        if (typeof res.headers[key] === 'string' && res.headers[key]) headers[key] = res.headers[key];
+      }
+    }
+    return { urls, headers };
+  }
+  function ytStreamCacheGet(key) {
+    const e = ytStreamCache.get(key);
+    if (!e) return null;
+    if (Date.now() - e.at > YT_STREAM_TTL) { ytStreamCache.delete(key); return null; }
+    ytStreamCache.delete(key);
+    ytStreamCache.set(key, e);
+    return e.stream;
+  }
+  function ytStreamCacheSet(key, stream) {
+    if (ytStreamCache.has(key)) ytStreamCache.delete(key);
+    ytStreamCache.set(key, { stream, at: Date.now() });
+    while (ytStreamCache.size > YT_STREAM_CACHE_MAX) {
+      const oldest = ytStreamCache.keys().next().value;
+      if (oldest === undefined) break;
+      ytStreamCache.delete(oldest);
+    }
+  }
+  function ytStreamCacheClear() {
+    ytStreamEpoch++;
+    ytStreamCache.clear();
+    ytStreamPending.clear();
+  }
+  function resolveYtStream(url, quality) {
+    if (!isYouTubeUrl(url)) return Promise.reject(new Error('not youtube'));
+    const q = normalizeUrlQuality(quality);
+    const key = ytStreamKey(url, q);
+    const hit = ytStreamCacheGet(key);
+    if (hit) return Promise.resolve(hit);
+    if (ytStreamPending.has(key)) return ytStreamPending.get(key);
+    const epoch = ytStreamEpoch;
+    let p;
+    p = Promise.resolve()
+      .then(() => invoke('ytdl_resolve', { url, quality: q }))
+      .then((res) => {
+        const stream = normalizeYtStream(res);
+        if (!stream) throw new Error('no stream');
+        if (epoch === ytStreamEpoch) ytStreamCacheSet(key, stream);
+        return stream;
+      })
+      .catch((err) => {
+        if (epoch === ytStreamEpoch) ytStreamCache.delete(key);
+        throw err;
+      })
+      .finally(() => { if (ytStreamPending.get(key) === p) ytStreamPending.delete(key); });
+    ytStreamPending.set(key, p);
+    return p;
+  }
+  function queueEntryQuality(entry) {
+    if (!entry) return normalizeUrlQuality(settings.urlQuality);
+    const item = library.find((i) => i.path === entry.path);
+    return normalizeUrlQuality(entry.quality || (item && item.quality) || settings.urlQuality);
+  }
+  function nextYoutubeQueueEntry(fromPath) {
+    const len = P.queue.length;
+    if (!len) return null;
+    let start = (P.qIndex >= 0 && P.queue[P.qIndex] && P.queue[P.qIndex].path === fromPath)
+      ? P.qIndex
+      : P.queue.findIndex((e) => e.path === fromPath);
+    if (start < 0) return null;
+    const loopAll = P.loop === 'all';
+    for (let step = 1; step < len; step++) {
+      let idx = start + step;
+      if (idx >= len) {
+        if (!loopAll) break;
+        idx %= len;
+      }
+      if (idx === start) break;
+      const entry = P.queue[idx];
+      if (entry && isYouTubeUrl(entry.path)) return entry;
+    }
+    return null;
+  }
+  function prefetchNextYoutube(fromPath) {
+    const entry = nextYoutubeQueueEntry(fromPath);
+    if (!entry) return null;
+    return resolveYtStream(entry.path, queueEntryQuality(entry)).catch(() => null);
+  }
   function urlTitle(url) {
     try { const u = new URL(url); const last = u.pathname.split('/').filter(Boolean).pop() || u.hostname; return decodeURIComponent(last).slice(0, 80); } catch { return url.slice(0, 80); }
   }
@@ -43128,9 +43679,7 @@
     const item = { path: url, name: urlItemName(url), kind: 'video', duration: (meta && meta.duration) || 0, folder: '', isUrl: true };
     if (isYouTubeUrl(url)) item.quality = normalizeUrlQuality(quality || settings.urlQuality);
     audioOnlyPath = null;
-    P.queue = [queueEntry(item)];
-    P.qIndex = 0;
-    renderQueue();
+    resetQueueForStandalone();
     await playItem(item, 0);
   }
   async function changeUrlQuality(q) {
@@ -43161,6 +43710,26 @@
       </div>
     </section>`;
     swapModal(html);
+  }
+  function showQueueLinkDialog() {
+    const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="qUrlTitle">
+      <header class="tools-head"><div><h2 id="qUrlTitle">${esc(t('url_title'))}</h2><p class="helper">${esc(t('url_desc'))}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
+      <div class="tool-body"><input class="fld-input" id="qUrlInput" type="url" placeholder="${escAttr(t('url_placeholder'))}" autocomplete="off" spellcheck="false"><div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('back'))}</button><button class="btn primary" type="button" id="qUrlAdd">${esc(t('url_open'))}</button></div></div>
+    </section>`;
+    swapModal(html);
+    const input = $('#qUrlInput');
+    const submit = () => {
+      const url = input ? input.value.trim() : '';
+      if (!/^https?:\/\/\S+$/i.test(url)) { toast(esc(t('url_failed'))); return; }
+      closeModalImmediate();
+      queueAddLink(url);
+    };
+    if (input) {
+      setTimeout(() => input.focus(), 30);
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    }
+    const btn = $('#qUrlAdd');
+    if (btn) btn.addEventListener('click', submit);
   }
   function showUrlDialog() {
     const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="urlTitle2">
@@ -43724,7 +44293,7 @@
   async function openSettings(page) {
     const target = page || currentSettingsPage || 'general';
     if (IS_SETTINGS_WINDOW) { renderSettings(target); return; }
-    closePopovers(); closeLangMenu(); closeHomeMenu();
+    closePopovers(); closeLangMenu(); closeHomeMenu(); closeQueuePanel(true);
     if (!PREVIEW) {
       try { await invoke('open_settings_window', { page: target }); return; } catch (e) { toast(esc(String(e))); }
     }
@@ -44753,22 +45322,33 @@
   }
   function bindDragDrop() {
     const overlay = $('#dropOverlay');
+    const queuePanel = $('#queuePanel');
+    const queueOpen = () => !!(queuePanel && !queuePanel.hidden);
+    const markQueueDrop = (on) => {
+      if (!queuePanel) return;
+      queuePanel.classList.toggle('is-file-over', !!(on && queueOpen()));
+    };
     const handleDrop = async (paths) => {
       if (!Array.isArray(paths) || !paths.length) return;
+      markQueueDrop(false);
+      if (queueOpen()) { await queueAddPaths(paths); return; }
       const media = await expandPaths(paths);
       if (!media.length) return;
-      if (await openInNewWindowIfNeeded(media)) return;
+      if (!P.queue.length && !P.active && await openInNewWindowIfNeeded(media)) return;
       await handleFiles(media, { play: true });
     };
     try {
       listen('tauri://drag-enter', () => {
         if (currentMode === 'home' && overlay) overlay.classList.add('is-on');
+        markQueueDrop(true);
       }).catch(() => {});
       listen('tauri://drag-over', () => {
         if (currentMode === 'home' && overlay) overlay.classList.add('is-on');
+        markQueueDrop(true);
       }).catch(() => {});
       listen('tauri://drag-leave', () => {
         if (overlay) overlay.classList.remove('is-on');
+        markQueueDrop(false);
       }).catch(() => {});
       listen('tauri://drag-drop', async (evt) => {
         if (overlay) overlay.classList.remove('is-on');
@@ -44800,8 +45380,11 @@
           const qp = $('#queuePanel');
           const focusInQueue = !qp.hidden && qp.contains(document.activeElement);
           closePopovers();
-          if (!qp.hidden) toggleQueue(false);
-          if (focusInQueue) { const qb = $('#queueBtn'); if (qb) { try { qb.focus(); } catch {} } }
+          if (!qp.hidden) collapseQueuePanel();
+          if (focusInQueue) {
+            const goFocus = () => { const target = currentMode === 'home' ? $('#qPillMain') : $('#queueBtn'); if (target) { try { target.focus(); } catch {} } };
+            if (currentMode === 'home') setTimeout(goFocus, 200); else goFocus();
+          }
           wakeUi();
           return;
         }

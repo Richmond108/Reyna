@@ -169,6 +169,105 @@ pub async fn ytdl_info(app: AppHandle, url: String) -> Result<serde_json::Value,
 const YTDL_QUALITY_MIN: u64 = 144;
 const YTDL_QUALITY_MAX: u64 = 4320;
 
+/// Resolve a YouTube page through yt-dlp with the same format selector that
+/// mpv's ytdl hook uses, returning the direct media URL(s) and request headers.
+/// The caller keeps the result in process memory only; nothing is written to disk.
+#[tauri::command(async)]
+pub async fn ytdl_resolve(
+    app: AppHandle,
+    url: String,
+    quality: Option<String>,
+) -> Result<serde_json::Value, String> {
+    let url = url.trim().to_string();
+    if !(url.starts_with("http://") || url.starts_with("https://")) {
+        return Err("invalid URL".into());
+    }
+    offload("ytdl_resolve", move || {
+        let exe = resolve_ytdlp(&app).ok_or_else(|| "yt-dlp not found".to_string())?;
+        let format = crate::ytdl_format_for(Some(quality.as_deref().unwrap_or("1080")));
+        let mut cmd = Command::new(exe);
+        cmd.args([
+            "--no-playlist",
+            "--skip-download",
+            "--no-warnings",
+            "--no-cache-dir",
+            "--socket-timeout",
+            "10",
+            "--retries",
+            "0",
+            "--extractor-retries",
+            "0",
+            "--format",
+            &format,
+            "--dump-single-json",
+            &url,
+        ])
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+        hide_window(&mut cmd);
+        let out = cmd
+            .output()
+            .map_err(|e| format!("cannot start yt-dlp: {e}"))?;
+        if !out.status.success() {
+            let detail = String::from_utf8_lossy(&out.stderr).trim().to_string();
+            return Err(if detail.is_empty() {
+                "yt-dlp failed".to_string()
+            } else {
+                detail
+            });
+        }
+        let info: serde_json::Value = serde_json::from_slice(&out.stdout)
+            .map_err(|e| format!("parse stream info failed: {e}"))?;
+        let requested = info
+            .get("requested_formats")
+            .or_else(|| info.get("requested_downloads"))
+            .and_then(|v| v.as_array());
+        let mut urls: Vec<String> = Vec::new();
+        if let Some(formats) = requested {
+            for f in formats {
+                if let Some(u) = f.get("url").and_then(|v| v.as_str()) {
+                    if !u.is_empty() {
+                        urls.push(u.to_string());
+                    }
+                }
+            }
+        }
+        if urls.is_empty() {
+            if let Some(u) = info.get("url").and_then(|v| v.as_str()) {
+                if !u.is_empty() {
+                    urls.push(u.to_string());
+                }
+            }
+        }
+        if urls.is_empty() {
+            return Err("no stream URL returned".into());
+        }
+        if urls.len() > 2 {
+            return Err("unexpected stream count".into());
+        }
+        let headers_src = requested
+            .and_then(|arr| arr.first())
+            .and_then(|f| f.get("http_headers"))
+            .or_else(|| info.get("http_headers"));
+        let mut headers = serde_json::Map::new();
+        if let Some(obj) = headers_src.and_then(|v| v.as_object()) {
+            for key in ["User-Agent", "Cookie", "Referer", "X-Forwarded-For"] {
+                if let Some(v) = obj.get(key).and_then(|v| v.as_str()) {
+                    if !v.is_empty() {
+                        headers.insert(key.to_string(), serde_json::Value::String(v.to_string()));
+                    }
+                }
+            }
+        }
+        Ok(json!({
+            "urls": urls,
+            "headers": serde_json::Value::Object(headers),
+        }))
+    })
+    .await
+}
+
 fn stem_and_parent(path: &Path) -> (PathBuf, String) {
     let parent = path.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| PathBuf::from("."));
     let stem = path

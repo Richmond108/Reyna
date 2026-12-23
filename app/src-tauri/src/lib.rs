@@ -111,6 +111,10 @@ fn set_window_aspect(window: WebviewWindow, ratio: Option<f64>) -> Result<(), St
             .0 as isize as windows_sys::Win32::Foundation::HWND;
         miniwin::install(hwnd);
         miniwin::set_aspect(ratio);
+        pipwin::set_mini_clip(ratio.is_some());
+        if let Some(child) = pipwin::find_mpv_child(hwnd) {
+            pipwin::refresh_clip(child, hwnd);
+        }
     }
     #[cfg(not(windows))]
     {
@@ -198,7 +202,7 @@ fn mpv_start(
     Ok(status)
 }
 
-fn ytdl_format_for(quality: Option<&str>) -> String {
+pub(crate) fn ytdl_format_for(quality: Option<&str>) -> String {
     let q = quality.unwrap_or("1080");
     if q == "audio" {
         return "bestaudio[acodec^=opus][protocol!*=m3u8]/bestaudio[acodec^=mp4a][protocol!*=m3u8]/bestaudio/best".to_string();
@@ -236,6 +240,54 @@ fn ytdl_format_for(quality: Option<&str>) -> String {
     )
 }
 
+fn is_youtube_url(url: &str) -> bool {
+    let rest = match url.strip_prefix("https://").or_else(|| url.strip_prefix("http://")) {
+        Some(r) => r,
+        None => return false,
+    };
+    let host = rest
+        .split(['/', '?', '#'])
+        .next()
+        .unwrap_or("")
+        .rsplit('@')
+        .next()
+        .unwrap_or("")
+        .split(':')
+        .next()
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    host == "youtube.com"
+        || host.ends_with(".youtube.com")
+        || host == "youtu.be"
+        || host == "youtube-nocookie.com"
+        || host.ends_with(".youtube-nocookie.com")
+}
+
+/// Build an mpv EDL URL from cached direct YouTube stream URLs. Wrapping them
+/// in edl:// keeps mpv's ytdl_hook from resolving the link a second time.
+fn resolved_youtube_target(stream: &Value) -> Option<(String, Value)> {
+    let urls = stream.get("urls")?.as_array()?;
+    let mut list: Vec<&str> = Vec::new();
+    for u in urls {
+        let s = u.as_str()?;
+        if !(s.starts_with("http://") || s.starts_with("https://")) {
+            return None;
+        }
+        list.push(s);
+    }
+    if list.is_empty() || list.len() > 2 {
+        return None;
+    }
+    let mut parts = Vec::with_capacity(list.len());
+    for u in list {
+        // mpv EDL quoted-string syntax: %<byte length>%<url>.
+        parts.push(format!("!new_stream;!no_clip;!no_chapters;%{}%{}", u.len(), u));
+    }
+    let target = format!("edl://{}", parts.join(";"));
+    let headers = stream.get("headers").cloned().unwrap_or(Value::Null);
+    Some((target, headers))
+}
+
 #[tauri::command(async)]
 fn mpv_load(
     state: State<'_, AppState>,
@@ -243,22 +295,49 @@ fn mpv_load(
     start: Option<f64>,
     paused: Option<bool>,
     quality: Option<String>,
+    stream: Option<Value>,
 ) -> Result<Value, String> {
     let is_url = file.starts_with("http://") || file.starts_with("https://");
     if !is_url && !std::path::Path::new(&file).is_file() {
         return Err(format!("file does not exist: {file}"));
     }
     let ytdl_fmt = ytdl_format_for(quality.as_deref());
+    let mut target = file.clone();
+    let mut load_options = serde_json::Map::new();
+    if is_youtube_url(&file) {
+        if let Some((edl, headers)) = stream.as_ref().and_then(resolved_youtube_target) {
+            target = edl;
+            if let Some(ua) = headers.get("User-Agent").and_then(|v| v.as_str()) {
+                if !ua.is_empty() {
+                    load_options.insert("user-agent".into(), Value::String(ua.to_string()));
+                }
+            }
+            let mut fields: Vec<Value> = Vec::new();
+            for key in ["Cookie", "Referer", "X-Forwarded-For"] {
+                if let Some(v) = headers.get(key).and_then(|v| v.as_str()) {
+                    if !v.is_empty() {
+                        fields.push(Value::String(format!("{key}: {v}")));
+                    }
+                }
+            }
+            if !fields.is_empty() {
+                load_options.insert("http-header-fields".into(), Value::Array(fields));
+            }
+        }
+    }
+    if let Some(start_at) = start.filter(|s| s.is_finite() && *s >= 0.0) {
+        load_options.insert("start".into(), Value::String(format!("{start_at:.3}")));
+    }
     with_mpv(&state, |controller| {
         let _ = controller.command_strs(&["set_property", "ytdl-format", &ytdl_fmt]);
         let mut command = vec![
             serde_json::Value::String("loadfile".into()),
-            serde_json::Value::String(file),
+            serde_json::Value::String(target),
             serde_json::Value::String("replace".into()),
         ];
-        if let Some(start_at) = start.filter(|s| s.is_finite() && *s >= 0.0) {
+        if !load_options.is_empty() {
             command.push(json!(0));
-            command.push(json!({ "start": format!("{start_at:.3}") }));
+            command.push(Value::Object(load_options));
         }
         let reply = controller.request(Value::Array(command))?;
         // pause can persist across loadfile; set it explicitly for the new item.
@@ -464,11 +543,57 @@ async fn delete_to_recycle_bin(path: String) -> Result<(), String> {
 
 #[cfg(windows)]
 mod pipwin {
+    use std::sync::atomic::{AtomicBool, Ordering};
     use windows_sys::Win32::Foundation::{BOOL, HWND, LPARAM, RECT};
+    use windows_sys::Win32::Graphics::Gdi::{CreateRoundRectRgn, DeleteObject, SetWindowRgn};
+    use windows_sys::Win32::UI::HiDpi::GetDpiForWindow;
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         EnumChildWindows, GetClassNameW, GetClientRect, IsWindowVisible, SetParent, SetWindowPos, HWND_BOTTOM,
         SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOZORDER, SWP_SHOWWINDOW,
     };
+
+    const MINI_RADIUS_DIP: f64 = 16.0;
+    static MINI_CLIP: AtomicBool = AtomicBool::new(false);
+
+    pub fn set_mini_clip(enabled: bool) {
+        MINI_CLIP.store(enabled, Ordering::Relaxed);
+    }
+
+    pub fn mini_clip_enabled() -> bool {
+        MINI_CLIP.load(Ordering::Relaxed)
+    }
+
+    fn apply_clip(child: HWND, parent: HWND) {
+        if !mini_clip_enabled() {
+            unsafe {
+                SetWindowRgn(child, std::ptr::null_mut(), 1);
+            }
+            return;
+        }
+        let mut rect: RECT = unsafe { std::mem::zeroed() };
+        if unsafe { GetClientRect(parent, &mut rect) } == 0 {
+            return;
+        }
+        let w = (rect.right - rect.left).max(1);
+        let h = (rect.bottom - rect.top).max(1);
+        let dpi = unsafe { GetDpiForWindow(parent) };
+        let scale = if dpi > 0 { dpi as f64 / 96.0 } else { 1.0 };
+        let radius = ((MINI_RADIUS_DIP * scale).round() as i32).max(1);
+        let rgn = unsafe { CreateRoundRectRgn(0, 0, w + 1, h + 1, radius * 2, radius * 2) };
+        if rgn.is_null() {
+            return;
+        }
+        let ok = unsafe { SetWindowRgn(child, rgn, 1) };
+        if ok == 0 {
+            unsafe {
+                DeleteObject(rgn);
+            }
+        }
+    }
+
+    pub fn refresh_clip(child: HWND, parent: HWND) {
+        apply_clip(child, parent);
+    }
 
     unsafe extern "system" fn find_mpv_cb(hwnd: HWND, lparam: LPARAM) -> BOOL {
         let mut buf = [0u16; 64];
@@ -519,6 +644,7 @@ mod pipwin {
         unsafe {
             SetWindowPos(child, after, 0, 0, w, h, flags);
         }
+        apply_clip(child, parent);
         Ok(())
     }
 
@@ -549,7 +675,7 @@ mod miniwin {
     use windows_sys::Win32::UI::Shell::{DefSubclassProc, SetWindowSubclass};
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         GetClientRect, GetWindowRect, WMSZ_BOTTOM, WMSZ_BOTTOMLEFT, WMSZ_BOTTOMRIGHT, WMSZ_LEFT,
-        WMSZ_RIGHT, WMSZ_TOP, WMSZ_TOPLEFT, WMSZ_TOPRIGHT, WM_SIZING,
+        WMSZ_RIGHT, WMSZ_TOP, WMSZ_TOPLEFT, WMSZ_TOPRIGHT, WM_SIZE, WM_SIZING,
     };
 
     const SUBCLASS_ID: usize = 0x52594E41;
@@ -589,6 +715,11 @@ mod miniwin {
                 if aspect.is_finite() && aspect > 0.05 && aspect < 20.0 {
                     constrain(hwnd, lparam as *mut RECT, wparam as u32, aspect);
                 }
+            }
+        }
+        if msg == WM_SIZE && crate::pipwin::mini_clip_enabled() {
+            if let Some(child) = crate::pipwin::find_mpv_child(hwnd) {
+                crate::pipwin::refresh_clip(child, hwnd);
             }
         }
         DefSubclassProc(hwnd, msg, wparam, lparam)
@@ -1503,7 +1634,8 @@ pub fn run() {
             }
             // Main window resize: mpv hooks the parent thread and follows
             // WM_WINDOWPOSCHANGED asynchronously itself. Do not refit the
-            // cross-process child from Tauri's resize handler.
+            // cross-process child from Tauri's resize handler. In mini mode
+            // the subclass in miniwin refreshes the rounded clip region.
         })
         .invoke_handler(tauri::generate_handler![
             mpv_start,
@@ -1559,6 +1691,7 @@ pub fn run() {
             tools::tool_transcribe,
             tools::tool_cancel,
             tools::ytdl_info,
+            tools::ytdl_resolve,
             tools::recording_path,
             tools::finalize_recording
         ])

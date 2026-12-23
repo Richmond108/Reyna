@@ -296,8 +296,7 @@
         </div>
         <div class="mini-dock">
           <div class="mini-seek" id="miniSeek" role="slider" data-i18n-aria="seek" aria-label="Seek" tabindex="0">
-            <div class="mini-rail"><div class="mini-played" id="miniPlayed"></div><div class="mini-ticks" id="miniTicks"></div></div>
-            <div class="mini-thumb" id="miniThumb"></div>
+            <div class="mini-rail"><div class="mini-played" id="miniPlayed"></div><div class="mini-ticks" id="miniTicks"></div><div class="mini-thumb" id="miniThumb"></div></div>
           </div>
           <div class="mini-row">
             <div class="mini-cluster mini-left">
@@ -386,33 +385,11 @@
         </div>
       </div>
 
-      <aside class="queue-panel" id="queuePanel" hidden data-i18n-aria="playqueue" aria-label="Play queue">
-        <div class="drawer-head">
-          <div class="head-text">
-            <h2 data-i18n="playqueue">Play queue</h2>
-            <div class="qsub" id="qSub"></div>
-          </div>
-          <label class="qsearch">
-            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-            <input type="text" id="qSearch" data-i18n-ph="search_queue" placeholder="Search queue" data-i18n-aria="search_queue" aria-label="Search play queue" autocomplete="off">
-          </label>
-          <button class="bare-btn q-close" id="qClose" type="button" data-i18n-aria="aria_close_queue" aria-label="Close play queue"><svg class="ic"><use href="#i-close"/></svg></button>
-        </div>
-        <div class="qlist" id="qList" role="listbox" data-i18n-aria="aria_queue_items" aria-label="Queue items"></div>
-        <div class="drawer-foot" role="toolbar" data-i18n-aria="aria_queue_controls" aria-label="Play queue controls">
-          <button class="fbtn" id="qLoop" type="button" data-i18n-title="repeat" aria-label="Repeat" data-i18n-aria="repeat" title="Repeat"><svg class="ic"><use href="#i-repeat"/></svg></button>
-          <button class="fbtn" id="qShuffle" type="button" data-i18n-title="shuffle" aria-label="Shuffle" data-i18n-aria="shuffle" title="Shuffle"><svg class="ic"><use href="#i-shuffle"/></svg></button>
-          <button class="fbtn" id="qSort" type="button" data-i18n-title="sort_queue" aria-label="Sort queue" data-i18n-aria="sort_queue" title="Sort queue"><svg class="ic"><use href="#i-sort"/></svg></button>
-          <button class="fbtn clear" id="qClear" type="button" data-i18n-title="clear_queue" aria-label="Clear queue" data-i18n-aria="clear_queue" title="Clear queue"><svg class="ic"><use href="#i-clear"/></svg></button>
-        </div>
-      </aside>
-
       <div class="popover tracks-pop" id="tracksPop" hidden></div>
       <div class="popover menu speed-menu" id="speedMenu" hidden></div>
       <div class="popover menu sub-panel" id="ccMenu" hidden></div>
       <div class="popover menu more-menu" id="moreMenu" hidden></div>
       <div class="ctx-menu" id="ctxMenu" hidden></div>
-      <div class="popover menu q-item-menu" id="qItemMenu" hidden></div>
       <div class="popover menu snap-menu" id="snapMenu" hidden></div>
       <div class="popover menu quality-pop" id="qualityPop" hidden></div>
     </section>
@@ -447,8 +424,53 @@
         </main>
       </div>
     </section>
+
+    <aside class="queue-panel" id="queuePanel" hidden data-i18n-aria="playqueue" aria-label="Play queue">
+      <div class="drawer-head">
+        <div class="head-text">
+          <h2 data-i18n="playqueue">Play queue</h2>
+          <div class="qsub-line">
+            <div class="qsub" id="qSub"></div>
+            <span class="q-added" id="qAdded" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-checkcircle"/></svg><span data-i18n="queue_added">Added</span></span>
+          </div>
+        </div>
+        <label class="qsearch">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="text" id="qSearch" data-i18n-ph="search_queue" placeholder="Search queue" data-i18n-aria="search_queue" aria-label="Search play queue" autocomplete="off">
+        </label>
+        <button class="bare-btn q-collapse" id="qCollapse" type="button" data-i18n-title="queue_collapse" data-i18n-aria="queue_collapse" title="Collapse" aria-label="Collapse"><svg class="ic"><use href="#i-chev2"/></svg></button>
+        <button class="bare-btn q-close" id="qClose" type="button" data-i18n-aria="aria_close_queue" aria-label="Close play queue"><svg class="ic"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="qlist" id="qList" role="listbox" data-i18n-aria="aria_queue_items" aria-label="Queue items"></div>
+      <div class="drawer-foot" role="toolbar" data-i18n-aria="aria_queue_controls" aria-label="Play queue controls">
+        <div class="fgroup">
+          <button class="fbtn" id="qLoop" type="button" data-i18n-title="repeat" aria-label="Repeat" data-i18n-aria="repeat" title="Repeat"><svg class="ic"><use href="#i-repeat"/></svg></button>
+          <button class="fbtn" id="qShuffle" type="button" data-i18n-title="shuffle" aria-label="Shuffle" data-i18n-aria="shuffle" title="Shuffle"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+          <button class="fbtn" id="qSort" type="button" data-i18n-title="sort_queue" aria-label="Sort queue" data-i18n-aria="sort_queue" title="Sort queue"><svg class="ic"><use href="#i-sort"/></svg></button>
+        </div>
+        <div class="fgroup">
+          <button class="fbtn" id="qAddFile" type="button" data-i18n-title="enqueue" aria-label="Add to queue" data-i18n-aria="enqueue" title="Add to queue"><svg class="ic"><use href="#i-open-file"/></svg></button>
+          <button class="fbtn" id="qAddLink" type="button" data-i18n-title="extra_url" aria-label="Add link" data-i18n-aria="extra_url" title="Add link"><svg class="ic"><use href="#i-link"/></svg></button>
+        </div>
+        <div class="fgroup fgroup-end">
+          <button class="btn primary q-start" id="qStart" type="button" data-i18n-title="queue_start" data-i18n-aria="queue_start" title="Start" aria-label="Start"><svg class="ic ic-s" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="queue_start">Start</span></button>
+          <button class="fbtn clear" id="qClear" type="button" data-i18n-title="clear_queue" aria-label="Clear queue" data-i18n-aria="clear_queue" title="Clear queue"><svg class="ic"><use href="#i-clear"/></svg></button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="queue-pill" id="queuePill" hidden>
+      <button class="qp-main" id="qPillMain" type="button" aria-expanded="false" aria-controls="queuePanel">
+        <span class="qp-ic" id="qPillIcon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-queue"/></svg></span>
+        <span class="qp-title" id="qPillTitle" data-i18n="playqueue">Черед</span>
+        <span class="qp-count" id="qPillCount">0</span>
+      </button>
+      <span class="qp-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-chev2"/></svg></span>
+      <button class="qp-play" id="qPillPlay" type="button" data-i18n-title="queue_start" data-i18n-aria="queue_start" title="Start" aria-label="Start"><svg class="ic" viewBox="0 0 24 24"><use href="#i-logo"/></svg></button>
+    </div>
   </div>
 
+  <div class="popover menu q-item-menu" id="qItemMenu" hidden></div>
   <div id="toastRoot"></div>
   <div id="modalRoot"></div>
   <div id="langMenu" class="lang-menu" hidden></div>
