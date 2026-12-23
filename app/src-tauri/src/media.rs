@@ -6,7 +6,7 @@ use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::os::windows::process::CommandExt;
-use std::time::{Duration, Instant, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use serde_json::{json, Value};
 use tauri::{AppHandle, Manager};
@@ -550,6 +550,104 @@ fn b64(data: &[u8]) -> String {
     out
 }
 
+fn thumbs_root(app: &AppHandle) -> PathBuf {
+    app.path()
+        .app_cache_dir()
+        .unwrap_or_else(|_| std::env::temp_dir().join("reyna-cache"))
+        .join("thumbs2")
+}
+
+fn path_hash(path: &str) -> String {
+    let mut hasher = DefaultHasher::new();
+    path.hash(&mut hasher);
+    format!("{:016x}", hasher.finish())
+}
+
+pub fn clear_thumbs_all(app: &AppHandle) -> Result<(), String> {
+    let root = thumbs_root(app);
+    if root.exists() {
+        std::fs::remove_dir_all(&root).map_err(|e| e.to_string())?;
+    }
+    if let Some(base) = root.parent() {
+        let _ = std::fs::remove_dir_all(base.join("thumbs"));
+    }
+    Ok(())
+}
+
+pub fn clear_thumbs_paths(app: &AppHandle, paths: &[String]) -> Result<(), String> {
+    let root = thumbs_root(app);
+    for path in paths {
+        let dir = root.join(path_hash(path));
+        if dir.exists() {
+            let _ = std::fs::remove_dir_all(dir);
+        }
+    }
+    Ok(())
+}
+
+/// Drops legacy flat thumbnails, thumbnails older than 30 days, and the oldest
+/// files while the cache is over 50 MB.
+pub fn prune_thumbs(app: &AppHandle) -> Result<(), String> {
+    let root = thumbs_root(app);
+    if let Some(base) = root.parent() {
+        let _ = std::fs::remove_dir_all(base.join("thumbs"));
+    }
+    if !root.is_dir() {
+        return Ok(());
+    }
+    let max_age = Duration::from_secs(30 * 24 * 60 * 60);
+    let limit: u64 = 50 * 1024 * 1024;
+    let now = SystemTime::now();
+    let mut files: Vec<(PathBuf, u64, SystemTime)> = Vec::new();
+    let mut stack = vec![root.clone()];
+    while let Some(dir) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&dir) else { continue };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            let Ok(meta) = entry.metadata() else { continue };
+            if meta.is_dir() {
+                stack.push(path);
+            } else if path.extension().and_then(|e| e.to_str()) == Some("jpg") {
+                let modified = meta.modified().unwrap_or(UNIX_EPOCH);
+                files.push((path, meta.len(), modified));
+            }
+        }
+    }
+    let mut kept: Vec<(PathBuf, u64, SystemTime)> = Vec::new();
+    for (path, size, modified) in files {
+        let stale = now.duration_since(modified).map(|d| d > max_age).unwrap_or(false);
+        if stale {
+            let _ = std::fs::remove_file(&path);
+        } else {
+            kept.push((path, size, modified));
+        }
+    }
+    let mut total: u64 = kept.iter().map(|(_, size, _)| *size).sum();
+    if total > limit {
+        kept.sort_by_key(|(_, _, modified)| *modified);
+        for (path, size, _) in kept {
+            if total <= limit {
+                break;
+            }
+            if std::fs::remove_file(&path).is_ok() {
+                total = total.saturating_sub(size);
+            }
+        }
+    }
+    let Ok(dirs) = std::fs::read_dir(&root) else { return Ok(()) };
+    for entry in dirs.flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            if let Ok(mut items) = std::fs::read_dir(&path) {
+                if items.next().is_none() {
+                    let _ = std::fs::remove_dir(path);
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
 pub fn thumbnail(app: &AppHandle, path: &str, time: Option<f64>) -> Result<Option<String>, String> {
     let p = Path::new(path);
     if !p.is_file() {
@@ -559,11 +657,7 @@ pub fn thumbnail(app: &AppHandle, path: &str, time: Option<f64>) -> Result<Optio
         Some(e) => e,
         None => return Ok(None),
     };
-    let cache_dir = app
-        .path()
-        .app_cache_dir()
-        .unwrap_or_else(|_| std::env::temp_dir().join("reyna-cache"))
-        .join("thumbs");
+    let cache_dir = thumbs_root(app);
     let _ = std::fs::create_dir_all(&cache_dir);
 
     let meta = std::fs::metadata(p).ok();
@@ -583,7 +677,9 @@ pub fn thumbnail(app: &AppHandle, path: &str, time: Option<f64>) -> Result<Optio
         ((t * 1000.0).round() as u64).hash(&mut hasher);
     }
     let key = format!("{:016x}", hasher.finish());
-    let out_path = cache_dir.join(format!("{key}.jpg"));
+    let out_dir = cache_dir.join(path_hash(path));
+    let _ = std::fs::create_dir_all(&out_dir);
+    let out_path = out_dir.join(format!("{key}.jpg"));
 
     if !out_path.is_file() {
         static JOB_SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);

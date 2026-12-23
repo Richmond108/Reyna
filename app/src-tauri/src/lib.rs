@@ -720,10 +720,14 @@ mod pipwin {
 mod miniwin {
     use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
     use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
+    use windows_sys::Win32::Graphics::Gdi::{
+        GetMonitorInfoW, MonitorFromWindow, MONITOR_DEFAULTTONEAREST, MONITORINFO,
+    };
     use windows_sys::Win32::UI::Shell::{DefSubclassProc, SetWindowSubclass};
     use windows_sys::Win32::UI::WindowsAndMessaging::{
-        GetClientRect, GetWindowRect, WMSZ_BOTTOM, WMSZ_BOTTOMLEFT, WMSZ_BOTTOMRIGHT, WMSZ_LEFT,
-        WMSZ_RIGHT, WMSZ_TOP, WMSZ_TOPLEFT, WMSZ_TOPRIGHT, WM_SIZE, WM_SIZING,
+        GetClientRect, GetWindowRect, IsZoomed, NCCALCSIZE_PARAMS, WMSZ_BOTTOM, WMSZ_BOTTOMLEFT,
+        WMSZ_BOTTOMRIGHT, WMSZ_LEFT, WMSZ_RIGHT, WMSZ_TOP, WMSZ_TOPLEFT, WMSZ_TOPRIGHT,
+        WM_NCCALCSIZE, WM_SIZE, WM_SIZING,
     };
 
     const SUBCLASS_ID: usize = 0x52594E41;
@@ -770,7 +774,22 @@ mod miniwin {
                 crate::pipwin::refresh_clip(child, hwnd);
             }
         }
-        DefSubclassProc(hwnd, msg, wparam, lparam)
+        let result = DefSubclassProc(hwnd, msg, wparam, lparam);
+        // Tao keeps a 1 px gap on a monitor with an auto-hide taskbar so the taskbar can still
+        // pop up. When maximized, that gap shows as a bottom pixel line, so cover the work area.
+        if msg == WM_NCCALCSIZE && lparam != 0 && IsZoomed(hwnd) != 0 {
+            let mut info: MONITORINFO = std::mem::zeroed();
+            info.cbSize = std::mem::size_of::<MONITORINFO>() as u32;
+            let monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+            if !monitor.is_null() && GetMonitorInfoW(monitor, &mut info) != 0 {
+                if wparam == 0 {
+                    *(lparam as *mut RECT) = info.rcWork;
+                } else {
+                    (*(lparam as *mut NCCALCSIZE_PARAMS)).rgrc[0] = info.rcWork;
+                }
+            }
+        }
+        result
     }
 
     unsafe fn constrain(hwnd: HWND, rect: *mut RECT, edge: u32, aspect: f64) {
@@ -1123,11 +1142,11 @@ fn show_main_window(app: AppHandle) -> Result<(), String> {
 fn force_window_foreground(win: &WebviewWindow) {
     if let Ok(h) = tauri_window_hwnd(win) {
         use windows_sys::Win32::UI::WindowsAndMessaging::{
-            SetForegroundWindow, SetWindowPos, ShowWindow, HWND_NOTOPMOST, HWND_TOPMOST,
-            SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW, SW_RESTORE,
+            IsIconic, SetForegroundWindow, SetWindowPos, ShowWindow, HWND_NOTOPMOST, HWND_TOPMOST,
+            SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW, SW_SHOW, SW_RESTORE,
         };
         unsafe {
-            ShowWindow(h, SW_RESTORE);
+            if IsIconic(h) != 0 { ShowWindow(h, SW_RESTORE); } else { ShowWindow(h, SW_SHOW); }
             SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
             SetWindowPos(h, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
             SetForegroundWindow(h);
@@ -1374,6 +1393,21 @@ async fn media_thumb(app: AppHandle, path: String, time: Option<f64>) -> Result<
     offload("thumbnail", move || media::thumbnail(&app, &path, time)).await
 }
 
+#[tauri::command]
+fn clear_thumbs_all(app: AppHandle) -> Result<(), String> {
+    media::clear_thumbs_all(&app)
+}
+
+#[tauri::command]
+fn clear_thumbs_paths(app: AppHandle, paths: Vec<String>) -> Result<(), String> {
+    media::clear_thumbs_paths(&app, &paths)
+}
+
+#[tauri::command]
+fn prune_thumbs(app: AppHandle) -> Result<(), String> {
+    media::prune_thumbs(&app)
+}
+
 #[tauri::command(async)]
 fn default_snapshot_dir() -> String {
     media::default_snapshot_dir()
@@ -1429,13 +1463,13 @@ fn another_instance_is_running() -> bool {
 #[cfg(windows)]
 fn focus_running_window() {
     use windows_sys::Win32::UI::WindowsAndMessaging::{
-        FindWindowW, SetForegroundWindow, ShowWindow, SW_RESTORE,
+        FindWindowW, IsIconic, SetForegroundWindow, ShowWindow, SW_SHOW, SW_RESTORE,
     };
     let title: Vec<u16> = "Reyna\0".encode_utf16().collect();
     unsafe {
         let hwnd = FindWindowW(std::ptr::null(), title.as_ptr());
         if !hwnd.is_null() {
-            ShowWindow(hwnd, SW_RESTORE);
+            if IsIconic(hwnd) != 0 { ShowWindow(hwnd, SW_RESTORE); } else { ShowWindow(hwnd, SW_SHOW); }
             SetForegroundWindow(hwnd);
         }
     }
@@ -1603,6 +1637,12 @@ pub fn run() {
             if let Some(main) = app.get_window("main") {
                 let _ = main.set_background_color(Some(tauri::window::Color(7, 6, 13, 255)));
             }
+            #[cfg(windows)]
+            if let Some(main) = app.get_webview_window("main") {
+                if let Ok(h) = tauri_window_hwnd(&main) {
+                    miniwin::install(h);
+                }
+            }
             if let Some(icon) = app.default_window_icon().cloned() {
                 let lang = startup_language();
                 let show_label = match lang.as_str() { "en" => "Show Reyna", "pl" => "Pokaż Reyna", _ => "Показати Reyna" };
@@ -1716,6 +1756,9 @@ pub fn run() {
             paths_exist,
             media_probe,
             media_thumb,
+            clear_thumbs_all,
+            clear_thumbs_paths,
+            prune_thumbs,
             default_snapshot_dir,
             app_version,
             open_in_explorer,

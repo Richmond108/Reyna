@@ -6,7 +6,7 @@ set of FFmpeg-based media tools, and optional on-device transcription with
 whisper.cpp. The interface is built with Tauri 2 (Rust + WebView2) and plain
 HTML/CSS/JavaScript.
 
-Version 0.1.38 (Alpha) · Windows x64
+Version 0.1.39 (Alpha) · Windows x64
 
 ## Screenshots
 

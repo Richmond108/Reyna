@@ -310,7 +310,6 @@ namespace ReynaSetup
         bool updateMode = false;
         string installDir;
         double progress = 0;
-        double animAngle = 0;
         string errorDetail = "";
         bool caretOn = true;
         List<Hit> hits = new List<Hit>();
@@ -355,7 +354,7 @@ namespace ReynaSetup
 
             animTimer = new Timer();
             animTimer.Interval = 40;
-            animTimer.Tick += delegate { if (page == Page.Progress && installing) { progress += 0.85; if (progress > 90) progress = 90; animAngle += 9; if (animAngle >= 360) animAngle -= 360; Invalidate(); } };
+            animTimer.Tick += delegate { if (page == Page.Progress && installing) { progress += 0.85; if (progress > 90) progress = 90; Invalidate(); } };
             caretTimer = new Timer();
             caretTimer.Interval = 500;
             caretTimer.Tick += delegate { caretOn = !caretOn; if (page == Page.Language && searchFocused) Invalidate(); };
@@ -643,10 +642,6 @@ namespace ReynaSetup
         void DrawIconRing(Graphics g, float x, float y, float size)
         {
             if (Data.AppIcon != null) g.DrawImage(Data.AppIcon, x, y, size, size);
-            if (installing)
-            {
-                using (Pen p = new Pen(Draw.Violet, 2.2f)) { p.StartCap = LineCap.Round; p.EndCap = LineCap.Round; g.DrawArc(p, x - 10, y - 10, size + 20, size + 20, (float)animAngle, 100f); }
-            }
         }
 
         void DrawFinish(Graphics g)
@@ -846,7 +841,6 @@ namespace ReynaSetup
             page = Page.Progress;
             progress = 2;
             installing = true;
-            animAngle = 0;
             installResultCode = "";
             Invalidate();
             animTimer.Start();
@@ -898,7 +892,6 @@ namespace ReynaSetup
             updateMode = true;
             progress = 2;
             installing = true;
-            animAngle = 0;
             installResultCode = "";
             Invalidate();
             animTimer.Start();
