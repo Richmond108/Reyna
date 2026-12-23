@@ -295,8 +295,12 @@
           <button class="mini-glass" id="miniClose" type="button" data-i18n-title="close" title="Close" data-i18n-aria="close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
         </div>
         <div class="mini-dock">
-          <div class="mini-seek" id="miniSeek" role="slider" data-i18n-aria="seek" aria-label="Seek" tabindex="0">
-            <div class="mini-rail"><div class="mini-played" id="miniPlayed"></div><div class="mini-ticks" id="miniTicks"></div><div class="mini-thumb" id="miniThumb"></div></div>
+          <div class="mini-timeline">
+            <span class="mini-time" id="miniTimePos">0:00</span>
+            <div class="mini-seek" id="miniSeek" role="slider" data-i18n-aria="seek" aria-label="Seek" tabindex="0">
+              <div class="mini-rail"><div class="mini-played" id="miniPlayed"></div><div class="mini-ticks" id="miniTicks"></div><div class="mini-thumb" id="miniThumb"></div></div>
+            </div>
+            <span class="mini-time" id="miniTimeDur">0:00</span>
           </div>
           <div class="mini-row">
             <div class="mini-cluster mini-left">
@@ -312,6 +316,7 @@
             </div>
             <div class="mini-cluster mini-right">
               <button class="mini-btn sm" id="miniSnap" type="button" data-i18n-title="snapshot" title="Snapshot" data-i18n-aria="snapshot" aria-label="Snapshot"><svg class="ic"><use href="#i-camera"/></svg></button>
+              <button class="mini-btn sm" id="miniSettings" type="button" data-i18n-title="settings" title="Settings" data-i18n-aria="settings" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
               <button class="mini-btn sm" id="miniExpand" type="button" data-i18n-title="restore_window" title="Restore window" data-i18n-aria="restore_window" aria-label="Restore window"><svg class="ic"><use href="#i-fullscreen"/></svg></button>
             </div>
           </div>

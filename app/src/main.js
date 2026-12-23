@@ -131,7 +131,7 @@
       toolbar_label: 'Control board', live_preview: 'Live preview', preset_label: 'Preset',
       preset_default: 'Default', preset_minimal: 'Minimal', preset_compact: 'Compact', preset_custom: 'Custom',
       customize_toolbar: 'Customize board', control_style_label: 'Control style',
-      ct_title: 'Customize toolbar', ct_saves_cap: 'Saves as your Custom preset. Default stays unchanged.',
+      ct_title: 'Customize toolbar', ct_saves_cap: 'Saved as your Custom preset.',
       ct_live_preview: 'Live preview', ct_ref_width: 'Preview width 1280 px',
       ct_left_cluster: 'Left cluster', ct_center_cluster: 'Middle', ct_right_cluster: 'Right cluster', ct_drag_reorder: 'Drag to reorder',
       ct_center_locked: 'Center, locked', ct_locked_every: 'Locked in every preset',
@@ -312,7 +312,7 @@
       toolbar_label: 'Дошка управління', live_preview: 'Живий перегляд', preset_label: 'Набір',
       preset_default: 'Стандартний', preset_minimal: 'Мінімальний', preset_compact: 'Компактний', preset_custom: 'Власний',
       customize_toolbar: 'Настроїти дошку', control_style_label: 'Стиль управління',
-      ct_title: 'Настроїти дошку', ct_saves_cap: 'Зберігається як ваш власний набір. Стандартний не змінюється.',
+      ct_title: 'Настроїти дошку', ct_saves_cap: 'Зберігається як ваш набір.',
       ct_live_preview: 'Живий перегляд', ct_ref_width: 'Ширина перегляду 1280 px',
       ct_left_cluster: 'Лівий кластер', ct_right_cluster: 'Правий кластер', ct_drag_reorder: 'Перетягніть для порядку',
       ct_center_locked: 'Середина, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
@@ -629,7 +629,7 @@
     toolbar_label: 'Дошка управління', live_preview: 'Живий перегляд', preset_label: 'Набір',
     preset_default: 'Звичайний', preset_minimal: 'Найменший', preset_compact: 'Стиснений', preset_custom: 'Свій',
     customize_toolbar: 'Настроїти дошку', control_style_label: 'Стиль управління',
-    ct_title: 'Настроїти дошку', ct_saves_cap: 'Зберігається як ваш свій набір. Звичайний не змінюється.',
+    ct_title: 'Настроїти дошку', ct_saves_cap: 'Зберігається як ваш набір.',
     ct_live_preview: 'Живий перегляд', ct_ref_width: 'Ширина перегляду 1280 px',
     ct_left_cluster: 'Лівий бік', ct_center_cluster: 'Середина', ct_right_cluster: 'Правий бік', ct_drag_reorder: 'Перетягніть, щоб змінити порядок',
     ct_center_locked: 'Середина, заблоковано', ct_locked_every: 'Заблоковано в усіх наборах',
@@ -1063,7 +1063,7 @@
   "customize_toolbar": "Dostosuj panel",
   "control_style_label": "Styl sterowania",
   "ct_title": "Dostosuj pasek narzędzi",
-  "ct_saves_cap": "Zapisuje jako Twój zestaw Własny. Domyślny pozostaje bez zmian.",
+  "ct_saves_cap": "Zapisuje jako Twój zestaw Własny.",
   "ct_live_preview": "Podgląd na żywo",
   "ct_ref_width": "Szerokość podglądu 1280 px",
   "ct_left_cluster": "Lewa grupa",
@@ -1773,7 +1773,7 @@
       "customize_toolbar": "Sesuaikan panel",
       "control_style_label": "Gaya kontrol",
       "ct_title": "Sesuaikan bilah alat",
-      "ct_saves_cap": "Disimpan sebagai preset Kustom Anda. Bawaan tetap tidak berubah.",
+      "ct_saves_cap": "Disimpan sebagai preset Kustom Anda.",
       "ct_live_preview": "Pratinjau langsung",
       "ct_ref_width": "Lebar pratinjau 1280 px",
       "ct_left_cluster": "Grup kiri",
@@ -2395,7 +2395,7 @@
       "customize_toolbar": "Leiste anpassen",
       "control_style_label": "Steuerungsstil",
       "ct_title": "Steuerungsleiste anpassen",
-      "ct_saves_cap": "Wird als deine benutzerdefinierte Vorlage gespeichert. Standard bleibt unverändert.",
+      "ct_saves_cap": "Wird als deine benutzerdefinierte Vorlage gespeichert.",
       "ct_live_preview": "Live-Vorschau",
       "ct_ref_width": "Vorschaubreite 1280 px",
       "ct_left_cluster": "Linke Gruppe",
@@ -3024,7 +3024,7 @@
       "customize_toolbar": "Personalizar panel",
       "control_style_label": "Estilo de controles",
       "ct_title": "Personalizar barra de herramientas",
-      "ct_saves_cap": "Se guarda como tu preajuste Personalizado. El predeterminado no cambia.",
+      "ct_saves_cap": "Se guarda como tu preajuste Personalizado.",
       "ct_live_preview": "Vista previa en directo",
       "ct_ref_width": "Ancho de vista previa 1280 px",
       "ct_left_cluster": "Grupo izquierdo",
@@ -3663,7 +3663,7 @@
       "customize_toolbar": "Personnaliser le panneau",
       "control_style_label": "Style des contrôles",
       "ct_title": "Personnaliser la barre d’outils",
-      "ct_saves_cap": "Enregistré comme votre préréglage Personnalisé. Le préréglage par défaut reste inchangé.",
+      "ct_saves_cap": "Enregistré comme votre préréglage Personnalisé.",
       "ct_live_preview": "Aperçu en direct",
       "ct_ref_width": "Largeur de l’aperçu 1280 px",
       "ct_left_cluster": "Groupe de gauche",
@@ -4299,7 +4299,7 @@
       "customize_toolbar": "Personalizza pannello",
       "control_style_label": "Stile dei controlli",
       "ct_title": "Personalizza pannello dei controlli",
-      "ct_saves_cap": "Salva come preimpostazione Personalizzato. Predefinito resta invariato.",
+      "ct_saves_cap": "Salva come preimpostazione Personalizzato.",
       "ct_live_preview": "Anteprima dal vivo",
       "ct_ref_width": "Larghezza anteprima 1280 px",
       "ct_left_cluster": "Gruppo sinistro",
@@ -4935,7 +4935,7 @@
       "customize_toolbar": "Personalizar painel",
       "control_style_label": "Estilo dos controles",
       "ct_title": "Personalizar barra de ferramentas",
-      "ct_saves_cap": "Salvo como sua predefinição Personalizado. A predefinição Padrão permanece inalterada.",
+      "ct_saves_cap": "Salvo como sua predefinição Personalizado.",
       "ct_live_preview": "Pré-visualização ao vivo",
       "ct_ref_width": "Largura da pré-visualização: 1280 px",
       "ct_left_cluster": "Grupo esquerdo",
@@ -5571,7 +5571,7 @@
       "customize_toolbar": "Paneli özelleştir",
       "control_style_label": "Kontrol stili",
       "ct_title": "Araç çubuğunu özelleştir",
-      "ct_saves_cap": "Özel ön ayarınız olarak kaydedilir. Varsayılan değişmez.",
+      "ct_saves_cap": "Özel ön ayarınız olarak kaydedilir.",
       "ct_live_preview": "Canlı önizleme",
       "ct_ref_width": "Önizleme genişliği 1280 px",
       "ct_left_cluster": "Sol grup",
@@ -6200,7 +6200,7 @@
       "customize_toolbar": "패널 사용자 지정",
       "control_style_label": "컨트롤 스타일",
       "ct_title": "툴바 사용자 지정",
-      "ct_saves_cap": "사용자 지정 프리셋으로 저장됩니다. 기본 프리셋은 변경되지 않습니다.",
+      "ct_saves_cap": "사용자 지정 프리셋으로 저장됩니다.",
       "ct_live_preview": "실시간 미리보기",
       "ct_ref_width": "미리보기 너비 1280 px",
       "ct_left_cluster": "왼쪽 그룹",
@@ -8063,7 +8063,7 @@
       "customize_toolbar": "Paneel aanpassen",
       "control_style_label": "Bedieningsstijl",
       "ct_title": "Werkbalk aanpassen",
-      "ct_saves_cap": "Wordt opgeslagen als je voorinstelling Aangepast. Standaard blijft ongewijzigd.",
+      "ct_saves_cap": "Wordt opgeslagen als je voorinstelling Aangepast.",
       "ct_live_preview": "Livevoorbeeld",
       "ct_ref_width": "Voorbeeldbreedte 1280 px",
       "ct_left_cluster": "Linkergroep",
@@ -8694,7 +8694,7 @@
       "customize_toolbar": "Personalizar painel",
       "control_style_label": "Estilo dos controlos",
       "ct_title": "Personalizar barra de ferramentas",
-      "ct_saves_cap": "Guardado como a sua predefinição Personalizado. A predefinição Predefinido mantém-se inalterada.",
+      "ct_saves_cap": "Guardado como a sua predefinição Personalizado.",
       "ct_live_preview": "Pré-visualização em direto",
       "ct_ref_width": "Largura da pré-visualização: 1280 px",
       "ct_left_cluster": "Grupo esquerdo",
@@ -9330,7 +9330,7 @@
       "customize_toolbar": "Anpassa panelen",
       "control_style_label": "Kontrollstil",
       "ct_title": "Anpassa verktygsfältet",
-      "ct_saves_cap": "Sparas som din anpassade förinställning. Standard ändras inte.",
+      "ct_saves_cap": "Sparas som din anpassade förinställning.",
       "ct_live_preview": "Live-förhandsvisning",
       "ct_ref_width": "Förhandsvisningens bredd 1280 px",
       "ct_left_cluster": "Vänster grupp",
@@ -9959,7 +9959,7 @@
       "customize_toolbar": "Tilpass panelet",
       "control_style_label": "Kontrollstil",
       "ct_title": "Tilpass verktøylinjen",
-      "ct_saves_cap": "Lagres som din egendefinerte forhåndsinnstilling. Standard forblir uendret.",
+      "ct_saves_cap": "Lagres som din egendefinerte forhåndsinnstilling.",
       "ct_live_preview": "Sanntidsforhåndsvisning",
       "ct_ref_width": "Forhåndsvisningsbredde 1280 px",
       "ct_left_cluster": "Venstre gruppe",
@@ -10590,7 +10590,7 @@
       "customize_toolbar": "Tilpas panel",
       "control_style_label": "Betjeningsstil",
       "ct_title": "Tilpas værktøjslinje",
-      "ct_saves_cap": "Gemmes som din brugerdefinerede forudindstilling. Standard ændres ikke.",
+      "ct_saves_cap": "Gemmes som din brugerdefinerede forudindstilling.",
       "ct_live_preview": "Live forhåndsvisning",
       "ct_ref_width": "Forhåndsvisningsbredde 1280 px",
       "ct_left_cluster": "Venstre gruppe",
@@ -11219,7 +11219,7 @@
       "customize_toolbar": "Mukauta paneelia",
       "control_style_label": "Ohjaustyyli",
       "ct_title": "Mukauta työkalupalkkia",
-      "ct_saves_cap": "Tallentuu omaan Mukautettu-esiasetukseesi. Oletus pysyy ennallaan.",
+      "ct_saves_cap": "Tallentuu omaan Mukautettu-esiasetukseesi.",
       "ct_live_preview": "Live-esikatselu",
       "ct_ref_width": "Esikatselun leveys 1280 px",
       "ct_left_cluster": "Vasen ryhmä",
@@ -11848,7 +11848,7 @@
       "customize_toolbar": "Upravit panel",
       "control_style_label": "Styl ovládání",
       "ct_title": "Upravit lištu nástrojů",
-      "ct_saves_cap": "Uloží se jako vaše předvolba Vlastní. Výchozí zůstane beze změny.",
+      "ct_saves_cap": "Uloží se jako vaše předvolba Vlastní.",
       "ct_live_preview": "Živý náhled",
       "ct_ref_width": "Šířka náhledu 1280 px",
       "ct_left_cluster": "Levá skupina",
@@ -12491,7 +12491,7 @@
       "customize_toolbar": "Personalizează panoul",
       "control_style_label": "Stil comenzi",
       "ct_title": "Personalizează bara de instrumente",
-      "ct_saves_cap": "Se salvează ca presetarea Personalizat. Implicit rămâne neschimbat.",
+      "ct_saves_cap": "Se salvează ca presetarea Personalizat.",
       "ct_live_preview": "Previzualizare live",
       "ct_ref_width": "Lățime previzualizare 1280 px",
       "ct_left_cluster": "Grupul din stânga",
@@ -13127,7 +13127,7 @@
       "customize_toolbar": "Panel testreszabása",
       "control_style_label": "Vezérlők stílusa",
       "ct_title": "Eszköztár testreszabása",
-      "ct_saves_cap": "Egyéni előbeállításként menti. Az alapértelmezett változatlan marad.",
+      "ct_saves_cap": "Egyéni előbeállításként menti.",
       "ct_live_preview": "Élő előnézet",
       "ct_ref_width": "Előnézet szélessége 1280 px",
       "ct_left_cluster": "Bal csoport",
@@ -13758,7 +13758,7 @@
       "customize_toolbar": "Προσαρμογή πίνακα",
       "control_style_label": "Στυλ στοιχείων ελέγχου",
       "ct_title": "Προσαρμογή γραμμής εργαλείων",
-      "ct_saves_cap": "Αποθηκεύεται ως δική σας προσαρμοσμένη προρύθμιση. Η προεπιλογή παραμένει ίδια.",
+      "ct_saves_cap": "Αποθηκεύεται ως δική σας προσαρμοσμένη προρύθμιση.",
       "ct_live_preview": "Ζωντανή προεπισκόπηση",
       "ct_ref_width": "Πλάτος προεπισκόπησης 1280 px",
       "ct_left_cluster": "Αριστερή ομάδα",
@@ -14393,7 +14393,7 @@
       "customize_toolbar": "Paneli fərdiləşdir",
       "control_style_label": "İdarəetmə üslubu",
       "ct_title": "İdarəetmə panelini fərdiləşdir",
-      "ct_saves_cap": "Fərdi seçiminiz kimi yadda saxlanılır. Standart dəyişməz qalır.",
+      "ct_saves_cap": "Fərdi seçiminiz kimi yadda saxlanılır.",
       "ct_live_preview": "Canlı önizləmə",
       "ct_ref_width": "Önizləmə eni 1280 px",
       "ct_left_cluster": "Sol qrup",
@@ -15018,7 +15018,7 @@
       "customize_toolbar": "Sesuaikan papan",
       "control_style_label": "Gaya kawalan",
       "ct_title": "Sesuaikan bar alat",
-      "ct_saves_cap": "Disimpan sebagai pratetap Tersuai anda. Lalai kekal tidak berubah.",
+      "ct_saves_cap": "Disimpan sebagai pratetap Tersuai anda.",
       "ct_live_preview": "Pratonton langsung",
       "ct_ref_width": "Lebar pratonton 1280 px",
       "ct_left_cluster": "Kelompok kiri",
@@ -15640,7 +15640,7 @@
       "customize_toolbar": "Addasu'r bwrdd",
       "control_style_label": "Arddull rheoli",
       "ct_title": "Addasu'r bar offer",
-      "ct_saves_cap": "Yn cadw fel eich rhagosodiad Personol. Mae Rhagosodedig yn aros yr un fath.",
+      "ct_saves_cap": "Yn cadw fel eich rhagosodiad Personol.",
       "ct_live_preview": "Rhagolwg byw",
       "ct_ref_width": "Lled y rhagolwg 1280 px",
       "ct_left_cluster": "Clwstwr chwith",
@@ -16297,7 +16297,7 @@
       "customize_toolbar": "Kohanda paneeli",
       "control_style_label": "Juhtimisstiil",
       "ct_title": "Kohanda tööriistariba",
-      "ct_saves_cap": "Salvestatakse sinu kohandatud eelseadena. Vaikimisi jääb muutmata.",
+      "ct_saves_cap": "Salvestatakse sinu kohandatud eelseadena.",
       "ct_live_preview": "Reaalajas eelvaade",
       "ct_ref_width": "Eelvaate laius 1280 px",
       "ct_left_cluster": "Vasak rühm",
@@ -16926,7 +16926,7 @@
       "customize_toolbar": "I-customize ang board",
       "control_style_label": "Estilo ng kontrol",
       "ct_title": "I-customize ang toolbar",
-      "ct_saves_cap": "Ise-save bilang iyong Pasadya na preset. Hindi magbabago ang Karaniwan.",
+      "ct_saves_cap": "Ise-save bilang iyong Pasadya na preset.",
       "ct_live_preview": "Live na preview",
       "ct_ref_width": "Lapad ng preview 1280 px",
       "ct_left_cluster": "Kaliwang grupo",
@@ -17555,7 +17555,7 @@
       "customize_toolbar": "Saincheap an painéal",
       "control_style_label": "Stíl na rialtán",
       "ct_title": "Saincheap an tslat uirlisí",
-      "ct_saves_cap": "Sábháiltear é mar do réamhshocrú Saincheaptha. Fanann an ceann Caighdeánach gan athrú.",
+      "ct_saves_cap": "Sábháiltear é mar do réamhshocrú Saincheaptha.",
       "ct_live_preview": "Réamhamharc beo",
       "ct_ref_width": "Leithead réamhamhairc 1280 px",
       "ct_left_cluster": "Grúpa clé",
@@ -18213,7 +18213,7 @@
       "customize_toolbar": "Gnàthaich am bòrd",
       "control_style_label": "Stoidhle nan smachdan",
       "ct_title": "Gnàthaich am bàr-inneal",
-      "ct_saves_cap": "Sàbhalaidh e mar an ro-shuidheachadh Gnàthaichte agad. Chan atharraich am Bun-roghainn.",
+      "ct_saves_cap": "Sàbhalaidh e mar an ro-shuidheachadh Gnàthaichte agad.",
       "ct_live_preview": "Ro-shealladh beò",
       "ct_ref_width": "Leud an ro-sheallaidh 1280 px",
       "ct_left_cluster": "Buidheann chlì",
@@ -18848,7 +18848,7 @@
       "customize_toolbar": "Prilagodi ploču",
       "control_style_label": "Stil kontrola",
       "ct_title": "Prilagodi alatnu traku",
-      "ct_saves_cap": "Sprema se kao vaš predložak Prilagođeni. Zadani ostaje nepromijenjen.",
+      "ct_saves_cap": "Sprema se kao vaš predložak Prilagođeni.",
       "ct_live_preview": "Pregled uživo",
       "ct_ref_width": "Širina pregleda 1280 px",
       "ct_left_cluster": "Lijeva skupina",
@@ -19484,7 +19484,7 @@
       "customize_toolbar": "Sérsníða stjórnborð",
       "control_style_label": "Stíll stýringa",
       "ct_title": "Sérsníða stjórnborð",
-      "ct_saves_cap": "Vistast sem þitt sérsniðna forsnið. Sjálfgefið helst óbreytt.",
+      "ct_saves_cap": "Vistast sem þitt sérsniðna forsnið.",
       "ct_live_preview": "Lifandi forskoðun",
       "ct_ref_width": "Breidd forskoðunar 1280 px",
       "ct_left_cluster": "Vinstri hópur",
@@ -20119,7 +20119,7 @@
       "customize_toolbar": "Binafsisha bodi",
       "control_style_label": "Mtindo wa vidhibiti",
       "ct_title": "Binafsisha upau wa zana",
-      "ct_saves_cap": "Huhifadhiwa kama chaguo tayari lako la Kibinafsi. Chaguo-msingi hubaki bila kubadilika.",
+      "ct_saves_cap": "Huhifadhiwa kama chaguo tayari lako la Kibinafsi.",
       "ct_live_preview": "Onyesho la moja kwa moja",
       "ct_ref_width": "Upana wa onyesho 1280 px",
       "ct_left_cluster": "Kundi la kushoto",
@@ -20744,7 +20744,7 @@
       "customize_toolbar": "Panelê taybet bike",
       "control_style_label": "Şêwaza kontrolê",
       "ct_title": "Stûna kontrolê taybet bike",
-      "ct_saves_cap": "Wek pêşdiyara te ya Taybet tê tomarkirin. Standard neguherî dimîne.",
+      "ct_saves_cap": "Wek pêşdiyara te ya Taybet tê tomarkirin.",
       "ct_live_preview": "Pêşdîtina zindî",
       "ct_ref_width": "Firehiya pêşdîtinê 1280 px",
       "ct_left_cluster": "Komika çepê",
@@ -21373,7 +21373,7 @@
       "customize_toolbar": "Pielāgot paneli",
       "control_style_label": "Vadības stils",
       "ct_title": "Pielāgot rīkjoslu",
-      "ct_saves_cap": "Saglabā kā jūsu pielāgoto priekšiestatījumu. Noklusējums paliek nemainīgs.",
+      "ct_saves_cap": "Saglabā kā jūsu pielāgoto priekšiestatījumu.",
       "ct_live_preview": "Dzīvais priekšskatījums",
       "ct_ref_width": "Priekšskatījuma platums 1280 px",
       "ct_left_cluster": "Kreisā grupa",
@@ -22009,7 +22009,7 @@
       "customize_toolbar": "Tinkinti skydelį",
       "control_style_label": "Valdiklių stilius",
       "ct_title": "Tinkinti įrankių juostą",
-      "ct_saves_cap": "Išsaugoma kaip jūsų pasirinktinis šablonas. Numatytasis nekeičiamas.",
+      "ct_saves_cap": "Išsaugoma kaip jūsų pasirinktinis šablonas.",
       "ct_live_preview": "Tiesioginė peržiūra",
       "ct_ref_width": "Peržiūros plotis 1280 px",
       "ct_left_cluster": "Kairė grupė",
@@ -22666,7 +22666,7 @@
       "customize_toolbar": "Ippersonalizza l-panel",
       "control_style_label": "Stil tal-kontrolli",
       "ct_title": "Ippersonalizza l-panel tal-kontrolli",
-      "ct_saves_cap": "Jinħażen bħala l-preset Personalizzat tiegħek. Il-Predefinit jibqa' kif inhu.",
+      "ct_saves_cap": "Jinħażen bħala l-preset Personalizzat tiegħek.",
       "ct_live_preview": "Previżjoni ħajja",
       "ct_ref_width": "Wisa' tal-previżjoni 1280 px",
       "ct_left_cluster": "Grupp tax-xellug",
@@ -23306,7 +23306,7 @@
       "customize_toolbar": "Panelni sozlash",
       "control_style_label": "Boshqaruv uslubi",
       "ct_title": "Panelni sozlash",
-      "ct_saves_cap": "Shaxsiy andozangiz sifatida saqlanadi. Standart o‘zgarmaydi.",
+      "ct_saves_cap": "Shaxsiy andozangiz sifatida saqlanadi.",
       "ct_live_preview": "Jonli ko‘rinish",
       "ct_ref_width": "Ko‘rinish kengligi 1280 px",
       "ct_left_cluster": "Chap guruh",
@@ -23937,7 +23937,7 @@
       "customize_toolbar": "Paneli sazla",
       "control_style_label": "İdare stili",
       "ct_title": "İdare panelini sazla",
-      "ct_saves_cap": "Siziñ “Öz” taqımıñız olaraq saqlana. Standart deñişmey qala.",
+      "ct_saves_cap": "Siziñ “Öz” taqımıñız olaraq saqlana.",
       "ct_live_preview": "Canlı ögbaqış",
       "ct_ref_width": "Ögbaqış keñligi 1280 px",
       "ct_left_cluster": "Sol grup",
@@ -24584,7 +24584,7 @@
       "customize_toolbar": "Personalizo panelin",
       "control_style_label": "Stili i kontrollit",
       "ct_title": "Personalizo shiritin e veglave",
-      "ct_saves_cap": "Ruhet si paracaktimi juaj i personalizuar. Parazgjedhuri mbetet i pandryshuar.",
+      "ct_saves_cap": "Ruhet si paracaktimi juaj i personalizuar.",
       "ct_live_preview": "Pamje paraprake e drejtpërdrejtë",
       "ct_ref_width": "Gjerësia e pamjes paraprake 1280 px",
       "ct_left_cluster": "Grupi i majtë",
@@ -25213,7 +25213,7 @@
       "customize_toolbar": "Upraviť panel",
       "control_style_label": "Štýl ovládania",
       "ct_title": "Upraviť lištu nástrojov",
-      "ct_saves_cap": "Uloží sa ako vaša predvoľba Vlastná. Predvolená zostane nezmenená.",
+      "ct_saves_cap": "Uloží sa ako vaša predvoľba Vlastná.",
       "ct_live_preview": "Živý náhľad",
       "ct_ref_width": "Šírka náhľadu 1280 px",
       "ct_left_cluster": "Ľavá skupina",
@@ -25860,7 +25860,7 @@
       "customize_toolbar": "Prilagodi ploščo",
       "control_style_label": "Slog upravljanja",
       "ct_title": "Prilagodi orodno vrstico",
-      "ct_saves_cap": "Shrani se kot vaša prednastavitev Po meri. Privzeta ostane nespremenjena.",
+      "ct_saves_cap": "Shrani se kot vaša prednastavitev Po meri.",
       "ct_live_preview": "Predogled v živo",
       "ct_ref_width": "Širina predogleda 1280 px",
       "ct_left_cluster": "Leva skupina",
@@ -26503,7 +26503,7 @@
       "customize_toolbar": "Tùy chỉnh bảng",
       "control_style_label": "Kiểu điều khiển",
       "ct_title": "Tùy chỉnh thanh công cụ",
-      "ct_saves_cap": "Lưu thành mẫu Tùy chỉnh của bạn. Mẫu Mặc định không thay đổi.",
+      "ct_saves_cap": "Lưu thành mẫu Tùy chỉnh của bạn.",
       "ct_live_preview": "Xem trước trực tiếp",
       "ct_ref_width": "Chiều rộng xem trước 1280 px",
       "ct_left_cluster": "Cụm trái",
@@ -27134,7 +27134,7 @@
       "customize_toolbar": "Наладзіць панэль",
       "control_style_label": "Стыль кіравання",
       "ct_title": "Наладзіць панэль інструментаў",
-      "ct_saves_cap": "Захоўваецца як ваш набор «Свой». Прадвызначаны не змяняецца.",
+      "ct_saves_cap": "Захоўваецца як ваш набор «Свой».",
       "ct_live_preview": "Жывы прагляд",
       "ct_ref_width": "Шырыня прагляду 1280 px",
       "ct_left_cluster": "Левая група",
@@ -27769,7 +27769,7 @@
       "customize_toolbar": "Персонализирайте панела",
       "control_style_label": "Стил на управление",
       "ct_title": "Персонализиране на панела",
-      "ct_saves_cap": "Запазва се като вашия персонализиран шаблон. Шаблонът по подразбиране остава непроменен.",
+      "ct_saves_cap": "Запазва се като вашия персонализиран шаблон.",
       "ct_live_preview": "Преглед на живо",
       "ct_ref_width": "Ширина на прегледа 1280 px",
       "ct_left_cluster": "Лява група",
@@ -28400,7 +28400,7 @@
       "customize_toolbar": "Панелди ыңгайлаштыруу",
       "control_style_label": "Башкаруу стили",
       "ct_title": "Башкаруу панелин ыңгайлаштыруу",
-      "ct_saves_cap": "Жеке калыбыңыз катары сакталат. Демейки өзгөрбөйт.",
+      "ct_saves_cap": "Жеке калыбыңыз катары сакталат.",
       "ct_live_preview": "Жандуу көрүнүш",
       "ct_ref_width": "Көрүнүш туурасы 1280 px",
       "ct_left_cluster": "Сол топ",
@@ -29035,7 +29035,7 @@
       "customize_toolbar": "Панельді теңшеу",
       "control_style_label": "Басқару стилі",
       "ct_title": "Панельді теңшеу",
-      "ct_saves_cap": "Жеке үлгі ретінде сақталады. Әдепкі өзгермейді.",
+      "ct_saves_cap": "Жеке үлгі ретінде сақталады.",
       "ct_live_preview": "Тікелей алдын ала қарау",
       "ct_ref_width": "Қарау ені 1280 px",
       "ct_left_cluster": "Сол жақ топ",
@@ -29660,7 +29660,7 @@
       "customize_toolbar": "Прилагоди табла",
       "control_style_label": "Стил на контролите",
       "ct_title": "Прилагоди лента со алатки",
-      "ct_saves_cap": "Се зачувува како вашиот комплет Прилагодено. Стандардното останува непроменето.",
+      "ct_saves_cap": "Се зачувува како вашиот комплет Прилагодено.",
       "ct_live_preview": "Приказ во живо",
       "ct_ref_width": "Ширина на приказот 1280 px",
       "ct_left_cluster": "Лева група",
@@ -30291,7 +30291,7 @@
       "customize_toolbar": "პანელის მორგება",
       "control_style_label": "მართვის სტილი",
       "ct_title": "ხელსაწყოთა ზოლის მორგება",
-      "ct_saves_cap": "ინახება როგორც თქვენი მორგებული პრესეტი. ნაგულისხმევი უცვლელი რჩება.",
+      "ct_saves_cap": "ინახება როგორც თქვენი მორგებული პრესეტი.",
       "ct_live_preview": "ცოცხალი გადახედვა",
       "ct_ref_width": "გადახედვის სიგანე 1280 px",
       "ct_left_cluster": "მარცხენა ჯგუფი",
@@ -32807,7 +32807,7 @@
       "customize_toolbar": "பலகையைத் தனிப்பயனாக்கு",
       "control_style_label": "கட்டுப்பாட்டு பாணி",
       "ct_title": "கருவிப்பட்டியைத் தனிப்பயனாக்கு",
-      "ct_saves_cap": "உங்கள் தனிப்பயன் முன்னமைப்பாகச் சேமிக்கும். இயல்பானது மாறாது.",
+      "ct_saves_cap": "உங்கள் தனிப்பயன் முன்னமைப்பாகச் சேமிக்கும்.",
       "ct_live_preview": "நேரடி முன்னோட்டம்",
       "ct_ref_width": "முன்னோட்ட அகலம் 1280 px",
       "ct_left_cluster": "இடது தொகுதி",
@@ -33436,7 +33436,7 @@
       "customize_toolbar": "బోర్డును అనుకూలీకరించండి",
       "control_style_label": "నియంత్రణ శైలి",
       "ct_title": "టూల్బార్ను అనుకూలీకరించండి",
-      "ct_saves_cap": "మీ కస్టమ్ ప్రీసెట్గా సేవ్ అవుతుంది. డిఫాల్ట్ మారదు.",
+      "ct_saves_cap": "మీ కస్టమ్ ప్రీసెట్గా సేవ్ అవుతుంది.",
       "ct_live_preview": "లైవ్ ప్రివ్యూ",
       "ct_ref_width": "ప్రివ్యూ వెడల్పు 1280 px",
       "ct_left_cluster": "ఎడమ సమూహం",
@@ -35312,7 +35312,7 @@
       "customize_toolbar": "تخصيص اللوحة",
       "control_style_label": "نمط التحكم",
       "ct_title": "تخصيص شريط الأدوات",
-      "ct_saves_cap": "يُحفظ كإعدادك المخصص. يبقى الافتراضي دون تغيير.",
+      "ct_saves_cap": "يُحفظ كإعدادك المخصص.",
       "ct_live_preview": "معاينة مباشرة",
       "ct_ref_width": "عرض المعاينة 1280 بكسل",
       "ct_left_cluster": "المجموعة اليسرى",
@@ -35975,7 +35975,7 @@
       "customize_toolbar": "התאם את לוח השליטה",
       "control_style_label": "סגנון שליטה",
       "ct_title": "התאמת סרגל הכלים",
-      "ct_saves_cap": "נשמר כתבנית ״מותאם אישית״ שלך. ברירת המחדל נשארת ללא שינוי.",
+      "ct_saves_cap": "נשמר כתבנית ״מותאם אישית״ שלך.",
       "ct_live_preview": "תצוגה מקדימה חיה",
       "ct_ref_width": "רוחב התצוגה המקדימה 1280 px",
       "ct_left_cluster": "אשכול שמאל",
@@ -37234,7 +37234,7 @@
       "customize_toolbar": "سفارشی‌سازی نوار",
       "control_style_label": "سبک کنترل‌ها",
       "ct_title": "سفارشی‌سازی نوار ابزار",
-      "ct_saves_cap": "به‌عنوان پیش‌تنظیم سفارشی شما ذخیره می‌شود. پیش‌فرض بدون تغییر می‌ماند.",
+      "ct_saves_cap": "به‌عنوان پیش‌تنظیم سفارشی شما ذخیره می‌شود.",
       "ct_live_preview": "پیش‌نمایش زنده",
       "ct_ref_width": "عرض پیش‌نمایش 1280 پیکسل",
       "ct_left_cluster": "گروه چپ",
@@ -37738,7 +37738,9 @@
 
   Object.assign(I18N.en, {"about_version":"0.1.36","whats_sub":"Reyna 0.1.36","whats_date":"v0.1.36 · 22 December 2026","wn_player":"Installer and themes","wn_p1":"The Windows setup and update screens now have a custom dark UI in 60 languages with flags, search, and the language taken from Windows. The update screen follows the current theme and language of the app.","wn_p2":"Gold and Cloudberry backgrounds are rebuilt from the Crimson palette by changing only the hue, keeping the same saturation and lightness on Home, Settings, setup, and update screens.","wn_p3":"Reyna starts cleanly: the window waits until settings, theme, and content are loaded, then appears complete without flashing, and visible thumbnails load before the window shows.","wn_subtitles":"Player and files","wn_s1":"Mini player now locks to the active video aspect ratio and opens at a size that fits the video without black bars.","wn_s2":"YouTube links prefer HLS H.264 streams up to 1080p, so seeking keeps both the picture and the sound.","wn_s3":"The separate resume notice is removed; Continue Watching still resumes from the saved time.","wn_settings":"Release and files","wn_f1":"Version 0.1.36 is published on the public release feed for the built-in updater.","wn_f2":"The installed app folder now uses capitalized names Reyna.exe and Uninstall.exe, and the uninstaller icon carries a red prohibition mark.","wn_f3":"What's New text is translated for all 60 interface languages."});
   Object.assign(I18N.uk, {"about_version":"0.1.36","whats_sub":"Reyna 0.1.36","whats_date":"v0.1.36 · 22 грудня 2026","wn_player":"Інсталятор і теми","wn_p1":"Вікна встановлення й оновлення Windows тепер мають власний темний інтерфейс 60 мовами з прапорцями, пошуком і мовою з Windows. Екран оновлення бере поточну тему й мову застосунку.","wn_p2":"Золоте й морошкове тло перебудоване з палітри Багряного: змінено лише відтінок, а насиченість і світлість лишилися такі самі на Головній, у Настройках, в інсталяторі й на екрані оновлення.","wn_p3":"Рейна тепер запускається чисто: вікно чекає, поки завантажуються настройки, тема й вміст, а потім з'являється одразу цілим, без порожнього блимання; видимі мініатюри завантажуються ще до показу вікна.","wn_subtitles":"Плеєр і файли","wn_s1":"Малограй тепер тримає пропорцію поточного відео: відкривається під його форму й не дає чорних смуг під час зміни розміру.","wn_s2":"Посилання YouTube віддають перевагу HLS H.264 до 1080p, тож перемотування зберігає зображення й звук.","wn_s3":"Окреме повідомлення про продовження прибрано; «Продовжити перегляд» так само відтворює зі збереженого часу.","wn_settings":"Випуск і файли","wn_f1":"Версія 0.1.36 опублікована в публічній стрічці оновлень для вбудованого оновлювача.","wn_f2":"Тека встановлення тепер має назви Reyna.exe й Uninstall.exe з великої літери, а іконка видалення отримала червону заборону.","wn_f3":"Текст «Що нового» оновлено всіма 60 мовами інтерфейсу."});
-  Object.assign(I18N.pl, {"about_version":"0.1.36","whats_sub":"Reyna 0.1.36","whats_date":"v0.1.36 · 22 grudnia 2026","wn_player":"Instalator i motywy","wn_p1":"Okna instalacji i aktualizacji Windows mają teraz własny ciemny interfejs w 60 językach z flagami, wyszukiwaniem i językiem pobranym z Windows. Ekran aktualizacji korzysta z bieżącego motywu i języka aplikacji.","wn_p2":"Tła motywów Złoty i Malina arktyczna są zbudowane z palety Szkarłatnego przez zmianę tylko odcienia, z tym samym nasyceniem i jasnością na stronie głównej, w ustawieniach, instalatorze i ekranie aktualizacji.","wn_p3":"Reyna uruchamia się czysto: okno czeka na wczytanie ustawień, motywu i treści, a potem pokazuje się od razu w całości, bez pustego mignięcia; widoczne miniatury ładują się jeszcze przed pokazaniem okna.","wn_subtitles":"Odtwarzacz i pliki","wn_s1":"Mały odtwarzacz trzyma proporcje bieżącego wideo: otwiera się w jego kształcie i nie zostawia czarnych pasów przy zmianie rozmiaru.","wn_s2":"Linki YouTube preferują strumienie HLS H.264 do 1080p, więc przewijanie zachowuje obraz i dźwięk.","wn_s3":"Osobne powiadomienie o wznowieniu zostało usunięte; Kontynuuj oglądanie nadal wznawia od zapisanego czasu.","wn_settings":"Wydanie i pliki","wn_f1":"Wersja 0.1.36 jest opublikowana w publicznym kanale wydań dla wbudowanego aktualizatora.","wn_f2":"Folder instalacji używa teraz nazw Reyna.exe i Uninstall.exe wielkimi literami, a ikona deinstalatora ma czerwony znak zakazu.","wn_f3":"Tekst Co nowego jest przetłumaczony na wszystkie 60 języków interfejsu."});
+  Object.assign(I18N.en, {"about_version":"0.1.37","whats_sub":"Reyna 0.1.37","whats_date":"v0.1.37 · 23 December 2026","wn_player":"Player and toolbar","wn_p1":"Toolbar buttons now fit in one row.","wn_p2":"The toolbar preview scrolls each block separately.","wn_p3":"The mini player shows time beside the seek line.","wn_subtitles":"Queue and home","wn_s1":"Queue search fits all languages.","wn_s2":"The queue panel is wider, and its menu opens from the time label.","wn_s3":"Home cards can be dragged into the queue.","wn_settings":"Settings and fixes","wn_f1":"The toolbar editor caption is shorter in every language.","wn_f2":"The Settings window updates toolbar scrolling when resized.","wn_f3":"This build installs version 0.1.37."});
+  Object.assign(I18N.uk, {"about_version":"0.1.37","whats_sub":"Reyna 0.1.37","whats_date":"v0.1.37 · 23 грудня 2026","wn_player":"Плеєр і дошка","wn_p1":"Кнопки дошки тепер в один ряд.","wn_p2":"Перегляд дошки гортає кожен блок окремо.","wn_p3":"Малограй показує час біля лінії перемотування.","wn_subtitles":"Черга й Головна","wn_s1":"Пошук у череді вміщається в усіх мовах.","wn_s2":"Панель череду ширша, меню відкривається з часу.","wn_s3":"Картки Головної перетягуються в черед.","wn_settings":"Налаштування й виправлення","wn_f1":"Підпис у Настроїти дошку коротший в усіх мовах.","wn_f2":"Вікно Налаштувань оновлює прокрутку дошки після зміни розміру.","wn_f3":"Ця збірка ставить версію 0.1.37."});
+  Object.assign(I18N.pl, {"about_version":"0.1.37","whats_sub":"Reyna 0.1.37","whats_date":"v0.1.37 · 23 grudnia 2026","wn_player":"Odtwarzacz i pasek","wn_p1":"Przyciski paska mieszczą się teraz w jednym rzędzie.","wn_p2":"Podgląd paska przewija każdy blok osobno.","wn_p3":"Mini odtwarzacz pokazuje czas przy linii przewijania.","wn_subtitles":"Kolejka i strona główna","wn_s1":"Wyszukiwanie kolejki mieści się we wszystkich językach.","wn_s2":"Panel kolejki jest szerszy, a menu otwiera się z etykiety czasu.","wn_s3":"Karty strony głównej można przeciągać do kolejki.","wn_settings":"Ustawienia i poprawki","wn_f1":"Podpis w edytorze paska jest krótszy we wszystkich językach.","wn_f2":"Okno ustawień aktualizuje przewijanie paska po zmianie rozmiaru.","wn_f3":"Ta kompilacja instaluje wersję 0.1.37."});
 
   Object.assign(I18N.en, { style_glass: 'Glass', style_glass_d2: 'Dark glass plates', clear_video_confirm: 'Clear video? Files on disk are not touched.', clear_music_confirm: 'Clear music? Files on disk are not touched.' });
   Object.assign(I18N.uk, { style_glass: 'Скло', style_glass_d2: 'Темні скляні плитки', clear_video_confirm: 'Очистити відео? Файли на диску не зміняться.', clear_music_confirm: 'Очистити музику? Файли на диску не зміняться.' });
@@ -38931,7 +38933,7 @@
       const v = uiScale();
       document.documentElement.style.zoom = v === 100 ? '' : String(v / 100);
       document.documentElement.setAttribute('data-uiscale', String(v));
-      requestAnimationFrame(() => refreshHomeIndicatorsInstant());
+      requestAnimationFrame(() => { refreshHomeIndicatorsInstant(); fitToolbarClusters(); });
     } catch {}
   }
   function applyControlsOpacity() {
@@ -39171,7 +39173,7 @@
       if (remaining) metaParts.push(t('min_left', { n: remaining }));
       const res = resLabel(item);
       if (res) metaParts.push(res);
-      return `<div class="card" data-card-play="${escAttr(r.path)}" role="button" tabindex="0"${lazyRowAttrs(item, true, seek)}>
+      return `<div class="card" data-card-play="${escAttr(r.path)}" role="button" tabindex="0" draggable="true"${lazyRowAttrs(item, true, seek)}>
         <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img data-thumb-path="${escAttr(r.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
           <button class="card-x" data-card-x="${escAttr(r.path)}" title="${escAttr(t('remove'))}"><svg class="ic"><use href="#i-close"/></svg></button>
         </div>
@@ -39197,7 +39199,7 @@
       const folder = item.folder ? baseName(item.folder) : '';
       if (folder) metaParts.push(folder);
       if (item.duration) metaParts.push(fmtDurShort(item.duration));
-      return `<div class="card recent-card" data-recent-play="${escAttr(item.path)}" role="button" tabindex="0"${lazyRowAttrs(item)}>
+      return `<div class="card recent-card" data-recent-play="${escAttr(item.path)}" role="button" tabindex="0" draggable="true"${lazyRowAttrs(item)}>
         <div class="art"><div class="ph"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg></div><img data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}>
           <button class="card-x" data-recent-x="${escAttr(item.path)}" title="${escAttr(t('remove'))}" aria-label="${escAttr(t('remove'))}"><svg class="ic"><use href="#i-close"/></svg></button>
         </div>
@@ -39213,7 +39215,7 @@
   function rowHtml(item) {
     const key = thumbKey(item.path, item);
     const thumb = cachedThumbFor(item.path, key);
-    return `<div class="row" data-play="${escAttr(item.path)}" role="button" tabindex="0"${lazyRowAttrs(item)}>
+    return `<div class="row" data-play="${escAttr(item.path)}" role="button" tabindex="0" draggable="true"${lazyRowAttrs(item)}>
       <div class="rthumb"><svg class="ic"><use href="#i-${item.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(item.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}><button class="row-x" type="button" data-row-remove="${escAttr(item.path)}" title="${escAttr(t('remove_library'))}" aria-label="${escAttr(t('remove_library'))}"><svg class="ic"><use href="#i-close"/></svg></button></div>
       <div class="rt"><div class="n">${esc(stemOf(item.name))}</div><div class="m" data-dur-path="${escAttr(item.path)}">${esc(itemMeta(item))}</div></div>
       <span class="rdur" data-dur-path="${escAttr(item.path)}">${item.duration ? fmtTime(item.duration) : ''}</span>
@@ -39816,26 +39818,30 @@
     winMode = 'normal';
     const pv = $('#playerView');
     clearTimeout(miniAnimTimer); miniAnimTimer = 0;
-    if (pv) pv.classList.remove('ui-idle', 'mini-entering', 'mini-mode');
     const mini = $('#miniUi');
     if (mini) mini.hidden = true;
     try { if (appWindow) await appWindow.setAlwaysOnTop(false); } catch {}
     customWindowSize = false;
     await exitFullscreenForWindowChange();
     if (prev === 'mini') {
-      if (pv) {
-        pv.classList.add('mini-restoring');
-        clearTimeout(miniAnimTimer);
-        miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-restoring'); miniAnimTimer = 0; }, 260);
-      }
       try { await invoke('set_window_aspect', { ratio: null }); } catch {}
       miniAspectApplied = 0;
       try { await invoke('set_main_backdrop', { enabled: true }); } catch {}
       await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
       if (validNormalBounds(savedNormalBounds)) await setPhysicalWindowBounds(savedNormalBounds);
       else await resetWindowToNormalBounds();
-      wakeUi();
     }
+    if (pv) {
+      pv.classList.remove('ui-idle', 'mini-entering', 'mini-mode');
+      if (prev === 'mini') {
+        pv.classList.remove('mini-restoring');
+        void pv.offsetWidth;
+        pv.classList.add('mini-restoring');
+        clearTimeout(miniAnimTimer);
+        miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-restoring'); miniAnimTimer = 0; }, 260);
+      }
+    }
+    if (prev === 'mini') wakeUi();
     await syncFullscreenState();
     applyAudioLayout();
   }
@@ -39920,6 +39926,9 @@
     const posTxt = fmtTime(P.time), durTxt = P.duration ? fmtTime(P.duration) : '00:00';
     $$('[data-atime="pos"]').forEach((n) => { n.textContent = posTxt; });
     $$('[data-atime="dur"]').forEach((n) => { n.textContent = durTxt; });
+    const miniPos = $('#miniTimePos'), miniDur = $('#miniTimeDur');
+    if (miniPos) miniPos.textContent = posTxt;
+    if (miniDur) miniDur.textContent = durTxt;
   }
   let showRemaining = false;
   function updateSeek() {
@@ -41009,6 +41018,12 @@
   let qPointerDrag = null;
   let qSuppressClickUntil = 0;
   let qListBound = false;
+  let homeDragPath = null;
+  function clearHomeCardDrag() {
+    homeDragPath = null;
+    $$('.is-card-dragging').forEach((n) => n.classList.remove('is-card-dragging'));
+    $$('.queue-panel.is-card-over').forEach((n) => n.classList.remove('is-card-over'));
+  }
   function bindQueueList() {
     if (qListBound) return;
     const wrap = $('#qList');
@@ -41150,6 +41165,7 @@
       }
     });
     wrap.addEventListener('drop', (e) => {
+      if (homeDragPath) return;
       const row = e.target.closest('.qrow');
       if (!row) return;
       const idx = parseInt(row.dataset.qi, 10);
@@ -41166,6 +41182,30 @@
       if (qDragRow) qDragRow.classList.remove('is-drag-src', 'is-drop-target', 'is-drop-after');
       if (qDropRow) qDropRow.classList.remove('is-drop-target', 'is-drop-after');
       qDragRow = null; qDropRow = null;
+    });
+    const dropTargets = [$('#queuePanel'), $('#queuePill')];
+    dropTargets.forEach((panel) => {
+      if (!panel) return;
+      panel.addEventListener('dragover', (e) => {
+        if (!homeDragPath) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+        panel.classList.add('is-card-over');
+      });
+      panel.addEventListener('dragleave', (e) => {
+        if (!homeDragPath) return;
+        if (e.relatedTarget && panel.contains(e.relatedTarget)) return;
+        panel.classList.remove('is-card-over');
+      });
+      panel.addEventListener('drop', (e) => {
+        if (!homeDragPath) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const path = homeDragPath;
+        clearHomeCardDrag();
+        if (path) handleHomeMenuAction('enqueue', path);
+      });
     });
   }
   function renderQueue() {
@@ -41207,8 +41247,7 @@
           <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="qthumb"><svg class="ic"><use href="#i-${entry.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></span>
           <span class="qname"><span class="qtitle">${esc(stemOf(entry.name))}</span>${active ? '<span class="now">' + esc(t('now')) + '</span>' : ''}</span>
-          <span class="qdur">${dur ? fmtTime(dur) : ''}</span>
-          <button class="qmore" type="button" draggable="false" data-qmore="${i}" aria-label="${escAttr(t('more'))}"><svg class="ic"><use href="#i-more"/></svg></button>
+          <span class="qside" data-qmore="${i}"><span class="qdur">${dur ? fmtTime(dur) : ''}</span><button class="qmore" type="button" draggable="false" data-qmore="${i}" aria-label="${escAttr(t('more'))}"><svg class="ic"><use href="#i-more"/></svg></button></span>
         </div>`;
       }).join('');
     }
@@ -41374,7 +41413,7 @@
     try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
   }
   function queuePillClip(panel) {
-    const w = panel.offsetWidth || 360;
+    const w = panel.offsetWidth || 468;
     const h = panel.offsetHeight || 600;
     const top = 12;
     const bottom = Math.max(0, h - 60);
@@ -41851,6 +41890,8 @@
     if (fwd) { fwd.title = t('skip_fwd_title', { n: step }); fwd.setAttribute('aria-label', fwd.title); }
     const ex = $('#miniExpand');
     if (ex) { ex.title = t('restore_window'); ex.setAttribute('aria-label', t('restore_window')); }
+    const miniSet = $('#miniSettings');
+    if (miniSet) { miniSet.title = t('settings'); miniSet.setAttribute('aria-label', t('settings')); }
     const snap = $('#miniSnap');
     if (snap) { snap.title = t('snapshot'); snap.setAttribute('aria-label', t('snapshot')); }
     const cl = $('#miniClose');
@@ -42039,6 +42080,8 @@
       $('#miniSnap').addEventListener('click', takeSnapshot);
       $('#miniSnap').addEventListener('contextmenu', (e) => { e.preventDefault(); e.stopPropagation(); toggleSnapMenu(e.currentTarget); });
       $('#miniExpand').addEventListener('click', () => restoreWindowMode());
+      const miniSetBtn = $('#miniSettings');
+      if (miniSetBtn) miniSetBtn.addEventListener('click', () => openSettings('general'));
       $('#miniClose').addEventListener('click', () => leavePlayer());
       $('#miniPin').addEventListener('click', toggleMiniPin);
       const miniMute = $('#miniMute');
@@ -42978,33 +43021,104 @@
     }
     const stage = document.querySelector('#tbStage');
     if (stage) {
-      const bar = stage.querySelector('.pbar');
-      if (bar) {
-        bar.style.removeProperty('transform');
-        bar.style.transformOrigin = 'center center';
-        const cs = getComputedStyle(bar);
-        const barGap = parseFloat(cs.columnGap) || parseFloat(cs.gap) || 0;
-        const widths = Array.from(bar.querySelectorAll(':scope > .pcl')).map((cluster) => {
-          const ccs = getComputedStyle(cluster);
-          const gap = parseFloat(ccs.columnGap) || parseFloat(ccs.gap) || 0;
-          const items = Array.from(cluster.children);
-          let sum = 0;
-          items.forEach((el, idx) => {
-            const r = el.getBoundingClientRect();
-            const ms = getComputedStyle(el);
-            sum += r.width + (parseFloat(ms.marginLeft) || 0) + (parseFloat(ms.marginRight) || 0);
-            if (idx < items.length - 1) sum += gap;
-          });
-          return sum;
-        });
-        const [lw = 0, cw = 0, rw = 0] = widths;
-        const needed = Math.max(lw, rw) * 2 + cw + barGap * 2;
-        const avail = bar.clientWidth;
-        if (needed > avail + 1 && avail > 0) {
-          bar.style.setProperty('transform', `scale(${Math.max(0.35, avail / needed)})`, 'important');
-        }
-      }
+      bindToolbarPreviewScroll();
+      const reset = stage.dataset.lanesReady !== '1';
+      updateToolbarPreviewLanes(reset);
+      stage.dataset.lanesReady = '1';
     }
+  }
+  function updateToolbarPreviewLane(lane) {
+    const wrap = lane.parentElement;
+    const track = wrap && wrap.querySelector('.lane-bar');
+    const thumb = track && track.querySelector('i');
+    if (!track || !thumb) return;
+    const max = lane.scrollWidth - lane.clientWidth;
+    if (max <= 1) {
+      lane.classList.remove('fade-left', 'fade-right');
+      track.hidden = true;
+      return;
+    }
+    lane.classList.toggle('fade-left', lane.scrollLeft > 1);
+    lane.classList.toggle('fade-right', lane.scrollLeft < max - 1);
+    track.hidden = false;
+    const tw = track.clientWidth;
+    if (tw <= 0) return;
+    const w = Math.max(30, Math.round(tw * (lane.clientWidth / lane.scrollWidth)));
+    thumb.style.width = w + 'px';
+    const left = Math.round((lane.scrollLeft / max) * Math.max(0, tw - w));
+    thumb.style.transform = `translateX(${left}px)`;
+  }
+  function updateToolbarPreviewLanes(reset) {
+    const stage = document.querySelector('#tbStage');
+    if (!stage) return;
+    stage.querySelectorAll('.pcl-wrap > .pcl').forEach((lane) => {
+      const max = lane.scrollWidth - lane.clientWidth;
+      const overflowing = max > 1;
+      const wasOverflowing = lane.dataset.overflow === '1';
+      if (reset || (!wasOverflowing && overflowing)) {
+        const key = lane.classList.contains('r') ? 'r' : lane.classList.contains('c') ? 'c' : 'l';
+        lane.scrollLeft = overflowing ? key === 'r' ? max : key === 'c' ? Math.round(max / 2) : 0 : 0;
+      } else if (!overflowing) {
+        lane.scrollLeft = 0;
+      }
+      lane.dataset.overflow = overflowing ? '1' : '0';
+      updateToolbarPreviewLane(lane);
+    });
+  }
+  function bindToolbarPreviewScroll() {
+    const stage = document.querySelector('#tbStage');
+    if (!stage || stage.dataset.scrollBound === '1') return;
+    stage.dataset.scrollBound = '1';
+    stage.addEventListener('scroll', (e) => {
+      const lane = e.target && e.target.closest ? e.target.closest('.pcl') : null;
+      if (lane) updateToolbarPreviewLane(lane);
+    }, true);
+    stage.addEventListener('wheel', (e) => {
+      const lane = e.target && e.target.closest ? e.target.closest('.pcl') : null;
+      if (!lane) return;
+      if (lane.scrollWidth <= lane.clientWidth + 1) return;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      lane.scrollLeft += e.deltaY;
+    }, { passive: false });
+    stage.addEventListener('pointerdown', (e) => {
+      const track = e.target && e.target.closest ? e.target.closest('.lane-bar') : null;
+      if (!track || e.button !== 0) return;
+      const wrap = track.closest('.pcl-wrap');
+      const lane = wrap && wrap.querySelector('.pcl');
+      if (!lane) return;
+      const max = lane.scrollWidth - lane.clientWidth;
+      if (max <= 1) return;
+      const tr = track.getBoundingClientRect();
+      const thumb = track.querySelector('i');
+      const th = thumb ? thumb.getBoundingClientRect() : tr;
+      const travel = Math.max(1, tr.width - th.width);
+      let grab = e.clientX - th.left;
+      if (grab < 0 || grab > th.width) {
+        grab = th.width / 2;
+        const ratio = Math.max(0, Math.min(1, (e.clientX - tr.left - grab) / travel));
+        lane.scrollLeft = ratio * max;
+        updateToolbarPreviewLane(lane);
+      }
+      track.classList.add('is-dragging');
+      try { track.setPointerCapture(e.pointerId); } catch {}
+      const move = (ev) => {
+        const ratio = Math.max(0, Math.min(1, (ev.clientX - tr.left - grab) / travel));
+        lane.scrollLeft = ratio * max;
+        updateToolbarPreviewLane(lane);
+      };
+      const up = () => {
+        track.classList.remove('is-dragging');
+        track.removeEventListener('pointermove', move);
+        track.removeEventListener('pointerup', up);
+        track.removeEventListener('pointercancel', up);
+      };
+      track.addEventListener('pointermove', move);
+      track.addEventListener('pointerup', up);
+      track.addEventListener('pointercancel', up);
+      e.preventDefault();
+      e.stopPropagation();
+    });
   }
   function tbSpeedPreviewHtml(cls) {
     return `<span class="${cls} spd-ctl"><svg class="spd-ic"><use href="#i-chev2"/></svg><span>1×</span><svg class="spd-ic up"><use href="#i-chev2"/></svg></span>`;
@@ -43017,9 +43131,9 @@
       return `<span class="pbtn${id === 'cc' ? ' pcc' : ''}"><svg class="pic"><use href="#${TB_ICON[id] || 'i-more'}"/></svg></span>`;
     };
     return `<div class="pbar">
-      <div class="pcl l">${layout.left.map(item).join('')}</div>
-      <div class="pcl c">${layout.center.map(item).join('')}</div>
-      <div class="pcl r">${layout.right.map(item).join('')}</div>
+      <div class="pcl-wrap l"><div class="pcl l">${layout.left.map(item).join('')}</div><div class="lane-bar" hidden aria-hidden="true"><i></i></div></div>
+      <div class="pcl-wrap c"><div class="pcl c">${layout.center.map(item).join('')}</div><div class="lane-bar" hidden aria-hidden="true"><i></i></div></div>
+      <div class="pcl-wrap r"><div class="pcl r">${layout.right.map(item).join('')}</div><div class="lane-bar" hidden aria-hidden="true"><i></i></div></div>
     </div>`;
   }
   function tbDialogPreviewHtml(layout) {
@@ -44892,6 +45006,7 @@
     if (!stage) return;
     stage.className = 'stage stage-' + (settings.controlStyle === 'glass' ? 'glass' : 'clean');
     stage.innerHTML = tbCardPreviewHtml(tbPresetLayout(settings.toolbarPreset || 'default'));
+    delete stage.dataset.lanesReady;
     requestAnimationFrame(fitToolbarClusters);
   }
   function bindSettings() {
@@ -45154,6 +45269,26 @@
   }  // ---------------------------------------------------------------- home + window + keys
   function bindHome() {
     window.addEventListener('resize', refreshHomeIndicatorsInstant);
+    const homeRoot = $('#homeView');
+    if (homeRoot) {
+      homeRoot.addEventListener('dragstart', (e) => {
+        const source = e.target.closest('.card[data-card-play], .card[data-recent-play], .row[data-play]');
+        if (!source) return;
+        if (e.target.closest('button')) { e.preventDefault(); return; }
+        const path = source.dataset.cardPlay || source.dataset.recentPlay || source.dataset.play;
+        if (!path) return;
+        homeDragPath = path;
+        source.classList.add('is-card-dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'copy';
+          e.dataTransfer.setData('application/x-reyna-card', path);
+          e.dataTransfer.setData('text/plain', path);
+        }
+        closeHomeMenu();
+        if (currentMode === 'home' && $('#queuePanel').hidden) openQueuePanel();
+      });
+      homeRoot.addEventListener('dragend', () => { clearHomeCardDrag(); });
+    }
     $('#tabs').addEventListener('click', (e) => {
       const b = e.target.closest('.tab');
       if (!b) return;
@@ -45577,9 +45712,9 @@
     let settingsResizeSync = 0;
     window.addEventListener('resize', () => {
       closeLangMenu(); repositionSettingsMenus();
-      requestAnimationFrame(() => refreshSegIndicators());
+      requestAnimationFrame(() => { refreshSegIndicators(); fitToolbarClusters(); });
       clearTimeout(settingsResizeSync);
-      settingsResizeSync = setTimeout(() => { syncFullscreenState(); refreshSegIndicators(); }, 120);
+      settingsResizeSync = setTimeout(() => { syncFullscreenState(); refreshSegIndicators(); fitToolbarClusters(); }, 120);
     });
     try {
       await listen('settings-page', (evt) => {

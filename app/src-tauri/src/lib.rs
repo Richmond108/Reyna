@@ -111,10 +111,6 @@ fn set_window_aspect(window: WebviewWindow, ratio: Option<f64>) -> Result<(), St
             .0 as isize as windows_sys::Win32::Foundation::HWND;
         miniwin::install(hwnd);
         miniwin::set_aspect(ratio);
-        pipwin::set_mini_clip(ratio.is_some());
-        if let Some(child) = pipwin::find_mpv_child(hwnd) {
-            pipwin::refresh_clip(child, hwnd);
-        }
     }
     #[cfg(not(windows))]
     {

@@ -144,7 +144,7 @@ namespace ReynaSetup
     static class Program
     {
         public static string InstallerExe = "";
-        public static string Version = "0.1.36";
+        public static string Version = "0.1.37";
         public static string PreviewPage = "";
         public static string PreviewLang = "";
         public static string PreviewSelect = "";
