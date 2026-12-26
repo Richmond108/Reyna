@@ -1261,11 +1261,27 @@ fn mpv_get_info(state: State<'_, AppState>) -> Result<Value, String> {
 }
 
 #[tauri::command(async)]
-fn mpv_add_subtitle(state: State<'_, AppState>, path: String) -> Result<Value, String> {
+fn mpv_add_subtitle(
+    state: State<'_, AppState>,
+    path: String,
+    title: Option<String>,
+    lang: Option<String>,
+) -> Result<Value, String> {
     if !std::path::Path::new(&path).is_file() {
         return Err(format!("subtitle file does not exist: {path}"));
     }
-    with_mpv(&state, |c| c.request(serde_json::json!(["sub-add", path, "select"])))
+    let mut cmd = vec![
+        serde_json::Value::String("sub-add".into()),
+        serde_json::Value::String(path),
+        serde_json::Value::String("select".into()),
+    ];
+    if let Some(t) = title.map(|v| v.trim().to_string()).filter(|v| !v.is_empty()) {
+        cmd.push(serde_json::Value::String(t));
+        if let Some(l) = lang.map(|v| v.trim().to_string()).filter(|v| !v.is_empty()) {
+            cmd.push(serde_json::Value::String(l));
+        }
+    }
+    with_mpv(&state, |c| c.request(serde_json::Value::Array(cmd)))
 }
 
 /// Save the current frame into the chosen folder and return the written path.
@@ -1411,6 +1427,16 @@ fn prune_thumbs(app: AppHandle) -> Result<(), String> {
 #[tauri::command(async)]
 fn default_snapshot_dir() -> String {
     media::default_snapshot_dir()
+}
+
+#[tauri::command(async)]
+fn default_recordings_dir() -> String {
+    tools::default_recordings_dir()
+}
+
+#[tauri::command(async)]
+fn default_downloads_dir() -> String {
+    tools::default_downloads_dir()
 }
 
 #[tauri::command(async)]
@@ -1760,6 +1786,8 @@ pub fn run() {
             clear_thumbs_paths,
             prune_thumbs,
             default_snapshot_dir,
+            default_recordings_dir,
+            default_downloads_dir,
             app_version,
             open_in_explorer,
             startup_files,
@@ -1777,12 +1805,17 @@ pub fn run() {
             exit_pip,
             tools::tool_trim,
             tools::tool_gif,
-            tools::tool_compress,
-            tools::tool_mp3,
+                tools::tool_mp3,
             tools::tool_transcribe,
+            tools::tool_youtube_download,
             tools::tool_cancel,
             tools::ytdl_info,
+            tools::ytdl_search,
+            tools::ytdl_channel_avatar,
             tools::ytdl_resolve,
+            tools::ytdl_subtitle_fetch,
+            tools::ytdl_dislikes,
+            tools::ytdl_channel,
             tools::recording_path,
             tools::finalize_recording
         ])

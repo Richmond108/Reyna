@@ -116,6 +116,9 @@ Var PreviousInstallDir
 ; so this is not necessarily `${MAINBINARYNAME}.exe`
 Var OldMainBinaryName
 
+; File class name read from .rprf before writing or removing it
+Var ProfileAssocOld
+
 ; Install directory passed with `/D=`, empty if there is none.
 ; Kept because `MULTIUSER_INIT` overwrites $INSTDIR when install mode is `both`
 Var CmdLineInstallDir
@@ -474,6 +477,19 @@ Section Install
     {{/each}}
   {{/each}}
 
+  ; Profile documents show a page icon. Icon only on purpose: there is no
+  ; shell open command, so .rprf keeps its manual import flow in the app.
+  File "${TAURIDIR}\icons\profile.ico"
+  ReadRegStr $ProfileAssocOld SHCTX "Software\Classes\.rprf" ""
+  ${If} $ProfileAssocOld == ""
+  ${OrIf} $ProfileAssocOld == "Reyna.Profile"
+    WriteRegStr SHCTX "Software\Classes\.rprf" "" "Reyna.Profile"
+    WriteRegStr SHCTX "Software\Classes\.rprf" "Content Type" "application/x-reyna-profile"
+    WriteRegStr SHCTX "Software\Classes\Reyna.Profile" "" "Reyna profile"
+    WriteRegStr SHCTX "Software\Classes\Reyna.Profile\DefaultIcon" "" "$\"$INSTDIR\profile.ico$\",0"
+    !insertmacro UPDATEFILEASSOC
+  ${EndIf}
+
   ; Register deep links
   {{#each deep_link_protocols as |protocol| ~}}
     WriteRegStr SHCTX "Software\Classes\\{{protocol}}" "URL Protocol" ""
@@ -628,12 +644,23 @@ Section Uninstall
     Delete "$INSTDIR\\{{this}}"
   {{/each}}
 
+  ; Delete profile document icon
+  Delete "$INSTDIR\profile.ico"
+
   ; Delete app associations
   {{#each file_associations as |association| ~}}
     {{#each association.ext as |ext| ~}}
       !insertmacro APP_UNASSOCIATE "{{ext}}" "{{or association.name ext}}"
     {{/each}}
   {{/each}}
+
+  ; Remove the profile document class only while it still points here
+  ReadRegStr $ProfileAssocOld SHCTX "Software\Classes\.rprf" ""
+  ${If} $ProfileAssocOld == "Reyna.Profile"
+    DeleteRegKey SHCTX "Software\Classes\.rprf"
+  ${EndIf}
+  DeleteRegKey SHCTX "Software\Classes\Reyna.Profile"
+  !insertmacro UPDATEFILEASSOC
 
   ; Delete deep links
   {{#each deep_link_protocols as |protocol| ~}}

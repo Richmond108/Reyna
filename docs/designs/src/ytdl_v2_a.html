@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><title>YT download dialog v2 a</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: #F5F5F7; background:
+  radial-gradient(circle at 74% 24%, rgba(147,144,255,.16), transparent 44%),
+  radial-gradient(circle at 18% 82%, rgba(93,204,255,.09), transparent 46%),
+  #0B0B0F; display: grid; place-items: center; }
+.scene { position: absolute; inset: 0; overflow: hidden; opacity: .55; filter: blur(22px); }
+.scene i { position: absolute; display: block; border-radius: 10px; background: #16161C; }
+.dlg { position: relative; width: 520px; background: #101015; border: 1px solid rgba(255,255,255,.11); border-radius: 16px;
+  box-shadow: 0 30px 90px rgba(0,0,0,.62); overflow: hidden; }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 18px 20px 12px; border-bottom: 1px solid rgba(255,255,255,.07); }
+h2 { margin: 0; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 21px; line-height: 27px; font-weight: 700; }
+.helper { margin: 3px 0 0; font-size: 12px; color: #A9A9B4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
+.x { width: 30px; height: 30px; flex: none; border-radius: 8px; display: grid; place-items: center; color: #A9A9B4; }
+.x svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 14px; }
+.lab { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 600; color: #A9A9B4; }
+.pick { height: 36px; padding: 0 10px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-radius: 9px; background: #18181B; border: 1px solid #4a4a55; box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+  font-size: 13px; font-weight: 500; color: #F5F5F7; }
+.pick svg { width: 14px; height: 14px; stroke: #A9A9B4; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-90deg); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.foot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.btn { height: 38px; padding: 0 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; border: 0; font-family: inherit; }
+.btn.primary { background: linear-gradient(135deg, #5DCCFF 0%, #9390FF 50%, #FF7BCB 100%); color: #060607;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.30), 0 6px 18px rgba(93,204,255,.16); }
+.btn.ghost { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.13); color: #F5F5F7; }
+.btn.sm { height: 32px; padding: 0 14px; font-size: 12.5px; border-radius: 9px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 11px; background: #17171C; border: 1px solid rgba(255,255,255,.08); }
+.seg button { height: 34px; border: 0; border-radius: 8px; background: transparent; color: #A9A9B4; font: 600 13px "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+.seg button.on { color: #F5F5F7; background: linear-gradient(135deg, rgba(93,204,255,.22), rgba(147,144,255,.22) 55%, rgba(255,123,203,.18)); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(147,144,255,.35); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { height: 30px; padding: 0 12px; border-radius: 8px; font: 600 12.5px "Segoe UI Variable Text", "Segoe UI", sans-serif; color: #C9C9D2; background: transparent; border: 1px solid rgba(255,255,255,.14); display: inline-flex; align-items: center; }
+.chip.on { color: #F5F5F7; background: rgba(147,144,255,.18); border-color: #9390FF; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.sec { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sec-name { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #8B8B96; display: inline-flex; align-items: center; gap: 8px; }
+.sec-name svg { width: 15px; height: 15px; stroke: #9390FF; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sec-block { display: flex; flex-direction: column; gap: 10px; }
+.hr { height: 1px; background: rgba(255,255,255,.07); margin: 0 -20px; }
+.inline { display: flex; align-items: center; gap: 10px; }
+.inline > .mini { font-size: 11.5px; font-weight: 600; color: #8B8B96; flex: none; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); }
+.tile-h { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
+.tile-h svg { width: 17px; height: 17px; stroke: #9390FF; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tile .btn { justify-content: center; width: 100%; margin-top: auto; }
+.tile .chips .chip { flex: 1; justify-content: center; }
+.note { font-size: 11.5px; color: #8B8B96; }
+</style></head>
+<body>
+<div class="scene"><i style="left:40px;top:90px;width:360px;height:180px"></i><i style="left:430px;top:70px;width:370px;height:200px"></i><i style="left:840px;top:90px;width:380px;height:170px"></i><i style="left:60px;top:340px;width:380px;height:190px"></i><i style="left:470px;top:330px;width:330px;height:200px"></i><i style="left:840px;top:330px;width:380px;height:190px"></i></div>
+<section class="dlg">
+<header class="head"><div><h2>Загрузити</h2><p class="helper">Modern History of Ukraine</p></div><span class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span></header>
+<div class="body">
+  <div class="seg"><button class="on">Відео</button><button>MP3</button></div>
+  <div class="row2">
+    <div class="lab">Якість<div class="pick"><span>2160p</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>
+    <div class="lab">Формат<div class="pick"><span>MP4</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>
+  </div>
+  <div class="foot"><button class="btn primary">Загрузити</button></div>
+</div>
+</section>
+</body></html>

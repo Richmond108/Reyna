@@ -155,6 +155,7 @@
   ];
   async function mockInvoke(cmd, args) {
     if (cmd === 'default_snapshot_dir') return 'C:\\Users\\Richard\\Pictures\\Reyna\\Snapshots';
+    if (cmd === 'default_recordings_dir') return 'C:\\Users\\Richard\\Videos\\Reyna Recordings';
     if (cmd === 'startup_files' || cmd === 'dialog_open_media') return [];
     if (cmd === 'dialog_open_folder') return null;
     if (cmd === 'mpv_get_status') return { running: false };
@@ -171,16 +172,28 @@
       else heights = [2160, 1440, 1080, 720, 480, 360, 240, 144];
       const m = u.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       const id = m ? m[1] : 'demoVideo';
-      return { heights, title: 'Demo YouTube video', duration: 2286, thumbnail: `https://i.ytimg.com/vi/${id}/maxresdefault.webp`, id };
+      const dur = /long24h/i.test(u) ? 86400 : 2286;
+      return { heights, title: dur > 30000 ? '24 години історії (демо)' : 'Demo YouTube video', duration: dur, thumbnail: `https://i.ytimg.com/vi/${id}/maxresdefault.webp`, id };
     }
     if (cmd === 'ytdl_resolve') {
       const u = String((args && args.url) || '');
       if (/fail|private|unavailable/i.test(u)) throw new Error('mock stream resolve failed');
       const m = u.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       const id = m ? m[1] : 'demoVideo';
-      return { urls: [`https://mock.googlevideo.example/videoplayback?id=${id}`], headers: {} };
+      return { urls: [`https://mock.googlevideo.example/videoplayback?id=${id}`], headers: {}, subtitles: [{ lang: 'uk', name: 'Ukrainian', auto: false }, { lang: 'en-orig', name: 'English (Original)', auto: true }], like_count: 19601998 };
     }
-    if (cmd === 'recording_path') return 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
+    if (cmd === 'ytdl_subtitle_fetch') return 'C:\\Users\\Richard\\AppData\\Local\\Temp\\reyna_sub.vtt';
+    if (cmd === 'ytdl_dislikes') return { likes: 19601998, dislikes: 524446, views: 1850046413 };
+    if (cmd === 'ytdl_channel') {
+      const tab = (args && args.tab) || 'videos';
+      const start = Number(args && args.start) || 0;
+      const base = YT_PREVIEW_RESULTS.map((r, i) => ({ id: r.id, title: r.title, url: tab === 'shorts' ? 'https://www.youtube.com/shorts/' + r.id : r.url, duration: r.duration, views: r.views, views_text: '', published: '2 дн. тому', thumb: r.thumb || '' }));
+      const all = [];
+      for (let k = 0; k < 9; k++) base.forEach((r) => all.push(Object.assign({}, r, { id: r.id + (k ? '_' + k : ''), title: k ? r.title + ' ' + (k + 1) : r.title, views_text: k % 2 ? '202 тис.' : '' })));
+      const entries = all.slice(start, start + 24);
+      return { missing: false, tab, channel: { name: 'Demo Channel', handle: '@DemoChannel', subs: '46,9 млн підписників', desc: 'Демо канал для перевірки вигляду сторінки.', avatar: '' }, tabs: [{ id: 'videos', label: 'Відео' }, { id: 'shorts', label: 'Shorts' }, { id: 'live', label: 'Наживо' }, { id: 'playlists', label: 'Списки' }], entries, hasMore: start + 24 < all.length };
+    }
+    if (cmd === 'recording_path') { const rdir = args && args.dir ? String(args.dir).replace(/[\\/]+$/, '') : 'C:\\Users\\Richard\\Videos\\Reyna Recordings'; return rdir + '\\sample_record.mp4'; }
     if (cmd === 'finalize_recording') return (args && args.recording) || 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
     if (cmd === 'tool_gif') return 'C:\\Users\\Richard\\Desktop\\sample.gif';
     return {};
@@ -279,7 +292,7 @@
         .some((key) => !!localStorage.getItem(key));
     } catch { return false; }
   })();
-  const DEFAULT_SETTINGS = { language: 'en', resume: 'always', skipStep: 10, quitWhenQueueEnds: false, snapshotDir: '', controlStyle: 'clean', theme: 'ion', uiScale: 100, libraryView: 'list', openFiles: 'same', closeToTray: false, rememberWindow: true, keepMiniOnTop: true, controlsOpacity: 100, miniOpacity: 100, spotlightPreferred: false, toolbarPreset: 'default', toolbarHidden: [], toolbarLayout: null, urlQuality: '1080', subLang: 'original', subAuto: 'foreign', subSidecar: true };
+  const DEFAULT_SETTINGS = { language: 'en', resume: 'always', skipStep: 10, quitWhenQueueEnds: false, snapshotDir: '', recordingDir: '', downloadDir: '', controlStyle: 'clean', theme: 'ion', uiScale: 100, libraryView: 'list', openFiles: 'same', closeToTray: false, rememberWindow: true, keepMiniOnTop: true, controlsOpacity: 100, miniOpacity: 100, spotlightPreferred: false, toolbarPreset: 'default', toolbarHidden: [], toolbarLayout: null, urlQuality: '1080', subLang: 'original', subAuto: 'foreign', subSidecar: true };
   const YT_QUALITY_MIN = 144;
   const YT_QUALITY_MAX = 4320;
   const YT_QUALITY_TTL = 30 * 60 * 1000;
@@ -1305,6 +1318,47 @@
   }
   // ---------------------------------------------------------------- views and language
   let currentTab = 'home';
+  let ytFilter = 'all';
+  let ytQuery = '';
+  let ytResults = [];
+  let ytLoading = false;
+  let ytErr = '';
+  let ytSeq = 0;
+  let ytLastRan = '';
+  let ytDlState = null;
+  const YT_HISTORY_MAX = 10;
+  let ytHistory = (() => {
+    try {
+      const raw = store.get('reyna.yt.history', []);
+      return Array.isArray(raw) ? raw.filter((x) => typeof x === 'string' && x.trim()).slice(0, YT_HISTORY_MAX) : [];
+    } catch { return []; }
+  })();
+  function ytHistorySave() { try { store.set('reyna.yt.history', ytHistory); } catch {} }
+  function ytHistoryAdd(q) {
+    const v = String(q || '').trim();
+    if (!v) return;
+    const low = v.toLowerCase();
+    ytHistory = [v].concat(ytHistory.filter((x) => x.toLowerCase() !== low)).slice(0, YT_HISTORY_MAX);
+    ytHistorySave();
+  }
+  function ytHistoryRemove(q) {
+    const low = String(q || '').toLowerCase();
+    ytHistory = ytHistory.filter((x) => x.toLowerCase() !== low);
+    ytHistorySave();
+  }
+  function ytHistoryClear() { ytHistory = []; ytHistorySave(); }
+  function ytHistRender() {
+    const box = $('#ytHist');
+    const input = $('#ytQuery');
+    if (!box || !input) return;
+    const typed = input.value.trim().toLowerCase();
+    const items = ytHistory.filter((x) => !typed || x.toLowerCase().includes(typed));
+    if (!items.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = items.map((x) => '<div class="yt-hist-row"><button class="yt-hist-go" type="button" data-yt-hist-go="' + escAttr(x) + '"><svg class="ic"><use href="#i-search"/></svg><span>' + esc(x) + '</span></button><button class="yt-hist-x" type="button" data-yt-hist-x="' + escAttr(x) + '" aria-label="' + escAttr(t('close')) + '"><svg class="ic"><use href="#i-close"/></svg></button></div>').join('')
+      + '<div class="yt-hist-foot"><button class="yt-hist-clear" type="button" data-yt-hist-clear>' + esc(t('clear')) + '</button></div>';
+    box.hidden = false;
+  }
+  function ytHistHide() { const box = $('#ytHist'); if (box) box.hidden = true; }
   let currentMode = 'home';
   let libMenuNode = null;
 
@@ -1501,9 +1555,735 @@
     positionHomeIndicators();
     requestAnimationFrame(() => requestAnimationFrame(() => nodes.forEach((n) => n.classList.remove('no-anim'))));
   }
+  const YT_PREVIEW_RESULTS = [
+    { id: 'MngUqB3Yr9w', url: 'https://www.youtube.com/watch?v=MngUqB3Yr9w', title: 'Modern History of Ukraine', channel: 'Murfety', duration: 1263, views: 1070268, live: false, thumb: 'https://i.ytimg.com/vi/MngUqB3Yr9w/hq720.jpg' },
+    { id: 'MDN-DtJMs4Y', url: 'https://www.youtube.com/watch?v=MDN-DtJMs4Y', title: 'A Brief History Of Ukraine (And Why Russia Wants To Control It)', channel: 'History Hit', duration: 1109, views: 3816136, live: false, thumb: 'https://i.ytimg.com/vi/MDN-DtJMs4Y/hq720.jpg' },
+    { id: 'necEgCnbFcw', url: 'https://www.youtube.com/watch?v=necEgCnbFcw', title: "How 'the Ukraine' became Ukraine (1187-1992): A Brief History", channel: 'Apostolic Majesty', duration: 6258, views: 202498, live: false, thumb: 'https://i.ytimg.com/vi/necEgCnbFcw/hq720.jpg' }
+  ];
+  function fmtCompactCount(n) {
+    n = Number(n) || 0;
+    if (n < 1000) return String(n);
+    const lang = (settings && settings.language) || 'en';
+    const units = [[1e9, 'count_b'], [1e6, 'count_m'], [1e3, 'count_k']];
+    for (const [u, key] of units) {
+      if (n >= u) {
+        const x = n / u;
+        const r = x >= 10 ? Math.floor(x) : Math.floor(x * 10) / 10;
+        let out;
+        try { out = r.toLocaleString(lang, { maximumFractionDigits: 1 }); } catch (e) { out = String(r); }
+        return out + ' ' + t(key);
+      }
+    }
+    return String(n);
+  }
+  function ytFmtCount(n) { return fmtCompactCount(n); }
+  function ytFmtDuration(sec) {
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    const pad = (x) => String(x).padStart(2, '0');
+    return h > 0 ? h + ':' + pad(m) + ':' + pad(s) : m + ':' + pad(s);
+  }
+  const YT_AVATAR_HUES = [258, 200, 330, 150, 25, 290];
+  function ytAvatarHue(name) {
+    let h = 0;
+    for (const ch of String(name || '')) h = (h * 31 + ch.codePointAt(0)) % 997;
+    return YT_AVATAR_HUES[h % YT_AVATAR_HUES.length];
+  }
+  function ytFilterMatch(r) {
+    const d = Number(r && r.duration) || 0;
+    if (ytFilter === 'live') return !!(r && r.live);
+    if (ytFilter === 'long') return !(r && r.live) && d >= 1200;
+    if (ytFilter === 'short') return !(r && r.live) && d > 0 && d <= 240;
+    if (ytFilter === 'videos') return !(r && r.live);
+    return true;
+  }
+  let ytChan = null;
+  let ytChanScroll = 0;
+  let ytChanObserver = null;
+  const YT_CHAN_PAGE = 24;
+  function ytChanCardHtml(r, i, tab, first) {
+    const title = r.title || r.id || '';
+    const isPl = tab === 'playlists';
+    const isShort = tab === 'shorts';
+    const id = encodeURIComponent(r.id || '');
+    const fallback = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+    const img = isPl
+      ? '<img src="' + escAttr(r.thumb || '') + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+      : '<img src="' + escAttr(r.thumb || fallback) + '" data-fallback="' + escAttr(fallback) + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+    const url = escAttr(r.url || '');
+    if (isPl) {
+      return '<article class="yt-card is-pl" style="animation-delay:' + Math.min(i * 28, 280) + 'ms">'
+        + '<div class="yt-thumb">' + img + '<span class="yt-pl-ic"><svg class="ic"><use href="#i-queue"/></svg></span></div>'
+        + '<div class="yt-card-body"><div class="yt-card-title" title="' + escAttr(title) + '">' + esc(title) + '</div></div></article>';
+    }
+    const dur = Number(r.duration) > 0 ? '<span class="yt-dur">' + esc(ytFmtDuration(r.duration)) + '</span>' : '';
+    const live = tab === 'live' ? '<span class="yt-live">' + esc(t('yt_filter_live')) + '</span>' : '';
+    const views = r.views_text ? esc(r.views_text) : (Number(r.views) > 0 ? esc(fmtCompactCount(r.views)) + ' ' + esc(t('yt_views')) : '');
+    const metaLine = [views, r.published ? esc(r.published) : ''].filter(Boolean).join(' · ');
+    return '<article class="yt-card' + (isShort ? ' is-short' : '') + (first ? ' is-first' : '') + '" style="animation-delay:' + Math.min(i * 28, 280) + 'ms">'
+      + '<button class="yt-thumb" type="button" data-yt-play="' + url + '" aria-label="' + escAttr(t('play') + ': ' + title) + '">' + img + dur + live + '</button>'
+      + '<div class="yt-card-body">'
+      + '<div class="yt-card-title" title="' + escAttr(title) + '">' + esc(title) + '</div>'
+      + '<div class="yt-card-foot"><div class="yt-card-by"><div class="yt-card-meta">' + metaLine + '</div></div>'
+      + '<div class="yt-card-acts">'
+      + '<button class="yt-act grad yt-act-ic" type="button" data-yt-play="' + url + '" aria-label="' + escAttr(t('play') + ': ' + title) + '" title="' + escAttr(t('play')) + '"><svg class="ic"><use href="#i-play"/></svg></button>'
+      + '<button class="yt-act yt-act-ic" type="button" data-yt-queue="' + url + '" aria-label="' + escAttr(t('tb_queue') + ': ' + title) + '" title="' + escAttr(t('tb_queue')) + '"><svg class="ic"><use href="#i-queue-add"/></svg></button>'
+      + '<button class="yt-act yt-act-ic" type="button" data-yt-dl="' + url + '" data-yt-dl-title="' + escAttr(title) + '" data-yt-dl-dur="' + (Number(r.duration) || 0) + '" aria-label="' + escAttr(t('ytdl_title')) + '" title="' + escAttr(t('ytdl_title')) + '"><svg class="ic"><use href="#i-download"/></svg></button>'
+      + '</div></div></div></article>';
+  }
+  function ytChanAttachFallbacks(root) {
+    root.querySelectorAll('img[data-fallback]').forEach((img) => {
+      img.addEventListener('error', () => { const f = img.dataset.fallback; if (f && img.src !== f) img.src = f; }, { once: true });
+    });
+  }
+  function ytChanRenderGrid() {
+    const grid = $('#ytChanGrid');
+    if (!grid || !ytChan) return;
+    const tab = ytChan.tab || 'videos';
+    grid.className = 'yt-grid' + (tab === 'shorts' ? ' is-shorts' : '') + (tab === 'playlists' ? ' is-pls' : '');
+    grid.innerHTML = ytChan.loading ? '' : (ytChan.entries || []).map((r, i) => ytChanCardHtml(r, i, tab, i === 0)).join('');
+    ytChanAttachFallbacks(grid);
+  }
+  function ytChanAppendGrid(list) {
+    const grid = $('#ytChanGrid');
+    if (!grid || !ytChan || !list.length) return;
+    const tab = ytChan.tab || 'videos';
+    grid.insertAdjacentHTML('beforeend', list.map((r, i) => ytChanCardHtml(r, i, tab, false)).join(''));
+    ytChanAttachFallbacks(grid);
+  }
+  function renderYtChannel() {
+    const box = $('#ytChannel');
+    if (!box) return;
+    if (!ytChan) { box.hidden = true; return; }
+    box.hidden = false;
+    const ch = ytChan.channel || {};
+    const name = ch.name || ytChan.name || '';
+    const av = $('#ytChanAv');
+    if (av) {
+      const avSrc = ch.avatar && /^https:/i.test(ch.avatar) ? ch.avatar : '';
+      if (avSrc && av.dataset.src !== avSrc) {
+        av.dataset.src = avSrc;
+        av.classList.add('has-img');
+        av.innerHTML = '<img src="' + escAttr(avSrc) + '" alt="" referrerpolicy="no-referrer">';
+      } else if (!avSrc) {
+        delete av.dataset.src;
+        av.classList.remove('has-img');
+        av.style.setProperty('--h', ytAvatarHue(name));
+        av.textContent = Array.from(name.trim())[0] || '?';
+      }
+    }
+    const nm = $('#ytChanName'); if (nm) nm.textContent = name;
+    const mt = $('#ytChanMeta'); if (mt) mt.textContent = [ch.handle || '', ch.subs || ''].filter(Boolean).join(' · ');
+    const ds = $('#ytChanDesc'); if (ds) { ds.hidden = !ch.desc; ds.textContent = ch.desc || ''; }
+    const tabsEl = $('#ytChanTabs');
+    if (tabsEl) {
+      const tabs = Array.isArray(ytChan.tabs) ? ytChan.tabs : [];
+      tabsEl.hidden = !tabs.length;
+      tabsEl.innerHTML = tabs.map((tb) => '<button class="yt-chan-tab' + (tb.id === ytChan.tab ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (tb.id === ytChan.tab ? 'true' : 'false') + '" data-yt-chan-tab="' + escAttr(tb.id) + '">' + esc(tb.label) + '</button>').join('');
+    }
+    const status = $('#ytChanStatus');
+    if (status) {
+      if (ytChan.loading) {
+        status.hidden = false; status.className = 'yt-status is-loading';
+        status.innerHTML = '<span class="yt-spin" aria-hidden="true"></span><span>' + esc(t('yt_chan_loading')) + '</span>';
+      } else if (ytChan.error) {
+        status.hidden = false; status.className = 'yt-status is-err'; status.textContent = t('yt_chan_error');
+      } else if (ytChan.missing || (!ytChan.loadingMore && !(ytChan.entries || []).length)) {
+        status.hidden = false; status.className = 'yt-status'; status.textContent = t('yt_chan_empty');
+      } else {
+        status.hidden = true; status.textContent = '';
+      }
+    }
+    const sent = $('#ytChanSentinel');
+    if (sent) sent.hidden = !(ytChan.hasMore && !ytChan.loading && !ytChan.loadingMore && !ytChan.error);
+  }
+  async function ytChanLoad(reset) {
+    if (!ytChan) return;
+    const seq = ytChan.seq;
+    if (reset) {
+      ytChan.loading = true; ytChan.entries = []; ytChan.error = ''; ytChan.hasMore = false; ytChan.missing = false;
+      const grid = $('#ytChanGrid');
+      if (grid) grid.innerHTML = '';
+      renderYtChannel();
+    } else {
+      if (ytChan.loading || ytChan.loadingMore || !ytChan.hasMore || ytChan.error) return;
+      ytChan.loadingMore = true;
+      const sent = $('#ytChanSentinel');
+      if (sent) sent.hidden = true;
+    }
+    try {
+      const start = reset ? 0 : (ytChan.entries || []).length;
+      const res = await invoke('ytdl_channel', {
+        url: ytChan.url,
+        tab: ytChan.tab || null,
+        start,
+        end: start + YT_CHAN_PAGE - 1,
+        lang: normalizeLang(settings.language),
+      });
+      if (!ytChan || ytChan.seq !== seq) return;
+      if (res && res.channel) ytChan.channel = res.channel;
+      if (res && Array.isArray(res.tabs) && res.tabs.length) ytChan.tabs = res.tabs;
+      if (res && res.tab) ytChan.tab = res.tab;
+      let fresh = [];
+      if (res && res.missing) {
+        ytChan.missing = true; ytChan.hasMore = false;
+        if (reset) ytChan.entries = [];
+      } else if (res && Array.isArray(res.entries)) {
+        fresh = res.entries;
+        ytChan.entries = reset ? res.entries : ytChan.entries.concat(res.entries);
+        ytChan.hasMore = !!res.hasMore;
+      }
+      ytChan.loading = false; ytChan.loadingMore = false;
+      renderYtChannel();
+      if (reset) ytChanRenderGrid();
+      else ytChanAppendGrid(fresh);
+    } catch (e) {
+      if (!ytChan || ytChan.seq !== seq) return;
+      ytChan.error = String(e);
+      ytChan.loading = false; ytChan.loadingMore = false;
+      renderYtChannel();
+    }
+  }
+  function openYtChannel(channelId, name) {
+    const id = String(channelId || '').trim();
+    if (!id) return;
+    const url = /^https?:/i.test(id) ? id : ('https://www.youtube.com/channel/' + id);
+    const host = $('#homeContent');
+    if (host) ytChanScroll = host.scrollTop;
+    const seq = (ytChan && ytChan.seq ? ytChan.seq : 0) + 1;
+    ytChan = { url, tab: '', tabs: [], channel: name ? { name } : {}, entries: [], hasMore: false, loading: true, loadingMore: false, error: '', missing: false, seq };
+    const sec = $('#ytSection');
+    if (sec) { sec.classList.add('is-channel'); sec.classList.remove('is-idle'); }
+    if (host) host.scrollTop = 0;
+    renderYtChannel();
+    ytChanLoad(true);
+  }
+  function closeYtChannel() {
+    if (!ytChan) return;
+    ytChan = null;
+    const sec = $('#ytSection');
+    if (sec) sec.classList.remove('is-channel');
+    const box = $('#ytChannel');
+    if (box) box.hidden = true;
+    const host = $('#homeContent');
+    if (host) host.scrollTop = ytChanScroll || 0;
+  }
+  function ytChanSetTab(tab) {
+    if (!ytChan || !tab || ytChan.tab === tab) return;
+    ytChan.tab = tab;
+    ytChanLoad(true);
+  }
+  function renderYtResults() {
+    const grid = $('#ytResults'), meta = $('#ytMeta'), status = $('#ytStatus');
+    if (!grid) return;
+    const sec = $('#ytSection');
+    const idleNow = !ytQuery && !ytLoading && !ytErr && !ytResults.length;
+    if (sec) {
+      const wasIdle = sec.classList.contains('is-idle');
+      const hero = $('#ytHero'), sticky = $('#ytSticky');
+      const before = hero && sticky ? [hero.getBoundingClientRect().top, sticky.getBoundingClientRect().top] : null;
+      sec.classList.toggle('is-idle', idleNow);
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (before && wasIdle !== idleNow && !reduce) {
+        const after = [hero.getBoundingClientRect().top, sticky.getBoundingClientRect().top];
+        const dy = before[0] - after[0];
+        if (Math.abs(dy) > 4) {
+          [[hero, dy], [sticky, dy]].forEach(([el, d]) => {
+            el.style.transition = 'none';
+            el.style.transform = 'translateY(' + d + 'px)';
+            void el.offsetHeight;
+            el.style.transition = 'transform .38s cubic-bezier(.22,.8,.3,1)';
+            el.style.transform = 'none';
+            setTimeout(() => { el.style.transition = ''; el.style.transform = ''; }, 430);
+          });
+        }
+      }
+    }
+    const list = ytResults.filter(ytFilterMatch);
+    if (meta) {
+      if (ytQuery && !ytLoading && !ytErr && ytLastRan) {
+        meta.hidden = false;
+        meta.innerHTML = '<span class="yt-meta-q">' + esc(ytQuery) + '</span><span class="yt-meta-n">' + list.length + '</span>';
+      } else {
+        meta.hidden = true;
+        meta.innerHTML = '';
+      }
+    }
+    if (status) {
+      if (ytLoading) {
+        status.hidden = false;
+        status.className = 'yt-status is-loading';
+        status.innerHTML = '<span class="yt-spin" aria-hidden="true"></span><span>' + esc(t('search')) + '…</span>';
+      } else if (ytErr) {
+        status.hidden = false;
+        status.className = 'yt-status is-err';
+        status.textContent = ytErr;
+      } else if (ytQuery && !list.length) {
+        status.hidden = false;
+        status.className = 'yt-status';
+        status.textContent = t('queue_no_match');
+      } else {
+        status.hidden = true;
+        status.textContent = '';
+      }
+    }
+    if (ytLoading) { grid.innerHTML = ''; return; }
+    grid.innerHTML = list.map((r, i) => {
+      const title = r.title || r.id || '';
+      const channel = r.channel || '';
+      const initial = Array.from(channel.trim())[0] || '?';
+      const hue = ytAvatarHue(channel);
+      const dur = Number(r.duration) > 0 ? '<span class="yt-dur">' + esc(ytFmtDuration(r.duration)) + '</span>' : '';
+      const live = r.live ? '<span class="yt-live">' + esc(t('yt_filter_live')) + '</span>' : '';
+      const views = Number(r.views) > 0 ? esc(ytFmtCount(r.views)) + ' ' + esc(t('yt_views')) : '';
+      const id = encodeURIComponent(r.id || '');
+      const fallback = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+      const url = escAttr(r.url || '');
+      const chid = typeof r.channel_id === 'string' && /^UC[A-Za-z0-9_-]{10,38}$/.test(r.channel_id) ? r.channel_id : '';
+      return '<article class="yt-card' + (i === 0 ? ' is-first' : '') + '" style="animation-delay:' + Math.min(i * 28, 280) + 'ms">'
+        + '<button class="yt-thumb" type="button" data-yt-play="' + url + '" aria-label="' + escAttr(t('play') + ': ' + title) + '">'
+        + '<img src="' + escAttr(r.thumb || fallback) + '" data-fallback="' + escAttr(fallback) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+        + dur + live + '</button>'
+        + '<div class="yt-card-body">'
+        + '<div class="yt-card-title" title="' + escAttr(title) + '">' + esc(title) + '</div>'
+        + '<div class="yt-card-foot">'
+        + '<div class="yt-card-by">'
+        + '<div class="yt-card-chan"><span class="yt-av" style="--h:' + hue + '"' + (chid ? ' data-yt-ch="' + escAttr(chid) + '"' : '') + '>' + esc(initial) + '</span><span class="yt-chan-name"' + (chid ? ' role="button" tabindex="0" data-yt-ch="' + escAttr(chid) + '"' : '') + '>' + esc(channel) + '</span></div>'
+        + '<div class="yt-card-meta">' + [views, r.published ? esc(r.published) : ''].filter(Boolean).join(' · ') + '</div>'
+        + '</div>'
+        + '<div class="yt-card-acts">'
+        + '<button class="yt-act grad yt-act-ic" type="button" data-yt-play="' + url + '" aria-label="' + escAttr(t('play') + ': ' + title) + '" title="' + escAttr(t('play')) + '"><svg class="ic"><use href="#i-play"/></svg></button>'
+        + '<button class="yt-act yt-act-ic" type="button" data-yt-queue="' + url + '" aria-label="' + escAttr(t('tb_queue') + ': ' + title) + '" title="' + escAttr(t('tb_queue')) + '"><svg class="ic"><use href="#i-queue-add"/></svg></button>'
+        + '<button class="yt-act yt-act-ic" type="button" data-yt-dl="' + url + '" data-yt-dl-title="' + escAttr(title) + '" data-yt-dl-dur="' + (Number(r.duration) || 0) + '" aria-label="' + escAttr(t('ytdl_title')) + '" title="' + escAttr(t('ytdl_title')) + '"><svg class="ic"><use href="#i-download"/></svg></button>'
+        + '</div></div></div></article>';
+    }).join('');
+    grid.querySelectorAll('img[data-fallback]').forEach((img) => {
+      img.addEventListener('error', () => {
+        const f = img.dataset.fallback;
+        if (f && img.src !== f) img.src = f;
+      }, { once: true });
+    });
+    loadYtAvatars();
+  }
+  const ytAvatarCache = new Map();
+  const ytAvatarPending = new Map();
+  function loadYtAvatars() {
+    if (PREVIEW) return;
+    const nodes = $$('#ytResults .yt-av[data-yt-ch]');
+    nodes.forEach((node) => {
+      if (node.classList.contains('has-img')) return;
+      const id = node.dataset.ytCh || '';
+      if (!id) return;
+      const apply = (url) => {
+        if (!url || !node.isConnected) return;
+        const img = document.createElement('img');
+        img.alt = '';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('load', () => {
+          if (!node.isConnected) return;
+          node.textContent = '';
+          node.classList.add('has-img');
+          node.appendChild(img);
+        }, { once: true });
+        img.addEventListener('error', () => { node.classList.remove('has-img'); }, { once: true });
+        img.src = url;
+      };
+      const cached = ytAvatarCache.get(id);
+      if (cached) { apply(cached); return; }
+      if (!ytAvatarPending.has(id)) {
+        const p = Promise.resolve()
+          .then(() => invoke('ytdl_channel_avatar', { channelId: id }))
+          .then((u) => (typeof u === 'string' && u.startsWith('https://') ? u : ''))
+          .catch(() => '')
+          .then((u) => { if (u) ytAvatarCache.set(id, u); ytAvatarPending.delete(id); return u; });
+        ytAvatarPending.set(id, p);
+      }
+      ytAvatarPending.get(id).then(apply);
+    });
+  }
+  function safeYtFileName(name) {
+    const clean = String(name || 'video').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').replace(/\s+/g, ' ').trim().replace(/[. ]+$/g, '').slice(0, 80);
+    return clean || 'video';
+  }
+  async function showYtDownloadDialog(meta) {
+    if (!meta || !meta.url) return;
+    const titleText = meta.title || meta.url;
+    ytDlState = null;
+    swapModal('<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="ytdlTitle"><header class="tools-head"><div><h2 id="ytdlTitle">' + esc(t('ytdl_title')) + '</h2><p class="helper">' + esc(titleText) + '</p></div><button class="lic-x" type="button" data-close-modal aria-label="' + escAttr(t('close')) + '"><svg class="ic"><use href="#i-close"/></svg></button></header><div class="tool-body"><div class="qg-msg"><span class="url-qspin" aria-hidden="true"></span></div></div></section>');
+    let info = null;
+    if (PREVIEW) {
+      info = { heights: [2160, 1440, 1080, 720, 480, 360], codecs: { '2160': 'AV1', '1440': 'AV1', '1080': 'AV1', '720': 'AV1', '480': 'AV1', '360': 'H.264' }, h264: [1080, 720, 480, 360], duration: Number(meta.duration) || 0 };
+      await new Promise((r) => setTimeout(r, 180));
+    } else {
+      try {
+        info = await invoke('ytdl_info', { url: meta.url });
+      } catch (e) {
+        toast(esc(t('quality_probe_failed')));
+        closeModal();
+        return;
+      }
+    }
+    if (!$('#modalRoot').children.length) return;
+    const heights = info && Array.isArray(info.heights) ? info.heights.map((h) => parseInt(h, 10)).filter((h) => h > 0) : [];
+    if (!heights.length) {
+      toast(esc(t('quality_probe_failed')));
+      closeModal();
+      return;
+    }
+    const dur = Number((info && info.duration) || meta.duration || 0);
+    ytDlState = { url: meta.url, title: titleText, duration: dur, mode: 'video' };
+    const codecs = info && info.codecs && typeof info.codecs === 'object' ? info.codecs : {};
+    const h264Heights = info && Array.isArray(info.h264) ? info.h264.map((h) => parseInt(h, 10)).filter((h) => h > 0) : [];
+    if (ytDlState) ytDlState.h264 = h264Heights;
+    const fmtOptHtml = (codec, hint) => '<span class="q-val"><span class="ytdl-opt"><span>MP4</span>' + (codec ? '<small class="codec">' + esc(codec) + '</small>' : '') + '<small class="hint">' + esc(hint) + '</small></span></span>';
+    const fmtState = (heightStr) => {
+      const codec = codecs[heightStr] || '';
+      const hasH264 = h264Heights.includes(parseInt(heightStr, 10));
+      if (hasH264) {
+        return {
+          value: 'mp4h264',
+          opts: [['mp4h264', 'MP4', fmtOptHtml('H.264', '(' + t('ytdl_opt_fast') + ')')]],
+        };
+      }
+      return {
+        value: 'mp4',
+        opts: [
+          ['mp4', 'MP4', fmtOptHtml(codec, '(' + t('ytdl_opt_fast') + ')')],
+          ['mp4h264', 'MP4', fmtOptHtml('H.264', '(' + t('ytdl_opt_recode') + ')')],
+        ],
+      };
+    };
+    const firstFmt = fmtState(String(heights[0]));
+    const qOpts = heights.map((h) => [String(h), h + 'p']);
+    const bChips = [['320', t('mp3_320')], ['192', t('mp3_192')], ['128', t('mp3_128')]].map(([v, l], i) => '<button class="ytdl-chip' + (i === 0 ? ' is-on' : '') + '" type="button" data-ytdl-br="' + v + '">' + esc(l) + '</button>').join('');
+    const destDir = settings.downloadDir || '';
+    const icVid = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>';
+    const icAud = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>';
+    const html = '<section class="tool-dlg ytdl-dlg" role="dialog" aria-modal="true" aria-labelledby="ytdlTitle2">'
+      + '<header class="tools-head"><div><h2 id="ytdlTitle2">' + esc(t('ytdl_title')) + '</h2><p class="helper">' + esc(titleText) + '</p></div><button class="lic-x" type="button" data-close-modal aria-label="' + escAttr(t('close')) + '"><svg class="ic"><use href="#i-close"/></svg></button></header>'
+      + '<div class="tool-body ytdl-body">'
+      + '<div class="ytdl-tiles">'
+      + '<div class="ytdl-tile">'
+      + '<div class="ytdl-tile-h">' + icVid + esc(t('tab_video')) + '</div>'
+      + '<div class="tool-lab">' + esc(t('compress_quality')) + pickHtml('ytDlQuality', qOpts, String(heights[0])) + '</div>'
+      + '<div class="tool-lab">' + esc(t('ytdl_format')) + pickHtml('ytDlFormat', firstFmt.opts, firstFmt.value) + '</div>'
+      + '<button class="btn primary ytdl-tile-go" type="button" data-ytdl-start="video">' + esc(t('ytdl_title')) + '</button>'
+      + '</div>'
+      + '<div class="ytdl-tile">'
+      + '<div class="ytdl-tile-h">' + icAud + 'MP3</div>'
+      + '<div class="tool-lab">' + esc(t('compress_quality')) + '<div class="ytdl-chips" data-ytdl-group="bitrate">' + bChips + '</div></div>'
+      + '<button class="btn secondary ytdl-tile-go" type="button" data-ytdl-start="mp3">' + esc(t('ytdl_title')) + ' MP3</button>'
+      + '</div>'
+      + '</div>'
+      + '<div class="ytdl-dest"><svg class="ic"><use href="#i-folder"/></svg><span class="ytdl-dest-lbl">' + esc(t('dl_save_to')) + '</span><span class="ytdl-dest-path" title="' + escAttr(destDir) + '">' + esc(destDir) + '</span><button class="ytdl-dest-change" type="button" data-ytdl-dir>' + esc(t('change')) + '</button></div>'
+      + '</div></section>';
+    swapModal(html);
+    const refreshFmtOpts = () => {
+      const f = document.querySelector('#modalRoot #ytDlFormat');
+      if (!f) return;
+      const hStr = toolPickValue('ytDlQuality') || String(heights[0]);
+      const fs = fmtState(hStr);
+      const cur = f.dataset.value;
+      const keep = fs.opts.some((o) => o[0] === cur) ? cur : fs.value;
+      f.outerHTML = pickHtml('ytDlFormat', fs.opts, keep);
+    };
+    const qMenu = document.querySelector('#modalRoot #ytDlQuality .pb-pick-menu');
+    if (qMenu) qMenu.addEventListener('click', () => { setTimeout(refreshFmtOpts, 0); });
+    $$('#modalRoot .ytdl-chips').forEach((g) => {
+      g.addEventListener('click', (e) => {
+        const c = e.target.closest('.ytdl-chip');
+        if (!c || !g.contains(c)) return;
+        g.querySelectorAll('.ytdl-chip').forEach((x) => x.classList.toggle('is-on', x === c));
+      });
+    });
+    const dirBtn = document.querySelector('#modalRoot [data-ytdl-dir]');
+    if (dirBtn) dirBtn.addEventListener('click', async () => {
+      if (PREVIEW) return;
+      try {
+        const dir = await invoke('dialog_open_folder');
+        if (!dir) return;
+        settings.downloadDir = dir; saveSettings();
+        const pathNode = document.querySelector('#modalRoot .ytdl-dest-path');
+        if (pathNode) { pathNode.textContent = dir; pathNode.title = dir; }
+      } catch (err) { toast(esc(String(err))); }
+    });
+    $$('#modalRoot [data-ytdl-start]').forEach((btn) => btn.addEventListener('click', () => {
+      if (!ytDlState) return;
+      ytDlState.mode = btn.dataset.ytdlStart === 'mp3' ? 'mp3' : 'video';
+      showYtSegmentStep();
+    }));
+  }
+  function parseYtTime(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return NaN;
+    const parts = s.split(':').map((x) => x.trim());
+    if (parts.length > 3 || parts.some((x) => !/^\d+$/.test(x))) return NaN;
+    const nums = parts.map((x) => parseInt(x, 10));
+    if (nums.length === 1) return nums[0];
+    if (nums.length === 2) return nums[0] * 60 + nums[1];
+    return nums[0] * 3600 + nums[1] * 60 + nums[2];
+  }
+  function showYtSegmentStep() {
+    const st = ytDlState;
+    if (!st) return;
+    let plan;
+    if (st.mode === 'mp3') {
+      const b = document.querySelector('#modalRoot .ytdl-chips [data-ytdl-br].is-on');
+      plan = { mode: 'mp3', ext: 'mp3', height: null, bitrate: (b && b.dataset.ytdlBr) || '320', nativeH264: false };
+    } else {
+      let mode = toolPickValue('ytDlFormat') || 'mp4';
+      if (!['mp4', 'mp4h264', 'mkv'].includes(mode)) mode = 'mp4';
+      const height = parseInt(toolPickValue('ytDlQuality') || '0', 10) || null;
+      plan = { mode, ext: mode === 'mkv' ? 'mkv' : 'mp4', height, bitrate: null, nativeH264: mode === 'mp4h264' && height !== null && Array.isArray(st.h264) && st.h264.includes(height) };
+    }
+    st.plan = plan;
+    const isMp3 = plan.mode === 'mp3';
+    const dur = Number(st.duration) || 0;
+    const whole = Math.max(0, Math.round(dur));
+    const icoFull = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v10.5"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>';
+    const icoCut = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6.5" r="2.6"/><circle cx="6" cy="17.5" r="2.6"/><path d="M8.3 8.2 20 17M8.3 15.8 20 7"/></svg>';
+    const html = '<section class="tool-dlg ytdl-dlg ytdl-step" role="dialog" aria-modal="true" aria-labelledby="ytdlStepTitle">'
+      + '<header class="tools-head"><div><h2 id="ytdlStepTitle">' + esc(t(isMp3 ? 'ytdl_step_mp3' : 'ytdl_step_video')) + '</h2><p class="helper">' + esc(st.title || '') + '</p></div><button class="lic-x" type="button" data-close-modal aria-label="' + escAttr(t('close')) + '"><svg class="ic"><use href="#i-close"/></svg></button></header>'
+      + '<div class="tool-body ytdl-body">'
+      + '<div class="seg-chips" role="radiogroup">'
+      + '<button class="seg-chip is-on" type="button" role="radio" aria-checked="true" data-seg-opt="full">' + icoFull + '<span>' + esc(t('ytdl_full')) + '</span></button>'
+      + '<button class="seg-chip" type="button" role="radio" aria-checked="false" data-seg-opt="seg">' + icoCut + '<span>' + esc(t('ytdl_segment')) + '</span></button>'
+      + '</div>'
+      + '<div class="tl-zone" id="ytTlZone" hidden>'
+      + '<div class="tl-labels">'
+      + '<input class="tl-bub" id="ytSegFrom" type="text" inputmode="numeric" value="' + escAttr(fmtTime(0)) + '" autocomplete="off" spellcheck="false" aria-label="' + escAttr(t('ytdl_seg_start')) + '">'
+      + '<input class="tl-bub" id="ytSegTo" type="text" inputmode="numeric" value="' + escAttr(whole > 0 ? fmtTime(whole) : '') + '" autocomplete="off" spellcheck="false" aria-label="' + escAttr(t('ytdl_seg_end')) + '">'
+      + '</div>'
+      + '<div class="tl-track" id="ytTlTrack"><div class="tl-sel" id="ytTlSel"></div>'
+      + '<button class="tl-knob" type="button" id="ytKnobFrom" data-knob="from" role="slider" aria-label="' + escAttr(t('ytdl_seg_start')) + '"></button>'
+      + '<button class="tl-knob" type="button" id="ytKnobTo" data-knob="to" role="slider" aria-label="' + escAttr(t('ytdl_seg_end')) + '"></button>'
+      + '</div>'
+      + '<div class="tl-under"><span>' + esc(t('ytdl_seg_len')) + ' <b id="ytTlLen">' + esc(fmtTime(whole)) + '</b></span></div>'
+      + '</div>'
+      + '<div class="seg-err" id="ytSegErr" role="alert" hidden></div>'
+      + '<div class="seg-foot"><button class="btn secondary" type="button" id="ytSegCancel">' + esc(t('cancel')) + '</button><button class="btn primary" type="button" id="ytSegGo">' + esc(t('ytdl_title')) + '</button></div>'
+      + '</div></section>';
+    swapModal(html);
+    let segMode = false;
+    let fromSec = 0, toSec = whole > 0 ? whole : 0;
+    let dragging = '';
+    const errEl = document.querySelector('#modalRoot #ytSegErr');
+    const zone = document.querySelector('#modalRoot #ytTlZone');
+    const track = document.querySelector('#modalRoot #ytTlTrack');
+    const sel = document.querySelector('#modalRoot #ytTlSel');
+    const knobA = document.querySelector('#modalRoot #ytKnobFrom');
+    const knobB = document.querySelector('#modalRoot #ytKnobTo');
+    const fromIn = document.querySelector('#modalRoot #ytSegFrom');
+    const toIn = document.querySelector('#modalRoot #ytSegTo');
+    const lenEl = document.querySelector('#modalRoot #ytTlLen');
+    const setSegErr = (msg) => { if (!errEl) return; errEl.hidden = !msg; errEl.textContent = msg || ''; };
+    const clampRange = (a, b) => {
+      let x = a, y = b;
+      if (dur > 0) { x = Math.max(0, Math.min(dur, x)); y = Math.max(0, Math.min(dur, y)); }
+      x = Math.max(0, Math.round(x)); y = Math.round(y);
+      if (y < x + 1) {
+        if (dragging === 'from') y = dur > 0 ? Math.min(dur, x + 1) : x + 1;
+        else x = Math.max(0, y - 1);
+      }
+      if (y < x + 1) { x = Math.max(0, y - 1); }
+      return [x, y];
+    };
+    const paint = (skip) => {
+      const d = dur > 0 ? dur : Math.max(1, toSec);
+      const w = track ? track.clientWidth : 0;
+      let x1 = (fromSec / d) * w;
+      let x2 = (toSec / d) * w;
+      if (w > 0 && x2 - x1 < 20) {
+        const gap = 20;
+        const mid = (x1 + x2) / 2;
+        x1 = Math.max(0, Math.min(w - gap, mid - gap / 2));
+        x2 = x1 + gap;
+      }
+      const p1 = w > 0 ? (x1 / w) * 100 : Math.max(0, Math.min(100, (fromSec / d) * 100));
+      const p2 = w > 0 ? (x2 / w) * 100 : Math.max(0, Math.min(100, (toSec / d) * 100));
+      if (sel) { sel.style.left = p1 + '%'; sel.style.width = Math.max(0, p2 - p1) + '%'; }
+      if (knobA) { knobA.style.left = p1 + '%'; knobA.setAttribute('aria-valuenow', String(Math.round(fromSec))); knobA.setAttribute('aria-valuemax', String(Math.round(dur > 0 ? dur : fromSec))); knobA.setAttribute('aria-valuetext', fmtTime(Math.round(fromSec))); }
+      if (knobB) { knobB.style.left = p2 + '%'; knobB.setAttribute('aria-valuenow', String(Math.round(toSec))); knobB.setAttribute('aria-valuemax', String(Math.round(dur > 0 ? dur : toSec))); knobB.setAttribute('aria-valuetext', fmtTime(Math.round(toSec))); }
+      if (fromIn && skip !== 'from') fromIn.value = fmtTime(Math.round(fromSec));
+      if (toIn && skip !== 'to') toIn.value = fmtTime(Math.round(toSec));
+      if (lenEl) lenEl.textContent = fmtTime(Math.max(0, Math.round(toSec - fromSec)));
+    };
+    const setRange = (a, b, skip) => {
+      const r = clampRange(a, b);
+      fromSec = r[0]; toSec = r[1];
+      paint(skip);
+    };
+    const choose = (seg) => {
+      segMode = seg;
+      document.querySelectorAll('#modalRoot [data-seg-opt]').forEach((b) => {
+        const on = (b.dataset.segOpt === 'seg') === seg;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      if (zone) zone.hidden = !seg;
+      setSegErr('');
+      if (seg) paint();
+    };
+    document.querySelectorAll('#modalRoot [data-seg-opt]').forEach((b) => b.addEventListener('click', () => choose(b.dataset.segOpt === 'seg')));
+    if (fromIn && toIn && dur > 0) {
+      fromIn.addEventListener('input', () => {
+        const v = parseYtTime(fromIn.value);
+        if (isFinite(v) && v >= 0 && v < toSec) { setSegErr(''); setRange(v, toSec, 'from'); }
+      });
+      toIn.addEventListener('input', () => {
+        const v = parseYtTime(toIn.value);
+        if (isFinite(v) && v > fromSec) { setSegErr(''); setRange(fromSec, v, 'to'); }
+      });
+      fromIn.addEventListener('blur', () => {
+        const v = parseYtTime(fromIn.value);
+        if (!isFinite(v) || v < 0 || v >= toSec) { setSegErr(t('ytdl_seg_err_fmt')); paint(); return; }
+        setRange(v, toSec);
+      });
+      toIn.addEventListener('blur', () => {
+        const v = parseYtTime(toIn.value);
+        if (!isFinite(v) || v <= fromSec) { setSegErr(t('ytdl_seg_err_range')); paint(); return; }
+        if (dur > 0 && v > dur + 1) { setSegErr(t('ytdl_seg_err_over')); paint(); return; }
+        setRange(fromSec, v);
+      });
+    }
+    const pctAt = (e) => {
+      if (!track) return 0;
+      const r = track.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+    };
+    document.querySelectorAll('#modalRoot .tl-knob').forEach((knob) => {
+      const which = knob.dataset.knob;
+      knob.addEventListener('pointerdown', (e) => {
+        if (dur <= 0) return;
+        e.preventDefault();
+        dragging = which;
+        knob.classList.add('is-drag');
+        try { knob.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      knob.addEventListener('pointermove', (e) => {
+        if (dragging !== which) return;
+        const t = pctAt(e) * dur;
+        if (which === 'from') setRange(t, toSec, dragging === 'from' ? 'from' : '');
+        else setRange(fromSec, t, dragging === 'to' ? 'to' : '');
+        setSegErr('');
+      });
+      const stopDrag = (e) => {
+        if (dragging !== which) return;
+        dragging = '';
+        knob.classList.remove('is-drag');
+        try { knob.releasePointerCapture(e.pointerId); } catch (err) {}
+        paint();
+      };
+      knob.addEventListener('pointerup', stopDrag);
+      knob.addEventListener('pointercancel', stopDrag);
+      knob.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        const step = (e.shiftKey ? 10 : 1) * (e.key === 'ArrowLeft' ? -1 : 1);
+        if (which === 'from') setRange(fromSec + step, toSec);
+        else setRange(fromSec, toSec + step);
+      });
+    });
+    paint();
+    const cancelBtn = document.querySelector('#modalRoot #ytSegCancel');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => closeModal());
+    const goBtn = document.querySelector('#modalRoot #ytSegGo');
+    if (goBtn) goBtn.addEventListener('click', () => {
+      let range = null;
+      if (segMode) {
+        const a = Math.round(fromSec), b = Math.round(toSec);
+        if (!isFinite(a) || !isFinite(b)) { setSegErr(t('ytdl_seg_err_fmt')); return; }
+        if (b <= a) { setSegErr(t('ytdl_seg_err_range')); return; }
+        if (dur > 0 && b > dur + 1) { setSegErr(t('ytdl_seg_err_over')); return; }
+        range = { start: a, end: dur > 0 ? Math.min(b, dur) : b };
+      }
+      submitYtDownload(range);
+    });
+  }
+  async function submitYtDownload(range) {
+    const st = ytDlState;
+    if (!st || !st.plan) return;
+    const plan = st.plan;
+    let baseName = safeYtFileName(st.title);
+    if (range) {
+      const tag = (x) => fmtTime(x).replace(/:/g, '.');
+      baseName += ' (' + tag(range.start) + '_' + tag(range.end) + ')';
+    }
+    const fileName = baseName + '.' + plan.ext;
+    let outPath = '';
+    const dir = String(settings.downloadDir || '').trim();
+    if (dir) {
+      outPath = dir.replace(/[\\/]+$/, '') + '\\' + fileName;
+    } else {
+      outPath = await pickToolOutput(t('ytdl_title'), fileName, plan.ext);
+      if (outPath === null) return;
+      if (!outPath) { closeModal(); return; }
+    }
+    closeModal();
+    const dur = range ? Math.max(1, range.end - range.start) : (st.duration || 0);
+    const args = { url: st.url, mode: plan.mode, height: plan.height, bitrate: plan.bitrate, duration: dur, outPath, nativeH264: plan.nativeH264, sectionStart: range ? range.start : null, sectionEnd: range ? range.end : null };
+    runToolJob('job_title_dl', 'tool_youtube_download', args);
+  }
+  async function runYtSearch(raw) {
+    const q = String(raw || '').trim();
+    if (!q) {
+      ytQuery = ''; ytResults = []; ytErr = ''; ytLoading = false; ytLastRan = '';
+      ytSeq++;
+      renderYtResults();
+      return;
+    }
+    if (ytChan) closeYtChannel();
+    const seq = ++ytSeq;
+    ytHistoryAdd(q);
+    ytHistHide();
+    ytQuery = q; ytLoading = true; ytErr = ''; ytLastRan = q;
+    ytFilter = 'all';
+    $$('#ytChips .yt-chip').forEach((c) => c.classList.toggle('is-on', c.dataset.ytFilter === 'all'));
+    renderYtResults();
+    if (PREVIEW) {
+      await new Promise((r) => setTimeout(r, 220));
+      if (seq !== ytSeq) return;
+      ytLoading = false;
+      ytResults = YT_PREVIEW_RESULTS.map((r, i) => Object.assign({ channel_id: 'UCdemoChannel0000000' + (i % 3), published: '2 дн. тому' }, r));
+      renderYtResults();
+      return;
+    }
+    let res = null;
+    try {
+      res = await invoke('ytdl_search', { query: q, limit: 24, lang: normalizeLang(settings.language) });
+    } catch (e) {
+      if (seq !== ytSeq) return;
+      ytLoading = false; ytResults = []; ytErr = t('yt_error');
+      renderYtResults();
+      return;
+    }
+    if (seq !== ytSeq) return;
+    ytLoading = false;
+    ytResults = res && Array.isArray(res.results) ? res.results : [];
+    renderYtResults();
+  }
+  function updateYtStuck() {
+    const hv = $('#homeView');
+    if (!hv) return;
+    if (!hv.classList.contains('yt-tab')) { hv.classList.remove('yt-stuck'); return; }
+    const hero = $('#ytHero');
+    const bar = hv.querySelector('.topbar');
+    const limit = (bar ? bar.getBoundingClientRect().bottom : 64) + 2;
+    hv.classList.toggle('yt-stuck', !!(hero && hero.getBoundingClientRect().bottom <= limit));
+  }
   function renderHome() {
     applyStaticI18n();
     $$('#tabs .tab').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === currentTab));
+    const isYt = currentTab === 'youtube';
+    const homeRoot = $('#homeView');
+    if (homeRoot) homeRoot.classList.toggle('yt-tab', isYt);
+    if (!isYt && homeRoot) homeRoot.classList.remove('yt-stuck');
+    const ytSec = $('#ytSection');
+    if (ytSec) ytSec.hidden = !isYt;
+    const hc = $('#homeContent');
+    if (hc) hc.classList.toggle('yt-active', isYt);
+    if (isYt) { renderYtResults(); requestAnimationFrame(updateYtStuck); }
     const cont = continueList();
     const contSec = $('#continueSection');
     if (currentTab === 'home' && cont.length) {
@@ -1527,16 +2307,24 @@
     const items = filteredItems();
     const libSec = $('#librarySection');
     const empty = $('#emptyState');
-    if (!items.length) {
+    const homeCards = currentTab === 'home' && (cont.length > 0 || rec.length > 0);
+    if (isYt) {
       libSec.hidden = true;
-      empty.hidden = false;
-      const h1 = $('#emptyState h1'), p = $('#emptyState p');
-      h1.textContent = t(currentTab === 'music' ? 'empty_music' : currentTab === 'video' ? 'empty_video' : 'empty_title');
-      p.textContent = t(currentTab === 'music' ? 'empty_text_music' : currentTab === 'video' ? 'empty_text_video' : 'empty_text');
-      const emptyWrap = $('#emptyState');
-      if (emptyWrap) emptyWrap.dataset.tab = currentTab;
-      const emptyUse = emptyWrap && emptyWrap.querySelector('.empty-mark use');
-      if (emptyUse) emptyUse.setAttribute('href', currentTab === 'music' ? '#i-volume' : '#i-logo');
+      empty.hidden = true;
+    } else if (!items.length) {
+      libSec.hidden = true;
+      if (homeCards) {
+        empty.hidden = true;
+      } else {
+        empty.hidden = false;
+        const h1 = $('#emptyState h1'), p = $('#emptyState p');
+        h1.textContent = t(currentTab === 'music' ? 'empty_music' : currentTab === 'video' ? 'empty_video' : 'empty_title');
+        p.textContent = t(currentTab === 'music' ? 'empty_text_music' : currentTab === 'video' ? 'empty_text_video' : 'empty_text');
+        const emptyWrap = $('#emptyState');
+        if (emptyWrap) emptyWrap.dataset.tab = currentTab;
+        const emptyUse = emptyWrap && emptyWrap.querySelector('.empty-mark use');
+        if (emptyUse) emptyUse.setAttribute('href', currentTab === 'music' ? '#i-volume' : '#i-logo');
+      }
     } else {
       libSec.hidden = false;
       empty.hidden = true;
@@ -1601,6 +2389,78 @@
     }).join('');
     indexThumbNodes(wrap);
     observeLazyNodes(wrap);
+  }
+  function recentMotionReduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function flipRecentCards(before) {
+    if (recentMotionReduced() || !before || !before.length) return;
+    const nodes = $$('#recentCards .recent-card');
+    nodes.forEach((node) => {
+      const prev = before.find((r) => r.path === (node.dataset.recentPlay || ''));
+      if (!prev) return;
+      const r = node.getBoundingClientRect();
+      const dx = prev.x - r.x, dy = prev.y - r.y;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      node.style.transition = 'none';
+      node.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
+    });
+    requestAnimationFrame(() => {
+      nodes.forEach((node) => {
+        if (!node.style.transform) return;
+        node.style.transition = 'transform .24s cubic-bezier(.22,.8,.3,1)';
+        node.style.transform = '';
+      });
+      setTimeout(() => { nodes.forEach((node) => { node.style.transition = ''; node.style.transform = ''; }); }, 280);
+    });
+  }
+  function collapseRecentSection() {
+    const sec = $('#recentSection');
+    if (!sec) return;
+    const cards = $$('#recentCards .recent-card');
+    const paths = recentList.slice();
+    recentList = [];
+    clearThumbCacheFor(paths);
+    saveRecent();
+    const count = $('#recentCount'); if (count) count.textContent = '0';
+    const finish = () => { sec.style.cssText = ''; sec.hidden = true; };
+    if (recentMotionReduced()) { finish(); return; }
+    const h = sec.offsetHeight;
+    sec.style.height = h + 'px';
+    sec.style.overflow = 'hidden';
+    cards.forEach((c, i) => {
+      const d = Math.min(i * 16, 96);
+      c.style.transition = 'opacity .16s ease ' + d + 'ms, transform .16s ease ' + d + 'ms';
+      requestAnimationFrame(() => { c.style.opacity = '0'; c.style.transform = 'scale(.96)'; });
+    });
+    requestAnimationFrame(() => {
+      sec.style.transition = 'height .24s ease .05s, opacity .22s ease .05s, margin-bottom .24s ease .05s';
+      sec.style.height = '0px';
+      sec.style.opacity = '0';
+      sec.style.marginBottom = '0px';
+    });
+    setTimeout(finish, 340);
+  }
+  function removeRecentCard(card, path) {
+    if (!card) {
+      recentList = recentList.filter((p) => p !== path);
+      clearThumbCacheFor([path]);
+      saveRecent();
+      if (recentItems().length) renderHome(); else collapseRecentSection();
+      return;
+    }
+    const before = $$('#recentCards .recent-card').map((n) => { const r = n.getBoundingClientRect(); return { path: n.dataset.recentPlay || '', x: r.x, y: r.y }; });
+    const finish = () => {
+      recentList = recentList.filter((p) => p !== path);
+      clearThumbCacheFor([path]);
+      saveRecent();
+      if (!recentItems().length) { collapseRecentSection(); return; }
+      renderHome();
+      flipRecentCards(before);
+    };
+    if (recentMotionReduced()) { finish(); return; }
+    card.style.pointerEvents = 'none';
+    card.style.transition = 'opacity .16s ease, transform .16s ease';
+    requestAnimationFrame(() => { card.style.opacity = '0'; card.style.transform = 'scale(.95)'; });
+    setTimeout(finish, 170);
   }
   function rowHtml(item) {
     const key = thumbKey(item.path, item);
@@ -1841,11 +2701,15 @@
   const P = {
     active: false, file: null, paused: true, failed: false, time: 0, duration: 0, volume: 100, muted: false,
     speed: 1, tracks: [], sid: null, aid: null, vid: null,
+    ytSubs: [], ytSubActive: '', ytSubPending: '', ytSubPath: '', ytSubLang: '', ytSubTitle: '', ytSubPaths: [],
+    ytLikes: 0, ytDislikes: null,
     queue: [], qIndex: -1, loop: 'off', shuffle: false, loading: false, ended: false, qSearch: '', qSortDir: 'asc', dropAfter: false,
     idleTimer: null, lastSave: 0, saveTimer: null, dragSrc: -1, dropTarget: -1, isFs: false,
     view: null, videoW: 0, videoH: 0, recording: null, recordingSource: null, seeking: false, seekHoldUntil: 0, buffer: 0, pausedForCache: false,
   };
   let audioOnlyPath = null;
+  let playSession = 0;
+  let playJob = 0;
   let lastPointerScreen = null, resizeQuietUntil = 0, pointerWakePending = false;
   function queueEntry(item) {
     const entry = { path: item.path, name: item.name, kind: item.kind || kindOf(item.path), duration: item.duration || 0, size: item.size || 0 };
@@ -1909,7 +2773,7 @@
     if (!Array.isArray(list)) return [];
     return list.filter((t) => t && ['video', 'audio', 'sub'].includes(t.type)).map((t) => ({
       id: t.id, type: t.type, codec: t.codec || '', lang: t.lang || '', title: t.title || '',
-      selected: !!t.selected, external: !!t.external, default: !!t.default, forced: !!t.forced,
+      selected: !!t.selected, external: !!t.external, externalFilename: t['external-filename'] || '', default: !!t.default, forced: !!t.forced,
       image: !!t.image, channels: (typeof t['audio-channels'] === 'number' ? t['audio-channels'] : (typeof t.channels === 'number' ? t.channels : (typeof t['demux-channel-count'] === 'number' ? t['demux-channel-count'] : 0))),
       width: t['demux-w'] || 0, height: t['demux-h'] || 0,
     }));
@@ -1994,6 +2858,14 @@
   }
   async function doPlay(item, startAt, opts) {
     if (currentMode !== 'player') enterPlayer();
+    const job = ++playJob;
+    const session = playSession;
+    const alive = () => job === playJob && session === playSession && P.active && currentMode === 'player';
+    const cancel = () => {
+      if (job === playJob && (session !== playSession || !P.active || currentMode !== 'player')) {
+        invoke('mpv_stop').catch(() => {});
+      }
+    };
     const pausedStart = !!(opts && opts.paused);
     P.file = item;
     pushRecent(item.path);
@@ -2009,6 +2881,9 @@
     P.duration = item.duration || 0;
     P.tracks = [];
     P.sid = null; P.aid = null; P.vid = null;
+    P.ytSubs = []; P.ytSubActive = ''; P.ytSubPending = ''; P.ytSubPath = ''; P.ytSubLang = ''; P.ytSubTitle = ''; P.ytSubPaths = [];
+    P.ytLikes = 0; P.ytDislikes = null;
+    P.nextYtPrefetchDone = '';
     P.speed = 1;
     P.view = null; P.videoW = 0; P.videoH = 0;
     subStyle.delay = 0;
@@ -2025,20 +2900,29 @@
     closePopovers();
     try {
       await invoke('mpv_start');
+      if (!alive()) { cancel(); return; }
       const yt = isYouTubeUrl(item.path);
       const quality = yt ? normalizeUrlQuality(item.quality || settings.urlQuality) : null;
       let stream = null;
       if (yt) {
-        prefetchNextYoutube(item.path);
         stream = await resolveYtStream(item.path, quality).catch(() => null);
+        if (!alive()) { cancel(); return; }
+        P.ytSubs = stream && Array.isArray(stream.subtitles) ? stream.subtitles : [];
+        P.ytLikes = stream && Number(stream.likes) > 0 ? Number(stream.likes) : 0;
+        P.ytDislikes = null;
+        updatePlayerChrome();
+        loadYtRatings(item.path);
       }
       await invoke('mpv_load', { file: item.path, start: startAt && startAt > 4 ? startAt : null, paused: pausedStart, quality, stream });
+      if (!alive()) { cancel(); return; }
       if (yt) prefetchYtInfo(item.path);
       await invoke('mpv_set_speed', { speed: P.speed || 1 });
+      if (!alive()) { cancel(); return; }
       resetSubStyleIpcCache();
       applySubStyle();
       applyDisplayView();
     } catch (e) {
+      if (!alive()) { cancel(); return; }
       if (isYouTubeUrl(item.path)) ytStreamCacheDrop(item.path, item.quality || settings.urlQuality);
       P.loading = false;
       P.loadingSilent = false;
@@ -2216,7 +3100,6 @@
     miniAspectApplied = 0;
     await applyMiniAspect(true);
     try { if (appWindow && settings.keepMiniOnTop) await appWindow.setAlwaysOnTop(true); } catch {}
-    try { await invoke('set_main_backdrop', { enabled: false }); } catch {}
     requestAnimationFrame(updateMiniIdleGeometry);
   }
   async function restoreWindowMode(fromEvent) {
@@ -2254,6 +3137,7 @@
     applyAudioLayout();
   }
   async function leavePlayer() {
+    playSession++;
     closePopovers();
     closeQueuePanel(true);
     P.loading = false;
@@ -2296,8 +3180,18 @@
     const dur = P.duration || P.file.duration;
     if (dur) parts.push(fmtDurShort(dur));
     const ext = (P.file.name.match(/\.([^.]+)$/) || [])[1];
-    if (ext) parts.push(ext.toUpperCase());
-    $('#pMeta').textContent = parts.join(' · ');
+    if (ext && !mediaIsYouTube(P.file)) parts.push(ext.toUpperCase());
+    const metaEl = $('#pMeta');
+    if (metaEl && mediaIsYouTube(P.file)) {
+      const bits = parts.map((x) => esc(x));
+      if (P.ytLikes > 0) bits.push('<span class="p-rate"><svg class="ic ic-xs"><use href="#i-like"/></svg>' + esc(fmtCompactCount(P.ytLikes)) + '</span>');
+      if (P.ytDislikes !== null && P.ytDislikes !== undefined) bits.push('<span class="p-rate is-dis"><svg class="ic ic-xs"><use href="#i-dislike"/></svg>' + esc(fmtCompactCount(P.ytDislikes)) + '</span>');
+      metaEl.innerHTML = bits.join('<span class="p-sep"> · </span>');
+      metaEl.title = P.ytDislikes !== null && P.ytDislikes !== undefined ? t('yt_dislikes_est') : '';
+    } else if (metaEl) {
+      metaEl.textContent = parts.join(' · ');
+      metaEl.title = '';
+    }
     const isAudio = P.file.kind === 'audio' || audioOnlyPath === P.file.path;
     $('#playerView').classList.toggle('audio-mode', isAudio);
     $('#playerView').classList.toggle('is-gif', !isAudio && mediaIsGif(P.file));
@@ -2462,7 +3356,7 @@
         if (typeof data === 'number' && isFinite(data)) {
           if (P.seeking || Date.now() < (P.seekHoldUntil || 0)) break;
           P.time = data; P.ended = false;
-          updateTimes(); updateSeek(); maybeSaveProgress();
+          updateTimes(); updateSeek(); maybeSaveProgress(); maybePrefetchNextYoutube();
         }
         break;
       case 'duration':
@@ -2470,7 +3364,7 @@
           P.duration = data;
           if (P.file && (!P.file.duration || Math.abs(P.file.duration - data) > 1)) { P.file.duration = data; saveLibrary(); }
           if (P.qIndex >= 0 && P.queue[P.qIndex]) P.queue[P.qIndex].duration = data;
-          updateTimes(); updateSeek(); updatePlayerChrome();
+          updateTimes(); updateSeek(); updatePlayerChrome(); maybePrefetchNextYoutube();
         }
         break;
       case 'volume': if (typeof data === 'number') { P.volume = data; updateVolumeUI(); } break;
@@ -2516,6 +3410,7 @@
     }
   }
   async function onFileLoaded() {
+    if (!P.active || currentMode !== 'player') return;
     P.loading = false;
     P.loadingSilent = false;
     P.failed = false;
@@ -3018,7 +3913,13 @@
     preview.addEventListener('pointercancel', endDrag);
   }
   function renderCCMenu() {
-    const subs = P.tracks.filter((tr) => tr.type === 'sub');
+    const ytActive = mediaIsYouTube(P.file) && P.ytSubActive ? P.ytSubActive : '';
+    const isYtLoaded = (tr) => {
+      if (!tr || !tr.external) return false;
+      if (Array.isArray(P.ytSubPaths) && P.ytSubPaths.length && P.ytSubPaths.includes(tr.externalFilename)) return true;
+      return !!(P.ytSubLang && tr.lang === P.ytSubLang && P.ytSubTitle && tr.title === P.ytSubTitle);
+    };
+    const subs = P.tracks.filter((tr) => tr.type === 'sub' && !isYtLoaded(tr));
     const selSub = P.tracks.find((tr) => tr.type === 'sub' && (P.sid === tr.id || (!P.sid && tr.selected)));
     const activeSub = ccOn() ? selSub : null;
     const isImage = !!(selSub && /(pgs|dvd_sub|dvb_sub|hdmv|vobsub)/i.test(selSub.codec || ''));
@@ -3033,8 +3934,17 @@
       const on = ccOn() && (P.sid === tr.id || (!P.sid && tr.selected));
       const meta = [codecLabel(tr.codec), tr.external ? t('sub_external') : ''].filter(Boolean).join(' · ');
       const metaLock = /(pgs|dvd_sub|dvb_sub|hdmv|vobsub)/i.test(tr.codec || '') ? ' · ' + t('sub_style_locked') : '';
-      return `<button class="sp-track ${on ? 'is-sel' : ''}" data-act="cc-pick" data-id="${tr.id}"><span class="sp-radio"></span><span class="sp-tname">${esc(trackLabel('sub', tr, i))}</span><span class="sp-tmeta">${esc(meta + metaLock)}</span>${on ? '<svg class="ic sp-tcheck" aria-hidden="true"><use href="#i-check"/></svg>' : ''}</button>`;
+      return `<button class="sp-track ${on ? 'is-sel' : ''}" data-act="cc-pick" data-id="${tr.id}"><span class="sp-radio"></span><span class="sp-tname">${esc(trackLabel('sub', tr, i))}</span><span class="sp-tmeta">${esc(meta + metaLock)}</span></button>`;
     }).join('');
+    const ytSubs = mediaIsYouTube(P.file) && Array.isArray(P.ytSubs) ? P.ytSubs : [];
+    const ytHtml = ytSubs.length ? `<section class="sp-sec"><h3>YouTube</h3><div class="sp-tracks">${ytSubs.map((sub) => {
+      const key = (sub.auto ? 'a:' : 'm:') + sub.lang;
+      const on = ccOn() && ytActive === key;
+      const busy = P.ytSubPending === key;
+      const nm = sub.lang.includes('-') ? (sub.name || sub.lang) : (langLabel(sub.lang) || sub.name || sub.lang);
+      const meta = [sub.auto ? t('sub_auto_badge') : '', busy ? '…' : ''].filter(Boolean).join(' ');
+      return `<button class="sp-track ${on ? 'is-sel' : ''}" data-act="cc-yt" data-lang="${escAttr(sub.lang)}" data-auto="${sub.auto ? '1' : '0'}"${busy ? ' disabled' : ''}><span class="sp-radio"></span><span class="sp-tname">${esc(nm)}</span><span class="sp-tmeta">${esc(meta)}</span></button>`;
+    }).join('')}</div></section>` : '';
     const html = `<div class="sp-wrap">
       <header class="sp-head"><div class="sp-title">${esc(t('subtitles'))}</div><button class="sp-x" data-act="cc-close" aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
       <div class="sp-scroll">
@@ -3043,6 +3953,7 @@
           ${tracksHtml}
           <button class="sp-load" data-act="cc-add"><span class="sp-plus">+</span><span>${esc(t('load_subtitle'))}...</span></button>
         </div>${(isImage || isAss) ? `<div class="sp-note">${esc(t(isImage ? 'sub_locked_image' : 'sub_locked_ass'))}</div>` : ''}</section>
+        ${ytHtml}
       </div>
       <footer class="sp-foot"><button class="sp-fbtn primary" data-act="cc-style">${esc(t('subs_customize'))}</button></footer>
     </div>`;
@@ -3152,6 +4063,7 @@
   }
   function stopPlayback() {
     if (!P.file) return;
+    playSession++;
     invoke('mpv_stop').catch(() => {});
     P.paused = true; P.ended = true; P.time = 0;
     updatePlayIcon(); updateTimes(); updateSeek();
@@ -3175,7 +4087,7 @@
     wakeUi();
   }
   function skipBy(sec) {
-    if (!P.file || mediaIsGif() || !P.duration) return;
+    if (!P.file || !P.duration) return;
     const target = Math.max(0, Math.min(P.duration - 0.2, P.time + sec));
     P.time = target;
     P.seekHoldUntil = Date.now() + 320;
@@ -3210,7 +4122,15 @@
   }
   function setTrack(kind, track) {
     const val = (track === 'no' || track === null || track === undefined || track === 'off') ? 'no' : track;
-    if (kind === 'sub') { P.sid = val === 'no' ? null : val; updateCC(); }
+    if (kind === 'sub') {
+      if (val === 'no') P.ytSubActive = '';
+      else if (P.ytSubActive) {
+        const tr = P.tracks.find((x) => x.type === 'sub' && x.id === val);
+        const isYt = !!(tr && tr.external && Array.isArray(P.ytSubPaths) && P.ytSubPaths.includes(tr.externalFilename));
+        if (!isYt) P.ytSubActive = '';
+      }
+      P.sid = val === 'no' ? null : val; updateCC();
+    }
     else if (kind === 'audio') P.aid = val === 'no' ? null : val;
     else if (kind === 'video') P.vid = val === 'no' ? null : val;
     P.tracks.forEach((tr) => { if (tr.type === kind) tr.selected = val !== 'no' && tr.id === val; });
@@ -3243,11 +4163,41 @@
     try {
       const files = await invoke('dialog_open_subtitle');
       if (files && files.length) {
-        await invoke('mpv_add_subtitle', { path: files[0] });
+        await invoke('mpv_add_subtitle', { path: files[0], title: null, lang: null });
         osd(t('add_subtitle'));
         setTimeout(refreshTracks, 450);
       }
     } catch (e) { toast(esc(String(e))); }
+  }
+  async function pickYoutubeSubtitle(lang, auto) {
+    if (!P.file || !mediaIsYouTube(P.file) || !lang) return;
+    const key = (auto ? 'a:' : 'm:') + lang;
+    if (P.ytSubPending) return;
+    P.ytSubPending = key;
+    if (!$('#ccMenu').hidden) renderCCMenu();
+    try {
+      const path = await invoke('ytdl_subtitle_fetch', { url: P.file.path, lang, auto: !!auto });
+      if (!P.file || !mediaIsYouTube(P.file)) return;
+      const meta = (P.ytSubs || []).find((sub) => sub.lang === lang && !!sub.auto === !!auto) || {};
+      const title = langLabel(lang) || meta.name || lang;
+      P.ytSubPath = path;
+      P.ytSubLang = lang;
+      P.ytSubTitle = title;
+      if (!Array.isArray(P.ytSubPaths)) P.ytSubPaths = [];
+      if (!P.ytSubPaths.includes(path)) P.ytSubPaths.push(path);
+      P.ytSubActive = key;
+      await invoke('mpv_add_subtitle', { path, title, lang });
+      osd(t('add_subtitle'));
+      setTimeout(refreshTracks, 450);
+      setTimeout(refreshTracks, 900);
+    } catch (e) {
+      P.ytSubActive = '';
+      const msg = String(e);
+      toast(esc(/no subtitles|subtitle file not written/i.test(msg) ? t('sub_missing') : t('sub_failed')));
+    } finally {
+      P.ytSubPending = '';
+      if (!$('#ccMenu').hidden) renderCCMenu();
+    }
   }
   async function copyFrame() {
     if (!P.file) return;
@@ -3445,7 +4395,15 @@
   function clearHomeCardDrag() {
     homeDragPath = null;
     $$('.is-card-dragging').forEach((n) => n.classList.remove('is-card-dragging'));
-    $$('.queue-panel.is-card-over').forEach((n) => n.classList.remove('is-card-over'));
+    $$('.is-card-over').forEach((n) => n.classList.remove('is-card-over'));
+  }
+  function syncHomeQueueBtn() {
+    const btn = $('#homeQueueBtn');
+    if (!btn) return;
+    const panel = $('#queuePanel');
+    const open = !!(panel && !panel.hidden && !panel.classList.contains('is-closing') && !panel.classList.contains('is-collapsing'));
+    btn.classList.toggle('is-on', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   function bindQueueList() {
     if (qListBound) return;
@@ -3606,7 +4564,7 @@
       if (qDropRow) qDropRow.classList.remove('is-drop-target', 'is-drop-after');
       qDragRow = null; qDropRow = null;
     });
-    const dropTargets = [$('#queuePanel'), $('#queuePill')];
+    const dropTargets = [$('#queuePanel'), $('#queuePill'), $('#homeQueueBtn')];
     dropTargets.forEach((panel) => {
       if (!panel) return;
       panel.addEventListener('dragover', (e) => {
@@ -3845,6 +4803,7 @@
     return `inset(${top}px 0px ${bottom}px ${side}px round 14px)`;
   }
   function renderQueuePill() {
+    syncHomeQueueBtn();
     const pill = $('#queuePill');
     if (!pill) return;
     const panel = $('#queuePanel');
@@ -4341,7 +5300,7 @@
       return tSec;
     };
     bar.addEventListener('pointerdown', (e) => {
-      if (mediaIsGif() || !P.duration || e.button !== 0) return;
+      if (!P.duration || e.button !== 0) return;
       drag = true;
       P.seeking = true; P.seekHoldUntil = 0;
       bar.classList.add('is-drag');
@@ -4370,7 +5329,7 @@
     bar.addEventListener('pointercancel', () => { drag = false; P.seeking = false; P.seekHoldUntil = Date.now() + 200; bar.classList.remove('is-drag'); updateTimes(); updateSeek(); wakeUi(); });
     bar.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      if (mediaIsGif() || !P.duration) return;
+      if (!P.duration) return;
       e.preventDefault(); e.stopPropagation();
       skipBy(e.key === 'ArrowRight' ? 5 : -5);
     });
@@ -4431,6 +5390,13 @@
     });
     pv.addEventListener('wheel', (e) => {
       if (!P.file || e.target.closest('#queuePanel, .popover, .ctx-menu, .lang-menu, .modal-back, select, input[type="range"]')) return;
+      if (e.ctrlKey || e.metaKey) {
+        if (!e.deltaY) return;
+        e.preventDefault();
+        const v = viewState();
+        setViewZoom((Number(v.zoom) || 0) + (e.deltaY < 0 ? 0.1 : -0.1));
+        return;
+      }
       e.preventDefault();
       stepVolume(e.deltaY < 0 ? 1 : -1);
       wakeUi();
@@ -4545,7 +5511,6 @@
         miniRoot.addEventListener('mouseenter', wakeMiniUi);
         miniRoot.addEventListener('mousemove', wakeMiniUi);
         miniRoot.addEventListener('mouseleave', idleMiniUi);
-        window.addEventListener('resize', () => requestAnimationFrame(updateMiniIdleGeometry));
       }
       bindSeekSurface($('#miniSeek'));
       bindVolumeRail($('#miniVolTrack'));
@@ -4671,6 +5636,7 @@
         case 'cc-close': closePopovers(); break;
         case 'cc-off': setTrack('sub', 'no'); renderCCMenu(); break;
         case 'cc-pick': setTrack('sub', parseInt(act.dataset.id, 10)); renderCCMenu(); break;
+        case 'cc-yt': pickYoutubeSubtitle(act.dataset.lang, act.dataset.auto === '1'); break;
         case 'cc-add': pickSubtitle(); break;
         case 'cc-style': case 'tracks-style': closePopovers(); showSubStyleDialog(); break;
         case 'sp-preset': applySubPreset(act.dataset.val); renderCCMenu(); break;
@@ -5075,16 +6041,15 @@
       if (e.target.closest('[data-url-open]')) { submitUrlDialog(); return; }
       if (e.target.closest('[data-run-trim]')) { submitTrimDialog(); return; }
       if (e.target.closest('[data-run-gif]')) { submitGifDialog(); return; }
-      if (e.target.closest('[data-run-compress]')) { submitCompressDialog(); return; }
       if (e.target.closest('[data-run-mp3]')) { submitMp3Dialog(); return; }
       if (e.target.closest('[data-run-transcribe]')) { submitTranscribeDialog(); return; }
       const dz = e.target.closest('[data-disp-zoom]');
-      if (dz) { const v = viewState(); v.zoom = Math.max(-1, Math.min(2, Math.round(((Number(v.zoom) || 0) + parseFloat(dz.dataset.dispZoom)) * 10) / 10)); applyDisplayView(); showDisplayDialog(); return; }
+      if (dz) { const v = viewState(); setViewZoom((Number(v.zoom) || 0) + parseFloat(dz.dataset.dispZoom), { silent: true, all: true }); showDisplayDialog(); return; }
       const dt = e.target.closest('[data-disp-toggle]');
       if (dt) { const v = viewState(); const key = dt.dataset.dispToggle; v[key] = !v[key]; applyDisplayView(); showDisplayDialog(); return; }
       if (e.target.closest('[data-disp-fit]')) { fitWindowToVideo(); closeModal(); return; }
 
-      if (e.target.closest('[data-disp-reset]')) { P.view = { zoom: 0, aspect: 'auto', crop: 'off', deinterlace: false, stereo: 'off' }; applyDisplayView(); showDisplayDialog(); return; }
+      if (e.target.closest('[data-disp-reset]')) { resetDisplayView(true); showDisplayDialog(); return; }
       if (e.target.closest('[data-job-cancel]')) {
         if (activeToolJob && activeToolJob.running) {
           activeToolJob.statusText = t('canceling');
@@ -5095,6 +6060,19 @@
       }
       if (e.target.closest('[data-job-open]')) {
         if (activeToolJob && activeToolJob.result) invoke('open_in_explorer', { path: activeToolJob.result }).catch(() => {});
+        return;
+      }
+      if (e.target.closest('[data-job-retry]')) {
+        if (activeToolJob && activeToolJob.cmd) {
+          const j = activeToolJob;
+          runToolJob(j.titleKey, j.cmd, j.args);
+        }
+        return;
+      }
+      if (e.target.closest('[data-job-copy]')) {
+        if (activeToolJob && activeToolJob.errorDetail) {
+          try { navigator.clipboard.writeText(activeToolJob.errorDetail).catch(() => {}); } catch {}
+        }
         return;
       }
       const sd = e.target.closest('[data-sd]');
@@ -5381,18 +6359,6 @@
     setDisabled('cc', audioNow || gifNow);
     ['snapshot', 'originalsize', 'copyframe'].forEach((id) => setDisabled(id, audioNow));
     setDisabled('record', audioNow || gifNow || (remoteNow && !P.recording));
-    setDisabled('skipback', gifNow);
-    setDisabled('skipfwd', gifNow);
-    const setMiniDisabled = (id, off) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.disabled = !!off;
-      el.classList.toggle('is-disabled', !!off);
-      if (off) el.setAttribute('aria-disabled', 'true');
-      else el.removeAttribute('aria-disabled');
-    };
-    setMiniDisabled('miniBack', gifNow);
-    setMiniDisabled('miniFwd', gifNow);
   }
   function applyToolbarCustomization() {
     const layout = tbNormalizeLayout(tbProfileLayout(settings.toolbarPreset || 'default'));
@@ -6153,7 +7119,9 @@
       return out;
     });
     const duration = Number(res.duration) > 0 ? Number(res.duration) : 0;
-    return { urls, headers, kinds, meta, duration };
+    const subtitles = Array.isArray(res.subtitles) ? res.subtitles.filter((x) => x && typeof x.lang === 'string' && x.lang.trim()).map((x) => ({ lang: String(x.lang).trim(), name: String(x.name || x.lang).trim(), auto: !!x.auto })) : [];
+    const likes = Number(res.like_count) > 0 ? Number(res.like_count) : 0;
+    return { urls, headers, kinds, meta, duration, subtitles, likes };
   }
   function ytStreamCacheGet(key) {
     const e = ytStreamCache.get(key);
@@ -6180,6 +7148,31 @@
   function ytStreamCacheDrop(url, quality) {
     if (!isYouTubeUrl(url)) return;
     ytStreamCache.delete(ytStreamKey(url, quality || settings.urlQuality));
+  }
+  const ytRydCache = new Map();
+  function ytVideoIdOf(url) {
+    const m = String(url || '').match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{6,20})/);
+    return m ? m[1] : '';
+  }
+  function loadYtRatings(url) {
+    if (!isYouTubeUrl(url)) return;
+    const id = ytVideoIdOf(url);
+    if (!id) return;
+    const apply = (likes, dislikes) => {
+      if (!P.file || P.file.path !== url) return;
+      if (!P.ytLikes && likes > 0) P.ytLikes = likes;
+      P.ytDislikes = dislikes;
+      updatePlayerChrome();
+    };
+    const hit = ytRydCache.get(id);
+    if (hit) { apply(hit.likes, hit.dislikes); return; }
+    invoke('ytdl_dislikes', { videoId: id }).then((res) => {
+      const likes = Number(res && res.likes) || 0;
+      const dislikes = Number(res && res.dislikes) || 0;
+      if (dislikes <= 0 && likes <= 0) return;
+      ytRydCache.set(id, { likes, dislikes });
+      apply(likes, dislikes);
+    }).catch(() => {});
   }
   function resolveYtStream(url, quality) {
     if (!isYouTubeUrl(url)) return Promise.reject(new Error('not youtube'));
@@ -6231,6 +7224,17 @@
     }
     return null;
   }
+  function maybePrefetchNextYoutube() {
+    if (!P.file || !isYouTubeUrl(P.file.path) || !(P.duration > 0)) return;
+    const rem = P.duration - (P.time || 0);
+    if (P.duration > 120 && rem > 60) return;
+    const entry = nextYoutubeQueueEntry(P.file.path);
+    if (!entry) return;
+    const key = entry.path + '|' + (entry.quality || '');
+    if (P.nextYtPrefetchDone === key) return;
+    P.nextYtPrefetchDone = key;
+    prefetchNextYoutube(P.file.path);
+  }
   function prefetchNextYoutube(fromPath) {
     const entry = nextYoutubeQueueEntry(fromPath);
     if (!entry) return null;
@@ -6241,11 +7245,48 @@
   }
   async function playUrl(url, quality) {
     const meta = urlMetaFor(url);
-    const item = { path: url, name: urlItemName(url), kind: 'video', duration: (meta && meta.duration) || 0, folder: '', isUrl: true };
+    let item = library.find((i) => i.path === url);
+    if (!item) item = libItem(url);
+    item.kind = 'video';
+    item.isUrl = true;
+    if (meta && meta.duration && !item.duration) item.duration = meta.duration;
+    if (!item.folder) item.folder = '';
     if (isYouTubeUrl(url)) item.quality = normalizeUrlQuality(quality || settings.urlQuality);
+    saveLibrary();
     audioOnlyPath = null;
     resetQueueForStandalone();
     await playItem(item, 0);
+  }
+  function migrateRemoteHistoryToLibrary() {
+    if (store.get('reyna.ytlib.migrated', false)) return;
+    let changed = false;
+    const add = (path, name, duration) => {
+      if (!path || !isRemotePath(path)) return;
+      if (library.some((i) => i && i.path === path)) return;
+      const meta = urlMetaFor(path);
+      const item = {
+        path,
+        name: name || urlItemName(path),
+        kind: 'video',
+        size: 0,
+        folder: '',
+        duration: duration || (meta && meta.duration) || 0,
+        width: 0,
+        height: 0,
+        added: Date.now(),
+        isUrl: true,
+      };
+      if (isYouTubeUrl(path)) item.quality = normalizeUrlQuality(settings.urlQuality);
+      library.push(item);
+      changed = true;
+    };
+    recentList.forEach((p) => add(p));
+    Object.keys(resumeMap).forEach((key) => {
+      const r = resumeMap[key];
+      add((r && r.path) || key, r && r.name, r && r.duration);
+    });
+    if (changed) saveLibrary();
+    store.set('reyna.ytlib.migrated', true);
   }
   async function changeUrlQuality(q) {
     if (!P.file || !mediaIsYouTube(P.file)) return;
@@ -6456,31 +7497,6 @@
     if (outPath) args.outPath = outPath;
     runToolJob('extra_gif', 'tool_gif', args);
   }
-  function showCompressDialog() {
-    const file = currentLocalFile();
-    if (!file) { toast(esc(t('tool_no_file'))); return; }
-    const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="cmpTitle2">
-      <header class="tools-head"><div><h2 id="cmpTitle2">${esc(t('compress_title'))}</h2><p class="helper">${esc(file.name || file.path)}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
-      <div class="tool-body">
-        <div class="tool-lab">${esc(t('compress_quality'))}${pickHtml('cmpQuality', [['high', t('compress_high')], ['balanced', t('compress_balanced')], ['small', t('compress_small')]], 'balanced')}</div>
-        <div class="tool-lab">${esc(t('compress_fps'))}${pickHtml('cmpFps', [['0', t('compress_keep')], ['60', '60'], ['30', '30'], ['24', '24']], '0')}</div>
-        <div class="tool-actions"><button class="btn secondary" type="button" data-close-modal>${esc(t('cancel'))}</button><button class="btn primary" type="button" data-run-compress>${esc(t('compress_start'))}</button></div>
-      </div>
-    </section>`;
-    swapModal(html);
-  }
-  async function submitCompressDialog() {
-    const file = currentLocalFile();
-    if (!file) return;
-    const quality = toolPickValue('cmpQuality') || 'balanced';
-    const fps = parseInt(toolPickValue('cmpFps') || '0', 10) || 0;
-    const outPath = await pickToolOutput(t('compress_title'), stemOf(file.name || 'media') + '_compressed.mp4', 'mp4');
-    if (outPath === null) return;
-    closeModal();
-    const args = { path: file.path, quality, fps: fps > 0 ? fps : null, duration: P.duration || file.duration || 0 };
-    if (outPath) args.outPath = outPath;
-    runToolJob('compress_title', 'tool_compress', args);
-  }
   function showMp3Dialog() {
     const file = currentLocalFile();
     if (!file) { toast(esc(t('tool_no_file'))); return; }
@@ -6504,13 +7520,30 @@
     if (outPath) args.outPath = outPath;
     runToolJob('mp3_title', 'tool_mp3', args);
   }
+  const TRANSCRIBE_LANGS = [
+    ['auto', ''],
+    ['uk', 'Українська'],
+    ['en', 'English'],
+    ['pl', 'Polski'],
+    ['de', 'Deutsch'],
+    ['fr', 'Français'],
+    ['es', 'Español'],
+    ['it', 'Italiano'],
+    ['pt', 'Português'],
+    ['nl', 'Nederlands'],
+    ['tr', 'Türkçe'],
+    ['ar', 'العربية'],
+    ['ja', '日本語'],
+    ['ko', '한국어'],
+    ['zh', '中文'],
+  ];
   function showTranscribeDialog() {
     const file = currentLocalFile();
     if (!file) { toast(esc(t('tool_no_file'))); return; }
     const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="trTitle2">
       <header class="tools-head"><div><h2 id="trTitle2">${esc(t('transcribe_title'))}</h2><p class="helper">${esc(file.name || file.path)}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
       <div class="tool-body">
-        <div class="tool-lab">${esc(t('transcribe_language'))}${pickHtml('trLang', [['auto', t('transcribe_auto')], ['uk', 'Українська'], ['en', 'English'], ['pl', 'Polski']], 'auto')}</div>
+        <div class="tool-lab">${esc(t('transcribe_language'))}${pickHtml('trLang', TRANSCRIBE_LANGS.map(([code, name]) => [code, name || t('transcribe_auto')]), 'auto')}</div>
         <div class="tool-lab">${esc(t('transcribe_model'))}${pickHtml('trModel', [['base', t('transcribe_model_base')], ['small', t('transcribe_model_small')]], 'base')}</div>
         <p class="helper">${esc(t('transcribe_model_state'))}</p>
         <div class="tool-actions"><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button><button class="btn primary" type="button" data-run-transcribe>${esc(t('transcribe_start'))}</button></div>
@@ -6521,9 +7554,10 @@
   async function submitTranscribeDialog() {
     const file = currentLocalFile();
     if (!file) return;
-    const language = toolPickValue('trLang') || 'auto';
+    const pick = toolPickValue('trLang') || 'auto';
+    const language = TRANSCRIBE_LANGS.some(([code]) => code === pick && code !== 'auto') ? pick : 'auto';
     const model = toolPickValue('trModel') || 'base';
-    const suffix = language === 'uk' ? '_uk' : language === 'en' ? '_en' : language === 'pl' ? '_pl' : '_transcript';
+    const suffix = language === 'auto' ? '_transcript' : '_' + language;
     const outPath = await pickToolOutput(t('transcribe_title'), stemOf(file.name || 'media') + suffix + '.srt', 'srt');
     if (outPath === null) return;
     closeModal();
@@ -6562,21 +7596,37 @@
     setProp('deinterlace', !!v.deinterlace);
     setProp('vf', v.stereo === 'anaglyph' ? 'lavfi=[stereo3d=sbsl:ar]' : '');
   }
+  const ZOOM_MIN = -1, ZOOM_MAX = 2;
+  function zoomPercentValue(zoom) { return Math.round(((Number(zoom) || 0) + 1) * 100); }
+  function setViewZoom(zoom, opts) {
+    const v = viewState();
+    v.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round((Number(zoom) || 0) * 10) / 10));
+    if (P.active && P.file) {
+      if (opts && opts.all) applyDisplayView();
+      else invoke('mpv_set_prop', { name: 'video-zoom', value: v.zoom }).catch(() => {});
+    }
+    if (!(opts && opts.silent)) osd(t('display_zoom') + ': ' + zoomPercentValue(v.zoom) + '%');
+    wakeUi();
+  }
+  function resetDisplayView(silent) {
+    P.view = { zoom: 0, aspect: 'auto', crop: 'off', deinterlace: false, stereo: 'off' };
+    applyDisplayView();
+    if (!silent) osd(t('display_reset'));
+    wakeUi();
+  }
   function showDisplayDialog() {
     if (!P.active || !P.file) { toast(esc(t('tool_no_file'))); return; }
     const v = viewState();
     const zoomPct = Math.round(((Number(v.zoom) || 0) + 1) * 100);
     const opt = (val, label, cur) => `<option value="${escAttr(val)}" ${cur === val ? 'selected' : ''}>${esc(label)}</option>`;
-    const html = `<section class="tool-dlg" role="dialog" aria-modal="true" aria-labelledby="dispTitle">
+    const html = `<section class="tool-dlg disp-dlg" role="dialog" aria-modal="true" aria-labelledby="dispTitle">
       <header class="tools-head"><div><h2 id="dispTitle">${esc(t('display_title'))}</h2><p class="helper">${esc(P.file.name || P.file.path)}</p></div><button class="lic-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button></header>
-      <div class="tool-body">
-        <div class="tool-row2">
-          <div class="tool-lab">${esc(t('display_zoom'))}<div class="zoom-row"><button class="btn secondary zoom-btn" type="button" data-disp-zoom="-0.1">−</button><span class="zoom-val" id="dispZoomVal">${zoomPct}%</span><button class="btn secondary zoom-btn" type="button" data-disp-zoom="0.1">+</button></div></div>
-          <div class="tool-lab">${esc(t('display_aspect'))}${pickHtml('dispAspect', [['auto', t('display_aspect_auto')], ...ASPECT_OPTIONS], v.aspect, '', 'data-disp="aspect"')}</div>
-        </div>
-        <div class="tool-row2">
-          <div class="tool-lab">${esc(t('display_crop'))}${pickHtml('dispCrop', [['off', t('display_crop_auto')], ...CROP_OPTIONS], v.crop, '', 'data-disp="crop"')}</div>
-          <div class="tool-lab">${esc(t('display_3d'))}${pickHtml('dispStereo', [['off', t('display_3d_off')], ['anaglyph', t('display_3d_anaglyph')]], v.stereo, '', 'data-disp="stereo"')}</div>
+      <div class="tool-body disp-body">
+        <div class="disp-list">
+          <div class="disp-row"><span class="disp-label">${esc(t('display_zoom'))}</span><div class="zoom-row"><button class="btn secondary zoom-btn" type="button" data-disp-zoom="-0.1">−</button><span class="zoom-val" id="dispZoomVal">${zoomPct}%</span><button class="btn secondary zoom-btn" type="button" data-disp-zoom="0.1">+</button></div></div>
+          <div class="disp-row"><span class="disp-label">${esc(t('display_aspect'))}</span>${pickHtml('dispAspect', [['auto', t('display_aspect_auto')], ...ASPECT_OPTIONS], v.aspect, '', 'data-disp="aspect"')}</div>
+          <div class="disp-row"><span class="disp-label">${esc(t('display_crop'))}</span>${pickHtml('dispCrop', [['off', t('display_crop_auto')], ...CROP_OPTIONS], v.crop, '', 'data-disp="crop"')}</div>
+          <div class="disp-row"><span class="disp-label">${esc(t('display_3d'))}</span>${pickHtml('dispStereo', [['off', t('display_3d_off')], ['anaglyph', t('display_3d_anaglyph')]], v.stereo, '', 'data-disp="stereo"')}</div>
         </div>
         <div class="tool-actions disp-actions"><button class="btn secondary disp-reset" type="button" data-disp-reset>${esc(t('ct_reset_default'))}</button><button class="btn secondary" type="button" data-tool-back>${esc(t('back'))}</button></div>
       </div>
@@ -6658,7 +7708,7 @@
         showSavedFileToast(t('record_done'), finalPath);
       } else {
         const stem = stemOf(P.file.name || 'stream');
-        const path = await invoke('recording_path', { stem });
+        const path = await invoke('recording_path', { stem, dir: settings.recordingDir || null });
         await invoke('mpv_set_prop', { name: 'stream-record', value: path });
         P.recording = path;
         P.recordingSource = mediaIsRemote(P.file) ? null : P.file.path;
@@ -6669,18 +7719,41 @@
     const dlg = document.querySelector('#modalRoot .tools-dlg');
     if (dlg) showToolsDialog();
   }
+  function fmtJobEta(sec) {
+    const total = Math.max(0, Math.round(Number(sec) || 0));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const ss = total % 60;
+    const p2 = (n) => String(n).padStart(2, '0');
+    return h > 0 ? h + ':' + p2(m) + ':' + p2(ss) : m + ':' + p2(ss);
+  }
+  function jobStatusText(job) {
+    const hasEta = job.eta && job.eta > 0;
+    if (hasEta) {
+      const left = t('job_left').replace('{t}', fmtJobEta(job.eta));
+      return left.charAt(0).toUpperCase() + left.slice(1);
+    }
+    return t('job_working');
+  }
   function jobDialogHtml() {
     const job = activeToolJob;
     if (!job) return '';
-    const title = t(job.titleKey);
     const pct = Math.max(0, Math.min(100, job.percent || 0));
+    let title = t(job.titleKey);
     let body = '';
     if (job.running) {
-      body = `<div class="job-bar ${job.percent > 0 ? '' : 'is-indeterminate'}"><i id="jobBar" style="width:${pct}%"></i></div><div class="job-row"><span id="jobStatus">${esc(job.statusText || t(job.titleKey))}</span><span id="jobPct">${job.percent > 0 ? pct + '%' : ''}</span></div><div class="tool-actions"><button class="btn secondary" type="button" data-job-cancel>${esc(t('job_cancel'))}</button></div>`;
+      body = `<div class="job-bar ${job.percent > 0 ? '' : 'is-indeterminate'}"><i id="jobBar" style="width:${pct}%"></i></div><div class="job-row"><span id="jobStatus">${esc(jobStatusText(job))}</span><span id="jobPct">${job.percent > 0 ? pct + '%' : ''}</span></div><div class="tool-actions"><button class="btn secondary" type="button" data-job-cancel>${esc(t('job_cancel'))}</button></div>`;
     } else if (job.result) {
       body = `<div class="job-ok"><svg class="ic"><use href="#i-checkcircle"/></svg><span>${esc(t('ct_done'))}</span></div><div class="job-path" title="${escAttr(job.result)}">${esc(job.result)}</div><div class="tool-actions"><button class="btn secondary" type="button" data-job-open>${esc(t('open_folder_small'))}</button><button class="btn primary" type="button" data-close-modal>${esc(t('close'))}</button></div>`;
     } else {
-      body = `<div class="job-error">${esc(job.error || t('job_failed'))}</div><div class="tool-actions"><button class="btn primary" type="button" data-close-modal>${esc(t('close'))}</button></div>`;
+      const kind = job.errorKind || '';
+      if (kind === 'encode') title = t('job_err_encode');
+      else if (kind === 'download') title = t('job_err_download');
+      else title = t('job_failed');
+      const msg = kind === 'encode' ? t('job_err_encode_msg') : kind === 'download' ? t('job_err_download_msg') : (job.errorDetail || job.error || t('job_failed'));
+      const details = job.errorDetail ? `<details class="job-details"><summary>${esc(t('job_details'))}</summary><pre class="job-detail-tx">${esc(job.errorDetail)}</pre><button class="job-copy" type="button" data-job-copy>${esc(t('job_copy'))}</button></details>` : '';
+      const retry = job.cmd ? `<button class="btn primary" type="button" data-job-retry>${esc(t('job_retry'))}</button>` : '';
+      body = `<p class="job-err-msg">${esc(msg)}</p>${details}<div class="tool-actions">${retry}<button class="btn secondary" type="button" data-close-modal>${esc(t('close'))}</button></div>`;
     }
     return `<section class="tool-dlg job-dlg" role="dialog" aria-modal="true"><header class="tools-head"><div><h2>${esc(title)}</h2></div></header><div class="tool-body">${body}</div></section>`;
   }
@@ -6692,19 +7765,31 @@
   }
   async function runToolJob(titleKey, cmd, args) {
     const jobId = 'job-' + Date.now() + '-' + Math.floor(Math.random() * 100000);
-    activeToolJob = { id: jobId, titleKey, running: true, result: '', error: '', percent: 0, statusText: '' };
+    activeToolJob = { id: jobId, titleKey, cmd, args: Object.assign({}, args || {}), running: true, result: '', error: '', errorKind: '', errorDetail: '', percent: 0, statusText: '', phase: '', eta: null };
     openModal(jobDialogHtml());
     try {
       const res = await invoke(cmd, Object.assign({}, args, { jobId }));
+      if (!activeToolJob || activeToolJob.id !== jobId) return;
       activeToolJob.running = false;
       activeToolJob.result = res || '';
       refreshJobDialog();
       if (res) toast(esc(t(titleKey) + ': ' + res), 5000);
     } catch (err) {
+      if (!activeToolJob || activeToolJob.id !== jobId) return;
+      const raw = String(err || '');
+      if (raw === 'cancelled') { activeToolJob = null; closeModal(); return; }
       activeToolJob.running = false;
-      activeToolJob.error = String(err || '');
+      let kind = '';
+      let detail = raw;
+      const ix = raw.indexOf('|');
+      if (ix > 0) {
+        const head = raw.slice(0, ix);
+        if (head === 'download' || head === 'encode') { kind = head; detail = raw.slice(ix + 1); }
+      }
+      activeToolJob.errorKind = kind;
+      activeToolJob.errorDetail = detail;
+      activeToolJob.error = detail;
       refreshJobDialog();
-      toast(esc(t('job_failed') + ': ' + String(err || '')), 5000);
     }
   }
   async function setupToolEvents() {
@@ -6713,6 +7798,8 @@
         const p = (evt && evt.payload) || {};
         if (!activeToolJob || p.jobId !== activeToolJob.id) return;
         if (typeof p.percent === 'number') activeToolJob.percent = p.percent;
+        if (p.phase) activeToolJob.phase = String(p.phase);
+        if (typeof p.eta === 'number' && p.eta > 0) activeToolJob.eta = p.eta;
         if (p.text && !/^\d+%$/.test(String(p.text))) activeToolJob.statusText = String(p.text);
         const bar = document.getElementById('jobBar');
         if (bar) bar.style.width = Math.max(0, Math.min(100, activeToolJob.percent || 0)) + '%';
@@ -6721,10 +7808,11 @@
         const barWrap = document.querySelector('.job-bar');
         if (barWrap) barWrap.classList.toggle('is-indeterminate', !(activeToolJob.percent > 0));
         const st = document.getElementById('jobStatus');
-        if (st && activeToolJob.statusText) st.textContent = activeToolJob.statusText;
+        if (st) st.textContent = jobStatusText(activeToolJob);
       });
     } catch {}
-  }  function showShortcuts() {
+  }
+  function showShortcuts() {
     const step = settings.skipStep || 10;
     const kbds = (...keys) => keys.map((k) => {
       if (k === '/') return '<span class="kbd-sep">/</span>';
@@ -6739,6 +7827,7 @@
       [kbds('J', '/', 'L'), t('kbd_jl', { n: step })],
       [kbds('←', '/', '→'), t('kbd_seek')],
       [kbds('↑', '/', '↓'), t('kbd_volume')],
+      [kbds('Ctrl + Wheel'), t('display_zoom')],
       [kbds('M'), t('kbd_mute')],
       [kbds('Ctrl + S'), t('kbd_snapshot')],
       [kbds('Ctrl + C'), t('kbd_copyframe')],
@@ -6753,6 +7842,7 @@
       [kbds('R'), t('kbd_loop')],
       [kbds('[', '/', ']'), t('kbd_speed')],
       [kbds('0', 'to', '9'), t('kbd_percent')],
+      [kbds('Ctrl + 0'), t('display_reset')],
       [kbds('?'), t('kbd_shortcuts')],
     ];
     const html = `<section class="kbd-dlg" role="dialog" aria-modal="true" aria-labelledby="kbdTitle">
@@ -7087,6 +8177,8 @@
       const langName = curLang.native;
       const langSecond = curLang.eng;
       const snap = shortSnapPath(settings.snapshotDir || '');
+      const recFolder = shortSnapPath(settings.recordingDir || '');
+      const dlFolder = shortSnapPath(settings.downloadDir || '');
       html = `
         <section class="gsection">
           <h2 class="section-label">${esc(t('profile_label'))}</h2>
@@ -7124,6 +8216,14 @@
             <div class="grow">
               <div class="grow-tx"><div class="row-title">${esc(t('snap_label'))}</div><p class="helper">${esc(t('snap_desc'))}</p></div>
               <div class="folder-ctl"><button class="folder-btn" data-sact="change-snapshot"><svg class="ic"><use href="#i-folder"/></svg><span>${esc(t('change'))}</span></button><span class="folder-path" title="${escAttr(settings.snapshotDir || '')}">${esc(snap)}</span></div>
+            </div>
+            <div class="grow">
+              <div class="grow-tx"><div class="row-title">${esc(t('record_folder_label'))}</div><p class="helper">${esc(t('record_folder_desc'))}</p></div>
+              <div class="folder-ctl"><button class="folder-btn" data-sact="change-recordings"><svg class="ic"><use href="#i-folder"/></svg><span>${esc(t('change'))}</span></button><span class="folder-path" title="${escAttr(settings.recordingDir || '')}">${esc(recFolder)}</span></div>
+            </div>
+            <div class="grow">
+              <div class="grow-tx"><div class="row-title">${esc(t('dl_folder_label'))}</div><p class="helper">${esc(t('dl_folder_desc'))}</p></div>
+              <div class="folder-ctl"><button class="folder-btn" data-sact="change-downloads"><svg class="ic"><use href="#i-folder"/></svg><span>${esc(t('change'))}</span></button><span class="folder-path" title="${escAttr(settings.downloadDir || '')}">${esc(dlFolder)}</span></div>
             </div>
           </div>
         </section>
@@ -7562,7 +8662,7 @@
         const payload = { formatVersion: 1, app: 'Reyna', appVersion: '0.1.12', name: profileDisplayName(p), settings: profileSettingsSnapshot(p.settings), subStyle: profileSubSnapshot(p.subStyle) };
         try {
           const out = await invoke('profile_export_dialog', { json: JSON.stringify(payload, null, 2), suggested: sanitizeProfileFileName(profileDisplayName(p)) });
-          if (out) toast(esc(t('profile_exported')));
+          if (out) showSavedFileToast(t('profile_exported'), out);
         } catch (err) { toast(esc(String(err))); }
         return;
       }
@@ -7662,7 +8762,30 @@
           const dir = await invoke('dialog_open_folder');
           if (dir) {
             settings.snapshotDir = dir; saveSettings();
-            const pathNode = $('.folder-path'); if (pathNode) { pathNode.textContent = shortSnapPath(dir); pathNode.title = dir; }
+            const srow = b.closest('.grow');
+            const pathNode = srow ? srow.querySelector('.folder-path') : null; if (pathNode) { pathNode.textContent = shortSnapPath(dir); pathNode.title = dir; }
+            showSaved();
+          }
+        } catch (err) { toast(esc(String(err))); }
+      }
+      else if (a === 'change-recordings') {
+        try {
+          const dir = await invoke('dialog_open_folder');
+          if (dir) {
+            settings.recordingDir = dir; saveSettings();
+            const rrow = b.closest('.grow');
+            const pathNode = rrow ? rrow.querySelector('.folder-path') : null; if (pathNode) { pathNode.textContent = shortSnapPath(dir); pathNode.title = dir; }
+            showSaved();
+          }
+        } catch (err) { toast(esc(String(err))); }
+      }
+      else if (a === 'change-downloads') {
+        try {
+          const dir = await invoke('dialog_open_folder');
+          if (dir) {
+            settings.downloadDir = dir; saveSettings();
+            const drow = b.closest('.grow');
+            const pathNode = drow ? drow.querySelector('.folder-path') : null; if (pathNode) { pathNode.textContent = shortSnapPath(dir); pathNode.title = dir; }
             showSaved();
           }
         } catch (err) { toast(esc(String(err))); }
@@ -7746,25 +8869,154 @@
     $('#tabs').addEventListener('click', (e) => {
       const b = e.target.closest('.tab');
       if (!b) return;
-      currentTab = b.dataset.tab;
+      const next = b.dataset.tab;
+      if (next === currentTab) return;
+      currentTab = next;
+      const hc = $('#homeContent');
+      if (hc) hc.scrollTop = 0;
       renderHome();
+      if (currentTab === 'youtube') {
+        const q = $('#ytQuery');
+        if (q && !q.value && !ytLastRan) { try { q.focus({ preventScroll: true }); } catch {} }
+      }
     });
+    const ytForm = $('#ytSearchForm');
+    if (ytForm) ytForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const i = $('#ytQuery');
+      ytHistHide();
+      runYtSearch(i ? i.value : '');
+    });
+    const ytInput = $('#ytQuery');
+    if (ytInput) ytInput.addEventListener('input', () => {
+      if (!ytInput.value.trim() && ytLastRan) {
+        ytSeq++;
+        ytQuery = ''; ytResults = []; ytErr = ''; ytLastRan = ''; ytLoading = false;
+        renderYtResults();
+      }
+      ytHistRender();
+    });
+    if (ytInput) {
+      ytInput.addEventListener('focus', () => ytHistRender());
+      ytInput.addEventListener('click', () => ytHistRender());
+      ytInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') ytHistHide(); });
+    }
+    const ytHistBox = $('#ytHist');
+    if (ytHistBox) {
+      ytHistBox.addEventListener('mousedown', (e) => e.preventDefault());
+      ytHistBox.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const x = e.target.closest('[data-yt-hist-x]');
+        if (x) {
+          const row = x.closest('.yt-hist-row');
+          if (!row || row.classList.contains('is-leaving')) return;
+          const val = x.dataset.ytHistX || '';
+          row.classList.add('is-leaving');
+          row.style.height = row.offsetHeight + 'px';
+          requestAnimationFrame(() => {
+            row.style.height = '0px';
+            row.style.opacity = '0';
+            row.style.transform = 'translateY(-4px)';
+            row.style.marginBottom = '-2px';
+          });
+          setTimeout(() => { ytHistoryRemove(val); ytHistRender(); }, 200);
+          return;
+        }
+        if (e.target.closest('[data-yt-hist-clear]')) {
+          ytHistoryClear();
+          const box = $('#ytHist');
+          if (!box) return;
+          box.style.height = box.offsetHeight + 'px';
+          box.style.overflow = 'hidden';
+          requestAnimationFrame(() => {
+            box.style.height = '0px';
+            box.style.opacity = '0';
+            box.style.paddingTop = '0';
+            box.style.paddingBottom = '0';
+            box.style.borderColor = 'transparent';
+          });
+          setTimeout(() => {
+            box.style.height = '';
+            box.style.opacity = '';
+            box.style.overflow = '';
+            box.style.paddingTop = '';
+            box.style.paddingBottom = '';
+            box.style.borderColor = '';
+            ytHistHide();
+          }, 200);
+          return;
+        }
+        const go = e.target.closest('[data-yt-hist-go]');
+        if (go) {
+          const v = go.dataset.ytHistGo || '';
+          const inp = $('#ytQuery');
+          if (inp) inp.value = v;
+          ytHistHide();
+          runYtSearch(v);
+        }
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#ytSearchForm')) ytHistHide();
+    });
+    const ytChips = $('#ytChips');
+    if (ytChips) ytChips.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-yt-filter]');
+      if (!b) return;
+      ytFilter = b.dataset.ytFilter || 'all';
+      $$('#ytChips .yt-chip').forEach((c) => c.classList.toggle('is-on', c === b));
+      renderYtResults();
+    });
+    const ytRes = $('#ytResults');
+    if (ytRes) ytRes.addEventListener('click', (e) => {
+      const ch = e.target.closest('[data-yt-ch]');
+      if (ch) { e.preventDefault(); openYtChannel(ch.dataset.ytCh); return; }
+      const play = e.target.closest('[data-yt-play]');
+      if (play) { e.preventDefault(); playUrl(play.dataset.ytPlay); return; }
+      const q = e.target.closest('[data-yt-queue]');
+      if (q) { e.preventDefault(); queueAddLink(q.dataset.ytQueue); return; }
+      const dl = e.target.closest('[data-yt-dl]');
+      if (dl) { e.preventDefault(); showYtDownloadDialog({ url: dl.dataset.ytDl, title: dl.dataset.ytDlTitle || '', duration: Number(dl.dataset.ytDlDur) || 0 }); }
+    });
+    const ytChanEl = $('#ytChannel');
+    if (ytChanEl) ytChanEl.addEventListener('click', (e) => {
+      if (e.target.closest('[data-yt-chan-back]')) { closeYtChannel(); return; }
+      const tab = e.target.closest('[data-yt-chan-tab]');
+      if (tab) { ytChanSetTab(tab.dataset.ytChanTab); return; }
+      const play = e.target.closest('[data-yt-play]');
+      if (play) { e.preventDefault(); playUrl(play.dataset.ytPlay); return; }
+      const q = e.target.closest('[data-yt-queue]');
+      if (q) { e.preventDefault(); queueAddLink(q.dataset.ytQueue); return; }
+      const dl = e.target.closest('[data-yt-dl]');
+      if (dl) { e.preventDefault(); showYtDownloadDialog({ url: dl.dataset.ytDl, title: dl.dataset.ytDlTitle || '', duration: Number(dl.dataset.ytDlDur) || 0 }); }
+    });
+    const ytChanSent = $('#ytChanSentinel');
+    if (ytChanSent && 'IntersectionObserver' in window) {
+      ytChanObserver = new IntersectionObserver((items) => {
+        if (items.some((it) => it.isIntersecting) && ytChan && ytChan.hasMore && !ytChan.loading && !ytChan.loadingMore && !ytChan.error) ytChanLoad(false);
+      }, { rootMargin: '320px' });
+      ytChanObserver.observe(ytChanSent);
+    }
+    const homeScroll = $('#homeContent');
+    if (homeScroll) homeScroll.addEventListener('scroll', updateYtStuck, { passive: true });
     $('#openFileBtn').addEventListener('click', openFileDialog);
     $('#openFolderBtn').addEventListener('click', openFolderDialog);
     $('#emptyOpenFile').addEventListener('click', openFileDialog);
     $('#emptyOpenFolder').addEventListener('click', openFolderDialog);
     $('#settingsBtn').addEventListener('click', () => openSettings('general'));
+    const homeQueueBtn = $('#homeQueueBtn');
+    if (homeQueueBtn) homeQueueBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleQueue(); });
     const toolsBtn = $('#toolsBtn');
     if (toolsBtn) toolsBtn.addEventListener('click', showToolsDialog);
     $('#updateBtn').addEventListener('click', showWhatsNew);
     $('#clearContinue').addEventListener('click', () => { showConfirm(t('clear_continue_confirm'), t('clear'), () => { const paths = Object.keys(resumeMap); resumeMap = {}; clearThumbCacheFor(paths); saveResume(); renderHome(); }); });
     const clearRecentBtn = $('#clearRecent');
-    if (clearRecentBtn) clearRecentBtn.addEventListener('click', () => { showConfirm(t('clear_recent_confirm'), t('clear'), () => { const paths = recentList.slice(); recentList = []; clearThumbCacheFor(paths); saveRecent(); renderHome(); }); });
+    if (clearRecentBtn) clearRecentBtn.addEventListener('click', () => { showConfirm(t('clear_recent_confirm'), t('clear'), () => { collapseRecentSection(); }); });
     const recentCards = $('#recentCards');
     if (recentCards) {
       recentCards.addEventListener('click', (e) => {
         const x = e.target.closest('[data-recent-x]');
-        if (x) { e.stopPropagation(); recentList = recentList.filter((p) => p !== x.dataset.recentX); clearThumbCacheFor([x.dataset.recentX]); saveRecent(); renderHome(); return; }
+        if (x) { e.stopPropagation(); removeRecentCard(x.closest('.recent-card'), x.dataset.recentX); return; }
         const card = e.target.closest('[data-recent-play]');
         if (card) playPath(card.dataset.recentPlay);
       });
@@ -8005,6 +9257,7 @@
       const step = settings.skipStep || 10;
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (code === 'KeyS' || lk === 's')) { e.preventDefault(); takeSnapshot(); wakeUi(); return; }
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (code === 'KeyC' || lk === 'c')) { e.preventDefault(); copyFrame(); wakeUi(); return; }
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === '0' || code === 'Digit0' || code === 'Numpad0')) { e.preventDefault(); resetDisplayView(); return; }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && is('f')) { e.preventDefault(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey) {
         if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
@@ -8052,7 +9305,7 @@
         else toggleCC();
         wakeUi(); return;
       }
-      if (e.key >= '0' && e.key <= '9' && P.duration && !mediaIsGif()) {
+      if (e.key >= '0' && e.key <= '9' && P.duration) {
         e.preventDefault();
         const pos = (parseInt(e.key, 10) / 10) * P.duration;
         P.time = pos; updateTimes(); updateSeek();
@@ -8064,6 +9317,10 @@
   function bindDocument() {
     document.addEventListener('click', (e) => {
       if (e.target.closest('#upHead')) { installAvailableUpdate(); return; }
+      const qpOpen = $('#queuePanel');
+      if (currentMode === 'home' && qpOpen && !qpOpen.hidden && !e.target.closest('#queuePanel, #homeQueueBtn, #queuePill, .ctx-menu, .popover, .modal-back, .toast, .lang-menu, #qItemMenu, .card, .row, button, a, input, select, textarea, label, [role="button"]')) {
+        closeQueuePanel();
+      }
       if (!e.target.closest('.pb-pick')) $$('.pb-pick-menu').forEach((m) => { m.hidden = true; const pb = m.closest('.pb-pick')?.querySelector('.pb-pick-btn'); if (pb) pb.setAttribute('aria-expanded', 'false'); });
       const hm = e.target.closest('[data-hm]');
       if (hm) {
@@ -8161,6 +9418,18 @@
     bindKeyboard();
     bindDocument();
     setupUpdaterEvents();
+    try {
+      if (!settings.recordingDir) {
+        const def = await invoke('default_recordings_dir');
+        if (def) { settings.recordingDir = def; saveSettings(); }
+      }
+    } catch { settings.recordingDir = settings.recordingDir || 'Videos\\Reyna Recordings'; }
+    try {
+      if (!settings.downloadDir) {
+        const def = await invoke('default_downloads_dir');
+        if (def) { settings.downloadDir = def; saveSettings(); }
+      }
+    } catch { settings.downloadDir = settings.downloadDir || 'Downloads\\Reyna'; }
     renderSettings(QUERY.get('page') || 'general');
     syncFullscreenState();
     const settingsView = $('#settingsView');
@@ -8266,6 +9535,18 @@
         if (def) { settings.snapshotDir = def; saveSettings(); }
       }
     } catch { settings.snapshotDir = settings.snapshotDir || 'Pictures\\Reyna\\Snapshots'; }
+    try {
+      if (!settings.recordingDir) {
+        const def = await invoke('default_recordings_dir');
+        if (def) { settings.recordingDir = def; saveSettings(); }
+      }
+    } catch { settings.recordingDir = settings.recordingDir || 'Videos\\Reyna Recordings'; }
+    try {
+      if (!settings.downloadDir) {
+        const def = await invoke('default_downloads_dir');
+        if (def) { settings.downloadDir = def; saveSettings(); }
+      }
+    } catch { settings.downloadDir = settings.downloadDir || 'Downloads\\Reyna'; }
     applyStaticI18n();
     bindHome(); bindPlayer(); bindSettings(); bindModalRoot(); bindWindowControls(); bindKeyboard(); bindDocument();
     bindRemoteThumbFallback();
@@ -8276,11 +9557,23 @@
       if (document.hidden) return;
       resizeQuietUntil = performance.now() + 420;
       document.documentElement.classList.add('is-resizing');
-      requestAnimationFrame(fitToolbarClusters);
+      const miniResize = winMode === 'mini';
+      if (!miniResize) requestAnimationFrame(fitToolbarClusters);
       clearTimeout(resizeIdleTimer);
       resizeIdleTimer = setTimeout(() => {
         document.documentElement.classList.remove('is-resizing');
         resizeQuietUntil = performance.now() + 220;
+        if (miniResize) {
+          updateMiniIdleGeometry();
+          if (pointerWakePending) {
+            pointerWakePending = false;
+            if (currentMode === 'player' && P.active) {
+              void document.documentElement.offsetWidth;
+              wakeUi();
+            }
+          }
+          return;
+        }
         applyAudioLayout();
         repositionOpenPopovers();
         repositionQueueItemMenu();
@@ -8319,6 +9612,7 @@
     updateSkipLabels();
     if (PREVIEW && !recentList.length) recentList = library.map((i) => i.path).slice(0, 6);
     await pruneMissingFiles();
+    migrateRemoteHistoryToLibrary();
     renderHome();
     syncStoredRemoteMeta();
     maybeShowWhatsNewAfterUpdate();
