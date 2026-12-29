@@ -2410,11 +2410,11 @@
     observeLazyNodes(wrap);
   }
   function recentMotionReduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-  function flipRecentCards(before) {
+  function flipCards(selector, attr, before) {
     if (recentMotionReduced() || !before || !before.length) return;
-    const nodes = $$('#recentCards .recent-card');
+    const nodes = $$(selector);
     nodes.forEach((node) => {
-      const prev = before.find((r) => r.path === (node.dataset.recentPlay || ''));
+      const prev = before.find((r) => r.path === (node.getAttribute(attr) || ''));
       if (!prev) return;
       const r = node.getBoundingClientRect();
       const dx = prev.x - r.x, dy = prev.y - r.y;
@@ -2431,39 +2431,53 @@
       setTimeout(() => { nodes.forEach((node) => { node.style.transition = ''; node.style.transform = ''; }); }, 280);
     });
   }
-  function collapseRecentSection() {
-    const sec = $('#recentSection');
-    if (!sec) return;
-    const cards = $$('#recentCards .recent-card');
-    const paths = recentList.slice();
-    recentList = [];
-    clearThumbCacheFor(paths);
-    saveRecent();
-    const count = $('#recentCount'); if (count) count.textContent = '0';
-    const finish = () => { sec.style.cssText = ''; sec.hidden = true; };
+  function flipRecentCards(before) {
+    flipCards('#recentCards .recent-card', 'data-recent-play', before);
+  }
+  function flipContinueCards(before) {
+    flipCards('#continueCards .card', 'data-card-play', before);
+  }
+  function collapseCardsSection(secSel, cardSel, afterHide) {
+    const sec = $(secSel);
+    if (!sec) { if (afterHide) afterHide(); return; }
+    const cards = $$(secSel + ' ' + cardSel);
+    const finish = () => {
+      sec.style.cssText = '';
+      sec.hidden = true;
+      if (afterHide) afterHide();
+    };
     if (recentMotionReduced()) { finish(); return; }
     const h = sec.offsetHeight;
     sec.style.height = h + 'px';
     sec.style.overflow = 'hidden';
     cards.forEach((c, i) => {
-      const d = Math.min(i * 16, 96);
+      const d = Math.min(i * 14, 96);
       c.style.transition = 'opacity .16s ease ' + d + 'ms, transform .16s ease ' + d + 'ms';
       requestAnimationFrame(() => { c.style.opacity = '0'; c.style.transform = 'scale(.96)'; });
     });
     requestAnimationFrame(() => {
-      sec.style.transition = 'height .24s ease .05s, opacity .22s ease .05s, margin-bottom .24s ease .05s';
+      sec.style.transition = 'height .26s cubic-bezier(.22,.8,.22,1) .04s, opacity .22s ease .04s, margin-bottom .26s ease .04s';
       sec.style.height = '0px';
       sec.style.opacity = '0';
       sec.style.marginBottom = '0px';
     });
     setTimeout(finish, 340);
   }
+  function collapseRecentSection() {
+    const paths = recentList.slice();
+    recentList = [];
+    clearThumbCacheFor(paths);
+    saveRecent();
+    const count = $('#recentCount'); if (count) count.textContent = '0';
+    collapseCardsSection('#recentSection', '.recent-card');
+  }
   function removeRecentCard(card, path) {
+    if (recentList.filter((p) => p !== path).length === 0) { collapseRecentSection(); return; }
     if (!card) {
       recentList = recentList.filter((p) => p !== path);
       clearThumbCacheFor([path]);
       saveRecent();
-      if (recentItems().length) renderHome(); else collapseRecentSection();
+      renderHome();
       return;
     }
     const before = $$('#recentCards .recent-card').map((n) => { const r = n.getBoundingClientRect(); return { path: n.dataset.recentPlay || '', x: r.x, y: r.y }; });
@@ -2471,8 +2485,8 @@
       recentList = recentList.filter((p) => p !== path);
       clearThumbCacheFor([path]);
       saveRecent();
-      if (!recentItems().length) { collapseRecentSection(); return; }
-      renderHome();
+      card.remove();
+      const count = $('#recentCount'); if (count) count.textContent = String(recentList.length);
       flipRecentCards(before);
     };
     if (recentMotionReduced()) { finish(); return; }
@@ -2480,6 +2494,53 @@
     card.style.transition = 'opacity .16s ease, transform .16s ease';
     requestAnimationFrame(() => { card.style.opacity = '0'; card.style.transform = 'scale(.95)'; });
     setTimeout(finish, 170);
+  }
+  function collapseContinueSection() {
+    const paths = Object.keys(resumeMap);
+    resumeMap = {};
+    clearThumbCacheFor(paths);
+    saveResume();
+    const count = $('#continueCount'); if (count) count.textContent = '0';
+    collapseCardsSection('#continueSection', '.card');
+  }
+  function removeContinueCard(card, path) {
+    if (continueList().filter((r) => r.path !== path).length === 0) { collapseContinueSection(); return; }
+    if (!card) {
+      delete resumeMap[path];
+      clearThumbCacheFor([path]);
+      saveResume();
+      renderHome();
+      return;
+    }
+    const before = $$('#continueCards .card').map((n) => { const r = n.getBoundingClientRect(); return { path: n.dataset.cardPlay || '', x: r.x, y: r.y }; });
+    const finish = () => {
+      delete resumeMap[path];
+      clearThumbCacheFor([path]);
+      saveResume();
+      card.remove();
+      const count = $('#continueCount'); if (count) count.textContent = String(continueList().length);
+      flipContinueCards(before);
+    };
+    if (recentMotionReduced()) { finish(); return; }
+    card.style.pointerEvents = 'none';
+    card.style.transition = 'opacity .16s ease, transform .16s ease';
+    requestAnimationFrame(() => { card.style.opacity = '0'; card.style.transform = 'scale(.95)'; });
+    setTimeout(finish, 170);
+  }
+  function collapseLibrarySection(afterHide) {
+    const sec = $('#librarySection');
+    if (!sec || sec.hidden) { if (afterHide) afterHide(); return; }
+    if (recentMotionReduced()) { if (afterHide) afterHide(); return; }
+    const h = sec.offsetHeight;
+    sec.style.height = h + 'px';
+    sec.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      sec.style.transition = 'height .28s cubic-bezier(.22,.8,.22,1), opacity .22s ease, margin-bottom .28s ease';
+      sec.style.height = '0px';
+      sec.style.opacity = '0';
+      sec.style.marginBottom = '0px';
+    });
+    setTimeout(() => { sec.style.cssText = ''; if (afterHide) afterHide(); }, 340);
   }
   function rowHtml(item) {
     const key = thumbKey(item.path, item);
@@ -9090,7 +9151,7 @@
     const toolsBtn = $('#toolsBtn');
     if (toolsBtn) toolsBtn.addEventListener('click', showToolsDialog);
     $('#updateBtn').addEventListener('click', showWhatsNew);
-    $('#clearContinue').addEventListener('click', () => { showConfirm(t('clear_continue_confirm'), t('clear'), () => { const paths = Object.keys(resumeMap); resumeMap = {}; clearThumbCacheFor(paths); saveResume(); renderHome(); }); });
+    $('#clearContinue').addEventListener('click', () => { showConfirm(t('clear_continue_confirm'), t('clear'), () => { collapseContinueSection(); }); });
     const clearRecentBtn = $('#clearRecent');
     if (clearRecentBtn) clearRecentBtn.addEventListener('click', () => { showConfirm(t('clear_recent_confirm'), t('clear'), () => { collapseRecentSection(); }); });
     const recentCards = $('#recentCards');
@@ -9121,7 +9182,7 @@
         if (currentTab === 'home') clearAllThumbCache();
         else clearThumbCacheFor(removed);
         saveLibrary();
-        renderHome();
+        collapseLibrarySection(() => renderHome());
       });
     });
     $('#viewToggle').addEventListener('click', (e) => {
@@ -9133,7 +9194,7 @@
     });
     $('#continueCards').addEventListener('click', (e) => {
       const x = e.target.closest('[data-card-x]');
-      if (x) { e.stopPropagation(); delete resumeMap[x.dataset.cardX]; clearThumbCacheFor([x.dataset.cardX]); saveResume(); renderHome(); return; }
+      if (x) { e.stopPropagation(); removeContinueCard(x.closest('#continueCards .card'), x.dataset.cardX); return; }
       const card = e.target.closest('[data-card-play]');
       if (card) playPath(card.dataset.cardPlay);
     });

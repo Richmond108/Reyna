@@ -6155,9 +6155,9 @@ html[dir="rtl"] .p-rec-pill { right: auto; left: 148px; }
 .settings .ccard .stage .lane-bar.is-dragging { cursor: grabbing; }
 .settings .ccard .stage .lane-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 30px; border-radius: 999px; background: rgb(255 255 255 / .58); will-change: transform; pointer-events: none; }
 .settings .ccard .stage .lane-bar:hover i, .settings .ccard .stage .lane-bar.is-dragging i { background: rgb(255 255 255 / .78); }
-.modal:has(> .confirm-box) { width: auto; min-width: 240px; max-width: min(380px, calc(100vw - 40px)); padding: 18px 22px 16px; }
+.modal:has(> .confirm-box) { width: auto; min-width: 320px; max-width: min(560px, calc(100vw - 40px)); padding: 18px 22px 16px; }
 .confirm-box { min-width: 0; }
-.confirm-box h3 { white-space: normal; font-size: 15px; line-height: 21px; }
+.confirm-box h3 { white-space: normal; font-size: 15px; line-height: 21px; text-wrap: balance; }
 .confirm-box .m-foot { margin-top: 14px; justify-content: center; }
 .card.is-card-dragging, .row.is-card-dragging { opacity: .5; }
 .queue-panel.is-card-over { outline: 2px solid rgb(var(--accent-rgb) / .75); outline-offset: -6px; }
