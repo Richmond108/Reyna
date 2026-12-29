@@ -3507,14 +3507,16 @@
   }
 
   // ---------------------------------------------------------------- progress memory
-  const CONTINUE_SHORT_LIMIT = 30 * 60;
-  const CONTINUE_PCT_SHORT = 0.9;
-  const CONTINUE_PCT_LONG = 0.95;
+  const CONTINUE_BAND_MIN = 40 * 60;
+  const CONTINUE_BAND_MAX = 70 * 60;
+  const CONTINUE_PCT_DEFAULT = 0.9;
+  const CONTINUE_PCT_BAND = 0.95;
   function continueFinished(pos, dur) {
     const p = Number(pos) || 0;
     const d = Number(dur) || 0;
     if (p <= 0 || d <= 0) return false;
-    return (p / d) >= (d <= CONTINUE_SHORT_LIMIT ? CONTINUE_PCT_SHORT : CONTINUE_PCT_LONG);
+    const pct = (d >= CONTINUE_BAND_MIN && d <= CONTINUE_BAND_MAX) ? CONTINUE_PCT_BAND : CONTINUE_PCT_DEFAULT;
+    return (p / d) >= pct;
   }
   function pruneFinishedResume() {
     let changed = false;
