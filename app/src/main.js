@@ -3508,7 +3508,7 @@
 
   // ---------------------------------------------------------------- progress memory
   const CONTINUE_BAND_MIN = 40 * 60;
-  const CONTINUE_BAND_MAX = 70 * 60;
+  const CONTINUE_BAND_MAX = 80 * 60;
   const CONTINUE_PCT_DEFAULT = 0.9;
   const CONTINUE_PCT_BAND = 0.95;
   function continueFinished(pos, dur) {
