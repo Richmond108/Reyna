@@ -3514,8 +3514,7 @@
     const p = Number(pos) || 0;
     const d = Number(dur) || 0;
     if (p <= 0 || d <= 0) return false;
-    if (p >= d - 10) return true;
-    return p / d >= (d <= CONTINUE_SHORT_LIMIT ? CONTINUE_PCT_SHORT : CONTINUE_PCT_LONG);
+    return (p / d) >= (d <= CONTINUE_SHORT_LIMIT ? CONTINUE_PCT_SHORT : CONTINUE_PCT_LONG);
   }
   function pruneFinishedResume() {
     let changed = false;
