@@ -212,13 +212,13 @@ img { display: block; }
 
 .card .art .ph .ic { width: 26px; height: 26px; }
 
-.card .card-play { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; background: rgb(10 10 14 / .72); color: #fff; display: grid; place-items: center; opacity: 0; transform: scale(.88); transition: opacity .16s ease, transform .16s ease; backdrop-filter: blur(8px); }
+.card .card-play { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; background: rgb(10 10 14 / .72); color: #fff; display: grid; place-items: center; opacity: 0; transform: scale(.88); transition: opacity .16s ease, transform .16s ease; }
 
 .card:hover .card-play { opacity: 1; transform: scale(1); }
 
 .card .card-play .ic { width: 16px; height: 16px; }
 
-.card .card-x { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: rgb(8 8 12 / .7); color: #fff; display: grid; place-items: center; opacity: 0; transition: opacity .14s ease, background .14s ease; backdrop-filter: blur(8px); }
+.card .card-x { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: rgb(8 8 12 / .7); color: #fff; display: grid; place-items: center; opacity: 0; transition: opacity .14s ease, background .14s ease; }
 
 .card:hover .card-x { opacity: 1; }
 
@@ -303,9 +303,7 @@ img { display: block; }
 
 .rbtn.more { color: var(--muted); }
 
-.row .rdur { transition: opacity .12s ease; }
-
-.row:hover .rdur { opacity: 0; }
+.lib-list:not(.as-grid) .row:hover .rdur { visibility: hidden; }
 
 .row .rthumb { position: relative; }
 .row .row-x { position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; border: 0; padding: 0; border-radius: 50%; background: rgb(8 8 12 / .74); color: #fff; display: grid; place-items: center; opacity: 0; transition: opacity .14s ease, background .14s ease; z-index: 2; cursor: pointer; }
@@ -614,13 +612,15 @@ html[dir="rtl"] .p-osd-icon { right: auto; left: 24px; }
 
 .qrow.is-active .qdur { color: var(--accent); }
 
-.qmore { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--muted); opacity: .72; }
+.qremove { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--muted); opacity: .62; transition: color .12s ease, background-color .12s ease, opacity .12s ease; }
 
-.qrow:hover .qmore, .qmore:focus-visible { opacity: 1; color: var(--text); }
+.qrow:hover .qremove, .qremove:focus-visible { opacity: 1; }
 
-.qmore:hover { background: var(--hover); color: var(--text); }
+.qremove:hover { background: rgb(255 88 122 / .12); color: var(--danger); opacity: 1; }
 
-.qmore .ic { width: 18px; height: 18px; }
+.qremove:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.qremove .ic { width: 17px; height: 17px; }
 
 .qrow.is-drop-target::after { content: ""; position: absolute; left: 10px; right: 14px; top: -3px; height: 2px; border-radius: 999px; background: var(--accent); pointer-events: none; z-index: 3; }
 
@@ -3928,6 +3928,8 @@ select:focus-visible, input:focus-visible, .sp-select:focus, .sp-select:focus-vi
 /* Resize performance */
 
 html.is-resizing .speed-ctl, html.is-resizing .p-osd, html.is-resizing .mini-dock, html.is-resizing .mini-glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.is-resizing .home *, html.is-resizing .home *::before, html.is-resizing .home *::after { transition: none !important; animation: none !important; }
+html.is-resizing .card .card-play, html.is-resizing .card .card-x { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
 html.is-resizing .player *, html.is-resizing .p-top, html.is-resizing .p-bottom { transition: none !important; animation: none !important; }
 
@@ -6120,9 +6122,9 @@ html[dir="rtl"] .p-rec-pill { right: auto; left: 148px; }
 }
 .queue-pill .qp-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .qrow .qside { flex: none; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 2px 4px 6px; margin-inline-end: -2px; border-radius: 12px; cursor: pointer; }
-.qrow .qside:hover { background: rgb(255 255 255 / .045); }
-.qrow .qside .qmore { width: 34px; height: 34px; opacity: .86; }
-.qrow .qside .qmore .ic { width: 20px; height: 20px; }
+.qrow .qside .qremove { width: 34px; height: 34px; opacity: .72; }
+.qrow .qside .qremove:hover { opacity: 1; }
+.qrow .qside .qremove .ic { width: 19px; height: 19px; }
 .qrow .qside .qdur { width: auto; min-width: 56px; }
 .drawer-foot .fgroup-end { margin-inline-start: auto !important; }
 .player .mini-dock .mini-timeline { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }

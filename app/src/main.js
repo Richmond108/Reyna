@@ -963,6 +963,25 @@
   const thumbPending = new Set();
   let thumbRunning = 0;
   const probeDone = new Set();
+  const probeCache = new Map();
+  const PROBE_CACHE_MAX = 60;
+  function probeCacheGet(path, size) {
+    const e = probeCache.get(path);
+    if (!e) return null;
+    if (size && e.size && e.size !== size) return null;
+    return e.data;
+  }
+  function probeCacheSet(path, data, size) {
+    if (!path || !data) return;
+    const sz = Number(size || data.size || 0) || 0;
+    probeCache.delete(path);
+    probeCache.set(path, { size: sz, data });
+    while (probeCache.size > PROBE_CACHE_MAX) {
+      const oldest = probeCache.keys().next().value;
+      if (oldest === undefined) break;
+      probeCache.delete(oldest);
+    }
+  }
   const probeQueued = new Set();
   const probeQueue = [];
   let probeRunning = 0;
@@ -1119,11 +1138,11 @@
       const epoch = mediaEpoch;
       probeRunning++;
       invoke('media_probe', { path }).then((info) => {
+        const item = library.find((i) => i.path === path);
+        if (info) probeCacheSet(path, info, (item && item.size) || info.size);
         if (epoch !== mediaEpoch) return;
         probeDone.add(path);
-        if (!info) return;
-        const item = library.find((i) => i.path === path);
-        if (!item) return;
+        if (!info || !item) return;
         let changed = false;
         if (info.duration && Math.abs((item.duration || 0) - info.duration) > 1) { item.duration = info.duration; changed = true; }
         if (info.width && item.width !== info.width) { item.width = info.width; changed = true; }
@@ -1506,7 +1525,7 @@
   }
   function continueList() {
     return Object.values(resumeMap)
-      .filter((r) => r && r.path && r.position > 4 && (!r.duration || r.position < r.duration - 10))
+      .filter((r) => r && r.path && r.position > 4 && !continueFinished(r.position, r.duration))
       .sort((a, b) => (b.updated || 0) - (a.updated || 0));
   }
   let homeIndicatorsReady = false;
@@ -2845,7 +2864,7 @@
     if (!r) return null;
     const dur = r.duration || item.duration || 0;
     if (r.position <= 5) return null;
-    if (dur > 0 && r.position >= dur - 10) return null;
+    if (dur > 0 && continueFinished(r.position, dur)) return null;
     return r;
   }
   async function playItem(item, explicitStart) {
@@ -3488,6 +3507,25 @@
   }
 
   // ---------------------------------------------------------------- progress memory
+  const CONTINUE_SHORT_LIMIT = 30 * 60;
+  const CONTINUE_PCT_SHORT = 0.9;
+  const CONTINUE_PCT_LONG = 0.95;
+  function continueFinished(pos, dur) {
+    const p = Number(pos) || 0;
+    const d = Number(dur) || 0;
+    if (p <= 0 || d <= 0) return false;
+    if (p >= d - 10) return true;
+    return p / d >= (d <= CONTINUE_SHORT_LIMIT ? CONTINUE_PCT_SHORT : CONTINUE_PCT_LONG);
+  }
+  function pruneFinishedResume() {
+    let changed = false;
+    Object.keys(resumeMap).forEach((key) => {
+      const r = resumeMap[key];
+      if (!r) return;
+      if (continueFinished(r.position, r.duration)) { delete resumeMap[key]; changed = true; }
+    });
+    if (changed) saveResume();
+  }
   function maybeSaveProgress() {
     const now = Date.now();
     if (now - P.lastSave < 1000) return;
@@ -3497,7 +3535,10 @@
     if (!P.file || mediaIsGif(P.file) || !P.duration || P.duration <= 0) return;
     if (force ? false : !(P.time > 5)) return;
     if (P.time <= 5) return;
-    if (P.time >= P.duration - 12) return;
+    if (continueFinished(P.time, P.duration)) {
+      if (resumeMap[P.file.path]) { delete resumeMap[P.file.path]; saveResume(); }
+      return;
+    }
     if (!force && Date.now() - P.lastSave < 900) return;
     P.lastSave = Date.now();
     resumeMap[P.file.path] = {
@@ -4226,98 +4267,146 @@
     setTimeout(() => dismissToast(node), 5600);
   }
   function showSnapshotToast(path) { showSavedFileToast(t('snapshot_saved'), path); }
+  let miOpenToken = 0;
   async function showMediaInfo(sourceItem) {
     const target = sourceItem || P.file;
-    let info = {}, probe = {};
-    if (!sourceItem) { try { info = await invoke('mpv_get_info') || {}; } catch {} }
-    try { if (target) probe = await invoke('media_probe', { path: target.path }) || {}; } catch {}
-    const unk = t('unknown');
-    const dur = info.duration || probe.duration || (target && target.duration) || 0;
-    const w = info.width || probe.width || (target && target.width) || 0;
-    const h = info.height || probe.height || (target && target.height) || 0;
-    const vcodec = info['video-codec'] || probe.videoCodec || '';
-    const acodec = info['audio-codec'] || probe.audioCodec || '';
-    const fileName = target ? baseName(target.name || target.path) : unk;
-    const title = info['media-title'] || (target ? stemOf(target.name || baseName(target.path)) : unk);
-    const res = w && h ? `${w} × ${h}` : unk;
-    const sizeBytes = probe.size || (target && target.size) || 0;
-    const generalRows = [
-      [t('mi_title'), String(title)],
-      [t('mi_duration'), dur ? fmtDurationLong(dur) : unk],
-      [t('mi_size'), sizeBytes ? fmtSize(sizeBytes) : unk],
-      [t('mi_resolution'), res],
-      [t('mi_path'), target ? target.path : unk],
-    ];
-    const metaRows = [];
-    if (info['media-title']) metaRows.push([t('mi_title'), String(info['media-title'])]);
-    if (probe.container) metaRows.push([t('mi_container'), String(probe.container)]);
-    if (info.path) metaRows.push([t('mi_path'), String(info.path)]);
-    let tracks = [];
-    if (Array.isArray(info['track-list'])) tracks = normalizeTracks(info['track-list']);
-    else if (Array.isArray(P.tracks)) tracks = P.tracks;
-    const codecRows = [];
-    const vTxt = [vcodec ? vcodec.toUpperCase() : '', res !== unk ? res : ''].filter(Boolean).join(' ');
-    if (vTxt) codecRows.push([t('mi_video'), vTxt]);
-    const audios = tracks.filter((tr) => tr.type === 'audio');
-    const subs = tracks.filter((tr) => tr.type === 'sub');
-    audios.forEach((tr, i) => {
-      const val = [trackLabel('audio', tr, i), (tr.codec || '').toUpperCase(), tr.lang || ''].filter(Boolean).join(' ');
-      codecRows.push([t('mi_audio') + ' ' + (i + 1), val]);
-    });
-    if (!audios.length && acodec) codecRows.push([t('mi_audio') + ' 1', acodec.toUpperCase()]);
-    if (subs.length) {
-      subs.forEach((tr, i) => {
-        const val = [trackLabel('sub', tr, i), (tr.codec || '').toUpperCase(), tr.lang || ''].filter(Boolean).join(' ');
-        codecRows.push([t('mi_subtitles') + (subs.length > 1 ? ' ' + (i + 1) : ''), val]);
-      });
-    } else {
-      codecRows.push([t('mi_subtitles'), t('none')]);
+    const token = ++miOpenToken;
+    const state = { target, info: {}, probe: {} };
+    if (target && target.path) {
+      const cached = probeCacheGet(target.path, target.size);
+      if (cached) state.probe = cached;
     }
-    const statRows = [
-      [t('mi_bitrate'), fmtBitrate(probe.bitrate) || unk],
-      [t('mi_fps'), probe.fps ? String(probe.fps) : unk],
-      [t('mi_dropped'), info['frame-drop-count'] != null ? String(info['frame-drop-count']) : unk],
-      [t('mi_hwdec'), info['hwdec-current'] || probe.hwdec || unk],
-    ];
-    const rowsHtml = (rows, emptyKey) => (rows.length
-      ? rows.map(([k, v]) => `<div class="mi-row"><dt>${esc(k)}</dt><dd title="${escAttr(v)}">${esc(v)}</dd></div>`).join('')
-      : `<div class="mi-empty">${esc(t(emptyKey))}</div>`);
-    const panelHtml = (titleKey, rows, emptyKey) => `<section class="mi-panel"><div class="mi-panel-head">${esc(t(titleKey))}</div><dl class="mi-rows">${rowsHtml(rows, emptyKey)}</dl></section>`;
-    const tabs = [
-      ['general', 'mi_general', panelHtml('mi_general', generalRows)],
-      ['metadata', 'mi_metadata', panelHtml('mi_metadata', metaRows, 'mi_no_metadata')],
-      ['codec', 'mi_codec', panelHtml('mi_codec', codecRows)],
-      ['statistics', 'mi_statistics', panelHtml('mi_statistics', statRows)],
-    ];
-    const copyLines = [];
-    const pushGroup = (titleKey, rows) => {
-      if (!rows.length) return;
-      copyLines.push(t(titleKey));
-      rows.forEach(([k, v]) => copyLines.push(k + ': ' + v));
-      copyLines.push('');
-    };
-    pushGroup('mi_general', generalRows);
-    pushGroup('mi_metadata', metaRows);
-    pushGroup('mi_codec', codecRows);
-    pushGroup('mi_statistics', statRows);
-    infoCopyText = [fileName, '', copyLines.join('\n').trim()].join('\n').trim();
-    const html = `<section class="mi-dlg" role="dialog" aria-modal="true" aria-labelledby="miTitle">
+    const build = (activeTab) => {
+      const info = state.info || {};
+      const probe = state.probe || {};
+      const unk = t('unknown');
+      const dur = info.duration || probe.duration || (target && target.duration) || 0;
+      const w = info.width || probe.width || (target && target.width) || 0;
+      const h = info.height || probe.height || (target && target.height) || 0;
+      const vcodec = info['video-codec'] || probe.videoCodec || '';
+      const acodec = info['audio-codec'] || probe.audioCodec || '';
+      const fileName = target ? baseName(target.name || target.path) : unk;
+      const title = info['media-title'] || (target ? stemOf(target.name || baseName(target.path)) : unk);
+      const res = w && h ? `${w} × ${h}` : unk;
+      const sizeBytes = probe.size || (target && target.size) || 0;
+      const generalRows = [
+        [t('mi_title'), String(title)],
+        [t('mi_duration'), dur ? fmtDurationLong(dur) : unk],
+        [t('mi_size'), sizeBytes ? fmtSize(sizeBytes) : unk],
+        [t('mi_resolution'), res],
+        [t('mi_path'), target ? target.path : unk],
+      ];
+      const metaRows = [];
+      if (info['media-title']) metaRows.push([t('mi_title'), String(info['media-title'])]);
+      if (probe.container) metaRows.push([t('mi_container'), String(probe.container)]);
+      if (info.path) metaRows.push([t('mi_path'), String(info.path)]);
+      let tracks = [];
+      if (Array.isArray(info['track-list'])) tracks = normalizeTracks(info['track-list']);
+      else if (Array.isArray(P.tracks)) tracks = P.tracks;
+      const codecRows = [];
+      const vTxt = [vcodec ? vcodec.toUpperCase() : '', res !== unk ? res : ''].filter(Boolean).join(' ');
+      if (vTxt) codecRows.push([t('mi_video'), vTxt]);
+      const audios = tracks.filter((tr) => tr.type === 'audio');
+      const subs = tracks.filter((tr) => tr.type === 'sub');
+      audios.forEach((tr, i) => {
+        const val = [trackLabel('audio', tr, i), (tr.codec || '').toUpperCase(), tr.lang || ''].filter(Boolean).join(' ');
+        codecRows.push([t('mi_audio') + ' ' + (i + 1), val]);
+      });
+      if (!audios.length && acodec) codecRows.push([t('mi_audio') + ' 1', acodec.toUpperCase()]);
+      if (subs.length) {
+        subs.forEach((tr, i) => {
+          const val = [trackLabel('sub', tr, i), (tr.codec || '').toUpperCase(), tr.lang || ''].filter(Boolean).join(' ');
+          codecRows.push([t('mi_subtitles') + (subs.length > 1 ? ' ' + (i + 1) : ''), val]);
+        });
+      } else {
+        codecRows.push([t('mi_subtitles'), t('none')]);
+      }
+      const statRows = [
+        [t('mi_bitrate'), fmtBitrate(probe.bitrate) || unk],
+        [t('mi_fps'), probe.fps ? String(probe.fps) : unk],
+        [t('mi_dropped'), info['frame-drop-count'] != null ? String(info['frame-drop-count']) : unk],
+        [t('mi_hwdec'), info['hwdec-current'] || probe.hwdec || unk],
+      ];
+      const rowsHtml = (rows, emptyKey) => (rows.length
+        ? rows.map(([k, v]) => `<div class="mi-row"><dt>${esc(k)}</dt><dd title="${escAttr(v)}">${esc(v)}</dd></div>`).join('')
+        : `<div class="mi-empty">${esc(t(emptyKey))}</div>`);
+      const panelHtml = (titleKey, rows, emptyKey) => `<section class="mi-panel"><div class="mi-panel-head">${esc(t(titleKey))}</div><dl class="mi-rows">${rowsHtml(rows, emptyKey)}</dl></section>`;
+      const tabs = [
+        ['general', 'mi_general', panelHtml('mi_general', generalRows)],
+        ['metadata', 'mi_metadata', panelHtml('mi_metadata', metaRows, 'mi_no_metadata')],
+        ['codec', 'mi_codec', panelHtml('mi_codec', codecRows)],
+        ['statistics', 'mi_statistics', panelHtml('mi_statistics', statRows)],
+      ];
+      const copyLines = [];
+      const pushGroup = (titleKey, rows) => {
+        if (!rows.length) return;
+        copyLines.push(t(titleKey));
+        rows.forEach(([k, v]) => copyLines.push(k + ': ' + v));
+        copyLines.push('');
+      };
+      pushGroup('mi_general', generalRows);
+      pushGroup('mi_metadata', metaRows);
+      pushGroup('mi_codec', codecRows);
+      pushGroup('mi_statistics', statRows);
+      const copyText = [fileName, '', copyLines.join('\n').trim()].join('\n').trim();
+      const active = tabs.some(([id]) => id === activeTab) ? activeTab : 'general';
+      const navHtml = tabs.map(([id, key]) => `<button type="button" class="mi-tab ${id === active ? 'active' : ''}" role="tab" aria-selected="${id === active ? 'true' : 'false'}" data-mi-tab="${id}">${esc(t(key))}</button>`).join('');
+      const panelsHtml = tabs.map(([id, key, body]) => `<div class="mi-tabpanel" data-mi-panel="${id}" ${id === active ? '' : 'hidden'}>${body}</div>`).join('');
+      const html = `<section class="mi-dlg" role="dialog" aria-modal="true" aria-labelledby="miTitle">
       <header class="mi-head">
         <div class="mi-icon"><svg class="ic"><use href="#i-info"/></svg></div>
         <div class="mi-title"><h1 id="miTitle">${esc(t('media_info'))}</h1><div class="mi-file" title="${escAttr(target ? target.path : '')}">${esc(fileName)}</div></div>
         <button class="mi-x" type="button" data-close-modal aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button>
       </header>
       <nav class="mi-tabs" role="tablist" aria-label="${escAttr(t('media_info'))}">
-        ${tabs.map(([id, key], i) => `<button type="button" class="mi-tab ${i === 0 ? 'active' : ''}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-mi-tab="${id}">${esc(t(key))}</button>`).join('')}
+        ${navHtml}
         <span class="mi-tab-ind" aria-hidden="true"></span>
       </nav>
       <div class="mi-content">
-        ${tabs.map(([id, key, body], i) => `<div class="mi-tabpanel" data-mi-panel="${id}" ${i === 0 ? '' : 'hidden'}>${body}</div>`).join('')}
+        ${panelsHtml}
       </div>
       <footer class="mi-foot"><span class="mi-esc"><kbd>Esc</kbd><span>${esc(t('esc_close'))}</span></span><button type="button" class="mi-copy" data-copy-details><svg class="ic"><use href="#i-copy"/></svg>${esc(t('copy_details'))}</button></footer>
     </section>`;
-    openModal(html, 'info');
-    initMiTabs($('#modalRoot'));
+      return { html, copyText };
+    };
+    const render = (initial) => {
+      const root = $('#modalRoot');
+      const cur = root.querySelector('.mi-dlg');
+      if (!initial && (!cur || cur._miToken !== token)) return;
+      const actEl = cur ? cur.querySelector('.mi-tab.active') : null;
+      const built = build(actEl ? actEl.dataset.miTab : 'general');
+      infoCopyText = built.copyText;
+      if (initial) {
+        if (cur) return;
+        openModal(built.html, 'info');
+      } else {
+        cur.outerHTML = built.html;
+      }
+      const fresh = root.querySelector('.mi-dlg');
+      if (fresh) fresh._miToken = token;
+      initMiTabs(root);
+    };
+    render(true);
+    if (!sourceItem) {
+      invoke('mpv_get_info').then((res) => {
+        if (token !== miOpenToken) return;
+        state.info = res || {};
+        render(false);
+      }).catch(() => {});
+    }
+    if (target && target.path && !isRemotePath(target.path)) {
+      const targetPath = target.path;
+      const targetSize = Number(target.size) || 0;
+      if (!state.probe || !Object.keys(state.probe).length) {
+        invoke('media_probe', { path: targetPath }).then((res) => {
+          if (!res) return;
+          probeCacheSet(targetPath, res, targetSize || res.size);
+          if (token !== miOpenToken) return;
+          state.probe = res;
+          render(false);
+        }).catch(() => {});
+      }
+    }
   }
   function updateMiTabIndicator(root) {
     const nav = (root || document).querySelector('.mi-tabs');
@@ -4344,7 +4433,8 @@
     const nav = tab.closest('.mi-tabs');
     if (!nav || tab.classList.contains('active')) return;
     const content = root.querySelector('.mi-content');
-    const from = content ? content.getBoundingClientRect().height : 0;
+    const k = uiK() || 1;
+    const from = content ? content.getBoundingClientRect().height / k : 0;
     $$('[data-mi-tab]', root).forEach((b) => {
       const on = b.dataset.miTab === id;
       b.classList.toggle('active', on);
@@ -4358,7 +4448,7 @@
     updateMiTabIndicator(root);
     if (!content) return;
     content.style.height = '';
-    const to = content.getBoundingClientRect().height;
+    const to = content.getBoundingClientRect().height / k;
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     clearTimeout(content._miHeightTimer);
     content.classList.remove('is-anim');
@@ -4428,27 +4518,18 @@
       if (Date.now() < qSuppressClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
       const row = e.target.closest('.qrow');
       if (!row) return;
-      const clickedMore = e.target.closest('[data-qmore]');
-      if (clickedMore) { e.stopPropagation(); openQueueItemMenu(parseInt(clickedMore.dataset.qmore, 10), clickedMore); return; }
+      const clickedRemove = e.target.closest('[data-qremove]');
+      if (clickedRemove) { e.preventDefault(); e.stopPropagation(); removeQueueItem(parseInt(clickedRemove.dataset.qremove, 10)); return; }
       const idx = parseInt(row.dataset.qi, 10);
       if (!Number.isFinite(idx)) return;
       closeQueueItemMenu();
       playQueueIndex(idx);
     });
-    wrap.addEventListener('contextmenu', (e) => {
-      const row = e.target.closest('.qrow');
-      if (!row) return;
-      const idx = parseInt(row.dataset.qi, 10);
-      if (!Number.isFinite(idx)) return;
-      e.preventDefault();
-      e.stopPropagation();
-      openQueueItemMenu(idx, row.querySelector('[data-qmore]') || row);
-    });
     wrap.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       const row = e.target.closest('.qrow');
       if (!row) return;
-      if (e.target.closest('button, input, [data-qmore]')) return;
+      if (e.target.closest('button, input')) return;
       if (e.pointerType !== 'mouse' && !e.target.closest('.grip')) return;
       if ((P.qSearch || '').trim()) return;
       const idx = parseInt(row.dataset.qi, 10);
@@ -4518,7 +4599,7 @@
     wrap.addEventListener('dragstart', (e) => {
       const row = e.target.closest('.qrow');
       if (!row) return;
-      if (e.target.closest('[data-qmore]')) { e.preventDefault(); return; }
+      if (e.target.closest('[data-qremove]')) { e.preventDefault(); return; }
       const idx = parseInt(row.dataset.qi, 10);
       if (!Number.isFinite(idx)) return;
       closeQueueItemMenu();
@@ -4628,7 +4709,7 @@
           <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="qthumb"><svg class="ic"><use href="#i-${entry.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></span>
           <span class="qname"><span class="qtitle">${esc(stemOf(entry.name))}</span>${active ? '<span class="now">' + esc(t('now')) + '</span>' : ''}</span>
-          <span class="qside" data-qmore="${i}"><span class="qdur">${dur ? fmtTime(dur) : ''}</span><button class="qmore" type="button" draggable="false" data-qmore="${i}" aria-label="${escAttr(t('more'))}"><svg class="ic"><use href="#i-more"/></svg></button></span>
+          <span class="qside"><span class="qdur">${dur ? fmtTime(dur) : ''}</span><button class="qremove" type="button" draggable="false" data-qremove="${i}" aria-label="${escAttr(t('queue_remove'))}" title="${escAttr(t('queue_remove'))}"><svg class="ic"><use href="#i-trash"/></svg></button></span>
         </div>`;
       }).join('');
     }
@@ -6409,7 +6490,7 @@
   function fitToolbarClusters() {
     const rtl = document.documentElement.dir === 'rtl';
     const originFor = (side) => side === 'left' ? (rtl ? 'right center' : 'left center') : side === 'right' ? (rtl ? 'left center' : 'right center') : 'center center';
-    const controls = document.querySelector('#playerView .controls');
+    const controls = currentMode === 'player' ? document.querySelector('#playerView .controls') : null;
     if (controls) {
       Array.from(controls.querySelectorAll(':scope > .cluster')).forEach((cluster) => {
         const side = cluster.classList.contains('right') ? 'right' : cluster.classList.contains('left') ? 'left' : 'center';
@@ -8845,7 +8926,6 @@
     });
   }  // ---------------------------------------------------------------- home + window + keys
   function bindHome() {
-    window.addEventListener('resize', refreshHomeIndicatorsInstant);
     const homeRoot = $('#homeView');
     if (homeRoot) {
       homeRoot.addEventListener('dragstart', (e) => {
@@ -9333,7 +9413,7 @@
       if (e.target.closest('[data-hm]')) return;
       if (libMenuNode && !e.target.closest('.ctx-menu')) closeHomeMenu();
       if (!$('#langMenu').hidden && !e.target.closest('.lang-menu') && !e.target.closest('#langBtn')) closeLangMenu();
-      if (!e.target.closest('#qItemMenu') && !e.target.closest('[data-qmore]')) closeQueueItemMenu();
+      if (!e.target.closest('#qItemMenu')) closeQueueItemMenu();
       if (P.active && !e.target.closest('.popover, .ctx-menu, #tracksBtn, #speedBtn, #ccBtn, #aoMoreBtn, #queueBtn, #queuePanel, .toast')) closePopovers();
     });
     const flushSliderPersists = () => {
@@ -9612,6 +9692,7 @@
     updateSkipLabels();
     if (PREVIEW && !recentList.length) recentList = library.map((i) => i.path).slice(0, 6);
     await pruneMissingFiles();
+    pruneFinishedResume();
     migrateRemoteHistoryToLibrary();
     renderHome();
     syncStoredRemoteMeta();

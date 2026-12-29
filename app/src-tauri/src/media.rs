@@ -13,6 +13,8 @@ use tauri::{AppHandle, Manager};
 
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+#[cfg(windows)]
+const BELOW_NORMAL_PRIORITY_CLASS: u32 = 0x0000_4000;
 
 pub const VIDEO_EXTS: &[&str] = &[
     "mp4", "mkv", "avi", "mov", "wmv", "webm", "gif", "m4v", "flv", "mpg", "mpeg", "ts", "m2ts",
@@ -450,7 +452,7 @@ pub fn probe(app: &AppHandle, path: &str) -> Result<Value, String> {
     cmd.arg(format!("--term-playing-msg={template}"));
     cmd.arg(path);
     #[cfg(windows)]
-    cmd.creation_flags(CREATE_NO_WINDOW);
+    cmd.creation_flags(CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS);
     let output = run_with_timeout(&mut cmd, Duration::from_secs(20))
         .ok_or_else(|| "mpv probe timed out".to_string())?;
     if !output.status.success() {
@@ -718,7 +720,7 @@ pub fn thumbnail(app: &AppHandle, path: &str, time: Option<f64>) -> Result<Optio
             cmd.arg(format!("--vo-image-outdir={}", job_dir.display()));
             cmd.arg(path);
             #[cfg(windows)]
-            cmd.creation_flags(CREATE_NO_WINDOW);
+            cmd.creation_flags(CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS);
             let ok = run_with_timeout(&mut cmd, Duration::from_secs(15))
                 .map(|o| o.status.success())
                 .unwrap_or(false);

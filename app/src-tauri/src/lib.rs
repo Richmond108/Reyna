@@ -1071,6 +1071,12 @@ async fn install_update(
 fn open_settings_window(app: AppHandle, page: Option<String>) -> Result<(), String> {
     let target_page = page.unwrap_or_else(|| "general".to_string());
     if let Some(win) = app.get_webview_window("settings") {
+        let visible = win.is_visible().unwrap_or(true);
+        let minimized = win.is_minimized().unwrap_or(false);
+        if visible && !minimized {
+            let _ = win.close();
+            return Ok(());
+        }
         let _ = win.unminimize();
         let _ = win.show();
         let _ = win.set_focus();
