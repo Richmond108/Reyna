@@ -4387,7 +4387,9 @@ html.is-resizing .player *, html.is-resizing .p-top, html.is-resizing .p-bottom 
 
 .settings .preset-row .sseg.c3 { flex: 1; min-width: 0; }
 
-.controls .tb-off { display: none !important; }/* Snapshot toast matches the earlier design */
+.controls .tb-off { display: none !important; }
+.player.tb-center-only .controls { display: flex; justify-content: center; }
+.player.tb-center-only .controls .cluster.left, .player.tb-center-only .controls .cluster.right { display: none !important; }/* Snapshot toast matches the earlier design */
 
 #toastRoot { left: 50%; right: auto; bottom: 116px; transform: translateX(-50%); align-items: center; }
 

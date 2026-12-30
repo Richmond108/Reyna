@@ -6564,12 +6564,46 @@
       cluster.style.transform = `scale(${scale})`;
     }
   }
+  function clusterNaturalWidth(cluster) {
+    cluster.style.transform = '';
+    const cs = getComputedStyle(cluster);
+    const gap = parseFloat(cs.columnGap) || parseFloat(cs.gap) || 0;
+    const items = Array.from(cluster.children).filter((el) => !el.classList.contains('tb-off') && !el.hidden && getComputedStyle(el).display !== 'none');
+    let natural = 0;
+    items.forEach((el, idx) => {
+      const r = el.getBoundingClientRect();
+      const ms = getComputedStyle(el);
+      natural += r.width + (parseFloat(ms.marginLeft) || 0) + (parseFloat(ms.marginRight) || 0);
+      if (idx < items.length - 1) natural += gap;
+    });
+    return natural;
+  }
   function fitToolbarClusters() {
     const rtl = document.documentElement.dir === 'rtl';
     const originFor = (side) => side === 'left' ? (rtl ? 'right center' : 'left center') : side === 'right' ? (rtl ? 'left center' : 'right center') : 'center center';
     const controls = currentMode === 'player' ? document.querySelector('#playerView .controls') : null;
     if (controls) {
-      Array.from(controls.querySelectorAll(':scope > .cluster')).forEach((cluster) => {
+      const pv = $('#playerView');
+      const clusters = Array.from(controls.querySelectorAll(':scope > .cluster'));
+      const sideClusters = clusters.filter((c) => c.classList.contains('left') || c.classList.contains('right'));
+      const centerCluster = clusters.find((c) => c.classList.contains('center'));
+      const wasCollapsed = !!(pv && pv.classList.contains('tb-center-only'));
+      if (pv) pv.classList.remove('tb-center-only');
+      let narrow = false;
+      if (pv && sideClusters.length) {
+        const cg = parseFloat(getComputedStyle(controls).columnGap) || 0;
+        const centerNat = centerCluster ? clusterNaturalWidth(centerCluster) : 0;
+        const availSide = (controls.clientWidth - centerNat - cg * 2) / 2;
+        let worst = 1;
+        sideClusters.forEach((cluster) => {
+          const nat = clusterNaturalWidth(cluster);
+          if (nat > 0) worst = Math.min(worst, availSide > 0 ? availSide / nat : 0);
+        });
+        narrow = worst < (wasCollapsed ? 0.92 : 0.85);
+      }
+      if (pv && narrow) pv.classList.add('tb-center-only');
+      clusters.forEach((cluster) => {
+        if (narrow && !cluster.classList.contains('center')) { cluster.style.transform = ''; return; }
         const side = cluster.classList.contains('right') ? 'right' : cluster.classList.contains('left') ? 'left' : 'center';
         fitItemRow(cluster, originFor(side));
       });
