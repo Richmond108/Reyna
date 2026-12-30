@@ -2790,7 +2790,7 @@
   let audioOnlyPath = null;
   let playSession = 0;
   let playJob = 0;
-  let lastPointerScreen = null, resizeQuietUntil = 0, pointerWakePending = false;
+  let lastPointerScreen = null, resizeQuietUntil = 0, pointerWakePending = false, miniUiGuardUntil = 0, miniPointerInside = false, miniIdleCheckTimer = 0;
   function queueEntry(item) {
     const entry = { path: item.path, name: item.name, kind: item.kind || kindOf(item.path), duration: item.duration || 0, size: item.size || 0 };
     if (item.mtime !== undefined && item.mtime !== null) entry.mtime = item.mtime;
@@ -3171,13 +3171,16 @@
     pv.classList.remove('ui-idle', 'mini-entering', 'mini-restoring');
     pv.classList.add('mini-mode', 'mini-entering');
     clearTimeout(miniAnimTimer);
-    miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-entering'); miniAnimTimer = 0; }, 260);
+    miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-entering'); miniAnimTimer = 0; updateMiniIdleGeometry(); }, 260);
     const mini = $('#miniUi');
     if (mini) mini.hidden = false;
     closePopovers();
     closeQueuePanel(true);
     renderMiniUi();
     miniAspectApplied = 0;
+    miniUiGuardUntil = performance.now() + 520;
+    clearTimeout(miniIdleCheckTimer);
+    miniIdleCheckTimer = setTimeout(() => { if (winMode === 'mini' && !miniPointerInside) idleMiniUi(); }, 540);
     await applyMiniAspect(true);
     try { if (appWindow && settings.keepMiniOnTop) await appWindow.setAlwaysOnTop(true); } catch {}
     requestAnimationFrame(updateMiniIdleGeometry);
@@ -3188,8 +3191,9 @@
     winMode = 'normal';
     const pv = $('#playerView');
     clearTimeout(miniAnimTimer); miniAnimTimer = 0;
+    clearTimeout(miniIdleCheckTimer); miniIdleCheckTimer = 0;
+    miniUiGuardUntil = performance.now() + 520;
     const mini = $('#miniUi');
-    if (mini) mini.hidden = true;
     try { if (appWindow) await appWindow.setAlwaysOnTop(false); } catch {}
     customWindowSize = false;
     await exitFullscreenForWindowChange();
@@ -3202,6 +3206,8 @@
       else await resetWindowToNormalBounds();
     }
     if (pv) {
+      if (mini) { mini.hidden = true; mini.classList.remove('mini-idle'); }
+      miniPointerInside = false;
       pv.classList.remove('mini-entering', 'mini-mode', 'mini-restoring');
       if (prev === 'mini') {
         syncIdleAfterModeChange();
@@ -3429,7 +3435,7 @@
       case 'pause':
         P.paused = !!data;
         updatePlayIcon();
-        if (P.paused) { clearTimeout(P.idleTimer); $('#playerView').classList.remove('ui-idle'); saveProgress(true); }
+        if (P.paused) { clearTimeout(P.idleTimer); $('#playerView').classList.remove('ui-idle'); wakeMiniUi(); saveProgress(true); }
         else scheduleIdle();
         break;
       case 'time-pos':
@@ -4188,6 +4194,7 @@
     showPlayerOsdIcon(P.paused ? 'i-pause' : 'i-play');
     invoke('mpv_toggle_pause').catch(() => {});
     wakeUi();
+    wakeMiniUi();
   }
   function skipBy(sec) {
     if (!P.file || !P.duration) return;
@@ -5366,15 +5373,18 @@
   function updateMiniIdleGeometry() {
     const root = $('#miniUi'), bar = $('#miniIdleBar'), rail = $('#miniSeek .mini-rail');
     if (!root || !bar || !rail || root.hidden) return;
+    const pv = $('#playerView');
+    if (pv && pv.classList.contains('mini-entering')) return;
     const rr = root.getBoundingClientRect();
     const sr = rail.getBoundingClientRect();
     if (!rr.width || !rr.height || !sr.width) return;
     const bw = bar.offsetWidth || rr.width;
     const bh = bar.offsetHeight || 5;
-    bar.style.setProperty('--idle-dx', (sr.left - rr.left).toFixed(2) + 'px');
-    bar.style.setProperty('--idle-dy', (sr.top - (rr.bottom - bh)).toFixed(2) + 'px');
-    bar.style.setProperty('--idle-sx', Math.max(0.001, sr.width / bw).toFixed(4));
-    bar.style.setProperty('--idle-sy', Math.max(0.001, sr.height / bh).toFixed(4));
+    const setv = (el, prop, val) => { if (el.style.getPropertyValue(prop) !== val) el.style.setProperty(prop, val); };
+    setv(bar, '--idle-dx', (sr.left - rr.left).toFixed(2) + 'px');
+    setv(bar, '--idle-dy', (sr.top - (rr.bottom - bh)).toFixed(2) + 'px');
+    setv(bar, '--idle-sx', Math.max(0.001, sr.width / bw).toFixed(4));
+    setv(bar, '--idle-sy', Math.max(0.001, sr.height / bh).toFixed(4));
     const top = root.querySelector('.mini-top'), dock = root.querySelector('.mini-dock');
     const tr = top ? top.getBoundingClientRect() : null;
     const dr = dock ? dock.getBoundingClientRect() : null;
@@ -5382,23 +5392,28 @@
     const dockH = dr ? Math.max(0, rr.bottom - dr.top) : 96;
     const fadeTop = Math.max(20, Math.min(64, rr.height * 0.12));
     const fadeBottom = Math.max(24, Math.min(72, rr.height * 0.14));
-    root.style.setProperty('--mini-w', Math.round(rr.width) + 'px');
-    root.style.setProperty('--mini-h', Math.round(rr.height) + 'px');
-    root.style.setProperty('--mini-dock-h', Math.ceil(dockH) + 'px');
-    root.style.setProperty('--mini-scrim-top-h', Math.ceil(topH + fadeTop) + 'px');
-    root.style.setProperty('--mini-scrim-bottom-h', Math.ceil(dockH + fadeBottom) + 'px');
+    setv(root, '--mini-w', Math.round(rr.width) + 'px');
+    setv(root, '--mini-h', Math.round(rr.height) + 'px');
+    setv(root, '--mini-dock-h', Math.ceil(dockH) + 'px');
+    setv(root, '--mini-scrim-top-h', Math.ceil(topH + fadeTop) + 'px');
+    setv(root, '--mini-scrim-bottom-h', Math.ceil(dockH + fadeBottom) + 'px');
   }
   function wakeMiniUi() {
     const root = $('#miniUi');
-    if (!root) return;
+    if (!root || root.hidden) return;
     if (root.classList.contains('mini-idle')) {
       updateMiniIdleGeometry();
       root.classList.remove('mini-idle');
     }
   }
+  function miniUiIdleAllowed() {
+    return P.active && !P.paused && !P.loading && !P.seeking && !anyOverlayOpen();
+  }
   function idleMiniUi() {
     const root = $('#miniUi');
-    if (!root || root.classList.contains('mini-idle') || P.seeking) return;
+    if (!root || root.hidden || root.classList.contains('mini-idle') || P.seeking) return;
+    if (performance.now() < miniUiGuardUntil) return;
+    if (!miniUiIdleAllowed()) return;
     updateMiniIdleGeometry();
     root.classList.add('mini-idle');
   }
@@ -5651,9 +5666,9 @@
           togglePlay();
           wakeUi();
         });
-        miniRoot.addEventListener('mouseenter', wakeMiniUi);
-        miniRoot.addEventListener('mousemove', wakeMiniUi);
-        miniRoot.addEventListener('mouseleave', idleMiniUi);
+        miniRoot.addEventListener('mouseenter', () => { miniPointerInside = true; wakeMiniUi(); });
+        miniRoot.addEventListener('mousemove', () => { miniPointerInside = true; wakeMiniUi(); });
+        miniRoot.addEventListener('mouseleave', () => { miniPointerInside = false; idleMiniUi(); });
       }
       bindSeekSurface($('#miniSeek'));
       bindVolumeRail($('#miniVolTrack'));
@@ -9694,18 +9709,26 @@
     bindRemoteThumbFallback();
     restoreWindowBounds();
     try { if (!PREVIEW) invoke('prune_thumbs').catch(() => {}); } catch {}
-    let resizeIdleTimer = 0, moveIdleTimer = 0;
+    let resizeIdleTimer = 0, moveIdleTimer = 0, miniGeomRaf = 0;
+    const miniGeomTick = () => {
+      miniGeomRaf = 0;
+      if (winMode !== 'mini' || !document.documentElement.classList.contains('is-resizing')) return;
+      updateMiniIdleGeometry();
+      miniGeomRaf = requestAnimationFrame(miniGeomTick);
+    };
     const beginResizeFx = () => {
       if (document.hidden) return;
       resizeQuietUntil = performance.now() + 420;
       document.documentElement.classList.add('is-resizing');
       const miniResize = winMode === 'mini';
       if (!miniResize) requestAnimationFrame(fitToolbarClusters);
+      if (miniResize && !miniGeomRaf) miniGeomRaf = requestAnimationFrame(miniGeomTick);
       clearTimeout(resizeIdleTimer);
       resizeIdleTimer = setTimeout(() => {
         document.documentElement.classList.remove('is-resizing');
         resizeQuietUntil = performance.now() + 220;
         if (miniResize) {
+          if (miniGeomRaf) { cancelAnimationFrame(miniGeomRaf); miniGeomRaf = 0; }
           updateMiniIdleGeometry();
           if (pointerWakePending) {
             pointerWakePending = false;

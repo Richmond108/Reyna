@@ -4773,7 +4773,7 @@ html.is-resizing .player.mini-mode .video-surface, html.is-resizing .player.mini
 
 .mini-cluster.mini-right { justify-self: end; }
 
-.mini-top, .mini-dock, .mini-scrim-top, .mini-scrim-bottom { transition: opacity .2s ease; }
+.mini-top, .mini-dock, .mini-scrim-top, .mini-scrim-bottom { transition: opacity .16s ease .30s; }
 
 .mini-idle-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 7; background: rgb(255 255 255 / .18); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
 
@@ -5058,7 +5058,10 @@ html[data-theme] .ctx-menu .menu-item:hover { background: rgb(var(--glow-2) / .1
 html[data-theme] .settings .card,
 html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
 
-/* Mini player: progress line glides from the dock to the bottom edge when idle */
+/* Mini player: progress line glides from the dock to the bottom edge when idle.
+   While the line travels the dock stays hidden, then the dock fades in exactly when the line lands. */
+.player .mini-top, .player .mini-dock, .player .mini-scrim-top, .player .mini-scrim-bottom { transition: opacity .16s ease .30s; }
+.player .mini-ui::after { transition: opacity .16s ease .30s; }
 .player .mini-idle-bar {
   height: 5px;
   background: var(--track);
@@ -5066,16 +5069,17 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
   opacity: 0;
   transform-origin: left top;
   transform: translate(var(--idle-dx, 0px), var(--idle-dy, 0px)) scale(var(--idle-sx, 1), var(--idle-sy, 1));
-  transition: transform .34s cubic-bezier(.22, .8, .22, 1), opacity .12s ease .22s, border-radius .34s ease;
+  transition: transform .30s cubic-bezier(.3, 0, .2, 1), opacity .10s ease .30s, border-radius .30s ease;
 }
 .player .mini-ui.mini-idle .mini-idle-bar {
   opacity: 1;
   border-radius: 0;
   transform: translate(0px, 0px) scale(1, 1);
-  transition: transform .34s cubic-bezier(.22, .8, .22, 1), opacity 0s linear 0s, border-radius .34s ease;
+  transition: transform .30s cubic-bezier(.3, 0, .2, 1) .12s, opacity .09s linear .12s, border-radius .30s ease .12s;
 }
-.player .mini-ui .mini-seek { opacity: 1; transition: opacity .16s ease .18s; }
-.player .mini-ui.mini-idle .mini-seek { opacity: 0; transition: opacity .12s ease 0s; pointer-events: none; }
+.player .mini-ui .mini-seek { opacity: 1; transition: opacity .14s ease .30s; }
+.player .mini-ui.mini-idle .mini-seek { opacity: 0; transition: opacity .08s ease 0s; pointer-events: none; }
+.player .mini-ui.mini-idle .mini-top, .player .mini-ui.mini-idle .mini-dock, .player .mini-ui.mini-idle .mini-scrim-top, .player .mini-ui.mini-idle .mini-scrim-bottom, .player .mini-ui.mini-idle::after { transition: opacity .12s ease 0s; }
 .player .mini-idle-bar i { border-radius: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .player .mini-idle-bar,
@@ -6132,7 +6136,7 @@ html[dir="rtl"] .p-rec-pill { right: auto; left: 148px; }
 .mini-time { flex: none; min-width: 34px; font-size: 11px; line-height: 16px; font-weight: 600; color: rgb(255 255 255 / .78); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; text-shadow: 0 1px 2px rgb(0 0 0 / .7); }
 #miniTimePos { text-align: left; }
 #miniTimeDur { text-align: right; }
-.player .mini-ui .mini-thumb { opacity: 0; transform: translate(-50%, -50%) scale(.55); transition: opacity .18s ease .18s, transform .22s cubic-bezier(.22,.8,.22,1) .16s; will-change: opacity, transform; }
+.player .mini-ui .mini-thumb { opacity: 0; transform: translate(-50%, -50%) scale(.55); transition: opacity .14s ease .30s, transform .22s cubic-bezier(.22,.8,.22,1) .28s; will-change: opacity, transform; }
 .player .mini-ui:not(.mini-idle) .mini-thumb { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .player .mini-ui.mini-idle .mini-thumb { opacity: 0; transform: translate(-50%, -50%) scale(.55); transition: opacity .1s ease, transform .12s ease; }
 .settings .ccard .stage { height: 82px !important; padding: 5px 6px 3px !important; display: block !important; overflow: hidden !important; justify-content: flex-start !important; }
