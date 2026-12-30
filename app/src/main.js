@@ -1091,7 +1091,7 @@
     if (!nodes) return;
     for (const node of nodes) {
       if (!node.isConnected) { nodes.delete(node); continue; }
-      if (node.classList.contains('rdur')) node.textContent = item.duration ? fmtTime(item.duration) : '';
+      if (node.classList.contains('rdur') || node.classList.contains('qdur')) node.textContent = item.duration ? fmtTime(item.duration) : '';
       else node.textContent = itemMeta(item);
     }
     if (!nodes.size) durNodes.delete(item.path);
@@ -1126,10 +1126,10 @@
     }
   }
   function requestProbe(item) {
-    if (typeof item === 'string') item = library.find((i) => i.path === item);
-    if (!item || isRemotePath(item.path) || probeDone.has(item.path) || probeQueued.has(item.path) || PREVIEW) return;
-    probeQueued.add(item.path);
-    probeQueue.push(item.path);
+    const path = typeof item === 'string' ? item : (item && item.path);
+    if (!path || isRemotePath(path) || probeDone.has(path) || probeQueued.has(path) || PREVIEW) return;
+    probeQueued.add(path);
+    probeQueue.push(path);
     pumpProbes();
   }
   function pumpProbes() {
@@ -1142,12 +1142,25 @@
         if (info) probeCacheSet(path, info, (item && item.size) || info.size);
         if (epoch !== mediaEpoch) return;
         probeDone.add(path);
-        if (!info || !item) return;
+        if (!info) return;
+        let qChanged = false;
+        if (info.duration) {
+          for (const qe of P.queue) {
+            if (qe.path === path && Math.abs((qe.duration || 0) - info.duration) > 1) { qe.duration = info.duration; qChanged = true; }
+          }
+        }
         let changed = false;
-        if (info.duration && Math.abs((item.duration || 0) - info.duration) > 1) { item.duration = info.duration; changed = true; }
-        if (info.width && item.width !== info.width) { item.width = info.width; changed = true; }
-        if (info.height && item.height !== info.height) { item.height = info.height; changed = true; }
-        if (changed) { saveLibrary(); applyProbe(item); if (P.file && P.file.path === path) updatePlayerChrome(); }
+        if (item) {
+          if (info.duration && Math.abs((item.duration || 0) - info.duration) > 1) { item.duration = info.duration; changed = true; }
+          if (info.width && item.width !== info.width) { item.width = info.width; changed = true; }
+          if (info.height && item.height !== info.height) { item.height = info.height; changed = true; }
+          if (changed) saveLibrary();
+        }
+        if (changed || qChanged) {
+          applyProbe(item || { path, name: '', kind: kindOf(path), duration: info.duration || 0, size: info.size || 0 });
+          if (qChanged) updateQueueSummary();
+          if (item && P.file && P.file.path === path) updatePlayerChrome();
+        }
       }).catch(() => {
         if (epoch === mediaEpoch) probeDone.add(path);
       }).finally(() => {
@@ -4751,6 +4764,7 @@
     const wrap = $('#qList');
     clearLazyNodes(wrap);
     unindexThumbNodes(wrap);
+    unindexDurNodes(wrap);
     const q = P.queue;
     const query = (P.qSearch || '').trim().toLowerCase();
     const searchInput = $('#qSearch');
@@ -4785,17 +4799,19 @@
           <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="qthumb"><svg class="ic"><use href="#i-${entry.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(entry.path)}" data-thumb-key="${escAttr(key)}" alt="" ${thumb ? `src="${thumb}"` : 'style="display:none"'}></span>
           <span class="qname"><span class="qtitle">${esc(stemOf(entry.name))}</span>${active ? '<span class="now">' + esc(t('now')) + '</span>' : ''}</span>
-          <span class="qside"><span class="qdur">${dur ? fmtTime(dur) : ''}</span><button class="qremove" type="button" draggable="false" data-qremove="${i}" aria-label="${escAttr(t('queue_remove'))}" title="${escAttr(t('queue_remove'))}"><svg class="ic"><use href="#i-trash"/></svg></button></span>
+          <span class="qside"><span class="qdur" data-dur-path="${escAttr(entry.path)}">${dur ? fmtTime(dur) : ''}</span><button class="qremove" type="button" draggable="false" data-qremove="${i}" aria-label="${escAttr(t('queue_remove'))}" title="${escAttr(t('queue_remove'))}"><svg class="ic"><use href="#i-trash"/></svg></button></span>
         </div>`;
       }).join('');
+      indexDurNodes(wrap);
+      for (const e of q) {
+        const item = libByPath.get(e.path);
+        const dur = e.duration || (item && item.duration) || 0;
+        if (!dur) requestProbe(e.path);
+      }
     }
     indexThumbNodes(wrap);
     observeLazyNodes(wrap);
-    let total = 0;
-    for (const e of q) total += e.duration || 0;
-    const n = q.length;
-    const countTxt = n === 1 ? t('item', { n: 1 }) : t('items', { n });
-    $('#qSub').textContent = n ? countTxt + (total ? ', ' + fmtDurationLong(total) : '') : '';
+    updateQueueSummary();
     const loop = $('#qLoop');
     if (loop) {
       loop.classList.toggle('is-on', P.loop !== 'off');
@@ -4830,6 +4846,15 @@
     if (isAudioMode()) renderAudioOnly();
     updatePrevNextState();
     renderQueuePill();
+  }
+  function updateQueueSummary() {
+    const sub = $('#qSub');
+    if (!sub) return;
+    let total = 0;
+    for (const e of P.queue) total += e.duration || 0;
+    const n = P.queue.length;
+    const countTxt = n === 1 ? t('item', { n: 1 }) : t('items', { n });
+    sub.textContent = n ? countTxt + (total ? ', ' + fmtDurationLong(total) : '') : '';
   }
   function openQueueItemMenu(idx, anchor) {
     const node = $('#qItemMenu');
