@@ -1393,7 +1393,7 @@
       const v = uiScale();
       document.documentElement.style.zoom = v === 100 ? '' : String(v / 100);
       document.documentElement.setAttribute('data-uiscale', String(v));
-      requestAnimationFrame(() => { refreshHomeIndicatorsInstant(); fitToolbarClusters(); });
+      requestAnimationFrame(() => { refreshHomeIndicatorsInstant(); fitToolbarClusters(); if (winMode === 'mini') applyMiniAspect(true); });
     } catch {}
   }
   function applyControlsOpacity() {
@@ -3061,6 +3061,7 @@
     requestAnimationFrame(() => { syncFullscreenState(); fitToolbarClusters(); });
   }
   let winMode = 'normal';
+  let normalMinApplied = 0;
   let windowTransitionUntil = 0;
   let savedNormalBounds = null;
   let customWindowSize = false;
@@ -3074,16 +3075,20 @@
   }
   function miniWindowSizeForAspect(aspect) {
     aspect = Math.max(0.3, Math.min(4, aspect));
-    let w = 520, h = Math.round(w / aspect);
-    if (h > 520) { h = 520; w = Math.round(h * aspect); }
-    if (w < 360) { w = 360; h = Math.round(w / aspect); }
-    if (h < 230) { h = 230; w = Math.round(h * aspect); }
+    const k = uiK() || 1;
+    const big = Math.round(520 * k), small = Math.round(360 * k), low = Math.round(230 * k);
+    let w = big, h = Math.round(w / aspect);
+    if (h > big) { h = big; w = Math.round(h * aspect); }
+    if (w < small) { w = small; h = Math.round(w / aspect); }
+    if (h < low) { h = low; w = Math.round(h * aspect); }
     return { w, h };
   }
   function miniMinSizeForAspect(aspect) {
     aspect = Math.max(0.3, Math.min(4, aspect));
-    if (360 / aspect >= 230) return { w: 360, h: Math.round(360 / aspect) };
-    return { w: Math.round(230 * aspect), h: 230 };
+    const k = uiK() || 1;
+    const small = Math.round(360 * k), low = Math.round(230 * k);
+    if (small / aspect >= low) return { w: small, h: Math.round(small / aspect) };
+    return { w: Math.round(low * aspect), h: low };
   }
   async function applyMiniAspect(forceSize) {
     if (winMode !== 'mini') return;
@@ -3141,6 +3146,7 @@
   }
   async function resetWindowToNormalBounds() {
     if (!appWindow) return;
+    normalMinApplied = 0;
     await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
     if (validNormalBounds(savedNormalBounds)) { await setPhysicalWindowBounds(savedNormalBounds); return; }
     const stored = store.get('reyna.window.v2', null);
@@ -3201,6 +3207,7 @@
       try { await invoke('set_window_aspect', { ratio: null }); } catch {}
       miniAspectApplied = 0;
       try { await invoke('set_main_backdrop', { enabled: true }); } catch {}
+      normalMinApplied = 0;
       await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
       if (validNormalBounds(savedNormalBounds)) await setPhysicalWindowBounds(savedNormalBounds);
       else await resetWindowToNormalBounds();
@@ -5378,22 +5385,25 @@
     const rr = root.getBoundingClientRect();
     const sr = rail.getBoundingClientRect();
     if (!rr.width || !rr.height || !sr.width) return;
-    const bw = bar.offsetWidth || rr.width;
+    // getBoundingClientRect is scaled by the UI zoom, offsetWidth is not: work in layout px
+    const z = uiK() || 1;
+    const rw = rr.width / z, rh = rr.height / z;
+    const bw = bar.offsetWidth || rw;
     const bh = bar.offsetHeight || 5;
     const setv = (el, prop, val) => { if (el.style.getPropertyValue(prop) !== val) el.style.setProperty(prop, val); };
-    setv(bar, '--idle-dx', (sr.left - rr.left).toFixed(2) + 'px');
-    setv(bar, '--idle-dy', (sr.top - (rr.bottom - bh)).toFixed(2) + 'px');
-    setv(bar, '--idle-sx', Math.max(0.001, sr.width / bw).toFixed(4));
-    setv(bar, '--idle-sy', Math.max(0.001, sr.height / bh).toFixed(4));
+    setv(bar, '--idle-dx', ((sr.left - rr.left) / z).toFixed(2) + 'px');
+    setv(bar, '--idle-dy', ((sr.top - rr.bottom) / z + bh).toFixed(2) + 'px');
+    setv(bar, '--idle-sx', Math.max(0.001, (sr.width / z) / bw).toFixed(4));
+    setv(bar, '--idle-sy', Math.max(0.001, (sr.height / z) / bh).toFixed(4));
     const top = root.querySelector('.mini-top'), dock = root.querySelector('.mini-dock');
     const tr = top ? top.getBoundingClientRect() : null;
     const dr = dock ? dock.getBoundingClientRect() : null;
-    const topH = Math.max(0, tr ? tr.bottom - rr.top : 42);
-    const dockH = dr ? Math.max(0, rr.bottom - dr.top) : 96;
-    const fadeTop = Math.max(20, Math.min(64, rr.height * 0.12));
-    const fadeBottom = Math.max(24, Math.min(72, rr.height * 0.14));
-    setv(root, '--mini-w', Math.round(rr.width) + 'px');
-    setv(root, '--mini-h', Math.round(rr.height) + 'px');
+    const topH = Math.max(0, tr ? (tr.bottom - rr.top) / z : 42);
+    const dockH = dr ? Math.max(0, (rr.bottom - dr.top) / z) : 96;
+    const fadeTop = Math.max(20, Math.min(64, rh * 0.12));
+    const fadeBottom = Math.max(24, Math.min(72, rh * 0.14));
+    setv(root, '--mini-w', Math.round(rw) + 'px');
+    setv(root, '--mini-h', Math.round(rh) + 'px');
     setv(root, '--mini-dock-h', Math.ceil(dockH) + 'px');
     setv(root, '--mini-scrim-top-h', Math.ceil(topH + fadeTop) + 'px');
     setv(root, '--mini-scrim-bottom-h', Math.ceil(dockH + fadeBottom) + 'px');
@@ -6598,6 +6608,7 @@
         const side = cluster.classList.contains('right') ? 'right' : cluster.classList.contains('left') ? 'left' : 'center';
         fitItemRow(cluster, originFor(side));
       });
+      syncNormalWindowMin();
     }
     const stage = document.querySelector('#tbStage');
     if (stage) {
@@ -6630,6 +6641,14 @@
     // grid is 1fr auto 1fr: both side columns must be as wide as the widest side cluster
     const needCss = (sideMax > 0 ? 2 * sideMax + centerNat + 2 * cg : centerNat) + pad + 8;
     return Math.ceil(needCss * uiK());
+  }
+  function syncNormalWindowMin() {
+    if (!appWindow || winMode !== 'normal' || currentMode !== 'player') return;
+    if (!document.querySelector('#playerView .controls')) return;
+    const w = Math.max(WIN_MIN_W, toolbarMinLogicalWidth());
+    if (w === normalMinApplied) return;
+    normalMinApplied = w;
+    setWindowMinSize(w, WIN_MIN_H).catch(() => {});
   }
   function updateToolbarPreviewLane(lane) {
     const wrap = lane.parentElement;
@@ -9575,6 +9594,7 @@
   }
   async function restoreWindowBounds() {
     if (!appWindow) return;
+    normalMinApplied = 0;
     await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
     if (!settings.rememberWindow) return;
     const b = store.get('reyna.window.v2', null);
