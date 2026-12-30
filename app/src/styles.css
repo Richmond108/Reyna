@@ -5075,10 +5075,10 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
   opacity: 1;
   border-radius: 0;
   transform: translate(0px, 0px) scale(1, 1);
-  transition: transform .30s cubic-bezier(.3, 0, .2, 1) .10s, opacity .09s linear .10s, border-radius .30s ease .10s;
+  transition: transform .30s cubic-bezier(.3, 0, .2, 1) 0s, opacity 0s linear 0s, border-radius .30s ease 0s;
 }
 .player .mini-ui .mini-seek { opacity: 1; transition: opacity .10s ease .27s; }
-.player .mini-ui.mini-idle .mini-seek { opacity: 0; transition: opacity .08s ease 0s; pointer-events: none; }
+.player .mini-ui.mini-idle .mini-seek { opacity: 0; transition: opacity 0s linear 0s; pointer-events: none; }
 .player .mini-ui.mini-idle .mini-top, .player .mini-ui.mini-idle .mini-dock, .player .mini-ui.mini-idle .mini-scrim-top, .player .mini-ui.mini-idle .mini-scrim-bottom, .player .mini-ui.mini-idle::after { transition: opacity .12s ease 0s; }
 .player .mini-idle-bar i { border-radius: inherit; }
 @media (prefers-reduced-motion: reduce) {
