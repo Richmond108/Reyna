@@ -6547,17 +6547,8 @@
   function fitItemRow(cluster, origin) {
     cluster.style.transform = '';
     cluster.style.transformOrigin = origin;
-    const cs = getComputedStyle(cluster);
-    const gap = parseFloat(cs.columnGap) || parseFloat(cs.gap) || 0;
-    const items = Array.from(cluster.children).filter((el) => !el.classList.contains('tb-off') && !el.hidden);
-    if (!items.length) return;
-    let natural = 0;
-    items.forEach((el, idx) => {
-      const r = el.getBoundingClientRect();
-      const ms = getComputedStyle(el);
-      natural += r.width + (parseFloat(ms.marginLeft) || 0) + (parseFloat(ms.marginRight) || 0);
-      if (idx < items.length - 1) natural += gap;
-    });
+    const natural = clusterNaturalWidth(cluster);
+    if (!natural) return;
     const avail = cluster.clientWidth;
     if (avail > 0 && natural > avail + 1) {
       const scale = Math.max(0.45, avail / natural);
@@ -6571,9 +6562,9 @@
     const items = Array.from(cluster.children).filter((el) => !el.classList.contains('tb-off') && !el.hidden && getComputedStyle(el).display !== 'none');
     let natural = 0;
     items.forEach((el, idx) => {
-      const r = el.getBoundingClientRect();
       const ms = getComputedStyle(el);
-      natural += r.width + (parseFloat(ms.marginLeft) || 0) + (parseFloat(ms.marginRight) || 0);
+      // offsetWidth is a layout size: it stays in CSS pixels under UI scale zoom, unlike getBoundingClientRect
+      natural += el.offsetWidth + (parseFloat(ms.marginLeft) || 0) + (parseFloat(ms.marginRight) || 0);
       if (idx < items.length - 1) natural += gap;
     });
     return natural;
@@ -6599,7 +6590,7 @@
           const nat = clusterNaturalWidth(cluster);
           if (nat > 0) worst = Math.min(worst, availSide > 0 ? availSide / nat : 0);
         });
-        narrow = worst < (wasCollapsed ? 0.92 : 0.85);
+        narrow = worst < (wasCollapsed ? 0.68 : 0.6);
       }
       if (pv && narrow) pv.classList.add('tb-center-only');
       clusters.forEach((cluster) => {
@@ -6615,6 +6606,30 @@
       updateToolbarPreviewLanes(reset);
       stage.dataset.lanesReady = '1';
     }
+  }
+  function toolbarMinLogicalWidth() {
+    const controls = document.querySelector('#playerView .controls');
+    if (!controls) return WIN_MIN_W;
+    const pv = $('#playerView');
+    const had = !!(pv && pv.classList.contains('tb-center-only'));
+    if (pv && had) pv.classList.remove('tb-center-only');
+    let sideMax = 0, centerNat = 0, any = false;
+    controls.querySelectorAll(':scope > .cluster').forEach((cluster) => {
+      const nat = clusterNaturalWidth(cluster);
+      if (nat <= 0) return;
+      any = true;
+      if (cluster.classList.contains('center')) centerNat = nat;
+      else sideMax = Math.max(sideMax, nat);
+    });
+    const cg = parseFloat(getComputedStyle(controls).columnGap) || 0;
+    const bottom = $('#pBottom');
+    let pad = 0;
+    if (bottom) { const bs = getComputedStyle(bottom); pad = (parseFloat(bs.paddingLeft) || 0) + (parseFloat(bs.paddingRight) || 0); }
+    if (pv && had) pv.classList.add('tb-center-only');
+    if (!any) return WIN_MIN_W;
+    // grid is 1fr auto 1fr: both side columns must be as wide as the widest side cluster
+    const needCss = (sideMax > 0 ? 2 * sideMax + centerNat + 2 * cg : centerNat) + pad + 8;
+    return Math.ceil(needCss * uiK());
   }
   function updateToolbarPreviewLane(lane) {
     const wrap = lane.parentElement;
@@ -7839,9 +7854,13 @@
       const sw = (window.screen && window.screen.availWidth) || 1920;
       const sh = (window.screen && window.screen.availHeight) || 1080;
       const factor = Math.min(1, (sw - 40) / w, (sh - 80) / h);
-      const tw = Math.max(160, Math.round(w * factor));
-      const th = Math.max(90, Math.round(h * factor));
-      await setWindowMinSize(240, 135);
+      let tw = Math.max(160, Math.round(w * factor));
+      let th = Math.max(90, Math.round(h * factor));
+      // Never shrink the window below what the toolbar needs: fit-to-video is clamped like IINA does.
+      const minW = Math.max(480, toolbarMinLogicalWidth());
+      if (tw < minW) { const k = minW / tw; tw = minW; th = Math.round(th * k); }
+      const minH = Math.min(th, Math.round(320 * uiK()));
+      await setWindowMinSize(minW, minH);
       if (tauri.window && tauri.window.LogicalSize) await appWindow.setSize(new tauri.window.LogicalSize(tw, th));
       if (typeof appWindow.center === 'function') await appWindow.center();
       osd(t('original_size') + ': ' + tw + ' × ' + th);
