@@ -4773,13 +4773,6 @@ html.is-resizing .player.mini-mode .video-surface, html.is-resizing .player.mini
 
 .mini-cluster.mini-right { justify-self: end; }
 
-/* Tiny mini window: keep only the center transport cluster, so buttons never overlap */
-.mini-ui { container-type: inline-size; }
-@container (max-width: 420px) {
-  .mini-row { display: flex; justify-content: center; align-items: center; }
-  .mini-row .mini-cluster.mini-left, .mini-row .mini-cluster.mini-right { display: none !important; }
-}
-
 .mini-top, .mini-dock, .mini-scrim-top, .mini-scrim-bottom { transition: opacity .15s ease 0s; }
 
 .mini-idle-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 7; background: rgb(255 255 255 / .18); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
