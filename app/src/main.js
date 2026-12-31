@@ -3140,10 +3140,17 @@
     } catch { return null; }
   }
   async function setWindowMinSize(w, h) {
-    if (!appWindow || !tauri || !tauri.window) return;
+    if (!appWindow || !tauri || !tauri.window) return false;
     try {
-      if (tauri.window.LogicalSize && appWindow.setMinSize) await appWindow.setMinSize(new tauri.window.LogicalSize(w, h));
+      // Tauri's setMinSize re-applies the inner size through tao, which clears the
+      // maximized flag and restores the window. Never call it while maximized.
+      if (typeof appWindow.isMaximized === 'function' && await appWindow.isMaximized().catch(() => false)) return false;
+      if (tauri.window.LogicalSize && appWindow.setMinSize) {
+        await appWindow.setMinSize(new tauri.window.LogicalSize(w, h));
+        return true;
+      }
     } catch {}
+    return false;
   }
   async function setLogicalWindowSize(w, h) {
     if (!appWindow) return;
@@ -6676,13 +6683,14 @@
     const needCss = (sideMax > 0 ? 2 * sideMax + centerNat + 2 * cg : centerNat) + pad + 8;
     return Math.ceil(needCss * uiK());
   }
-  function syncNormalWindowMin() {
+  async function syncNormalWindowMin() {
     if (!appWindow || winMode !== 'normal' || currentMode !== 'player') return;
     if (!document.querySelector('#playerView .controls')) return;
     const w = Math.max(WIN_MIN_W, toolbarMinLogicalWidth());
     if (w === normalMinApplied) return;
-    normalMinApplied = w;
-    setWindowMinSize(w, WIN_MIN_H).catch(() => {});
+    // While maximized the min size is deferred: setWindowMinSize skips and the next
+    // fit after leaving fullscreen applies it.
+    if (await setWindowMinSize(w, WIN_MIN_H)) normalMinApplied = w;
   }
   function updateToolbarPreviewLane(lane) {
     const wrap = lane.parentElement;
