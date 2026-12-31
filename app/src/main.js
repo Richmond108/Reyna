@@ -2806,7 +2806,7 @@
   let audioOnlyPath = null;
   let playSession = 0;
   let playJob = 0;
-  let lastPointerScreen = null, resizeQuietUntil = 0, pointerWakePending = false, miniUiGuardUntil = 0, miniPointerInside = false, miniIdleCheckTimer = 0;
+  let lastPointerScreen = null, resizeQuietUntil = 0, miniUiGuardUntil = 0, miniPointerInside = false, miniIdleCheckTimer = 0;
   function queueEntry(item) {
     const entry = { path: item.path, name: item.name, kind: item.kind || kindOf(item.path), duration: item.duration || 0, size: item.size || 0 };
     if (item.mtime !== undefined && item.mtime !== null) entry.mtime = item.mtime;
@@ -3809,7 +3809,19 @@
     clearTimeout(P.idleTimer);
     P.idleTimer = null;
     if (!playerIdleAllowed()) return;
-    P.idleTimer = setTimeout(() => { if (playerIdleAllowed()) pv.classList.add('ui-idle'); }, 650);
+    armIdle(650);
+  }
+  // Hides the player chrome once idle, but never in the middle of an edge resize: the
+  // countdown pauses while the window is dragged, then finishes once the resize settles.
+  function armIdle(delay) {
+    clearTimeout(P.idleTimer);
+    P.idleTimer = setTimeout(() => {
+      P.idleTimer = null;
+      if (!playerIdleAllowed()) return;
+      const quiet = Math.round(resizeQuietUntil - performance.now());
+      if (quiet > 0) { armIdle(quiet + 40); return; }
+      $('#playerView').classList.add('ui-idle');
+    }, delay);
   }
   function syncIdleAfterModeChange() {
     const pv = $('#playerView');
@@ -5591,12 +5603,15 @@
       const moved = !lastPointerScreen || lastPointerScreen.x !== sx || lastPointerScreen.y !== sy;
       lastPointerScreen = { x: sx, y: sy };
       if (!moved) return;
-      if (performance.now() < resizeQuietUntil) { pointerWakePending = true; return; }
+      if (performance.now() < resizeQuietUntil) return;
       wakeUi();
     });
     pv.addEventListener('mouseleave', () => {
       if (!P.active || P.paused || P.seeking || anyOverlayOpen()) return;
+      // The pointer sits on the window edge while dragging it; that is not "left the player".
+      if (performance.now() < resizeQuietUntil) return;
       clearTimeout(P.idleTimer);
+      P.idleTimer = null;
       pv.classList.add('ui-idle');
     });
     pv.addEventListener('wheel', (e) => {
@@ -9857,13 +9872,6 @@
         if (miniResize) {
           if (miniGeomRaf) { cancelAnimationFrame(miniGeomRaf); miniGeomRaf = 0; }
           updateMiniIdleGeometry();
-          if (pointerWakePending) {
-            pointerWakePending = false;
-            if (currentMode === 'player' && P.active) {
-              void document.documentElement.offsetWidth;
-              wakeUi();
-            }
-          }
           return;
         }
         applyAudioLayout();
@@ -9873,13 +9881,6 @@
         syncFullscreenState();
         refreshSegIndicators();
         fitToolbarClusters();
-        if (pointerWakePending) {
-          pointerWakePending = false;
-          if (currentMode === 'player' && P.active) {
-            void document.documentElement.offsetWidth;
-            wakeUi();
-          }
-        }
       }, 140);
     };
     const finishMoveFx = () => {
