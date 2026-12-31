@@ -462,6 +462,7 @@
         applyLanguage();
         if (P.file) { updatePlayerChrome(); updatePlayIcon(); updateTimes(); updateSeek(); updateVolumeUI(); updateSpeedUI(); updateCC(); renderMiniUi(); renderQueue(); }
         updateMiniPin();
+        syncMainTopmost();
       }
       saveProfilesState(true);
       updateProfileUi();
@@ -493,6 +494,7 @@
         applyLanguage();
         if (P.file) { updatePlayerChrome(); updatePlayIcon(); updateTimes(); updateSeek(); updateVolumeUI(); updateSpeedUI(); updateCC(); renderMiniUi(); renderQueue(); }
         updateMiniPin();
+        syncMainTopmost();
       }
       updateProfileUi();
     } finally { profileApplying = false; }
@@ -717,7 +719,7 @@
       applyLanguage();
       if (P.file) { updatePlayerChrome(); updatePlayIcon(); updateTimes(); updateSeek(); updateVolumeUI(); updateSpeedUI(); updateCC(); renderMiniUi(); renderQueue(); }
       updateMiniPin();
-      if (appWindow && winMode === 'mini') { appWindow.setAlwaysOnTop(!!settings.keepMiniOnTop).catch(() => {}); }
+      syncMainTopmost();
     }
   }
   async function loadSettingsFile() {
@@ -3201,7 +3203,7 @@
     clearTimeout(miniIdleCheckTimer);
     miniIdleCheckTimer = setTimeout(() => { if (winMode === 'mini' && !miniPointerInside) idleMiniUi(); }, 540);
     await applyMiniAspect(true);
-    try { if (appWindow && settings.keepMiniOnTop) await appWindow.setAlwaysOnTop(true); } catch {}
+    await syncMainTopmost();
     requestAnimationFrame(updateMiniIdleGeometry);
   }
   async function restoreWindowMode(fromEvent) {
@@ -3213,7 +3215,7 @@
     clearTimeout(miniIdleCheckTimer); miniIdleCheckTimer = 0;
     miniUiGuardUntil = performance.now() + 520;
     const mini = $('#miniUi');
-    try { if (appWindow) await appWindow.setAlwaysOnTop(false); } catch {}
+    await syncMainTopmost();
     customWindowSize = false;
     await exitFullscreenForWindowChange();
     if (prev === 'mini') {
@@ -5400,7 +5402,14 @@
     settings.keepMiniOnTop = !settings.keepMiniOnTop;
     saveSettings();
     updateMiniPin();
-    try { if (appWindow && winMode === 'mini') await appWindow.setAlwaysOnTop(!!settings.keepMiniOnTop); } catch {}
+    await syncMainTopmost();
+  }
+  // Topmost goes through the Rust command (raw SetWindowPos): the Tauri window API
+  // skips the call when its own flag already matches, so it cannot repair a lost pin.
+  async function syncMainTopmost() {
+    if (PREVIEW || IS_SETTINGS_WINDOW) return;
+    const on = winMode === 'mini' && !!settings.keepMiniOnTop;
+    try { await invoke('set_main_topmost', { on }); } catch {}
   }
   function updateMiniIdleGeometry() {
     const root = $('#miniUi'), bar = $('#miniIdleBar'), rail = $('#miniSeek .mini-rail');

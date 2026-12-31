@@ -833,10 +833,65 @@ mod miniwin {
     }
 }
 
+/// The main window's topmost z-order, driven straight through SetWindowPos.
+///
+/// tao only calls SetWindowPos when its own always-on-top flag changes, so a
+/// plain `set_always_on_top(true)` cannot repair a z-order that Windows or a
+/// raise routine changed. Every topmost change for the main window goes here,
+/// and the pin state is re-asserted whenever the window is activated.
+#[cfg(windows)]
+mod mainz {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use windows_sys::Win32::Foundation::HWND;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        SetWindowPos, HWND_NOTOPMOST, HWND_TOPMOST, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE,
+    };
+
+    static PINNED: AtomicBool = AtomicBool::new(false);
+    const FLAGS: u32 = SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE;
+
+    pub fn set_pinned(hwnd: Option<HWND>, on: bool) {
+        PINNED.store(on, Ordering::Relaxed);
+        if let Some(h) = hwnd {
+            let after = if on { HWND_TOPMOST } else { HWND_NOTOPMOST };
+            unsafe {
+                SetWindowPos(h, after, 0, 0, 0, 0, FLAGS);
+            }
+        }
+    }
+
+    /// Called when the main window is activated: re-assert the pin, or lift an
+    /// ordinary window to the top of the non-topmost band so nothing topmost
+    /// (desktop, another app's pinned or fullscreen helper) keeps it underneath.
+    pub fn on_activated(h: HWND) {
+        unsafe {
+            SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, FLAGS);
+            if !PINNED.load(Ordering::Relaxed) {
+                SetWindowPos(h, HWND_NOTOPMOST, 0, 0, 0, 0, FLAGS);
+            }
+        }
+    }
+}
+
 #[cfg(windows)]
 fn tauri_window_hwnd(window: &WebviewWindow) -> Result<windows_sys::Win32::Foundation::HWND, String> {
     let h = window.hwnd().map_err(|e| e.to_string())?;
     Ok(h.0 as isize as windows_sys::Win32::Foundation::HWND)
+}
+
+/// Set the main window's topmost state directly (mini player pin).
+#[tauri::command]
+fn set_main_topmost(app: AppHandle, on: bool) -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        let h = app
+            .get_webview_window("main")
+            .and_then(|w| tauri_window_hwnd(&w).ok());
+        mainz::set_pinned(h, on);
+    }
+    #[cfg(not(windows))]
+    let _ = (app, on);
+    Ok(())
 }
 
 #[cfg(windows)]
@@ -1148,13 +1203,18 @@ fn show_main_window(app: AppHandle) -> Result<(), String> {
 fn force_window_foreground(win: &WebviewWindow) {
     if let Ok(h) = tauri_window_hwnd(win) {
         use windows_sys::Win32::UI::WindowsAndMessaging::{
-            IsIconic, SetForegroundWindow, SetWindowPos, ShowWindow, HWND_NOTOPMOST, HWND_TOPMOST,
-            SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW, SW_SHOW, SW_RESTORE,
+            GetWindowLongW, IsIconic, SetForegroundWindow, SetWindowPos, ShowWindow, GWL_EXSTYLE,
+            HWND_NOTOPMOST, HWND_TOPMOST, SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW, SW_SHOW,
+            SW_RESTORE, WS_EX_TOPMOST,
         };
         unsafe {
+            // A pinned window (mini player) must stay topmost: the raise dance ends with NOTOPMOST.
+            let pinned = (GetWindowLongW(h, GWL_EXSTYLE) as u32 & WS_EX_TOPMOST) != 0;
             if IsIconic(h) != 0 { ShowWindow(h, SW_RESTORE); } else { ShowWindow(h, SW_SHOW); }
             SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
-            SetWindowPos(h, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+            if !pinned {
+                SetWindowPos(h, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+            }
             SetForegroundWindow(h);
         }
     }
@@ -1727,6 +1787,16 @@ pub fn run() {
                 return;
             }
             #[cfg(windows)]
+            if window.label() == "main" {
+                if let tauri::WindowEvent::Focused(true) = event {
+                    if let Some(main) = window.app_handle().get_webview_window("main") {
+                        if let Ok(h) = tauri_window_hwnd(&main) {
+                            mainz::on_activated(h);
+                        }
+                    }
+                }
+            }
+            #[cfg(windows)]
             if window.label() == "pip" {
                 let app = window.app_handle();
                 match event {
@@ -1769,6 +1839,7 @@ pub fn run() {
             mpv_set_prop,
             mpv_simple_command,
             set_close_to_tray,
+            set_main_topmost,
             set_window_aspect,
             open_new_instance,
             copy_image_to_clipboard,
