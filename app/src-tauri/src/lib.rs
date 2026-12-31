@@ -821,8 +821,10 @@ mod miniwin {
         st.start_cursor = cur;
         st.min_w = mmi.ptMinTrackSize.x.max(1);
         st.min_h = mmi.ptMinTrackSize.y.max(1);
-        st.max_w = mmi.ptMaxTrackSize.x.max(1);
-        st.max_h = mmi.ptMaxTrackSize.y.max(1);
+        // WM_GETMINMAXINFO leaves ptMaxTrackSize at 0 when no maximum is set; a max below
+        // the min used to reach clamp(), which panics, and panic=abort kills the app.
+        st.max_w = if mmi.ptMaxTrackSize.x > st.min_w { mmi.ptMaxTrackSize.x } else { i32::MAX };
+        st.max_h = if mmi.ptMaxTrackSize.y > st.min_h { mmi.ptMaxTrackSize.y } else { i32::MAX };
         drop(st);
         SetCapture(hwnd);
         SetTimer(hwnd, RESIZE_TIMER, RESIZE_STEP_MS, None);
@@ -860,14 +862,33 @@ mod miniwin {
                 }
             }
         }
-        // Clamp size, keeping the edge opposite to the dragged one fixed.
-        let w = (r.right - r.left).clamp(st.min_w, st.max_w);
+        // Clamp size, keeping the edge opposite to the dragged one fixed. No clamp():
+        // inverted bounds would panic, and panic=abort would take the app down.
+        let mut w = r.right - r.left;
+        if w < st.min_w {
+            w = st.min_w;
+        }
+        if w > st.max_w {
+            w = st.max_w;
+        }
+        if w < 1 {
+            w = 1;
+        }
         if matches!(st.edge, HTLEFT | HTTOPLEFT | HTBOTTOMLEFT) {
             r.left = r.right - w;
         } else {
             r.right = r.left + w;
         }
-        let h = (r.bottom - r.top).clamp(st.min_h, st.max_h);
+        let mut h = r.bottom - r.top;
+        if h < st.min_h {
+            h = st.min_h;
+        }
+        if h > st.max_h {
+            h = st.max_h;
+        }
+        if h < 1 {
+            h = 1;
+        }
         if matches!(st.edge, HTTOP | HTTOPLEFT | HTTOPRIGHT) {
             r.top = r.bottom - h;
         } else {
