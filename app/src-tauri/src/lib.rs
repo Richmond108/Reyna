@@ -719,20 +719,196 @@ mod pipwin {
 #[cfg(windows)]
 mod miniwin {
     use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-    use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
+    use std::sync::Mutex;
+    use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
     use windows_sys::Win32::Graphics::Gdi::{
         GetMonitorInfoW, MonitorFromWindow, MONITOR_DEFAULTTONEAREST, MONITORINFO,
     };
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::{ReleaseCapture, SetCapture, VK_ESCAPE};
     use windows_sys::Win32::UI::Shell::{DefSubclassProc, SetWindowSubclass};
     use windows_sys::Win32::UI::WindowsAndMessaging::{
-        GetClientRect, GetWindowRect, IsZoomed, NCCALCSIZE_PARAMS, WMSZ_BOTTOM, WMSZ_BOTTOMLEFT,
-        WMSZ_BOTTOMRIGHT, WMSZ_LEFT, WMSZ_RIGHT, WMSZ_TOP, WMSZ_TOPLEFT, WMSZ_TOPRIGHT,
-        WM_NCCALCSIZE, WM_SIZE, WM_SIZING,
+        GetClientRect, GetCursorPos, GetWindowRect, IsZoomed, KillTimer, MINMAXINFO,
+        NCCALCSIZE_PARAMS, SendMessageW, SetTimer, SetWindowPos, HTBOTTOM, HTBOTTOMLEFT,
+        HTBOTTOMRIGHT, HTLEFT, HTRIGHT, HTTOP, HTTOPLEFT, HTTOPRIGHT, SWP_NOACTIVATE,
+        SWP_NOOWNERZORDER, SWP_NOZORDER, WMSZ_BOTTOM, WMSZ_BOTTOMLEFT, WMSZ_BOTTOMRIGHT,
+        WMSZ_LEFT, WMSZ_RIGHT, WMSZ_TOP, WMSZ_TOPLEFT, WMSZ_TOPRIGHT, WM_CAPTURECHANGED,
+        WM_GETMINMAXINFO, WM_KEYDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_NCCALCSIZE,
+        WM_NCLBUTTONDOWN, WM_SIZE, WM_SIZING, WM_TIMER,
     };
 
     const SUBCLASS_ID: usize = 0x52594E41;
+    const RESIZE_TIMER: usize = 0x525A;
+    // One size change per frame at most. A step costs 5 to 20 ms inside SetWindowPos
+    // (WebView2 bounds, mpv child, DWM), so the native loop applied every mouse step and
+    // fell behind the cursor on fast drags; the timer coalesces steps to the latest cursor.
+    const RESIZE_STEP_MS: u32 = 16;
     static ASPECT_BITS: AtomicU64 = AtomicU64::new(0);
     static INSTALLED: AtomicBool = AtomicBool::new(false);
+
+    struct Resize {
+        active: bool,
+        edge: u32,
+        start: RECT,
+        applied: RECT,
+        target: RECT,
+        start_cursor: POINT,
+        min_w: i32,
+        min_h: i32,
+        max_w: i32,
+        max_h: i32,
+    }
+
+    static RESIZE: Mutex<Resize> = Mutex::new(Resize {
+        active: false,
+        edge: 0,
+        start: RECT { left: 0, top: 0, right: 0, bottom: 0 },
+        applied: RECT { left: 0, top: 0, right: 0, bottom: 0 },
+        target: RECT { left: 0, top: 0, right: 0, bottom: 0 },
+        start_cursor: POINT { x: 0, y: 0 },
+        min_w: 0,
+        min_h: 0,
+        max_w: 0,
+        max_h: 0,
+    });
+
+    fn edge_from_ht(ht: u32) -> Option<u32> {
+        match ht {
+            HTLEFT => Some(WMSZ_LEFT),
+            HTRIGHT => Some(WMSZ_RIGHT),
+            HTTOP => Some(WMSZ_TOP),
+            HTBOTTOM => Some(WMSZ_BOTTOM),
+            HTTOPLEFT => Some(WMSZ_TOPLEFT),
+            HTTOPRIGHT => Some(WMSZ_TOPRIGHT),
+            HTBOTTOMLEFT => Some(WMSZ_BOTTOMLEFT),
+            HTBOTTOMRIGHT => Some(WMSZ_BOTTOMRIGHT),
+            _ => None,
+        }
+    }
+
+    fn same_rect(a: &RECT, b: &RECT) -> bool {
+        a.left == b.left && a.top == b.top && a.right == b.right && a.bottom == b.bottom
+    }
+
+    unsafe fn apply_rect(hwnd: HWND, r: &RECT) {
+        SetWindowPos(
+            hwnd,
+            std::ptr::null_mut(),
+            r.left,
+            r.top,
+            r.right - r.left,
+            r.bottom - r.top,
+            SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER,
+        );
+    }
+
+    unsafe fn begin_resize(hwnd: HWND, ht: u32) -> bool {
+        let mut wr: RECT = std::mem::zeroed();
+        if GetWindowRect(hwnd, &mut wr) == 0 {
+            return false;
+        }
+        let mut cur: POINT = std::mem::zeroed();
+        if GetCursorPos(&mut cur) == 0 {
+            return false;
+        }
+        let mut mmi: MINMAXINFO = std::mem::zeroed();
+        SendMessageW(hwnd, WM_GETMINMAXINFO, 0, &mut mmi as *mut MINMAXINFO as isize);
+        let Ok(mut st) = RESIZE.lock() else { return false; };
+        st.active = true;
+        st.edge = ht;
+        st.start = wr;
+        st.applied = wr;
+        st.target = wr;
+        st.start_cursor = cur;
+        st.min_w = mmi.ptMinTrackSize.x.max(1);
+        st.min_h = mmi.ptMinTrackSize.y.max(1);
+        st.max_w = mmi.ptMaxTrackSize.x.max(1);
+        st.max_h = mmi.ptMaxTrackSize.y.max(1);
+        drop(st);
+        SetCapture(hwnd);
+        SetTimer(hwnd, RESIZE_TIMER, RESIZE_STEP_MS, None);
+        true
+    }
+
+    unsafe fn resize_move(hwnd: HWND) -> bool {
+        let mut cur: POINT = std::mem::zeroed();
+        if GetCursorPos(&mut cur) == 0 {
+            return true;
+        }
+        let Ok(mut st) = RESIZE.lock() else { return false; };
+        if !st.active {
+            return false;
+        }
+        let dx = cur.x - st.start_cursor.x;
+        let dy = cur.y - st.start_cursor.y;
+        let mut r = st.start;
+        match st.edge {
+            HTLEFT | HTTOPLEFT | HTBOTTOMLEFT => r.left = st.start.left + dx,
+            HTRIGHT | HTTOPRIGHT | HTBOTTOMRIGHT => r.right = st.start.right + dx,
+            _ => {}
+        }
+        match st.edge {
+            HTTOP | HTTOPLEFT | HTTOPRIGHT => r.top = st.start.top + dy,
+            HTBOTTOM | HTBOTTOMLEFT | HTBOTTOMRIGHT => r.bottom = st.start.bottom + dy,
+            _ => {}
+        }
+        if let Some(wmsz) = edge_from_ht(st.edge) {
+            let bits = ASPECT_BITS.load(Ordering::Relaxed);
+            if bits != 0 {
+                let aspect = f64::from_bits(bits);
+                if aspect.is_finite() && aspect > 0.05 && aspect < 20.0 {
+                    constrain(hwnd, &mut r, wmsz, aspect);
+                }
+            }
+        }
+        // Clamp size, keeping the edge opposite to the dragged one fixed.
+        let w = (r.right - r.left).clamp(st.min_w, st.max_w);
+        if matches!(st.edge, HTLEFT | HTTOPLEFT | HTBOTTOMLEFT) {
+            r.left = r.right - w;
+        } else {
+            r.right = r.left + w;
+        }
+        let h = (r.bottom - r.top).clamp(st.min_h, st.max_h);
+        if matches!(st.edge, HTTOP | HTTOPLEFT | HTTOPRIGHT) {
+            r.top = r.bottom - h;
+        } else {
+            r.bottom = r.top + h;
+        }
+        st.target = r;
+        true
+    }
+
+    unsafe fn resize_tick(hwnd: HWND) -> bool {
+        let Ok(mut st) = RESIZE.lock() else { return false; };
+        if !st.active {
+            return false;
+        }
+        let r = st.target;
+        if same_rect(&r, &st.applied) {
+            return true;
+        }
+        st.applied = r;
+        drop(st);
+        apply_rect(hwnd, &r);
+        true
+    }
+
+    unsafe fn finish_resize(hwnd: HWND, commit: bool) -> bool {
+        let Ok(mut st) = RESIZE.lock() else { return false; };
+        if !st.active {
+            return false;
+        }
+        let r = if commit { st.target } else { st.start };
+        let differs = !same_rect(&r, &st.applied);
+        st.active = false;
+        st.applied = r;
+        drop(st);
+        KillTimer(hwnd, RESIZE_TIMER);
+        ReleaseCapture();
+        if differs {
+            apply_rect(hwnd, &r);
+        }
+        true
+    }
 
     pub fn set_aspect(ratio: Option<f64>) {
         let bits = match ratio {
@@ -760,6 +936,29 @@ mod miniwin {
         _id: usize,
         _data: usize,
     ) -> LRESULT {
+        // Edge resizing is driven here instead of the system's modal sizing loop so the
+        // window follows the cursor without a growing backlog on fast drags.
+        if msg == WM_NCLBUTTONDOWN {
+            let ht = wparam as u32;
+            if edge_from_ht(ht).is_some() && IsZoomed(hwnd) == 0 && begin_resize(hwnd, ht) {
+                return 0;
+            }
+        }
+        if msg == WM_MOUSEMOVE && resize_move(hwnd) {
+            return 0;
+        }
+        if msg == WM_TIMER && wparam == RESIZE_TIMER && resize_tick(hwnd) {
+            return 0;
+        }
+        if msg == WM_LBUTTONUP && finish_resize(hwnd, true) {
+            return 0;
+        }
+        if msg == WM_CAPTURECHANGED && finish_resize(hwnd, true) {
+            return 0;
+        }
+        if msg == WM_KEYDOWN && wparam == VK_ESCAPE as usize && finish_resize(hwnd, false) {
+            return 0;
+        }
         if msg == WM_SIZING && lparam != 0 {
             let bits = ASPECT_BITS.load(Ordering::Relaxed);
             if bits != 0 {
