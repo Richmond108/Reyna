@@ -1408,6 +1408,7 @@
       const v = uiScale();
       document.documentElement.style.zoom = v === 100 ? '' : String(v / 100);
       document.documentElement.setAttribute('data-uiscale', String(v));
+      invalidateToolbarNaturals();
       requestAnimationFrame(() => { refreshHomeIndicatorsInstant(); fitToolbarClusters(); if (winMode === 'mini') applyMiniAspect(true); });
     } catch {}
   }
@@ -3436,6 +3437,7 @@
   function applyControlStyle() {
     const pv = $('#playerView');
     pv.classList.toggle('style-glass', settings.controlStyle === 'glass');
+    invalidateToolbarNaturals();
   }
 
   // ---------------------------------------------------------------- mpv events
@@ -6545,6 +6547,7 @@
       }
     });
     TB_EXTRA[id] = btn;
+    invalidateToolbarNaturals();
     return btn;
   }
   function tbBarEl(id) {
@@ -6570,6 +6573,7 @@
     setDisabled('record', audioNow || gifNow || (remoteNow && !P.recording));
   }
   function applyToolbarCustomization() {
+    invalidateToolbarNaturals();
     const layout = tbNormalizeLayout(tbProfileLayout(settings.toolbarPreset || 'default'));
     const clusters = {
       left: document.querySelector('#playerView .controls .cluster.left'),
@@ -6595,17 +6599,6 @@
     updatePrevNextState();
     requestAnimationFrame(fitToolbarClusters);
   }
-  function fitItemRow(cluster, origin) {
-    cluster.style.transform = '';
-    cluster.style.transformOrigin = origin;
-    const natural = clusterNaturalWidth(cluster);
-    if (!natural) return;
-    const avail = cluster.clientWidth;
-    if (avail > 0 && natural > avail + 1) {
-      const scale = Math.max(0.45, avail / natural);
-      cluster.style.transform = `scale(${scale})`;
-    }
-  }
   function clusterNaturalWidth(cluster) {
     cluster.style.transform = '';
     const cs = getComputedStyle(cluster);
@@ -6620,34 +6613,60 @@
     });
     return natural;
   }
+  // Natural widths change only when the toolbar itself changes (layout, zoom, style, extra
+  // buttons), never while the window edge is dragged. Measuring them every resize frame forced
+  // a style and layout pass per frame, so cache them until something invalidates the toolbar.
+  let tbNatCache = null;
+  function invalidateToolbarNaturals() { tbNatCache = null; }
+  function toolbarNaturals(controls) {
+    if (tbNatCache) return tbNatCache;
+    const pv = $('#playerView');
+    const had = !!(pv && pv.classList.contains('tb-center-only'));
+    if (pv && had) pv.classList.remove('tb-center-only');
+    const clusters = Array.from(controls.querySelectorAll(':scope > .cluster'));
+    const saved = clusters.map((c) => c.style.transform);
+    clusters.forEach((c) => { c.style.transform = ''; });
+    const nat = { left: 0, right: 0, center: 0, cg: 0, pad: 0 };
+    clusters.forEach((c) => {
+      const side = c.classList.contains('right') ? 'right' : c.classList.contains('left') ? 'left' : 'center';
+      nat[side] = clusterNaturalWidth(c);
+    });
+    nat.cg = parseFloat(getComputedStyle(controls).columnGap) || 0;
+    const bottom = $('#pBottom');
+    if (bottom) { const bs = getComputedStyle(bottom); nat.pad = (parseFloat(bs.paddingLeft) || 0) + (parseFloat(bs.paddingRight) || 0); }
+    clusters.forEach((c, i) => { c.style.transform = saved[i]; });
+    if (pv && had) pv.classList.add('tb-center-only');
+    tbNatCache = nat;
+    return nat;
+  }
   function fitToolbarClusters() {
     const rtl = document.documentElement.dir === 'rtl';
     const originFor = (side) => side === 'left' ? (rtl ? 'right center' : 'left center') : side === 'right' ? (rtl ? 'left center' : 'right center') : 'center center';
     const controls = currentMode === 'player' ? document.querySelector('#playerView .controls') : null;
     if (controls) {
       const pv = $('#playerView');
-      const clusters = Array.from(controls.querySelectorAll(':scope > .cluster'));
-      const sideClusters = clusters.filter((c) => c.classList.contains('left') || c.classList.contains('right'));
-      const centerCluster = clusters.find((c) => c.classList.contains('center'));
+      const nat = toolbarNaturals(controls);
+      const maxSide = Math.max(nat.left, nat.right);
       const wasCollapsed = !!(pv && pv.classList.contains('tb-center-only'));
-      if (pv) pv.classList.remove('tb-center-only');
       let narrow = false;
-      if (pv && sideClusters.length) {
-        const cg = parseFloat(getComputedStyle(controls).columnGap) || 0;
-        const centerNat = centerCluster ? clusterNaturalWidth(centerCluster) : 0;
-        const availSide = (controls.clientWidth - centerNat - cg * 2) / 2;
-        let worst = 1;
-        sideClusters.forEach((cluster) => {
-          const nat = clusterNaturalWidth(cluster);
-          if (nat > 0) worst = Math.min(worst, availSide > 0 ? availSide / nat : 0);
-        });
+      if (pv) {
+        const availSide = (controls.clientWidth - nat.center - nat.cg * 2) / 2;
+        const worst = maxSide > 0 ? (availSide > 0 ? availSide / maxSide : 0) : 1;
         narrow = worst < (wasCollapsed ? 0.68 : 0.6);
       }
-      if (pv && narrow) pv.classList.add('tb-center-only');
-      clusters.forEach((cluster) => {
-        if (narrow && !cluster.classList.contains('center')) { cluster.style.transform = ''; return; }
+      if (pv && narrow !== wasCollapsed) pv.classList.toggle('tb-center-only', narrow);
+      controls.querySelectorAll(':scope > .cluster').forEach((cluster) => {
         const side = cluster.classList.contains('right') ? 'right' : cluster.classList.contains('left') ? 'left' : 'center';
-        fitItemRow(cluster, originFor(side));
+        const natural = nat[side];
+        if ((narrow && side !== 'center') || !natural) {
+          if (cluster.style.transform) cluster.style.transform = '';
+          return;
+        }
+        cluster.style.transformOrigin = originFor(side);
+        const avail = cluster.clientWidth;
+        const scale = avail > 0 && natural > avail + 1 ? Math.max(0.45, avail / natural) : 1;
+        const tf = scale < 1 ? `scale(${scale})` : '';
+        if (cluster.style.transform !== tf) cluster.style.transform = tf;
       });
       syncNormalWindowMin();
     }
@@ -6662,25 +6681,11 @@
   function toolbarMinLogicalWidth() {
     const controls = document.querySelector('#playerView .controls');
     if (!controls) return WIN_MIN_W;
-    const pv = $('#playerView');
-    const had = !!(pv && pv.classList.contains('tb-center-only'));
-    if (pv && had) pv.classList.remove('tb-center-only');
-    let sideMax = 0, centerNat = 0, any = false;
-    controls.querySelectorAll(':scope > .cluster').forEach((cluster) => {
-      const nat = clusterNaturalWidth(cluster);
-      if (nat <= 0) return;
-      any = true;
-      if (cluster.classList.contains('center')) centerNat = nat;
-      else sideMax = Math.max(sideMax, nat);
-    });
-    const cg = parseFloat(getComputedStyle(controls).columnGap) || 0;
-    const bottom = $('#pBottom');
-    let pad = 0;
-    if (bottom) { const bs = getComputedStyle(bottom); pad = (parseFloat(bs.paddingLeft) || 0) + (parseFloat(bs.paddingRight) || 0); }
-    if (pv && had) pv.classList.add('tb-center-only');
-    if (!any) return WIN_MIN_W;
+    const nat = toolbarNaturals(controls);
+    const sideMax = Math.max(nat.left, nat.right);
+    if (sideMax <= 0 && nat.center <= 0) return WIN_MIN_W;
     // grid is 1fr auto 1fr: both side columns must be as wide as the widest side cluster
-    const needCss = (sideMax > 0 ? 2 * sideMax + centerNat + 2 * cg : centerNat) + pad + 8;
+    const needCss = (sideMax > 0 ? 2 * sideMax + nat.center + 2 * nat.cg : nat.center) + nat.pad + 8;
     return Math.ceil(needCss * uiK());
   }
   async function syncNormalWindowMin() {
@@ -9824,7 +9829,14 @@
     bindRemoteThumbFallback();
     restoreWindowBounds();
     try { if (!PREVIEW) invoke('prune_thumbs').catch(() => {}); } catch {}
-    let resizeIdleTimer = 0, moveIdleTimer = 0, miniGeomRaf = 0;
+    let resizeIdleTimer = 0, moveIdleTimer = 0, miniGeomRaf = 0, resizeFitRaf = 0;
+    const scheduleResizeFit = () => {
+      if (resizeFitRaf) return;
+      resizeFitRaf = requestAnimationFrame(() => {
+        resizeFitRaf = 0;
+        if (currentMode === 'player' && winMode !== 'mini') fitToolbarClusters();
+      });
+    };
     const miniGeomTick = () => {
       miniGeomRaf = 0;
       if (winMode !== 'mini' || !document.documentElement.classList.contains('is-resizing')) return;
@@ -9836,7 +9848,7 @@
       resizeQuietUntil = performance.now() + 420;
       document.documentElement.classList.add('is-resizing');
       const miniResize = winMode === 'mini';
-      if (!miniResize) requestAnimationFrame(fitToolbarClusters);
+      if (!miniResize) scheduleResizeFit();
       if (miniResize && !miniGeomRaf) miniGeomRaf = requestAnimationFrame(miniGeomTick);
       clearTimeout(resizeIdleTimer);
       resizeIdleTimer = setTimeout(() => {
@@ -9874,15 +9886,11 @@
       clearTimeout(moveIdleTimer);
       moveIdleTimer = setTimeout(() => { saveWindowBounds(); repositionOpenPopovers(); repositionQueueItemMenu(); }, 140);
     };
-    let tauriResizeHooked = false;
+    // The DOM resize event is coalesced to one per frame, while Tauri's onResized fires for
+    // every WM_SIZE message; during an edge drag that flooded the webview and the work piled
+    // up the longer the drag lasted.
+    window.addEventListener('resize', beginResizeFx);
     if (appWindow) {
-      try {
-        if (typeof appWindow.onResized === 'function') {
-          const hook = appWindow.onResized(beginResizeFx);
-          tauriResizeHooked = true;
-          if (hook && typeof hook.catch === 'function') hook.catch(() => { window.addEventListener('resize', beginResizeFx); });
-        }
-      } catch {}
       try { if (appWindow.onMoved) appWindow.onMoved(finishMoveFx); } catch {}
     }
     setupMpvEvents();
@@ -9898,7 +9906,6 @@
     syncStoredRemoteMeta();
     maybeShowWhatsNewAfterUpdate();
     prefetchMissingUrlMeta();
-    if (!tauriResizeHooked) window.addEventListener('resize', beginResizeFx);
     try {
       const files = await invoke('startup_files');
       if (files && files.length) await handleFiles(files, { play: true });
