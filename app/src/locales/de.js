@@ -397,6 +397,8 @@
   "nothing_up_next": "Keine weiteren Titel",
   "nothing_up_next_h": "Füge Titel aus deiner Bibliothek hinzu, um weiterzuhören.",
   "keep_on_top": "Im Vordergrund halten",
+  "pin_window": "Anheften",
+  "unpin_window": "Lösen",
   "pause": "Pause",
   "remove": "Entfernen",
   "skip_back_title": "{n} s zurück",

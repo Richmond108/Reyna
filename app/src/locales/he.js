@@ -409,6 +409,8 @@
   "nothing_up_next": "אין המשך בתור",
   "nothing_up_next_h": "הוסף רצועות מהספרייה שלך כדי להמשיך להאזין.",
   "keep_on_top": "השאר מעל הכול",
+  "pin_window": "הצמד",
+  "unpin_window": "הסר הצמדה",
   "pause": "השהה",
   "remove": "הסר",
   "skip_back_title": "אחורה {n} שניות",

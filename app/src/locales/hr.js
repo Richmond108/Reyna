@@ -397,6 +397,8 @@
   "nothing_up_next": "Nema ničega što slijedi",
   "nothing_up_next_h": "Dodajte staze iz biblioteke za daljnje slušanje.",
   "keep_on_top": "Drži iznad ostalih",
+  "pin_window": "Prikvači",
+  "unpin_window": "Otkvači",
   "pause": "Pauziraj",
   "remove": "Ukloni",
   "skip_back_title": "Natrag {n} s",

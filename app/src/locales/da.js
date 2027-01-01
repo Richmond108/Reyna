@@ -397,6 +397,8 @@
   "nothing_up_next": "Intet næste",
   "nothing_up_next_h": "Tilføj numre fra dit bibliotek for at fortsætte med at lytte.",
   "keep_on_top": "Hold øverst",
+  "pin_window": "Fastgør",
+  "unpin_window": "Frigør",
   "pause": "Pause",
   "remove": "Fjern",
   "skip_back_title": "Tilbage {n} s",

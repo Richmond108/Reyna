@@ -397,6 +397,8 @@
   "nothing_up_next": "Níl aon rud eile le teacht",
   "nothing_up_next_h": "Cuir rianta ó do leabharlann leis chun leanúint ag éisteacht.",
   "keep_on_top": "Coinnigh ar barr",
+  "pin_window": "Cuir pionn",
+  "unpin_window": "Bain an pionn",
   "pause": "Sos",
   "remove": "Bain",
   "skip_back_title": "Siar {n} soic.",

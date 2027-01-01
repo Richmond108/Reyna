@@ -397,6 +397,8 @@
   "nothing_up_next": "Inget härnäst",
   "nothing_up_next_h": "Lägg till låtar från biblioteket för att fortsätta lyssna.",
   "keep_on_top": "Håll överst",
+  "pin_window": "Fäst",
+  "unpin_window": "Lösgör",
   "pause": "Pausa",
   "remove": "Ta bort",
   "skip_back_title": "Bakåt {n} s",

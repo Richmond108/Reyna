@@ -397,6 +397,8 @@
   "nothing_up_next": "Niente a seguire",
   "nothing_up_next_h": "Aggiungi brani dalla tua libreria per continuare l'ascolto.",
   "keep_on_top": "Mantieni in primo piano",
+  "pin_window": "Fissa",
+  "unpin_window": "Sblocca",
   "pause": "Pausa",
   "remove": "Rimuovi",
   "skip_back_title": "Indietro di {n} s",

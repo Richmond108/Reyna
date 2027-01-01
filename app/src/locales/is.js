@@ -397,6 +397,8 @@
   "nothing_up_next": "Ekkert næst",
   "nothing_up_next_h": "Bættu lögum úr safninu þínu við til að halda áfram að hlusta.",
   "keep_on_top": "Halda efst",
+  "pin_window": "Festa",
+  "unpin_window": "Losa",
   "pause": "Gera hlé",
   "remove": "Fjarlægja",
   "skip_back_title": "Til baka {n} sek.",

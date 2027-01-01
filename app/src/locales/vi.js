@@ -397,6 +397,8 @@
   "nothing_up_next": "Không có gì tiếp theo",
   "nothing_up_next_h": "Thêm bài hát từ thư viện để nghe tiếp.",
   "keep_on_top": "Luôn ở trên cùng",
+  "pin_window": "Ghim",
+  "unpin_window": "Bỏ ghim",
   "pause": "Tạm dừng",
   "remove": "Gỡ bỏ",
   "skip_back_title": "Lùi {n} giây",

@@ -417,6 +417,8 @@
   "nothing_up_next": "Xejn wara dan",
   "nothing_up_next_h": "Żid traċċi mil-librerija tiegħek biex tkompli tisma'.",
   "keep_on_top": "Żomm fuq kollox",
+  "pin_window": "Waħħal",
+  "unpin_window": "Neħħi",
   "pause": "Pawża",
   "remove": "Neħħi",
   "skip_back_title": "Lura {n} s",

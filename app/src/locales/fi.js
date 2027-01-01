@@ -397,6 +397,8 @@
   "nothing_up_next": "Seuraavaksi ei ole mitään",
   "nothing_up_next_h": "Lisää raitoja kirjastostasi jatkaaksesi kuuntelua.",
   "keep_on_top": "Pidä päällimmäisenä",
+  "pin_window": "Kiinnitä",
+  "unpin_window": "Irrota",
   "pause": "Keskeytä",
   "remove": "Poista",
   "skip_back_title": "Taakse {n} s",

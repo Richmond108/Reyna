@@ -397,6 +397,8 @@
   "nothing_up_next": "Nimic în continuare",
   "nothing_up_next_h": "Adăugați piste din bibliotecă pentru a continua ascultarea.",
   "keep_on_top": "Menține deasupra",
+  "pin_window": "Fixează",
+  "unpin_window": "Scoate",
   "pause": "Pauză",
   "remove": "Elimină",
   "skip_back_title": "Înapoi {n} de secunde",

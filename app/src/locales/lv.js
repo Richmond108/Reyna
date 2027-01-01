@@ -397,6 +397,8 @@
   "nothing_up_next": "Tālāk nekas nav",
   "nothing_up_next_h": "Pievienojiet celiņus no bibliotēkas, lai turpinātu klausīties.",
   "keep_on_top": "Turēt virsū",
+  "pin_window": "Piespraust",
+  "unpin_window": "Atbrīvot",
   "pause": "Pauzēt",
   "remove": "Noņemt",
   "skip_back_title": "Atpakaļ {n} s",

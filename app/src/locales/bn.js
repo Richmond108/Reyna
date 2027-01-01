@@ -405,6 +405,8 @@
   "nothing_up_next": "পরে আর কিছু নেই",
   "nothing_up_next_h": "শুনতে থাকতে লাইব্রেরি থেকে ট্র্যাক যোগ করুন।",
   "keep_on_top": "ওপরে রাখুন",
+  "pin_window": "পিন করুন",
+  "unpin_window": "পিন সরান",
   "pause": "বিরতি",
   "remove": "সরান",
   "skip_back_title": "পেছনে {n} সে.",

@@ -397,6 +397,8 @@
   "nothing_up_next": "接下来没有内容",
   "nothing_up_next_h": "从媒体库添加曲目以继续收听。",
   "keep_on_top": "保持置顶",
+  "pin_window": "固定",
+  "unpin_window": "取消固定",
   "pause": "暂停",
   "remove": "移除",
   "skip_back_title": "后退 {n} 秒",

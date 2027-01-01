@@ -397,6 +397,8 @@
   "nothing_up_next": "Asgjë më pas",
   "nothing_up_next_h": "Shto gjurmë nga biblioteka juaj për të vazhduar dëgjimin.",
   "keep_on_top": "Mbaj sipër",
+  "pin_window": "Ngjit",
+  "unpin_window": "Shkëput",
   "pause": "Pauzë",
   "remove": "Hiq",
   "skip_back_title": "Prapa {n} s",

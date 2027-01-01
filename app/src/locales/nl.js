@@ -397,6 +397,8 @@
   "nothing_up_next": "Niets hierna",
   "nothing_up_next_h": "Voeg nummers toe uit je bibliotheek om te blijven luisteren.",
   "keep_on_top": "Bovenop houden",
+  "pin_window": "Vastzetten",
+  "unpin_window": "Losmaken",
   "pause": "Pauzeren",
   "remove": "Verwijderen",
   "skip_back_title": "Terug {n} s",

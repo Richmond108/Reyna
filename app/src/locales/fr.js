@@ -397,6 +397,8 @@
   "nothing_up_next": "Rien à suivre",
   "nothing_up_next_h": "Ajoutez des pistes depuis votre bibliothèque pour continuer l’écoute.",
   "keep_on_top": "Garder au premier plan",
+  "pin_window": "Épingler",
+  "unpin_window": "Détacher",
   "pause": "Pause",
   "remove": "Retirer",
   "skip_back_title": "Reculer de {n} s",

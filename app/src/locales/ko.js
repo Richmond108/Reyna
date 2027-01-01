@@ -397,6 +397,8 @@
   "nothing_up_next": "다음 항목 없음",
   "nothing_up_next_h": "계속 들으려면 라이브러리에서 트랙을 추가하세요.",
   "keep_on_top": "항상 위에 유지",
+  "pin_window": "고정",
+  "unpin_window": "고정 해제",
   "pause": "일시 정지",
   "remove": "제거",
   "skip_back_title": "{n}초 뒤로",

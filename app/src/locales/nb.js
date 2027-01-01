@@ -397,6 +397,8 @@
   "nothing_up_next": "Ingenting i Neste",
   "nothing_up_next_h": "Legg til spor fra biblioteket for å fortsette å lytte.",
   "keep_on_top": "Hold øverst",
+  "pin_window": "Fest",
+  "unpin_window": "Løsne",
   "pause": "Pause",
   "remove": "Fjern",
   "skip_back_title": "Tilbake {n} s",

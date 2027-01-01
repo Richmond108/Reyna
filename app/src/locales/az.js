@@ -407,6 +407,8 @@
   "nothing_up_next": "Sırada heç nə yoxdur",
   "nothing_up_next_h": "Dinləməyə davam etmək üçün kitabxananızdan trek əlavə edin.",
   "keep_on_top": "Üstdə saxla",
+  "pin_window": "Bərkit",
+  "unpin_window": "Bərkitməni götür",
   "pause": "Fasilə",
   "remove": "Çıxar",
   "skip_back_title": "Geri {n} san",

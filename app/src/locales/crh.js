@@ -397,6 +397,8 @@
   "nothing_up_next": "Soñraki bir şey yoq",
   "nothing_up_next_h": "Diñlemege devam etmek içün kitaphaneden yollar qoşuñız.",
   "keep_on_top": "Üstte tut",
+  "pin_window": "Bektit",
+  "unpin_window": "Bektitmekni al",
   "pause": "Tınışla",
   "remove": "Çıqar",
   "skip_back_title": "Keri {n} s",

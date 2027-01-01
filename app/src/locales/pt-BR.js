@@ -397,6 +397,8 @@
   "nothing_up_next": "Nada a seguir",
   "nothing_up_next_h": "Adicione faixas da sua biblioteca para continuar ouvindo.",
   "keep_on_top": "Manter por cima",
+  "pin_window": "Fixar",
+  "unpin_window": "Soltar",
   "pause": "Pausar",
   "remove": "Remover",
   "skip_back_title": "Voltar {n} s",

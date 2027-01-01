@@ -397,6 +397,8 @@
   "nothing_up_next": "Nincs következő elem",
   "nothing_up_next_h": "A hallgatás folytatásához adjon hozzá számokat a könyvtárból.",
   "keep_on_top": "Mindig felül",
+  "pin_window": "Rögzítés",
+  "unpin_window": "Rögzítés feloldása",
   "pause": "Szünet",
   "remove": "Eltávolítás",
   "skip_back_title": "Vissza {n} s",

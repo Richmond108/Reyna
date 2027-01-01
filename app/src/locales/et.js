@@ -397,6 +397,8 @@
   "nothing_up_next": "Järgmisena pole midagi",
   "nothing_up_next_h": "Lisa teegist lugusid, et edasi kuulata.",
   "keep_on_top": "Hoia peal",
+  "pin_window": "Kinnita",
+  "unpin_window": "Vabasta",
   "pause": "Peata",
   "remove": "Eemalda",
   "skip_back_title": "Tagasi {n} s",

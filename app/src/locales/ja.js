@@ -397,6 +397,8 @@
   "nothing_up_next": "次に再生するものはありません",
   "nothing_up_next_h": "ライブラリからトラックを追加して、聴き続けてください。",
   "keep_on_top": "最前面に固定",
+  "pin_window": "固定",
+  "unpin_window": "固定解除",
   "pause": "一時停止",
   "remove": "削除",
   "skip_back_title": "{n} 秒戻る",

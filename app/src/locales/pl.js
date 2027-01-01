@@ -407,6 +407,8 @@
   "nothing_up_next": "Nic nie jest następne",
   "nothing_up_next_h": "Dodaj utwory z biblioteki, aby dalej słuchać.",
   "keep_on_top": "Trzymaj na wierzchu",
+  "pin_window": "Przypnij",
+  "unpin_window": "Odepnij",
   "pause": "Wstrzymaj",
   "remove": "Usuń",
   "skip_back_title": "Wstecz {n} s",

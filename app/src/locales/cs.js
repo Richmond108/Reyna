@@ -397,6 +397,8 @@
   "nothing_up_next": "Nic nenásleduje",
   "nothing_up_next_h": "Přidejte skladby z knihovny a poslouchejte dál.",
   "keep_on_top": "Držet navrchu",
+  "pin_window": "Připnout",
+  "unpin_window": "Odepnout",
   "pause": "Pozastavit",
   "remove": "Odebrat",
   "skip_back_title": "Zpět {n} s",

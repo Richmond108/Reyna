@@ -397,6 +397,8 @@
   "nothing_up_next": "Walang susunod",
   "nothing_up_next_h": "Magdagdag ng track mula sa iyong aklatan para magpatuloy sa pakikinig.",
   "keep_on_top": "Panatilihin sa ibabaw",
+  "pin_window": "Ilagay ang pin",
+  "unpin_window": "Alisin ang pin",
   "pause": "I-pause",
   "remove": "Alisin",
   "skip_back_title": "Pabalik {n} s",

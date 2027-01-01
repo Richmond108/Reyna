@@ -397,6 +397,8 @@
   "nothing_up_next": "لا يوجد شيء تالٍ",
   "nothing_up_next_h": "أضف مسارات من مكتبتك لمواصلة الاستماع.",
   "keep_on_top": "إبقاء في الأعلى",
+  "pin_window": "تثبيت",
+  "unpin_window": "إلغاء التثبيت",
   "pause": "إيقاف مؤقت",
   "remove": "إزالة",
   "skip_back_title": "رجوع {n} ثانية",

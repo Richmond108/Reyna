@@ -397,6 +397,8 @@
   "nothing_up_next": "Tiştek li pey tune",
   "nothing_up_next_h": "Ji bo berdewamkirina guhdarîkirinê şop ji pirtûkxaneya xwe zêde bike.",
   "keep_on_top": "Li jor bimîne",
+  "pin_window": "چەسپاندن",
+  "unpin_window": "لابردن",
   "pause": "Bisekinîne",
   "remove": "Rake",
   "skip_back_title": "Paşve {n} s",

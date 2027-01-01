@@ -413,6 +413,8 @@
   "nothing_up_next": "Chan eil dad eile ri thighinn",
   "nothing_up_next_h": "Cuir slighean ris bhon leabharlann agad airson cumail ort ag èisteachd.",
   "keep_on_top": "Cum air uachdar",
+  "pin_window": "Prìnn",
+  "unpin_window": "Fuasgail",
   "pause": "Cuir 'na stad",
   "remove": "Thoir air falbh",
   "skip_back_title": "Air ais {n} s",

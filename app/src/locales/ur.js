@@ -397,6 +397,8 @@
   "nothing_up_next": "آگے کچھ نہیں",
   "nothing_up_next_h": "سننا جاری رکھنے کے لیے اپنی لائبریری سے ٹریکس شامل کریں۔",
   "keep_on_top": "اوپر رکھیں",
+  "pin_window": "پن کریں",
+  "unpin_window": "پن ہٹائیں",
   "pause": "روکیں",
   "remove": "ہٹائیں",
   "skip_back_title": "پیچھے {n} سیکنڈ",

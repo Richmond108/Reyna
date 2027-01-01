@@ -397,6 +397,8 @@
   "nothing_up_next": "Toliau nieko nėra",
   "nothing_up_next_h": "Pridėkite takelių iš bibliotekos, kad galėtumėte klausytis toliau.",
   "keep_on_top": "Laikyti viršuje",
+  "pin_window": "Prisegti",
+  "unpin_window": "Atsegti",
   "pause": "Pristabdyti",
   "remove": "Pašalinti",
   "skip_back_title": "Atgal {n} s",

@@ -397,6 +397,8 @@
   "nothing_up_next": "आगे कुछ नहीं",
   "nothing_up_next_h": "सुनना जारी रखने के लिए अपनी लाइब्रेरी से ट्रैक जोड़ें।",
   "keep_on_top": "ऊपर रखें",
+  "pin_window": "पिन करें",
+  "unpin_window": "पिन हटाएं",
   "pause": "रोकें",
   "remove": "हटाएँ",
   "skip_back_title": "{n} से पीछे",

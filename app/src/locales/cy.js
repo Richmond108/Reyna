@@ -397,6 +397,8 @@
   "nothing_up_next": "Dim byd nesaf",
   "nothing_up_next_h": "Ychwanegwch traciau o'ch llyfrgell i barhau i wrando.",
   "keep_on_top": "Cadw ar ben",
+  "pin_window": "Pinio",
+  "unpin_window": "Dadbinio",
   "pause": "Saib",
   "remove": "Tynnu",
   "skip_back_title": "Yn ôl {n} e",

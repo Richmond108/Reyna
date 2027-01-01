@@ -397,6 +397,8 @@
   "nothing_up_next": "Tiada apa-apa seterusnya",
   "nothing_up_next_h": "Tambah trek daripada pustaka anda untuk terus mendengar.",
   "keep_on_top": "Kekal di atas",
+  "pin_window": "Sematkan",
+  "unpin_window": "Lepas sematan",
   "pause": "Jeda",
   "remove": "Alih keluar",
   "skip_back_title": "Ke belakang {n} s",

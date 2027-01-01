@@ -397,6 +397,8 @@
   "nothing_up_next": "Sırada bir şey yok",
   "nothing_up_next_h": "Dinlemeye devam etmek için kitaplığınızdan parça ekleyin.",
   "keep_on_top": "Üstte tut",
+  "pin_window": "Sabitle",
+  "unpin_window": "Sabitlemeyi kaldır",
   "pause": "Duraklat",
   "remove": "Kaldır",
   "skip_back_title": "Geri {n} sn",

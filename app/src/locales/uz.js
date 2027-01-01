@@ -397,6 +397,8 @@
   "nothing_up_next": "Keyingi hech narsa yo‘q",
   "nothing_up_next_h": "Tinglashda davom etish uchun kutubxonangizdan treklar qo‘shing.",
   "keep_on_top": "Tepada ushlab turish",
+  "pin_window": "Qadash",
+  "unpin_window": "Qadashdan chiqarish",
   "pause": "Pauza",
   "remove": "Olib tashlash",
   "skip_back_title": "Orqaga {n} s",

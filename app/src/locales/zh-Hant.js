@@ -397,6 +397,8 @@
   "nothing_up_next": "接下來沒有內容",
   "nothing_up_next_h": "從媒體庫新增曲目以繼續聆聽。",
   "keep_on_top": "保持置頂",
+  "pin_window": "固定",
+  "unpin_window": "取消固定",
   "pause": "暫停",
   "remove": "移除",
   "skip_back_title": "倒轉 {n} 秒",

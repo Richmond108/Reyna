@@ -405,6 +405,8 @@
   "nothing_up_next": "Hakuna kinachofuata",
   "nothing_up_next_h": "Ongeza nyimbo kutoka kwenye maktaba yako ili kuendelea kusikiliza.",
   "keep_on_top": "Weka juu",
+  "pin_window": "Bandika",
+  "unpin_window": "Ondoa",
   "pause": "Simamisha",
   "remove": "Ondoa",
   "skip_back_title": "Nyuma {n} sek.",

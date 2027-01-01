@@ -407,6 +407,8 @@
   "nothing_up_next": "Nothing up next",
   "nothing_up_next_h": "Add tracks from your library to keep listening.",
   "keep_on_top": "Keep on top",
+  "pin_window": "Pin",
+  "unpin_window": "Unpin",
   "pause": "Pause",
   "remove": "Remove",
   "skip_back_title": "Back {n} s",
