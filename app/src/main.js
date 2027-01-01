@@ -966,6 +966,21 @@
   const thumbPending = new Set();
   let thumbRunning = 0;
   const probeDone = new Set();
+  const probeAttempts = new Map();
+  const probeFailUntil = new Map();
+  const PROBE_MAX_TRIES = 3;
+  const PROBE_RETRY_DELAY = 1200;
+  const PROBE_FAIL_COOLDOWN = 60000;
+  function probeLog(path, status, detail) {
+    try {
+      let arr = [];
+      try { arr = JSON.parse(localStorage.getItem('reyna.probe.log') || '[]') || []; } catch { arr = []; }
+      if (!Array.isArray(arr)) arr = [];
+      arr.push({ at: Date.now(), path: String(path || ''), status, detail: String(detail == null ? '' : detail).slice(0, 240) });
+      while (arr.length > 24) arr.shift();
+      localStorage.setItem('reyna.probe.log', JSON.stringify(arr));
+    } catch {}
+  }
   const probeCache = new Map();
   const PROBE_CACHE_MAX = 60;
   function probeCacheGet(path, size) {
@@ -1131,9 +1146,29 @@
   function requestProbe(item) {
     const path = typeof item === 'string' ? item : (item && item.path);
     if (!path || isRemotePath(path) || probeDone.has(path) || probeQueued.has(path) || PREVIEW) return;
+    if ((probeFailUntil.get(path) || 0) > Date.now()) return;
     probeQueued.add(path);
     probeQueue.push(path);
     pumpProbes();
+  }
+  function scheduleProbeRetry(path, delay) {
+    setTimeout(() => {
+      if (probeDone.has(path) || probeQueued.has(path)) return;
+      const hasDur = P.queue.some((qe) => qe.path === path && qe.duration) || library.some((i) => i.path === path && i.duration);
+      if (hasDur) { probeDone.add(path); return; }
+      requestProbe(path);
+    }, delay);
+  }
+  function probeFailed(path, detail) {
+    const n = (probeAttempts.get(path) || 0) + 1;
+    probeAttempts.set(path, n);
+    probeLog(path, 'error', detail);
+    if (n >= PROBE_MAX_TRIES) {
+      probeAttempts.delete(path);
+      probeFailUntil.set(path, Date.now() + PROBE_FAIL_COOLDOWN);
+      return;
+    }
+    scheduleProbeRetry(path, PROBE_RETRY_DELAY * n);
   }
   function pumpProbes() {
     while (probeRunning < 2 && probeQueue.length) {
@@ -1144,17 +1179,18 @@
         const item = library.find((i) => i.path === path);
         if (info) probeCacheSet(path, info, (item && item.size) || info.size);
         if (epoch !== mediaEpoch) return;
+        if (!info || !(Number(info.duration) > 0)) { probeFailed(path, info ? 'no duration' : 'empty result'); return; }
         probeDone.add(path);
-        if (!info) return;
+        probeAttempts.delete(path);
+        probeFailUntil.delete(path);
+        probeLog(path, 'ok', 'duration ' + Math.round(info.duration));
         let qChanged = false;
-        if (info.duration) {
-          for (const qe of P.queue) {
-            if (qe.path === path && Math.abs((qe.duration || 0) - info.duration) > 1) { qe.duration = info.duration; qChanged = true; }
-          }
+        for (const qe of P.queue) {
+          if (qe.path === path && Math.abs((qe.duration || 0) - info.duration) > 1) { qe.duration = info.duration; qChanged = true; }
         }
         let changed = false;
         if (item) {
-          if (info.duration && Math.abs((item.duration || 0) - info.duration) > 1) { item.duration = info.duration; changed = true; }
+          if (Math.abs((item.duration || 0) - info.duration) > 1) { item.duration = info.duration; changed = true; }
           if (info.width && item.width !== info.width) { item.width = info.width; changed = true; }
           if (info.height && item.height !== info.height) { item.height = info.height; changed = true; }
           if (changed) saveLibrary();
@@ -1164,8 +1200,9 @@
           if (qChanged) updateQueueSummary();
           if (item && P.file && P.file.path === path) updatePlayerChrome();
         }
-      }).catch(() => {
-        if (epoch === mediaEpoch) probeDone.add(path);
+      }).catch((err) => {
+        if (epoch !== mediaEpoch) return;
+        probeFailed(path, err && err.message ? err.message : String(err || 'probe failed'));
       }).finally(() => {
         if (epoch === mediaEpoch) probeQueued.delete(path);
         probeRunning--;
