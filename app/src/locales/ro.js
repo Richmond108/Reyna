@@ -678,5 +678,6 @@
   "yt_chan_loading": "Se încarcă…",
   "yt_chan_error": "Nu s-a putut deschide canalul.",
   "yt_chan_empty": "Încă nu e nimic aici.",
-  "yt_chan_end": "Nu mai sunt videoclipuri"
+  "yt_chan_end": "Nu mai sunt videoclipuri",
+  "yt_hist_recent": "Căutări recente"
 };

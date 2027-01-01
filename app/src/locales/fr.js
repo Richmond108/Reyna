@@ -678,5 +678,6 @@
   "yt_chan_loading": "Chargement…",
   "yt_chan_error": "Impossible d’ouvrir la chaîne.",
   "yt_chan_empty": "Rien ici pour le moment.",
-  "yt_chan_end": "Aucune autre vidéo"
+  "yt_chan_end": "Aucune autre vidéo",
+  "yt_hist_recent": "Recherches récentes"
 };

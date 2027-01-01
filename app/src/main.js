@@ -1389,8 +1389,8 @@
     const typed = input.value.trim().toLowerCase();
     const items = ytHistory.filter((x) => !typed || x.toLowerCase().includes(typed));
     if (!items.length) { box.hidden = true; box.innerHTML = ''; return; }
-    box.innerHTML = items.map((x) => '<div class="yt-hist-row"><button class="yt-hist-go" type="button" data-yt-hist-go="' + escAttr(x) + '"><svg class="ic"><use href="#i-search"/></svg><span>' + esc(x) + '</span></button><button class="yt-hist-x" type="button" data-yt-hist-x="' + escAttr(x) + '" aria-label="' + escAttr(t('close')) + '"><svg class="ic"><use href="#i-close"/></svg></button></div>').join('')
-      + '<div class="yt-hist-foot"><button class="yt-hist-clear" type="button" data-yt-hist-clear>' + esc(t('clear')) + '</button></div>';
+    box.innerHTML = '<div class="yt-hist-head"><span>' + esc(t('yt_hist_recent')) + '</span><button class="yt-hist-clear" type="button" data-yt-hist-clear>' + esc(t('clear')) + '</button></div>'
+      + items.map((x) => '<div class="yt-hist-row"><button class="yt-hist-go" type="button" data-yt-hist-go="' + escAttr(x) + '"><svg class="ic"><use href="#i-search"/></svg><span>' + esc(x) + '</span></button><button class="yt-hist-x" type="button" data-yt-hist-x="' + escAttr(x) + '" aria-label="' + escAttr(t('close')) + '"><svg class="ic"><use href="#i-close"/></svg></button></div>').join('');
     box.hidden = false;
   }
   function ytHistHide() { const box = $('#ytHist'); if (box) box.hidden = true; }

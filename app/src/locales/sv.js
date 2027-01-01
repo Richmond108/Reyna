@@ -671,5 +671,6 @@
   "yt_chan_loading": "Läser in…",
   "yt_chan_error": "Kunde inte öppna kanalen.",
   "yt_chan_empty": "Här finns inget än.",
-  "yt_chan_end": "Inga fler videor"
+  "yt_chan_end": "Inga fler videor",
+  "yt_hist_recent": "Senaste sökningarna"
 };

@@ -671,5 +671,6 @@
   "yt_chan_loading": "Wird geladen…",
   "yt_chan_error": "Der Kanal konnte nicht geöffnet werden.",
   "yt_chan_empty": "Hier gibt es noch nichts.",
-  "yt_chan_end": "Keine weiteren Videos"
+  "yt_chan_end": "Keine weiteren Videos",
+  "yt_hist_recent": "Letzte Suchanfragen"
 };

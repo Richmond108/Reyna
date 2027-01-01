@@ -673,5 +673,6 @@
   "yt_chan_loading": "Hleð…",
   "yt_chan_error": "Ekki tókst að opna rásina.",
   "yt_chan_empty": "Það er ekkert hér enn.",
-  "yt_chan_end": "Engin fleiri myndbönd"
+  "yt_chan_end": "Engin fleiri myndbönd",
+  "yt_hist_recent": "Nýlegar leitir"
 };

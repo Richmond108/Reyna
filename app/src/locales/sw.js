@@ -671,5 +671,6 @@
   "yt_chan_loading": "Inapakia…",
   "yt_chan_error": "Imeshindwa kufungua kituo.",
   "yt_chan_empty": "Bado hakuna kitu hapa.",
-  "yt_chan_end": "Hakuna video zaidi"
+  "yt_chan_end": "Hakuna video zaidi",
+  "yt_hist_recent": "Utafutaji wa hivi karibuni"
 };

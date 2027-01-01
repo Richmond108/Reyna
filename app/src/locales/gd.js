@@ -685,5 +685,6 @@
   "yt_chan_loading": "A' luchdadh…",
   "yt_chan_error": "Cha b' urrainn dhan t-sianal fhosgladh.",
   "yt_chan_empty": "Chan eil dad an seo fhathast.",
-  "yt_chan_end": "Chan eil tuilleadh bhidiothan ann"
+  "yt_chan_end": "Chan eil tuilleadh bhidiothan ann",
+  "yt_hist_recent": "Luachaidhean o chionn ghoirid"
 };

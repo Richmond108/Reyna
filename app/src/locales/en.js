@@ -680,5 +680,6 @@
   "ytdl_seg_start": "Start",
   "ytdl_seg_end": "End",
   "ytdl_seg_len": "Length:",
-  "sub_failed": "Could not load the subtitle track."
+  "sub_failed": "Could not load the subtitle track.",
+  "yt_hist_recent": "Recent searches"
 };

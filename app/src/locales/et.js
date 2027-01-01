@@ -671,5 +671,6 @@
   "yt_chan_loading": "Laadimine…",
   "yt_chan_error": "Kanali avamine ebaõnnestus.",
   "yt_chan_empty": "Siin pole veel midagi.",
-  "yt_chan_end": "Rohkem videoid ei ole"
+  "yt_chan_end": "Rohkem videoid ei ole",
+  "yt_hist_recent": "Hiljutised otsingud"
 };

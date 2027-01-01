@@ -665,5 +665,6 @@
   "yt_chan_loading": "読み込み中…",
   "yt_chan_error": "チャンネルを開けませんでした。",
   "yt_chan_empty": "ここにはまだ何もありません。",
-  "yt_chan_end": "これ以上の動画はありません"
+  "yt_chan_end": "これ以上の動画はありません",
+  "yt_hist_recent": "最近の検索"
 };

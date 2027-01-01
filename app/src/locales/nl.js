@@ -673,5 +673,6 @@
   "yt_chan_loading": "Laden…",
   "yt_chan_error": "Kan het kanaal niet openen.",
   "yt_chan_empty": "Hier is nog niets.",
-  "yt_chan_end": "Geen video's meer"
+  "yt_chan_end": "Geen video's meer",
+  "yt_hist_recent": "Recente zoekopdrachten"
 };

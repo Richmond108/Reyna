@@ -667,5 +667,6 @@
   "yt_chan_loading": "正在加载…",
   "yt_chan_error": "无法打开频道。",
   "yt_chan_empty": "这里还没有内容。",
-  "yt_chan_end": "没有更多视频"
+  "yt_chan_end": "没有更多视频",
+  "yt_hist_recent": "最近搜索"
 };

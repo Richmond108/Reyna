@@ -689,5 +689,6 @@
   "yt_chan_loading": "Načítava sa…",
   "yt_chan_error": "Kanál sa nepodarilo otvoriť.",
   "yt_chan_empty": "Zatiaľ tu nič nie je.",
-  "yt_chan_end": "Žiadne ďalšie videá"
+  "yt_chan_end": "Žiadne ďalšie videá",
+  "yt_hist_recent": "Nedávne hľadania"
 };

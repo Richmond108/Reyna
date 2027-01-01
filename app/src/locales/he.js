@@ -678,5 +678,6 @@
   "yt_chan_loading": "טוען…",
   "yt_chan_error": "לא ניתן לפתוח את הערוץ.",
   "yt_chan_empty": "עדיין אין כאן כלום.",
-  "yt_chan_end": "אין עוד סרטונים"
+  "yt_chan_end": "אין עוד סרטונים",
+  "yt_hist_recent": "חיפושים אחרונים"
 };

@@ -699,5 +699,6 @@
   "yt_chan_loading": "Llwytho…",
   "yt_chan_error": "Nid oedd yn bosibl agor y sianel.",
   "yt_chan_empty": "Dim byd yma eto.",
-  "yt_chan_end": "Dim mwy o fideos"
+  "yt_chan_end": "Dim mwy o fideos",
+  "yt_hist_recent": "Chwiliadau diweddar"
 };

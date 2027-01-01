@@ -673,5 +673,6 @@
   "yt_chan_loading": "Betöltés…",
   "yt_chan_error": "Nem sikerült megnyitni a csatornát.",
   "yt_chan_empty": "Itt még nincs semmi.",
-  "yt_chan_end": "Nincs több videó"
+  "yt_chan_end": "Nincs több videó",
+  "yt_hist_recent": "Legutóbbi keresések"
 };

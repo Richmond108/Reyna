@@ -664,5 +664,6 @@
   "yt_chan_loading": "Memuatkan…",
   "yt_chan_error": "Tidak dapat membuka saluran.",
   "yt_chan_empty": "Belum ada apa-apa di sini.",
-  "yt_chan_end": "Tiada lagi video"
+  "yt_chan_end": "Tiada lagi video",
+  "yt_hist_recent": "Carian terkini"
 };

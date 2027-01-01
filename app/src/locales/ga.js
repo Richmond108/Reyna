@@ -692,5 +692,6 @@
   "yt_chan_loading": "Á lódáil…",
   "yt_chan_error": "Níorbh fhéidir an cainéal a oscailt.",
   "yt_chan_empty": "Níl aon rud anseo fós.",
-  "yt_chan_end": "Níl tuilleadh físeán ann"
+  "yt_chan_end": "Níl tuilleadh físeán ann",
+  "yt_hist_recent": "Cuardaigh le déanaí"
 };

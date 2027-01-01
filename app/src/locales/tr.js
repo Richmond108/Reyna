@@ -671,5 +671,6 @@
   "yt_chan_loading": "Yükleniyor…",
   "yt_chan_error": "Kanal açılamadı.",
   "yt_chan_empty": "Burada henüz bir şey yok.",
-  "yt_chan_end": "Başka video yok"
+  "yt_chan_end": "Başka video yok",
+  "yt_hist_recent": "Son aramalar"
 };

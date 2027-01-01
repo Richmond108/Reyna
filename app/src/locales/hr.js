@@ -678,5 +678,6 @@
   "yt_chan_loading": "Učitavanje…",
   "yt_chan_error": "Nije moguće otvoriti kanal.",
   "yt_chan_empty": "Ovdje još nema ničega.",
-  "yt_chan_end": "Nema više videozapisa"
+  "yt_chan_end": "Nema više videozapisa",
+  "yt_hist_recent": "Nedavne pretrage"
 };

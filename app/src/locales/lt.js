@@ -689,5 +689,6 @@
   "yt_chan_loading": "Įkeliama…",
   "yt_chan_error": "Nepavyko atidaryti kanalo.",
   "yt_chan_empty": "Čia dar nieko nėra.",
-  "yt_chan_end": "Daugiau vaizdo įrašų nėra"
+  "yt_chan_end": "Daugiau vaizdo įrašų nėra",
+  "yt_hist_recent": "Naujausios paieškos"
 };

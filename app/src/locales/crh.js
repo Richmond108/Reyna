@@ -689,5 +689,6 @@
   "yt_chan_loading": "Yüklene…",
   "yt_chan_error": "Kanalnı açmaq mümkün olmadı.",
   "yt_chan_empty": "Bu yerde taza bir şey yoq.",
-  "yt_chan_end": "Başqa video yoq"
+  "yt_chan_end": "Başqa video yoq",
+  "yt_hist_recent": "Soñki qıdıruvlar"
 };

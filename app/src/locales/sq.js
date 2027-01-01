@@ -671,5 +671,6 @@
   "yt_chan_loading": "Po ngarkohet…",
   "yt_chan_error": "Kanali nuk mund të hapej.",
   "yt_chan_empty": "Këtu ende nuk ka asgjë.",
-  "yt_chan_end": "Nuk ka më video"
+  "yt_chan_end": "Nuk ka më video",
+  "yt_hist_recent": "Kërkimet e fundit"
 };

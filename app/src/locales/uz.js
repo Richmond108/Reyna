@@ -673,5 +673,6 @@
   "yt_chan_loading": "Yuklanmoqda…",
   "yt_chan_error": "Kanalni ochib boʻlmadi.",
   "yt_chan_empty": "Bu yerda hozircha hech narsa yoʻq.",
-  "yt_chan_end": "Boshqa videolar yoʻq"
+  "yt_chan_end": "Boshqa videolar yoʻq",
+  "yt_hist_recent": "Soʻnggi qidiruvlar"
 };

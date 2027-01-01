@@ -692,5 +692,6 @@
   "yt_chan_loading": "Qed jitgħabba…",
   "yt_chan_error": "Ma setax jinfetaħ il-kanal.",
   "yt_chan_empty": "Xejn hawn s'issa.",
-  "yt_chan_end": "M'hemmx aktar vidjows"
+  "yt_chan_end": "M'hemmx aktar vidjows",
+  "yt_hist_recent": "Tfittxijiet reċenti"
 };

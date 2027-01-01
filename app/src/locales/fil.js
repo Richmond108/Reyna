@@ -671,5 +671,6 @@
   "yt_chan_loading": "Naglo-load…",
   "yt_chan_error": "Hindi mabuksan ang channel.",
   "yt_chan_empty": "Wala pang laman dito.",
-  "yt_chan_end": "Wala nang iba pang video"
+  "yt_chan_end": "Wala nang iba pang video",
+  "yt_hist_recent": "Mga kamakailang paghahanap"
 };

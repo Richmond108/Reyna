@@ -657,5 +657,6 @@
   "yt_chan_loading": "불러오는 중…",
   "yt_chan_error": "채널을 열 수 없습니다.",
   "yt_chan_empty": "아직 여기에는 아무것도 없습니다.",
-  "yt_chan_end": "더 이상 동영상이 없습니다"
+  "yt_chan_end": "더 이상 동영상이 없습니다",
+  "yt_hist_recent": "최근 검색어"
 };

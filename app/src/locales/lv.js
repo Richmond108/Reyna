@@ -678,5 +678,6 @@
   "yt_chan_loading": "Ielādē…",
   "yt_chan_error": "Neizdevās atvērt kanālu.",
   "yt_chan_empty": "Šeit vēl nekas nav.",
-  "yt_chan_end": "Vairāk video nav"
+  "yt_chan_end": "Vairāk video nav",
+  "yt_hist_recent": "Jaunākie meklējumi"
 };

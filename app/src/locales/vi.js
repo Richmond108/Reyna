@@ -665,5 +665,6 @@
   "yt_chan_loading": "Đang tải…",
   "yt_chan_error": "Không thể mở kênh.",
   "yt_chan_empty": "Chưa có gì ở đây.",
-  "yt_chan_end": "Không còn video nào nữa"
+  "yt_chan_end": "Không còn video nào nữa",
+  "yt_hist_recent": "Tìm kiếm gần đây"
 };

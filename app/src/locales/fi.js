@@ -671,5 +671,6 @@
   "yt_chan_loading": "Ladataan…",
   "yt_chan_error": "Kanavaa ei voitu avata.",
   "yt_chan_empty": "Täällä ei ole vielä mitään.",
-  "yt_chan_end": "Ei enempää videoita"
+  "yt_chan_end": "Ei enempää videoita",
+  "yt_hist_recent": "Viimeisimmät haut"
 };

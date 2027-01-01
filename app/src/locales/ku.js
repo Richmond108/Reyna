@@ -671,5 +671,6 @@
   "yt_chan_loading": "Tê barkirin…",
   "yt_chan_error": "Kanala venebû.",
   "yt_chan_empty": "Hêj li vir tiştek tune.",
-  "yt_chan_end": "Vîdyoyên din tune"
+  "yt_chan_end": "Vîdyoyên din tune",
+  "yt_hist_recent": "Lêgerînên dawî"
 };

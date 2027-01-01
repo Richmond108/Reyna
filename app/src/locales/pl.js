@@ -665,5 +665,6 @@
   "yt_chan_loading": "Ładowanie…",
   "yt_chan_error": "Nie udało się otworzyć kanału.",
   "yt_chan_empty": "Tutaj jeszcze nic nie ma.",
-  "yt_chan_end": "Brak więcej filmów"
+  "yt_chan_end": "Brak więcej filmów",
+  "yt_hist_recent": "Ostatnie wyszukiwania"
 };

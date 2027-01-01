@@ -671,5 +671,6 @@
   "yt_chan_loading": "Indlæser…",
   "yt_chan_error": "Kunne ikke åbne kanalen.",
   "yt_chan_empty": "Der er ikke noget her endnu.",
-  "yt_chan_end": "Ikke flere videoer"
+  "yt_chan_end": "Ikke flere videoer",
+  "yt_hist_recent": "Seneste søgninger"
 };

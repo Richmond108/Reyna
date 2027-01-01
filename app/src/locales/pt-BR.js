@@ -678,5 +678,6 @@
   "yt_chan_loading": "Carregando…",
   "yt_chan_error": "Não foi possível abrir o canal.",
   "yt_chan_empty": "Ainda não há nada aqui.",
-  "yt_chan_end": "Não há mais vídeos"
+  "yt_chan_end": "Não há mais vídeos",
+  "yt_hist_recent": "Pesquisas recentes"
 };

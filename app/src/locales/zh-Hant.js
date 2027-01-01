@@ -667,5 +667,6 @@
   "yt_chan_loading": "正在載入…",
   "yt_chan_error": "無法開啟頻道。",
   "yt_chan_empty": "這裡還沒有內容。",
-  "yt_chan_end": "沒有更多影片"
+  "yt_chan_end": "沒有更多影片",
+  "yt_hist_recent": "最近搜尋"
 };

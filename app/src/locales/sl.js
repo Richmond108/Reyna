@@ -685,5 +685,6 @@
   "yt_chan_loading": "Nalaganje…",
   "yt_chan_error": "Kanala ni bilo mogoče odpreti.",
   "yt_chan_empty": "Tu še ni ničesar.",
-  "yt_chan_end": "Ni več videoposnetkov"
+  "yt_chan_end": "Ni več videoposnetkov",
+  "yt_hist_recent": "Nedavna iskanja"
 };

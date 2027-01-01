@@ -685,5 +685,6 @@
   "yt_chan_loading": "Načítání…",
   "yt_chan_error": "Kanál se nepodařilo otevřít.",
   "yt_chan_empty": "Zatím tu nic není.",
-  "yt_chan_end": "Žádná další videa"
+  "yt_chan_end": "Žádná další videa",
+  "yt_hist_recent": "Nedávná hledání"
 };
