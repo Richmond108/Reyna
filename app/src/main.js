@@ -3108,7 +3108,12 @@
   }
   async function playItem(item, explicitStart) {
     if (!item) return;
-    if (item.isUrl || /^https?:/i.test(item.path || '')) { await doPlay(item, typeof explicitStart === 'number' && explicitStart > 4 ? explicitStart : 0); return; }
+    if (item.isUrl || /^https?:/i.test(item.path || '')) {
+      if (typeof explicitStart === 'number' && explicitStart > 4) { await doPlay(item, explicitStart); return; }
+      const savedUrl = settings.resume === 'never' ? null : resumeSavedFor(item);
+      await doPlay(item, savedUrl ? savedUrl.position : 0);
+      return;
+    }
     const saved = resumeSavedFor(item);
     if (explicitStart !== undefined) { await doPlay(item, explicitStart); return; }
     if (settings.resume === 'never' || !saved) { await doPlay(item, 0); return; }
