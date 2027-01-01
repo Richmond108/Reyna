@@ -4927,7 +4927,7 @@
           <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="qthumb"><svg class="ic"><use href="#i-${ce.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(ce.path)}" data-thumb-key="${escAttr(ckey)}" alt="" ${cthumb ? `src="${cthumb}"` : 'style="display:none"'}></span>
           <span class="qname"><span class="qtitle">${esc(stemOf(ce.name))}</span><span class="now">${esc(t('now'))}</span></span>
-          <span class="qside"><span class="qdur" data-dur-path="${escAttr(ce.path)}">${cdur ? fmtTime(cdur) : ''}</span></span>
+          <span class="qside"><span class="qdur" data-dur-path="${escAttr(ce.path)}">${cdur ? fmtTime(cdur) : ''}</span><button class="qremove" type="button" draggable="false" data-qremove="-1" aria-label="${escAttr(t('queue_remove'))}" title="${escAttr(t('queue_remove'))}"><svg class="ic"><use href="#i-trash"/></svg></button></span>
         </div>`;
       }
       wrap.innerHTML = curHtml + rows.map(({ entry, i }) => {
@@ -5076,10 +5076,23 @@
     osd(t(dir === 1 ? 'sort_az' : 'sort_za'));
   }
   function removeQueueItem(i) {
+    if (i === -1) {
+      if (P.queue.length) playQueueIndex(0);
+      else leavePlayer();
+      return;
+    }
     if (i < 0 || i >= P.queue.length) return;
+    const wasActive = i === P.qIndex;
     P.queue.splice(i, 1);
-    if (i === P.qIndex) P.qIndex = -1;
-    else if (i < P.qIndex) P.qIndex--;
+    if (wasActive) {
+      P.qIndex = -1;
+      ytStreamCacheClear();
+      if (i < P.queue.length) { playQueueIndex(i); return; }
+      renderQueue();
+      if (P.file) leavePlayer();
+      return;
+    }
+    if (i < P.qIndex) P.qIndex--;
     ytStreamCacheClear();
     renderQueue();
   }
