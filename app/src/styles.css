@@ -719,6 +719,10 @@ html[data-mode="home"] .queue-panel { bottom: 16px; }
 .menu-title { padding: 6px 10px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
 .speed-menu { min-width: 112px; }
+/* Speed rows are 40 px: at every UI scale (75, 90, 100, 110, 125, 150 %) the row pitch
+   lands on whole pixels, so the digits in every row sit on the same baseline instead of
+   some rows dropping a pixel from fractional row positions. */
+.speed-menu .menu-item { height: 40px; }
 
 .cc-menu { min-width: 210px; }
 
