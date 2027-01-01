@@ -1915,25 +1915,7 @@
     const sec = $('#ytSection');
     const idleNow = !ytQuery && !ytLoading && !ytErr && !ytResults.length;
     if (sec) {
-      const wasIdle = sec.classList.contains('is-idle');
-      const hero = $('#ytHero'), sticky = $('#ytSticky');
-      const before = hero && sticky ? [hero.getBoundingClientRect().top, sticky.getBoundingClientRect().top] : null;
       sec.classList.toggle('is-idle', idleNow);
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (before && wasIdle !== idleNow && !reduce) {
-        const after = [hero.getBoundingClientRect().top, sticky.getBoundingClientRect().top];
-        const dy = before[0] - after[0];
-        if (Math.abs(dy) > 4) {
-          [[hero, dy], [sticky, dy]].forEach(([el, d]) => {
-            el.style.transition = 'none';
-            el.style.transform = 'translateY(' + d + 'px)';
-            void el.offsetHeight;
-            el.style.transition = 'transform .38s cubic-bezier(.22,.8,.3,1)';
-            el.style.transform = 'none';
-            setTimeout(() => { el.style.transition = ''; el.style.transform = ''; }, 430);
-          });
-        }
-      }
     }
     const list = ytResults.filter(ytFilterMatch);
     if (meta) {
@@ -2403,10 +2385,10 @@
     const hv = $('#homeView');
     if (!hv) return;
     if (!hv.classList.contains('yt-tab')) { hv.classList.remove('yt-stuck'); return; }
-    const hero = $('#ytHero');
+    const form = $('#ytSearchForm');
     const bar = hv.querySelector('.topbar');
-    const limit = (bar ? bar.getBoundingClientRect().bottom : 64) + 2;
-    hv.classList.toggle('yt-stuck', !!(hero && hero.getBoundingClientRect().bottom <= limit));
+    const limit = (bar ? bar.getBoundingClientRect().bottom : 64) + 12;
+    hv.classList.toggle('yt-stuck', !!(form && form.getBoundingClientRect().top <= limit));
   }
   function renderHome() {
     applyStaticI18n();
@@ -9971,7 +9953,7 @@
     waitThumbs();
   }
   // ---------------------------------------------------------------- navigation history
-  const NAV = { ready: false, applying: false };
+  const NAV = { ready: false, applying: false, pending: null, hasPending: false };
   const navLastTime = new Map();
   let navScrollTimer = 0;
   function navCapture() {
@@ -10009,10 +9991,23 @@
       await new Promise((r) => setTimeout(r, 120));
     }
   }
-  async function navApply(st) {
-    if (!st || st.reynaNav !== 1) return;
+  async function navDrain() {
+    if (NAV.applying) return;
     NAV.applying = true;
     try {
+      while (NAV.hasPending) {
+        NAV.hasPending = false;
+        const next = NAV.pending;
+        NAV.pending = null;
+        try { await navApply(next); } catch {}
+      }
+    } finally {
+      NAV.applying = false;
+    }
+  }
+  async function navApply(st) {
+    if (!st || st.reynaNav !== 1) return;
+    {
       if (st.mode === 'player' && st.path) {
         let item = library.find((i) => i.path === st.path);
         if (!item && /^https?:/i.test(st.path)) {
@@ -10061,17 +10056,17 @@
       }
       renderHome();
       navScrollRestore(st.scroll || 0);
-    } finally {
-      setTimeout(() => { NAV.applying = false; }, 600);
     }
   }
   function navInit() {
     try { history.replaceState(navCapture(), '', location.href); } catch {}
     NAV.ready = true;
     window.addEventListener('popstate', (ev) => {
-      if (!NAV.ready || NAV.applying) return;
+      if (!NAV.ready) return;
       if (currentMode === 'player' && P.file) navLastTime.set(P.file.path, P.time || 0);
-      navApply(ev.state);
+      NAV.pending = ev.state;
+      NAV.hasPending = true;
+      navDrain();
     });
     const host = $('#homeContent');
     if (host) host.addEventListener('scroll', () => {
