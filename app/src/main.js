@@ -293,7 +293,7 @@
         .some((key) => !!localStorage.getItem(key));
     } catch { return false; }
   })();
-  const DEFAULT_SETTINGS = { language: 'en', resume: 'always', skipStep: 10, quitWhenQueueEnds: false, snapshotDir: '', recordingDir: '', downloadDir: '', controlStyle: 'clean', theme: 'ion', uiScale: 100, libraryView: 'list', openFiles: 'same', closeToTray: false, rememberWindow: true, keepMiniOnTop: false, controlsOpacity: 100, miniOpacity: 100, spotlightPreferred: false, toolbarPreset: 'default', toolbarHidden: [], toolbarLayout: null, urlQuality: '1080', subLang: 'original', subAuto: 'foreign', subSidecar: true };
+  const DEFAULT_SETTINGS = { language: 'en', resume: 'always', skipStep: 10, quitWhenQueueEnds: false, snapshotDir: '', recordingDir: '', downloadDir: '', controlStyle: 'clean', theme: 'ion', uiScale: 100, libraryView: 'list', openFiles: 'same', closeToTray: false, rememberWindow: true, keepMiniOnTop: true, controlsOpacity: 100, miniOpacity: 100, spotlightPreferred: false, toolbarPreset: 'default', toolbarHidden: [], toolbarLayout: null, urlQuality: '1080', subLang: 'original', subAuto: 'foreign', subSidecar: true };
   const YT_QUALITY_MIN = 144;
   const YT_QUALITY_MAX = 4320;
   const YT_QUALITY_TTL = 30 * 60 * 1000;
@@ -3344,14 +3344,12 @@
     miniIdleCheckTimer = setTimeout(() => { if (winMode === 'mini' && !miniPointerInside) idleMiniUi(); }, 540);
     await applyMiniAspect(true);
     await syncMainTopmost();
-    await applyMiniPinLock();
     requestAnimationFrame(updateMiniIdleGeometry);
   }
   async function restoreWindowMode(fromEvent) {
     if (winMode === 'normal') return;
     const prev = winMode;
     winMode = 'normal';
-    if (prev === 'mini') { try { if (appWindow && typeof appWindow.setResizable === 'function') await appWindow.setResizable(true); } catch {} }
     const pv = $('#playerView');
     clearTimeout(miniAnimTimer); miniAnimTimer = 0;
     clearTimeout(miniIdleCheckTimer); miniIdleCheckTimer = 0;
@@ -5598,25 +5596,19 @@
     const lbl = t(on ? 'unpin_window' : 'pin_window');
     pin.title = lbl;
     pin.setAttribute('aria-label', lbl);
-    if (winMode === 'mini') applyMiniPinLock();
-  }
-  async function applyMiniPinLock() {
-    if (PREVIEW || !appWindow || typeof appWindow.setResizable !== 'function') return;
-    const pinned = !!settings.keepMiniOnTop && winMode === 'mini';
-    try { await appWindow.setResizable(!pinned); } catch {}
   }
   async function toggleMiniPin() {
     settings.keepMiniOnTop = !settings.keepMiniOnTop;
     saveSettings();
     updateMiniPin();
     await syncMainTopmost();
-    await applyMiniPinLock();
   }
   // Topmost goes through the Rust command (raw SetWindowPos): the Tauri window API
   // skips the call when its own flag already matches, so it cannot repair a lost pin.
   async function syncMainTopmost() {
     if (PREVIEW || IS_SETTINGS_WINDOW) return;
-    try { await invoke('set_main_topmost', { on: false }); } catch {}
+    const on = winMode === 'mini' && !!settings.keepMiniOnTop;
+    try { await invoke('set_main_topmost', { on }); } catch {}
   }
   let miniGeomEls = null;
   function miniGeomNodes() {
@@ -5913,7 +5905,6 @@
         let miniDown = null, miniDrag = false, miniDragUntil = 0;
         miniRoot.addEventListener('mousedown', (e) => {
           if (e.button !== 0) return;
-          if (settings.keepMiniOnTop) return;
           if (e.target.closest('button, .mini-dock, .mini-seek, .mini-vol')) return;
           miniDown = { x: e.clientX, y: e.clientY };
           miniDrag = false;
