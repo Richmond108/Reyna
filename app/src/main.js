@@ -190,8 +190,9 @@
       const base = YT_PREVIEW_RESULTS.map((r, i) => ({ id: r.id, title: r.title, url: tab === 'shorts' ? 'https://www.youtube.com/shorts/' + r.id : r.url, duration: r.duration, views: r.views, views_text: '', published: '2 дн. тому', thumb: r.thumb || '' }));
       const all = [];
       for (let k = 0; k < 9; k++) base.forEach((r) => all.push(Object.assign({}, r, { id: r.id + (k ? '_' + k : ''), title: k ? r.title + ' ' + (k + 1) : r.title, views_text: k % 2 ? '202 тис.' : '' })));
-      const entries = all.slice(start, start + 24);
-      return { missing: false, tab, channel: { name: 'Demo Channel', handle: '@DemoChannel', subs: '46,9 млн підписників', desc: 'Демо канал для перевірки вигляду сторінки.', avatar: '' }, tabs: [{ id: 'videos', label: 'Відео' }, { id: 'shorts', label: 'Shorts' }, { id: 'live', label: 'Наживо' }, { id: 'playlists', label: 'Списки' }], entries, hasMore: start + 24 < all.length };
+      const want = Math.max(1, (Number(args && args.end) || (start + 23)) - start + 1);
+      const entries = all.slice(start, start + want);
+      return { missing: false, tab, channel: { name: 'Demo Channel', handle: '@DemoChannel', subs: '46,9 млн підписників', desc: 'Демо канал для перевірки вигляду сторінки.', avatar: '' }, tabs: [{ id: 'videos', label: 'Відео' }, { id: 'shorts', label: 'Shorts' }, { id: 'live', label: 'Наживо' }, { id: 'playlists', label: 'Списки' }], entries, hasMore: start + want < all.length };
     }
     if (cmd === 'recording_path') { const rdir = args && args.dir ? String(args.dir).replace(/[\\/]+$/, '') : 'C:\\Users\\Richard\\Videos\\Reyna Recordings'; return rdir + '\\sample_record.mp4'; }
     if (cmd === 'finalize_recording') return (args && args.recording) || 'C:\\Users\\Richard\\Videos\\Reyna Recordings\\sample_record.mp4';
@@ -1704,6 +1705,14 @@
     if (w <= 900) return 2;
     return 3;
   }
+  // One page is a whole number of grid rows, so a loaded page never leaves a hole in the row
+  // even when the window was resized and the column count changed between pages.
+  function ytChanPageSize(currentCount) {
+    const cols = ytChanColCount();
+    const rem = (currentCount || 0) % cols;
+    const need = rem === 0 ? 0 : cols - rem;
+    return Math.max(cols, Math.ceil(YT_CHAN_PAGE / cols) * cols + need);
+  }
   function ytChanClearSkeletons() {
     const grid = $('#ytChanGrid');
     if (grid) grid.querySelectorAll('.yt-skel').forEach((n) => n.remove());
@@ -1712,8 +1721,13 @@
     const grid = $('#ytChanGrid');
     if (!grid || !ytChan) return;
     ytChanClearSkeletons();
+    const cols = ytChanColCount();
+    const real = grid.querySelectorAll('.yt-card:not(.yt-skel)').length;
+    const rem = real % cols;
+    // Fill the row that is already open, or add one whole ghost row when the grid ends cleanly.
+    const n = rem === 0 ? cols : cols - rem;
     let html = '';
-    for (let i = 0; i < ytChanColCount(); i++) {
+    for (let i = 0; i < n; i++) {
       html += '<article class="yt-card yt-skel" aria-hidden="true">'
         + '<div class="yt-thumb yt-skel-th"></div>'
         + '<div class="yt-card-body"><div class="yt-skel-ln" style="width:86%"></div><div class="yt-skel-ln" style="width:54%"></div></div>'
@@ -1790,11 +1804,12 @@
     }
     try {
       const start = reset ? 0 : (ytChan.entries || []).length;
+      const pageSize = ytChanPageSize(start);
       const res = await invoke('ytdl_channel', {
         url: ytChan.url,
         tab: ytChan.tab || null,
         start,
-        end: start + YT_CHAN_PAGE - 1,
+        end: start + pageSize - 1,
         lang: normalizeLang(settings.language),
       });
       if (!ytChan || ytChan.seq !== seq) return;
@@ -1844,8 +1859,12 @@
     if (sec) sec.classList.remove('is-channel');
     const box = $('#ytChannel');
     if (box) box.hidden = true;
+    // The results grid had no layout height while the channel was open, so a scrollTop write
+    // in the same tick gets clamped by the old scroll range; restore once layout is back.
     const host = $('#homeContent');
-    if (host) host.scrollTop = ytChanScroll || 0;
+    if (!host) return;
+    const restore = () => { host.scrollTop = ytChanScroll || 0; };
+    requestAnimationFrame(() => { restore(); requestAnimationFrame(restore); });
   }
   function ytChanSetTab(tab) {
     if (!ytChan || !tab || ytChan.tab === tab) return;
