@@ -1696,6 +1696,31 @@
     grid.insertAdjacentHTML('beforeend', list.map((r, i) => ytChanCardHtml(r, i, tab, false)).join(''));
     ytChanAttachFallbacks(grid);
   }
+  function ytChanColCount() {
+    const w = window.innerWidth || 1280;
+    if (w >= 2100) return 5;
+    if (w >= 1500) return 4;
+    if (w <= 620) return 1;
+    if (w <= 900) return 2;
+    return 3;
+  }
+  function ytChanClearSkeletons() {
+    const grid = $('#ytChanGrid');
+    if (grid) grid.querySelectorAll('.yt-skel').forEach((n) => n.remove());
+  }
+  function ytChanShowSkeletons() {
+    const grid = $('#ytChanGrid');
+    if (!grid || !ytChan) return;
+    ytChanClearSkeletons();
+    let html = '';
+    for (let i = 0; i < ytChanColCount(); i++) {
+      html += '<article class="yt-card yt-skel" aria-hidden="true">'
+        + '<div class="yt-thumb yt-skel-th"></div>'
+        + '<div class="yt-card-body"><div class="yt-skel-ln" style="width:86%"></div><div class="yt-skel-ln" style="width:54%"></div></div>'
+        + '</article>';
+    }
+    grid.insertAdjacentHTML('beforeend', html);
+  }
   function renderYtChannel() {
     const box = $('#ytChannel');
     if (!box) return;
@@ -1741,6 +1766,13 @@
     }
     const sent = $('#ytChanSentinel');
     if (sent) sent.hidden = !(ytChan.hasMore && !ytChan.loading && !ytChan.loadingMore && !ytChan.error);
+    const endEl = $('#ytChanEnd');
+    if (endEl) {
+      const showEnd = !ytChan.loading && !ytChan.loadingMore && !ytChan.error && !ytChan.missing
+        && (ytChan.entries || []).length > 0 && !ytChan.hasMore;
+      endEl.hidden = !showEnd;
+      endEl.innerHTML = showEnd ? '<span>' + esc(t('yt_chan_end')) + '</span>' : '';
+    }
   }
   async function ytChanLoad(reset) {
     if (!ytChan) return;
@@ -1753,8 +1785,8 @@
     } else {
       if (ytChan.loading || ytChan.loadingMore || !ytChan.hasMore || ytChan.error) return;
       ytChan.loadingMore = true;
-      const sent = $('#ytChanSentinel');
-      if (sent) sent.hidden = true;
+      renderYtChannel();
+      ytChanShowSkeletons();
     }
     try {
       const start = reset ? 0 : (ytChan.entries || []).length;
@@ -1779,6 +1811,7 @@
         ytChan.hasMore = !!res.hasMore;
       }
       ytChan.loading = false; ytChan.loadingMore = false;
+      ytChanClearSkeletons();
       renderYtChannel();
       if (reset) ytChanRenderGrid();
       else ytChanAppendGrid(fresh);
@@ -1786,6 +1819,7 @@
       if (!ytChan || ytChan.seq !== seq) return;
       ytChan.error = String(e);
       ytChan.loading = false; ytChan.loadingMore = false;
+      ytChanClearSkeletons();
       renderYtChannel();
     }
   }

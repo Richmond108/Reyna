@@ -663,6 +663,7 @@
   "yt_chan_error": "Could not open the channel.",
   "yt_chan_empty": "Nothing here yet.",
   "yt_chan_loading": "Loading…",
+"yt_chan_end": "No more videos",
   "ytdl_step_video": "Download video",
   "ytdl_step_mp3": "Download MP3",
   "ytdl_full": "Full",
