@@ -1915,7 +1915,31 @@
     const sec = $('#ytSection');
     const idleNow = !ytQuery && !ytLoading && !ytErr && !ytResults.length;
     if (sec) {
+      const wasIdle = sec.classList.contains('is-idle');
+      const hero = $('#ytHero'), sticky = $('#ytSticky');
+      const before = hero && sticky ? [hero.getBoundingClientRect().top, sticky.getBoundingClientRect().top] : null;
       sec.classList.toggle('is-idle', idleNow);
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (before && wasIdle !== idleNow && !reduce) {
+        const after = [hero.getBoundingClientRect().top, sticky.getBoundingClientRect().top];
+        const dy = before[0] - after[0];
+        if (Math.abs(dy) > 4) {
+          clearTimeout(sec._heroAnimTimer);
+          sec.classList.add('is-hero-anim');
+          [[hero, dy], [sticky, dy]].forEach(([el, d]) => {
+            el.style.transition = 'none';
+            el.style.transform = 'translateY(' + d + 'px)';
+            void el.offsetHeight;
+            el.style.transition = 'transform .38s cubic-bezier(.22,.8,.3,1)';
+            el.style.transform = 'none';
+            setTimeout(() => { el.style.transition = ''; el.style.transform = ''; }, 430);
+          });
+          sec._heroAnimTimer = setTimeout(() => {
+            sec.classList.remove('is-hero-anim');
+            renderYtResults();
+          }, 440);
+        }
+      }
     }
     const list = ytResults.filter(ytFilterMatch);
     if (meta) {
