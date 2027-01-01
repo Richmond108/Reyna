@@ -429,7 +429,7 @@ pub fn probe(app: &AppHandle, path: &str) -> Result<Value, String> {
     }
     let exe = mpv_path(app).ok_or_else(|| "mpv.exe not found".to_string())?;
     const TRACK_SLOTS: usize = 16;
-    const SEP: char = '\u{1f}';
+    const SEP: &str = "|||";
     const MARK: &str = "REYNA_PROBE:";
     let mut fields: Vec<String> = vec![
         "${=duration}".to_string(),
@@ -446,7 +446,7 @@ pub fn probe(app: &AppHandle, path: &str) -> Result<Value, String> {
         fields.push(format!("${{=track-list/{i}/demux-fps}}"));
         fields.push(format!("${{=track-list/{i}/demux-bitrate}}"));
     }
-    let template = format!("{MARK}{}", fields.join(&SEP.to_string()));
+    let template = format!("{MARK}{}", fields.join(SEP));
     let mut cmd = Command::new(exe);
     cmd.args(["--no-config", "--vo=null", "--ao=null", "--frames=1"]);
     cmd.arg(format!("--term-playing-msg={template}"));
