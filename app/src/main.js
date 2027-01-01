@@ -1907,6 +1907,7 @@
     if (!ytChan || !tab || ytChan.tab === tab) return;
     ytChan.tab = tab;
     ytChanLoad(true);
+    navSync();
   }
   function renderYtResults() {
     const grid = $('#ytResults'), meta = $('#ytMeta'), status = $('#ytStatus');
@@ -3050,13 +3051,15 @@
   }
   async function playItem(item, explicitStart) {
     if (!item) return;
-    if (item.isUrl || /^https?:/i.test(item.path || '')) { await doPlay(item, 0); return; }
+    if (item.isUrl || /^https?:/i.test(item.path || '')) { await doPlay(item, typeof explicitStart === 'number' && explicitStart > 4 ? explicitStart : 0); return; }
     const saved = resumeSavedFor(item);
     if (explicitStart !== undefined) { await doPlay(item, explicitStart); return; }
     if (settings.resume === 'never' || !saved) { await doPlay(item, 0); return; }
     await doPlay(item, saved.position);
   }
   async function doPlay(item, startAt, opts) {
+    const navFromHome = !NAV.applying && currentMode !== 'player';
+    if (navFromHome) navSync();
     if (currentMode !== 'player') enterPlayer();
     const job = ++playJob;
     const session = playSession;
@@ -3068,6 +3071,8 @@
     };
     const pausedStart = !!(opts && opts.paused);
     P.file = item;
+    if (navFromHome) navPush({ reynaNav: 1, mode: 'player', path: item.path, t: Math.round(startAt || 0) });
+    else if (!NAV.applying && currentMode === 'player' && history.state && history.state.mode === 'player') navSync();
     pushRecent(item.path);
     P.ended = false;
     P.failed = false;
@@ -3355,6 +3360,13 @@
     }
     await syncFullscreenState();
     applyAudioLayout();
+  }
+  function playerBack() {
+    if (NAV.ready && !NAV.applying && currentMode === 'player' && history.state && history.state.mode === 'player') {
+      navGoBack();
+      return;
+    }
+    leavePlayer();
   }
   async function leavePlayer() {
     playSession++;
@@ -5078,7 +5090,7 @@
   function removeQueueItem(i) {
     if (i === -1) {
       if (P.queue.length) playQueueIndex(0);
-      else leavePlayer();
+      else playerBack();
       return;
     }
     if (i < 0 || i >= P.queue.length) return;
@@ -5089,7 +5101,7 @@
       ytStreamCacheClear();
       if (i < P.queue.length) { playQueueIndex(i); return; }
       renderQueue();
-      if (P.file) leavePlayer();
+      if (P.file) playerBack();
       return;
     }
     if (i < P.qIndex) P.qIndex--;
@@ -5783,7 +5795,7 @@
       wakeUi();
     }, { passive: false });
 
-    $('#pBack').addEventListener('click', () => { if (winMode !== 'normal') restoreWindowMode(); else leavePlayer(); });
+    $('#pBack').addEventListener('click', () => { if (winMode !== 'normal') restoreWindowMode(); else playerBack(); });
     const timerow = document.querySelector('#playerView .timerow');
     if (timerow) timerow.addEventListener('click', () => { showRemaining = !showRemaining; updateTimes(); });
     $('#playBtn').addEventListener('click', togglePlay);
@@ -5842,7 +5854,7 @@
       });
       $$('[data-aseekbar]', aoRoot).forEach(bindSeekSurface);
       $$('[data-avolrail]', aoRoot).forEach(bindVolumeRail);
-      $('#aoBack').addEventListener('click', () => { if (winMode !== 'normal') restoreWindowMode(); else leavePlayer(); });
+      $('#aoBack').addEventListener('click', () => { if (winMode !== 'normal') restoreWindowMode(); else playerBack(); });
       $('#aoSpotlightBtn').addEventListener('click', () => toggleSpotlight());
       $('#aoSettingsBtn').addEventListener('click', () => openSettings('general'));
       $('#aoArt').addEventListener('click', () => toggleSpotlight());
@@ -5859,7 +5871,7 @@
       $('#miniExpand').addEventListener('click', () => restoreWindowMode());
       const miniSetBtn = $('#miniSettings');
       if (miniSetBtn) miniSetBtn.addEventListener('click', () => openSettings('general'));
-      $('#miniClose').addEventListener('click', () => leavePlayer());
+      $('#miniClose').addEventListener('click', () => playerBack());
       $('#miniPin').addEventListener('click', toggleMiniPin);
       const miniMute = $('#miniMute');
       if (miniMute) miniMute.addEventListener('click', toggleMuted);
@@ -6099,7 +6111,7 @@
         case 'ctx-orig': closePopovers(); if (!mediaIsAudio(P.file)) originalVideoSize(); break;
         case 'ctx-tools': closePopovers(); showToolsDialog(); break;
         case 'ctx-open': closePopovers(); openFileDialog(); break;
-        case 'ctx-leave': closePopovers(); leavePlayer(); break;
+        case 'ctx-leave': closePopovers(); playerBack(); break;
         default: break;
       }
     });
@@ -9317,10 +9329,12 @@
       if (!b) return;
       const next = b.dataset.tab;
       if (next === currentTab) return;
+      navSync();
       currentTab = next;
       const hc = $('#homeContent');
       if (hc) hc.scrollTop = 0;
       renderHome();
+      navPush();
       if (currentTab === 'youtube') {
         const q = $('#ytQuery');
         if (q && !q.value && !ytLastRan) { try { q.focus({ preventScroll: true }); } catch {} }
@@ -9331,7 +9345,10 @@
       e.preventDefault();
       const i = $('#ytQuery');
       ytHistHide();
-      runYtSearch(i ? i.value : '');
+      const yv = i ? i.value : '';
+      navSync();
+      runYtSearch(yv);
+      if (String(yv || '').trim()) navPush(); else navSync();
     });
     const ytInput = $('#ytQuery');
     if (ytInput) ytInput.addEventListener('input', () => {
@@ -9398,7 +9415,9 @@
           const inp = $('#ytQuery');
           if (inp) inp.value = v;
           ytHistHide();
+          navSync();
           runYtSearch(v);
+          navPush();
         }
       });
     }
@@ -9412,11 +9431,12 @@
       ytFilter = b.dataset.ytFilter || 'all';
       $$('#ytChips .yt-chip').forEach((c) => c.classList.toggle('is-on', c === b));
       renderYtResults();
+      navSync();
     });
     const ytRes = $('#ytResults');
     if (ytRes) ytRes.addEventListener('click', (e) => {
       const ch = e.target.closest('[data-yt-ch]');
-      if (ch) { e.preventDefault(); openYtChannel(ch.dataset.ytCh); return; }
+      if (ch) { e.preventDefault(); navSync(); openYtChannel(ch.dataset.ytCh); navPush(); return; }
       const play = e.target.closest('[data-yt-play]');
       if (play) { e.preventDefault(); playUrl(play.dataset.ytPlay); return; }
       const q = e.target.closest('[data-yt-queue]');
@@ -9426,7 +9446,7 @@
     });
     const ytChanEl = $('#ytChannel');
     if (ytChanEl) ytChanEl.addEventListener('click', (e) => {
-      if (e.target.closest('[data-yt-chan-back]')) { closeYtChannel(); return; }
+      if (e.target.closest('[data-yt-chan-back]')) { e.preventDefault(); if (NAV.ready && history.state && history.state.chan && history.length > 1) navGoBack(); else closeYtChannel(); return; }
       const tab = e.target.closest('[data-yt-chan-tab]');
       if (tab) { ytChanSetTab(tab.dataset.ytChanTab); return; }
       const play = e.target.closest('[data-yt-play]');
@@ -9678,7 +9698,7 @@
           wakeUi();
           return;
         }
-        if (currentMode === 'player') leavePlayer();
+        if (currentMode === 'player') playerBack();
         return;
       }
       if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
@@ -9950,6 +9970,130 @@
     };
     waitThumbs();
   }
+  // ---------------------------------------------------------------- navigation history
+  const NAV = { ready: false, applying: false };
+  const navLastTime = new Map();
+  let navScrollTimer = 0;
+  function navCapture() {
+    if (currentMode === 'player' && P.file) {
+      return { reynaNav: 1, mode: 'player', path: P.file.path, t: Math.round(P.time || 0) };
+    }
+    const host = $('#homeContent');
+    const st = { reynaNav: 1, mode: 'home', tab: currentTab, scroll: host ? Math.round(host.scrollTop) : 0 };
+    if (currentTab === 'youtube') {
+      st.query = ytLastRan || ytQuery || '';
+      st.filter = ytFilter || 'all';
+      if (ytChan) st.chan = { url: ytChan.url, name: (ytChan.channel && ytChan.channel.name) || '', tab: ytChan.tab || '' };
+    }
+    return st;
+  }
+  function navSync() {
+    if (!NAV.ready || NAV.applying) return;
+    try { history.replaceState(navCapture(), '', location.href); } catch {}
+  }
+  function navPush(state) {
+    if (!NAV.ready || NAV.applying) return;
+    try { history.pushState(state || navCapture(), '', location.href); } catch {}
+  }
+  function navScrollRestore(top) {
+    const host = $('#homeContent');
+    if (!host) return;
+    const put = () => { host.scrollTop = top || 0; };
+    put();
+    requestAnimationFrame(() => { put(); requestAnimationFrame(put); });
+    setTimeout(put, 200);
+    setTimeout(put, 520);
+  }
+  async function navWaitChanLoad() {
+    for (let i = 0; i < 26 && ytChan && (ytChan.loading || ytChan.loadingMore); i++) {
+      await new Promise((r) => setTimeout(r, 120));
+    }
+  }
+  async function navApply(st) {
+    if (!st || st.reynaNav !== 1) return;
+    NAV.applying = true;
+    try {
+      if (st.mode === 'player' && st.path) {
+        let item = library.find((i) => i.path === st.path);
+        if (!item && /^https?:/i.test(st.path)) {
+          item = libItem(st.path);
+          item.kind = 'video';
+          item.isUrl = true;
+          if (isYouTubeUrl(st.path)) item.quality = normalizeUrlQuality(settings.urlQuality);
+          saveLibrary();
+        }
+        if (!item) return;
+        const start = navLastTime.has(st.path) ? navLastTime.get(st.path) : (st.t || 0);
+        audioOnlyPath = null;
+        await playItem(item, start);
+        return;
+      }
+      if (currentMode === 'player') await leavePlayer();
+      else if (currentMode === 'settings') await closeSettings();
+      setMode('home');
+      currentTab = st.tab || 'home';
+      if (currentTab === 'youtube') {
+        const q = st.query || '';
+        if (q !== (ytLastRan || '')) {
+          await runYtSearch(q);
+        } else {
+          ytQuery = q;
+          if (!q && ytResults.length) ytResults = [];
+          renderYtResults();
+        }
+        ytFilter = st.filter || 'all';
+        $$('#ytChips .yt-chip').forEach((c) => c.classList.toggle('is-on', c.dataset.ytFilter === ytFilter));
+        renderYtResults();
+        if (st.chan) {
+          if (!ytChan || ytChan.url !== st.chan.url) {
+            openYtChannel(st.chan.url, st.chan.name);
+            await navWaitChanLoad();
+            if (st.chan.tab && ytChan && ytChan.tab !== st.chan.tab) { ytChanSetTab(st.chan.tab); await navWaitChanLoad(); }
+          } else if (st.chan.tab && ytChan.tab !== st.chan.tab) {
+            ytChanSetTab(st.chan.tab);
+            await navWaitChanLoad();
+          }
+        } else if (ytChan) {
+          closeYtChannel();
+        }
+      } else if (ytChan) {
+        closeYtChannel();
+      }
+      renderHome();
+      navScrollRestore(st.scroll || 0);
+    } finally {
+      setTimeout(() => { NAV.applying = false; }, 600);
+    }
+  }
+  function navInit() {
+    try { history.replaceState(navCapture(), '', location.href); } catch {}
+    NAV.ready = true;
+    window.addEventListener('popstate', (ev) => {
+      if (!NAV.ready || NAV.applying) return;
+      if (currentMode === 'player' && P.file) navLastTime.set(P.file.path, P.time || 0);
+      navApply(ev.state);
+    });
+    const host = $('#homeContent');
+    if (host) host.addEventListener('scroll', () => {
+      clearTimeout(navScrollTimer);
+      navScrollTimer = setTimeout(() => navSync(), 180);
+    }, { passive: true });
+    // Mouse side buttons: button 3 is Back (XBUTTON1), button 4 is Forward (XBUTTON2).
+    window.addEventListener('mousedown', (e) => {
+      if (e.button === 3 || e.button === 4) e.preventDefault();
+    });
+    window.addEventListener('mouseup', (e) => {
+      if (e.button !== 3 && e.button !== 4) return;
+      e.preventDefault();
+      if (e.button === 3) navGoBack(); else navGoForward();
+    });
+  }
+  function navGoBack() {
+    if (history.length > 1) history.back();
+  }
+  function navGoForward() {
+    history.forward();
+  }
   async function init() {
     if (!IS_SETTINGS_WINDOW) setTimeout(revealMainWindow, 3000);
     await loadAppVersion();
@@ -10062,6 +10206,7 @@
     pruneFinishedResume();
     migrateRemoteHistoryToLibrary();
     renderHome();
+    navInit();
     syncStoredRemoteMeta();
     maybeShowWhatsNewAfterUpdate();
     prefetchMissingUrlMeta();
