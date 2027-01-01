@@ -409,6 +409,7 @@
   "dur_hm": "{h} घं {m} मि",
   "dur_m": "{m} मिनट",
   "now": "अभी",
+  "queue_already_playing": "पहले से चल रहा है",
   "now_playing": "अभी चल रहा है",
   "sub_style_locked": "शैली लॉक है",
   "sub_colour_white": "सफ़ेद",

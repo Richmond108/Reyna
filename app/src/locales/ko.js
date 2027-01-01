@@ -409,6 +409,7 @@
   "dur_hm": "{h}시간 {m}분",
   "dur_m": "{m}분",
   "now": "지금",
+  "queue_already_playing": "이미 재생 중",
   "now_playing": "지금 재생 중",
   "sub_style_locked": "스타일 고정됨",
   "sub_colour_white": "흰색",

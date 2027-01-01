@@ -419,6 +419,7 @@
   "dur_hm": "{h} godz. {m} min",
   "dur_m": "{m} min",
   "now": "Teraz",
+  "queue_already_playing": "Już jest odtwarzane",
   "now_playing": "Teraz odtwarzane",
   "sub_style_locked": "styl zablokowany",
   "sub_colour_white": "Biały",

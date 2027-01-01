@@ -409,6 +409,7 @@
   "dur_hm": "{h} saat {m} daqqa",
   "dur_m": "{m} daqqa",
   "now": "Şimdi",
+  "queue_already_playing": "Artıq oynatılıyor",
   "now_playing": "Şimdi oynatıla",
   "sub_style_locked": "stil kilitli",
   "sub_colour_white": "Aq",

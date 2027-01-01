@@ -409,6 +409,7 @@
   "dur_hm": "{h} ชม. {m} นาที",
   "dur_m": "{m} นาที",
   "now": "ขณะนี้",
+  "queue_already_playing": "กำลังเล่นอยู่แล้ว",
   "now_playing": "กำลังเล่น",
   "sub_style_locked": "ล็อกสไตล์ไว้",
   "sub_colour_white": "ขาว",

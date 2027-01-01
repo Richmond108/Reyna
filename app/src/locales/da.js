@@ -409,6 +409,7 @@
   "dur_hm": "{h} t {m} min",
   "dur_m": "{m} min",
   "now": "Nu",
+  "queue_already_playing": "Afspilles allerede",
   "now_playing": "Afspiller nu",
   "sub_style_locked": "stil låst",
   "sub_colour_white": "Hvid",

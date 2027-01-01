@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Praegu",
+  "queue_already_playing": "Juba esitab",
   "now_playing": "Praegu esitab",
   "sub_style_locked": "stiil lukus",
   "sub_colour_white": "Valge",

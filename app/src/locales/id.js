@@ -409,6 +409,7 @@
   "dur_hm": "{h} j {m} mnt",
   "dur_m": "{m} mnt",
   "now": "Sekarang",
+  "queue_already_playing": "Sedang diputar",
   "now_playing": "Sedang diputar",
   "sub_style_locked": "gaya terkunci",
   "sub_colour_white": "Putih",

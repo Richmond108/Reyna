@@ -409,6 +409,7 @@
   "dur_hm": "{h} სთ {m} წთ",
   "dur_m": "{m} წთ",
   "now": "ახლა",
+  "queue_already_playing": "უკვე უკრავს",
   "now_playing": "ახლა უკრავს",
   "sub_style_locked": "სტილი ჩაკეტილია",
   "sub_colour_white": "თეთრი",

@@ -409,6 +409,7 @@
   "dur_hm": "{h} orë {m} min",
   "dur_m": "{m} min",
   "now": "Tani",
+  "queue_already_playing": "Po luajtur tashmë",
   "now_playing": "Duke luajtur tani",
   "sub_style_locked": "stili i kyçur",
   "sub_colour_white": "E bardhë",

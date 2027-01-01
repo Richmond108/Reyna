@@ -409,6 +409,7 @@
   "dur_hm": "{h} val. {m} min",
   "dur_m": "{m} min",
   "now": "Dabar",
+  "queue_already_playing": "Jau grojama",
   "now_playing": "Dabar leidžiama",
   "sub_style_locked": "stilius užrakintas",
   "sub_colour_white": "Balta",

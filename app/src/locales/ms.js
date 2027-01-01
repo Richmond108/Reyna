@@ -409,6 +409,7 @@
   "dur_hm": "{h} j {m} min",
   "dur_m": "{m} min",
   "now": "Sekarang",
+  "queue_already_playing": "Sedang dimainkan",
   "now_playing": "Sedang dimainkan",
   "sub_style_locked": "gaya dikunci",
   "sub_colour_white": "Putih",

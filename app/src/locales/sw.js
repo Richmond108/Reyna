@@ -423,6 +423,7 @@
   "dur_hm": "{h} saa {m} dak.",
   "dur_m": "{m} dak.",
   "now": "Sasa",
+  "queue_already_playing": "Inacheza tayari",
   "now_playing": "Inacheza sasa",
   "sub_style_locked": "mtindo umefungwa",
   "sub_colour_white": "Nyeupe",

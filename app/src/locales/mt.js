@@ -444,6 +444,7 @@
   "dur_hm": "{h} sig {m} min",
   "dur_m": "{m} min",
   "now": "Issa",
+  "queue_already_playing": "Qed jindaqq diġà",
   "now_playing": "Qed jindaqq issa",
   "sub_style_locked": "stil imblukkat",
   "sub_colour_white": "Abjad",

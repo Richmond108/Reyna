@@ -409,6 +409,7 @@
   "dur_hm": "{h} ч {m} мин",
   "dur_m": "{m} мин",
   "now": "Сега",
+  "queue_already_playing": "Веќе се репродуцира",
   "now_playing": "Сега се репродуцира",
   "sub_style_locked": "стилот е заклучен",
   "sub_colour_white": "Бела",

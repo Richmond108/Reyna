@@ -409,6 +409,7 @@
   "dur_hm": "{h} மணி {m} நிமி",
   "dur_m": "{m} நிமி",
   "now": "இப்போது",
+  "queue_already_playing": "ஏற்கனவே இயங்குகிறது",
   "now_playing": "இப்போது இயங்குகிறது",
   "sub_style_locked": "பாணி பூட்டப்பட்டது",
   "sub_colour_white": "வெள்ளை",

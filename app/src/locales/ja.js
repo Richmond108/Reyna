@@ -409,6 +409,7 @@
   "dur_hm": "{h} 時間 {m} 分",
   "dur_m": "{m} 分",
   "now": "現在",
+  "queue_already_playing": "再生中です",
   "now_playing": "再生中",
   "sub_style_locked": "スタイル固定",
   "sub_colour_white": "ホワイト",

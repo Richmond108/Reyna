@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Maintenant",
+  "queue_already_playing": "Lecture en cours",
   "now_playing": "Lecture en cours",
   "sub_style_locked": "style verrouillé",
   "sub_colour_white": "Blanc",

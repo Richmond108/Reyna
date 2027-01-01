@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Ngayon",
+  "queue_already_playing": "Naglalaro na",
   "now_playing": "Tumutugtog ngayon",
   "sub_style_locked": "naka-lock ang estilo",
   "sub_colour_white": "Puti",

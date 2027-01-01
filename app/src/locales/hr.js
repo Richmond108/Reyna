@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Sada",
+  "queue_already_playing": "Već se reproducira",
   "now_playing": "Sada se reproducira",
   "sub_style_locked": "stil zaključan",
   "sub_colour_white": "Bijela",

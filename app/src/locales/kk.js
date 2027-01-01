@@ -425,6 +425,7 @@
   "dur_hm": "{h} сағ {m} мин",
   "dur_m": "{m} мин",
   "now": "Қазір",
+  "queue_already_playing": "Қазір ойнауда",
   "now_playing": "Қазір ойнап тұр",
   "sub_style_locked": "стиль құлыпталған",
   "sub_colour_white": "Ақ",

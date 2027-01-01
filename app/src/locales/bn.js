@@ -423,6 +423,7 @@
   "dur_hm": "{h} ঘণ্টা {m} মিনিট",
   "dur_m": "{m} মিনিট",
   "now": "এখন",
+  "queue_already_playing": "ইতিমধ্যে চলছে",
   "now_playing": "এখন চলছে",
   "sub_style_locked": "শৈলী লক করা",
   "sub_colour_white": "সাদা",

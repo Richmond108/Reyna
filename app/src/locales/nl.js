@@ -409,6 +409,7 @@
   "dur_hm": "{h} u {m} min",
   "dur_m": "{m} min",
   "now": "Nu",
+  "queue_already_playing": "Wordt al afgespeeld",
   "now_playing": "Nu aan het afspelen",
   "sub_style_locked": "stijl vergrendeld",
   "sub_colour_white": "Wit",

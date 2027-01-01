@@ -437,6 +437,7 @@
   "dur_hm": "{h} гадз {m} хв",
   "dur_m": "{m} хв",
   "now": "Зараз",
+  "queue_already_playing": "Ужо грае",
   "now_playing": "Зараз прайграе",
   "sub_style_locked": "стыль заблакіраваны",
   "sub_colour_white": "Белы",

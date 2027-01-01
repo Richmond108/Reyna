@@ -2925,14 +2925,18 @@
   function queueAppendItems(items, quiet) {
     const list = Array.isArray(items) ? items : [items];
     const wasEmpty = P.queue.length === 0;
+    const curPath = P.file && P.file.path ? P.file.path : '';
     let added = 0;
     let last = null;
+    let skippedCur = false;
     for (const item of list) {
       if (!item || !item.path) continue;
+      if (curPath && item.path === curPath) { skippedCur = true; continue; }
       P.queue.push(queueEntry(item));
       last = item;
       added++;
     }
+    if (skippedCur && !quiet) toast(esc(t('queue_already_playing')));
     if (!added) return 0;
     if (wasEmpty) queueCollapsed = true;
     ytStreamCacheClear();
@@ -4733,7 +4737,7 @@
       const clickedRemove = e.target.closest('[data-qremove]');
       if (clickedRemove) { e.preventDefault(); e.stopPropagation(); removeQueueItem(parseInt(clickedRemove.dataset.qremove, 10)); return; }
       const idx = parseInt(row.dataset.qi, 10);
-      if (!Number.isFinite(idx)) return;
+      if (!Number.isFinite(idx) || idx < 0) return;
       closeQueueItemMenu();
       playQueueIndex(idx);
     });
@@ -4745,7 +4749,7 @@
       if (e.pointerType !== 'mouse' && !e.target.closest('.grip')) return;
       if ((P.qSearch || '').trim()) return;
       const idx = parseInt(row.dataset.qi, 10);
-      if (!Number.isFinite(idx)) return;
+      if (!Number.isFinite(idx) || idx < 0) return;
       const rows = $$('#qList .qrow');
       const rects = rows.map((r) => {
         const b = r.getBoundingClientRect();
@@ -4813,7 +4817,7 @@
       if (!row) return;
       if (e.target.closest('[data-qremove]')) { e.preventDefault(); return; }
       const idx = parseInt(row.dataset.qi, 10);
-      if (!Number.isFinite(idx)) return;
+      if (!Number.isFinite(idx) || idx < 0) return;
       closeQueueItemMenu();
       P.dragSrc = idx; P.dropTarget = -1; P.dropAfter = false;
       qDragRow = row;
@@ -4825,7 +4829,7 @@
       const row = e.target.closest('.qrow');
       if (!row) return;
       const idx = parseInt(row.dataset.qi, 10);
-      if (!Number.isFinite(idx)) return;
+      if (!Number.isFinite(idx) || idx < 0) return;
       e.preventDefault();
       if (P.dragSrc === idx) return;
       const rect = row.getBoundingClientRect();
@@ -4843,7 +4847,7 @@
       const row = e.target.closest('.qrow');
       if (!row) return;
       const idx = parseInt(row.dataset.qi, 10);
-      if (!Number.isFinite(idx)) return;
+      if (!Number.isFinite(idx) || idx < 0) return;
       e.preventDefault();
       const from = P.dragSrc, to = idx, after = P.dropAfter;
       P.dragSrc = -1; P.dropTarget = -1; P.dropAfter = false;
@@ -4901,16 +4905,32 @@
       if (query && !stemOf(entry.name).toLowerCase().includes(query)) return;
       rows.push({ entry, i });
     });
-    if (!q.length) {
-      wrap.innerHTML = `<div class="q-empty">${esc(t('queue_empty'))}</div>`;
-    } else if (!rows.length) {
-      wrap.innerHTML = `<div class="q-empty">${esc(t('queue_no_match'))}</div>`;
+    const curItem = P.file && P.file.path && !q.some((e) => e && e.path === P.file.path) ? P.file : null;
+    const curRow = curItem && (!query || stemOf(curItem.name).toLowerCase().includes(query)) ? curItem : null;
+    if (!rows.length && !curRow) {
+      wrap.innerHTML = `<div class="q-empty">${esc(t(q.length ? 'queue_no_match' : 'queue_empty'))}</div>`;
     } else {
       const libByPath = new Map();
       for (const x of library) {
         if (x && x.path && !libByPath.has(x.path)) libByPath.set(x.path, x);
       }
-      wrap.innerHTML = rows.map(({ entry, i }) => {
+      let curHtml = '';
+      if (curRow) {
+        const ce = queueEntry(curRow);
+        const ci = libByPath.get(ce.path);
+        const cthumbItem = ci || ce;
+        const ckey = thumbKey(ce.path, cthumbItem);
+        const cthumb = cachedThumbFor(ce.path, ckey);
+        const cdur = P.duration || ce.duration || (ci && ci.duration) || 0;
+        curHtml = `<div class="qrow is-active is-virtual" role="option" aria-selected="true" aria-current="true" data-qi="-1" draggable="false"${lazyThumbAttr(cthumbItem)}>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="qthumb"><svg class="ic"><use href="#i-${ce.kind === 'audio' ? 'volume' : 'play'}"/></svg><img data-thumb-path="${escAttr(ce.path)}" data-thumb-key="${escAttr(ckey)}" alt="" ${cthumb ? `src="${cthumb}"` : 'style="display:none"'}></span>
+          <span class="qname"><span class="qtitle">${esc(stemOf(ce.name))}</span><span class="now">${esc(t('now'))}</span></span>
+          <span class="qside"><span class="qdur" data-dur-path="${escAttr(ce.path)}">${cdur ? fmtTime(cdur) : ''}</span></span>
+        </div>`;
+      }
+      wrap.innerHTML = curHtml + rows.map(({ entry, i }) => {
         const item = libByPath.get(entry.path);
         const thumbItem = item || entry;
         const key = thumbKey(entry.path, thumbItem);
@@ -4926,6 +4946,12 @@
         </div>`;
       }).join('');
       indexDurNodes(wrap);
+      if (curRow) {
+        const ce = queueEntry(curRow);
+        const ci = libByPath.get(ce.path);
+        const cdur = P.duration || ce.duration || (ci && ci.duration) || 0;
+        if (!cdur) requestProbe(ce.path);
+      }
       for (const e of q) {
         const item = libByPath.get(e.path);
         const dur = e.duration || (item && item.duration) || 0;
@@ -4973,9 +4999,11 @@
   function updateQueueSummary() {
     const sub = $('#qSub');
     if (!sub) return;
+    const cur = P.file && P.file.path && !P.queue.some((e) => e && e.path === P.file.path) ? P.file : null;
     let total = 0;
     for (const e of P.queue) total += e.duration || 0;
-    const n = P.queue.length;
+    if (cur) total += P.duration || cur.duration || 0;
+    const n = P.queue.length + (cur ? 1 : 0);
     const countTxt = n === 1 ? t('item', { n: 1 }) : t('items', { n });
     sub.textContent = n ? countTxt + (total ? ', ' + fmtDurationLong(total) : '') : '';
   }

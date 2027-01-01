@@ -409,6 +409,7 @@
   "dur_hm": "{h} ժ {m} ր",
   "dur_m": "{m} ր",
   "now": "Հիմա",
+  "queue_already_playing": "Արդեն նվագարկվում է",
   "now_playing": "Հիմա նվագարկվում է",
   "sub_style_locked": "ոճը կողպված է",
   "sub_colour_white": "Սպիտակ",

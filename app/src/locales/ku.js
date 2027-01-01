@@ -409,6 +409,7 @@
   "dur_hm": "{h} saet {m} xulek",
   "dur_m": "{m} xulek",
   "now": "Niha",
+  "queue_already_playing": "لە ئێستادا لێدەدرێت",
   "now_playing": "Niha tê lêdan",
   "sub_style_locked": "şêwe kilîtkirî ye",
   "sub_colour_white": "Spî",

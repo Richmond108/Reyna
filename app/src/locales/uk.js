@@ -415,6 +415,7 @@
   "dur_hm": "{h} год {m} хв",
   "dur_m": "{m} хв",
   "now": "Зараз",
+  "queue_already_playing": "Уже грає",
   "now_playing": "Зараз відтворюється",
   "sub_style_locked": "стиль заблоковано",
   "sub_colour_white": "Білий",

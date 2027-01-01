@@ -409,6 +409,7 @@
   "dur_hm": "{h} uair {m} nóim.",
   "dur_m": "{m} nóim.",
   "now": "Anois",
+  "queue_already_playing": "Á sheinm cheana",
   "now_playing": "Ag seinm anois",
   "sub_style_locked": "stíl faoi ghlas",
   "sub_colour_white": "Bán",

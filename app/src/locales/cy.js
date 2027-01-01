@@ -409,6 +409,7 @@
   "dur_hm": "{h} awr {m} mun",
   "dur_m": "{m} mun",
   "now": "Nawr",
+  "queue_already_playing": "Yn chwarae eisoes",
   "now_playing": "Nawr yn chwarae",
   "sub_style_locked": "arddull wedi'i gloi",
   "sub_colour_white": "Gwyn",

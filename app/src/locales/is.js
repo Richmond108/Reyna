@@ -409,6 +409,7 @@
   "dur_hm": "{h} klst. {m} mín.",
   "dur_m": "{m} mín.",
   "now": "Núna",
+  "queue_already_playing": "Spilast nú þegar",
   "now_playing": "Spilast núna",
   "sub_style_locked": "stíll læstur",
   "sub_colour_white": "Hvítt",

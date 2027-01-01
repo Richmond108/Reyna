@@ -430,6 +430,7 @@
   "dur_hm": "{h} ש׳ {m} דק׳",
   "dur_m": "{m} דק׳",
   "now": "עכשיו",
+  "queue_already_playing": "כבר בנגינה",
   "now_playing": "מתנגן כעת",
   "sub_style_locked": "הסגנון נעול",
   "sub_colour_white": "לבן",

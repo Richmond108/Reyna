@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Tagad",
+  "queue_already_playing": "Jau atskaņo",
   "now_playing": "Tagad atskaņo",
   "sub_style_locked": "stils bloķēts",
   "sub_colour_white": "Balta",

@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Nyt",
+  "queue_already_playing": "Toistetaan jo",
   "now_playing": "Nyt toistossa",
   "sub_style_locked": "tyyli lukittu",
   "sub_colour_white": "Valkoinen",

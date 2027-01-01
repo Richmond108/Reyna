@@ -409,6 +409,7 @@
   "dur_hm": "{h} sa {m} dk",
   "dur_m": "{m} dk",
   "now": "Şimdi",
+  "queue_already_playing": "Zaten oynatılıyor",
   "now_playing": "Şu an oynuyor",
   "sub_style_locked": "stil kilitli",
   "sub_colour_white": "Beyaz",

@@ -409,6 +409,7 @@
   "dur_hm": "{h} óra {m} perc",
   "dur_m": "{m} perc",
   "now": "Most",
+  "queue_already_playing": "Már lejátszás alatt",
   "now_playing": "Most szól",
   "sub_style_locked": "stílus zárolva",
   "sub_colour_white": "Fehér",

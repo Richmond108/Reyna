@@ -409,6 +409,7 @@
   "dur_hm": "{h} soat {m} daq",
   "dur_m": "{m} daq",
   "now": "Hozir",
+  "queue_already_playing": "Allaqachon ijro etilmoqda",
   "now_playing": "Hozir ijro etilmoqda",
   "sub_style_locked": "uslub qulflangan",
   "sub_colour_white": "Oq",

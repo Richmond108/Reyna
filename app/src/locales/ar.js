@@ -409,6 +409,7 @@
   "dur_hm": "{h} س {m} د",
   "dur_m": "{m} د",
   "now": "الآن",
+  "queue_already_playing": "قيد التشغيل بالفعل",
   "now_playing": "يُشغّل الآن",
   "sub_style_locked": "النمط مقفل",
   "sub_colour_white": "أبيض",

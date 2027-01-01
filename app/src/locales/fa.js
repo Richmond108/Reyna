@@ -409,6 +409,7 @@
   "dur_hm": "{h} ساعت {m} دقیقه",
   "dur_m": "{m} دقیقه",
   "now": "اکنون",
+  "queue_already_playing": "در حال پخش است",
   "now_playing": "در حال پخش",
   "sub_style_locked": "سبک قفل‌شده",
   "sub_colour_white": "سفید",

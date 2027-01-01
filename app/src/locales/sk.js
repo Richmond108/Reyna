@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Teraz",
+  "queue_already_playing": "Už sa prehráva",
   "now_playing": "Teraz sa prehráva",
   "sub_style_locked": "štýl uzamknutý",
   "sub_colour_white": "Biela",

@@ -409,6 +409,7 @@
   "dur_hm": "{h} ώ. {m} λεπ.",
   "dur_m": "{m} λεπ.",
   "now": "Τώρα",
+  "queue_already_playing": "Αναπαράγεται ήδη",
   "now_playing": "Παίζει τώρα",
   "sub_style_locked": "στυλ κλειδωμένο",
   "sub_colour_white": "Λευκό",

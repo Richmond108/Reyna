@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Acum",
+  "queue_already_playing": "Se redă deja",
   "now_playing": "Se redă acum",
   "sub_style_locked": "stil blocat",
   "sub_colour_white": "Alb",

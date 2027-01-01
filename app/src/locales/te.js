@@ -409,6 +409,7 @@
   "dur_hm": "{h} గం {m} నిమి",
   "dur_m": "{m} నిమి",
   "now": "ఇప్పుడు",
+  "queue_already_playing": "ఇప్పటికే ప్లే అవుతోంది",
   "now_playing": "ఇప్పుడు ప్లే అవుతోంది",
   "sub_style_locked": "శైలి లాక్ చేయబడింది",
   "sub_colour_white": "తెలుపు",

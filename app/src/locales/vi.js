@@ -409,6 +409,7 @@
   "dur_hm": "{h} giờ {m} phút",
   "dur_m": "{m} phút",
   "now": "Bây giờ",
+  "queue_already_playing": "Đang phát rồi",
   "now_playing": "Đang phát",
   "sub_style_locked": "kiểu đã khóa",
   "sub_colour_white": "Trắng",

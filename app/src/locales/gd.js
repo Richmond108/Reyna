@@ -437,6 +437,7 @@
   "dur_hm": "{h} uair {m} mion",
   "dur_m": "{m} mion",
   "now": "An-dràsta",
+  "queue_already_playing": "A' cluich mu thràth",
   "now_playing": "A' cluich an-dràsta",
   "sub_style_locked": "stoidhle glaiste",
   "sub_colour_white": "Geal",

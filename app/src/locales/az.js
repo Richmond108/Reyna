@@ -425,6 +425,7 @@
   "dur_hm": "{h} saat {m} dəq",
   "dur_m": "{m} dəq",
   "now": "İndi",
+  "queue_already_playing": "Artıq oxunur",
   "now_playing": "İndi oynanır",
   "sub_style_locked": "üslub kilidli",
   "sub_colour_white": "Ağ",

@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Agora",
+  "queue_already_playing": "Já está a reproduzir",
   "now_playing": "A reproduzir agora",
   "sub_style_locked": "estilo bloqueado",
   "sub_colour_white": "Branco",

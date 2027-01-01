@@ -409,6 +409,7 @@
   "dur_hm": "{h} 小时 {m} 分钟",
   "dur_m": "{m} 分钟",
   "now": "现在",
+  "queue_already_playing": "已经在播放",
   "now_playing": "正在播放",
   "sub_style_locked": "样式已锁定",
   "sub_colour_white": "白色",

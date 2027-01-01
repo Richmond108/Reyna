@@ -409,6 +409,7 @@
   "dur_hm": "{h} саат {m} мүн",
   "dur_m": "{m} мүн",
   "now": "Азыр",
+  "queue_already_playing": "Азыр ойнатылууда",
   "now_playing": "Азыр ойнотулуп жатат",
   "sub_style_locked": "стиль кулпуланган",
   "sub_colour_white": "Ак",

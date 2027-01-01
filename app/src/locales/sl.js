@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Zdaj",
+  "queue_already_playing": "Že se predvaja",
   "now_playing": "Zdaj se predvaja",
   "sub_style_locked": "slog zaklenjen",
   "sub_colour_white": "Bela",

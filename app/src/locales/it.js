@@ -409,6 +409,7 @@
   "dur_hm": "{h} h {m} min",
   "dur_m": "{m} min",
   "now": "Ora",
+  "queue_already_playing": "Già in riproduzione",
   "now_playing": "In riproduzione",
   "sub_style_locked": "stile bloccato",
   "sub_colour_white": "Bianco",

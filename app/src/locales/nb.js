@@ -409,6 +409,7 @@
   "dur_hm": "{h} t {m} min",
   "dur_m": "{m} min",
   "now": "Nå",
+  "queue_already_playing": "Spilles allerede",
   "now_playing": "Spilles nå",
   "sub_style_locked": "stil låst",
   "sub_colour_white": "Hvit",
