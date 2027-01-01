@@ -67,6 +67,7 @@
   "open_containing": "Fungua folda iliyomo",
   "loop": "Rudia",
   "add_subtitle": "Ongeza faili ya manukuu...",
+  "sub_added": "Manukuu yameongezwa",
   "off": "Imezimwa",
   "unknown": "Haijulikani",
   "resume_from": "Endelea kutoka {t}",

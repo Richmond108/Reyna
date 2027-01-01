@@ -63,6 +63,7 @@
   "open_containing": "Ouvrir le dossier contenant",
   "loop": "Boucle",
   "add_subtitle": "Ajouter un fichier de sous-titres...",
+  "sub_added": "Sous-titres ajoutés",
   "off": "Désactivé",
   "unknown": "Inconnu",
   "resume_from": "Reprendre à {t}",

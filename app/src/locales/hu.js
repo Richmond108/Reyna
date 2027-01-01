@@ -63,6 +63,7 @@
   "open_containing": "Tartalmazó mappa megnyitása",
   "loop": "Ismétlés",
   "add_subtitle": "Feliratfájl hozzáadása...",
+  "sub_added": "Feliratok hozzáadva",
   "off": "Ki",
   "unknown": "Ismeretlen",
   "resume_from": "Folytatás innen: {t}",

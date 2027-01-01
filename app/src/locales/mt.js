@@ -73,6 +73,7 @@
   "open_containing": "Iftaħ il-folder li fih",
   "loop": "Ċiklu",
   "add_subtitle": "Żid fajl tas-sottotitli...",
+  "sub_added": "Is-sottotitli ġew miżjuda",
   "off": "Mitfi",
   "unknown": "Mhux magħruf",
   "resume_from": "Kompli minn {t}",

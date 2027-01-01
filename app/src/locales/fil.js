@@ -63,6 +63,7 @@
   "open_containing": "Buksan ang folder ng file",
   "loop": "Loop",
   "add_subtitle": "Magdagdag ng subtitle file...",
+  "sub_added": "Naidagdag ang mga subtitle",
   "off": "Naka-off",
   "unknown": "Hindi alam",
   "resume_from": "Ituloy mula {t}",

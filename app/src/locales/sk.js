@@ -63,6 +63,7 @@
   "open_containing": "Otvoriť umiestnenie súboru",
   "loop": "Opakovanie",
   "add_subtitle": "Pridať súbor titulkov...",
+  "sub_added": "Titulky pridané",
   "off": "Vypnuté",
   "unknown": "Neznáme",
   "resume_from": "Pokračovať od {t}",

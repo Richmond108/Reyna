@@ -63,6 +63,7 @@
   "open_containing": "Öppna filplats",
   "loop": "Upprepa",
   "add_subtitle": "Lägg till undertextfil...",
+  "sub_added": "Undertexter tillagda",
   "off": "Av",
   "unknown": "Okänd",
   "resume_from": "Fortsätt från {t}",

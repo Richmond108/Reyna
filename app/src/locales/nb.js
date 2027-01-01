@@ -63,6 +63,7 @@
   "open_containing": "Åpne filplassering",
   "loop": "Gjentakelse",
   "add_subtitle": "Legg til undertekstfil...",
+  "sub_added": "Undertekster lagt til",
   "off": "Av",
   "unknown": "Ukjent",
   "resume_from": "Fortsett fra {t}",

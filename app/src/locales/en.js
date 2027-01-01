@@ -63,6 +63,7 @@
   "open_containing": "Open containing folder",
   "loop": "Loop",
   "add_subtitle": "Add subtitle file...",
+  "sub_added": "Subtitles added",
   "off": "Off",
   "unknown": "Unknown",
   "resume_from": "Continue from {t}",

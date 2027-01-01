@@ -63,6 +63,7 @@
   "open_containing": "Deschide folderul fișierului",
   "loop": "Repetare",
   "add_subtitle": "Adaugă fișier de subtitrare...",
+  "sub_added": "Subtitrări adăugate",
   "off": "Oprit",
   "unknown": "Necunoscut",
   "resume_from": "Continuă de la {t}",

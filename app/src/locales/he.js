@@ -69,6 +69,7 @@
   "open_containing": "פתח את התיקייה המכילה",
   "loop": "חזרה",
   "add_subtitle": "הוסף קובץ כתוביות...",
+  "sub_added": "כתוביות נוספו",
   "off": "כבוי",
   "unknown": "לא ידוע",
   "resume_from": "המשך מ־{t}",

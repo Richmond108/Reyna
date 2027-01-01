@@ -63,6 +63,7 @@
   "open_containing": "Åbn indeholdende mappe",
   "loop": "Gentagelse",
   "add_subtitle": "Tilføj undertekstfil...",
+  "sub_added": "Undertekster tilføjet",
   "off": "Fra",
   "unknown": "Ukendt",
   "resume_from": "Fortsæt fra {t}",

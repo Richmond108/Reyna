@@ -63,6 +63,7 @@
   "open_containing": "Ava sisaldav kaust",
   "loop": "Kordus",
   "add_subtitle": "Lisa subtiitrifail...",
+  "sub_added": "Subtiitrid lisatud",
   "off": "Väljas",
   "unknown": "Teadmata",
   "resume_from": "Jätka alates {t}",

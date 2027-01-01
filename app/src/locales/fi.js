@@ -63,6 +63,7 @@
   "open_containing": "Avaa sisältävä kansio",
   "loop": "Silmukka",
   "add_subtitle": "Lisää tekstitystiedosto...",
+  "sub_added": "Tekstitykset lisätty",
   "off": "Pois",
   "unknown": "Tuntematon",
   "resume_from": "Jatka kohdasta {t}",

@@ -63,6 +63,7 @@
   "open_containing": "Klasörde göster",
   "loop": "Döngü",
   "add_subtitle": "Altyazı dosyası ekle...",
+  "sub_added": "Altyazılar eklendi",
   "off": "Kapalı",
   "unknown": "Bilinmiyor",
   "resume_from": "{t} konumundan devam et",

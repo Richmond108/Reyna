@@ -63,6 +63,7 @@
   "open_containing": "Hap dosjen që e përmban",
   "loop": "Përsëritja",
   "add_subtitle": "Shto skedar titrash...",
+  "sub_added": "U shtuan titrat",
   "off": "Fikur",
   "unknown": "E panjohur",
   "resume_from": "Vazhdo nga {t}",

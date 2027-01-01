@@ -63,6 +63,7 @@
   "open_containing": "Otwórz folder zawierający",
   "loop": "Zapętlanie",
   "add_subtitle": "Dodaj plik napisów...",
+  "sub_added": "Dodano napisy",
   "off": "Wył.",
   "unknown": "Nieznane",
   "resume_from": "Kontynuuj od {t}",

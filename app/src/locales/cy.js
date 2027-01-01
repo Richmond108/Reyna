@@ -63,6 +63,7 @@
   "open_containing": "Agor y ffolder sy'n cynnwys",
   "loop": "Dolen",
   "add_subtitle": "Ychwanegu ffeil isdeitlau...",
+  "sub_added": "Ychwanegwyd isdeitlau",
   "off": "I ffwrdd",
   "unknown": "Anhysbys",
   "resume_from": "Parhau o {t}",

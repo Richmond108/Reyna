@@ -69,6 +69,7 @@
   "open_containing": "Faylın olduğu qovluğu aç",
   "loop": "Təkrar",
   "add_subtitle": "Altyazı faylı əlavə et...",
+  "sub_added": "Altyazılar əlavə edildi",
   "off": "Bağlı",
   "unknown": "Naməlum",
   "resume_from": "{t} vaxtından davam et",

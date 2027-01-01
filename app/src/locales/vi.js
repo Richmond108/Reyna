@@ -63,6 +63,7 @@
   "open_containing": "Mở thư mục chứa tệp",
   "loop": "Lặp",
   "add_subtitle": "Thêm tệp phụ đề...",
+  "sub_added": "Đã thêm phụ đề",
   "off": "Tắt",
   "unknown": "Không rõ",
   "resume_from": "Tiếp tục từ {t}",

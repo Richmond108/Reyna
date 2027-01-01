@@ -63,6 +63,7 @@
   "open_containing": "打开所在文件夹",
   "loop": "循环播放",
   "add_subtitle": "添加字幕文件...",
+  "sub_added": "已添加字幕",
   "off": "关闭",
   "unknown": "未知",
   "resume_from": "从 {t} 继续",

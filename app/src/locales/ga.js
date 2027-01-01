@@ -63,6 +63,7 @@
   "open_containing": "Oscail fillteán an chomhaid",
   "loop": "Lúb",
   "add_subtitle": "Cuir comhad fotheideal leis...",
+  "sub_added": "Cuireadh fotheidil leis",
   "off": "As",
   "unknown": "Anaithnid",
   "resume_from": "Lean ar aghaidh ó {t}",

@@ -63,6 +63,7 @@
   "open_containing": "Enthaltenden Ordner öffnen",
   "loop": "Schleife",
   "add_subtitle": "Untertiteldatei hinzufügen...",
+  "sub_added": "Untertitel hinzugefügt",
   "off": "Aus",
   "unknown": "Unbekannt",
   "resume_from": "Ab {t} fortsetzen",

@@ -63,6 +63,7 @@
   "open_containing": "Peldanka tê de veke",
   "loop": "Xelek",
   "add_subtitle": "Pele jêrnivîsê zêde bike...",
+  "sub_added": "ژێرنووس زیادکرا",
   "off": "Girtî",
   "unknown": "Nediyar",
   "resume_from": "Ji {t} bidomîne",

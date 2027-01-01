@@ -63,6 +63,7 @@
   "open_containing": "格納先フォルダーを開く",
   "loop": "リピート",
   "add_subtitle": "字幕ファイルを追加…",
+  "sub_added": "字幕を追加しました",
   "off": "オフ",
   "unknown": "不明",
   "resume_from": "{t} から続ける",

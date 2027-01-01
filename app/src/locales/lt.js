@@ -63,6 +63,7 @@
   "open_containing": "Atidaryti failo aplanką",
   "loop": "Kartojimas",
   "add_subtitle": "Pridėti subtitrų failą...",
+  "sub_added": "Subtitrai pridėti",
   "off": "Išjungta",
   "unknown": "Nežinoma",
   "resume_from": "Tęsti nuo {t}",

@@ -71,6 +71,7 @@
   "open_containing": "Fosgail am pasgan sa bheil e",
   "loop": "Lùb",
   "add_subtitle": "Cuir faidhle fo-thiotalan ris...",
+  "sub_added": "Chaidh fo-thiotalan a chur ris",
   "off": "Dheth",
   "unknown": "Neo-aithnichte",
   "resume_from": "Lean air bho {t}",

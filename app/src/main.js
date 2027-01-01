@@ -3191,6 +3191,7 @@
       await invoke('mpv_load', { file: item.path, start: startAt && startAt > 4 ? startAt : null, paused: pausedStart, quality, stream });
       if (!alive()) { cancel(); return; }
       if (yt) prefetchYtInfo(item.path);
+      if (yt && Array.isArray(P.ytSubs) && P.ytSubs.length) prefetchYtSubtitles(item.path, P.ytSubs);
       if (yt && keepYtSub && keepYtSub.path) {
         // An audio or quality switch reloads mpv, so bring the chosen YouTube subtitle back.
         P.ytSubPaths = [keepYtSub.path];
@@ -4342,7 +4343,7 @@
         </div>${(isImage || isAss) ? `<div class="sp-note">${esc(t(isImage ? 'sub_locked_image' : 'sub_locked_ass'))}</div>` : ''}</section>
         ${ytHtml}
       </div>
-      <footer class="sp-foot"><button class="sp-fbtn primary" data-act="cc-style">${esc(t('subs_customize'))}</button></footer>
+      <footer class="sp-foot"><button class="sp-fbtn primary" data-act="cc-style"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>${esc(t('subs_customize'))}</span></button></footer>
     </div>`;
     const menu = $('#ccMenu');
     menu.classList.add('cc-compact');
@@ -4350,12 +4351,25 @@
     initSegIndicators(menu);
   }
     function renderTracksPop() {
+    const ytSubs = mediaIsYouTube(P.file) && Array.isArray(P.ytSubs) ? P.ytSubs : [];
+    const subList = P.tracks.filter((tr) => tr.type === 'sub' && !(ytSubs.length && isYtSubTrack(tr)));
     const audioList = P.tracks.filter((tr) => tr.type === 'audio');
     const videoList = P.tracks.filter((tr) => tr.type === 'video');
     const fname = P.file ? P.file.name : '';
+    const subOff = !ccOn();
     const selAudioId = P.aid !== null && P.aid !== undefined ? P.aid : ((audioList.find((tr) => tr.selected) || {}).id ?? null);
     const selVideoId = P.vid !== null && P.vid !== undefined ? P.vid : ((videoList.find((tr) => tr.selected) || {}).id ?? null);
     const row = (kind, id, primary, secondary, on) => `<button class="trow${on ? ' sel' : ''}" type="button" role="radio" aria-checked="${on ? 'true' : 'false'}" data-act="track" data-kind="${kind}" data-id="${id}"><div class="tx"><div class="p">${esc(primary)}</div><div class="s">${esc(secondary)}</div></div><span class="ck" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></button>`;
+    const ytSubRows = ytSubs.map((sub) => {
+      const key = (sub.auto ? 'a:' : 'm:') + sub.lang;
+      const on = ccOn() && P.ytSubActive === key;
+      const busy = P.ytSubPending === key;
+      const meta = [sub.auto ? t('sub_auto_badge') : '', busy ? '\u2026' : ''].filter(Boolean).join(' ');
+      return `<button class="trow${on ? ' sel' : ''}" type="button" role="radio" aria-checked="${on ? 'true' : 'false'}" data-act="yt-sub" data-lang="${escAttr(sub.lang)}" data-auto="${sub.auto ? '1' : '0'}"${busy ? ' disabled' : ''}><div class="tx"><div class="p">${esc(ytSubLabel(sub))}</div><div class="s">${esc(meta)}</div></div><span class="ck" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></button>`;
+    });
+    const subRows = [row('sub', 'no', t('off'), t('subtitles_hidden'), subOff)]
+      .concat(subList.map((tr, i) => row('sub', tr.id, trackName('sub', tr, i), trackMeta('sub', tr), ccOn() && (P.sid === tr.id || (!P.sid && tr.selected)))))
+      .concat(ytSubRows);
     const ytAudio = mediaIsYouTube(P.file) && Array.isArray(P.ytAudioTracks) ? P.ytAudioTracks : [];
     const ytAudioRows = ytAudio.map((tr) => {
       const on = tr.lang === P.ytAudioLang;
@@ -4374,6 +4388,12 @@
         <button class="bare-btn" type="button" data-act="tracks-close" aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button>
       </div>
       <div class="cols">
+        <section class="col" role="radiogroup" aria-label="${escAttr(t('aria_sub_tracks'))}">
+          <div class="col-head"><span class="lbl">${esc(t('tracks_sub'))}</span><span class="tcount">${subRows.length}</span></div>
+          <div class="rows">${subRows.join('')}</div>
+          <button class="loadbtn" type="button" data-act="cc-add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>${esc(t('load_subtitle'))}</span></button>
+          <button class="loadbtn sub-style-btn" type="button" data-act="tracks-style"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>${esc(t('subs_customize'))}</span></button>
+        </section>
         <section class="col" role="radiogroup" aria-label="${escAttr(t('aria_audio_tracks'))}">
           <div class="col-head"><span class="lbl">${esc(t('tracks_audio'))}</span><span class="tcount">${ytAudioRows.length || audioList.length}</span></div>
           <div class="rows">${audioRows.join('')}</div>
@@ -4549,7 +4569,7 @@
       const files = await invoke('dialog_open_subtitle');
       if (files && files.length) {
         await invoke('mpv_add_subtitle', { path: files[0], title: null, lang: null });
-        osd(t('add_subtitle'));
+        osd(t('sub_added'));
         setTimeout(refreshTracks, 450);
       }
     } catch (e) { toast(esc(String(e))); }
@@ -4562,7 +4582,8 @@
     if (!$('#ccMenu').hidden) renderCCMenu();
     if (!$('#tracksPop').hidden) renderTracksPop();
     try {
-      const path = await invoke('ytdl_subtitle_fetch', { url: P.file.path, lang, auto: !!auto });
+      const subUrl = P.file.path;
+      const path = await fetchYtSubtitleFile(subUrl, lang, !!auto);
       if (!P.file || !mediaIsYouTube(P.file)) return;
       const meta = (P.ytSubs || []).find((sub) => sub.lang === lang && !!sub.auto === !!auto) || {};
       const title = langLabel(lang) || meta.name || lang;
@@ -4578,7 +4599,7 @@
         setTrack('sub', existing.id);
       } else {
         await invoke('mpv_add_subtitle', { path, title, lang });
-        osd(t('add_subtitle'));
+        osd(t('sub_added'));
       }
       setTimeout(refreshTracks, 450);
       setTimeout(refreshTracks, 900);
@@ -7662,6 +7683,34 @@
   }
   function getYtQualities(url) {
     return getYtInfo(url).then((info) => info.heights);
+  }
+  const ytSubFetchMap = new Map();
+  function fetchYtSubtitleFile(url, lang, auto) {
+    const key = String(url) + '|' + String(lang) + '|' + (auto ? '1' : '0');
+    const hit = ytSubFetchMap.get(key);
+    if (hit) return hit;
+    const p = invoke('ytdl_subtitle_fetch', { url, lang, auto: !!auto })
+      .finally(() => { if (ytSubFetchMap.get(key) === p) ytSubFetchMap.delete(key); });
+    ytSubFetchMap.set(key, p);
+    if (ytSubFetchMap.size > 48) {
+      const first = ytSubFetchMap.keys().next().value;
+      if (first !== undefined && first !== key) ytSubFetchMap.delete(first);
+    }
+    return p;
+  }
+  function prefetchYtSubtitles(url, subs) {
+    if (!Array.isArray(subs) || !subs.length) return;
+    const list = subs.slice(0, 8);
+    let i = 0;
+    const next = () => {
+      if (i >= list.length) return;
+      if (!P.file || P.file.path !== url || !mediaIsYouTube(P.file)) return;
+      const sub = list[i++];
+      fetchYtSubtitleFile(url, sub.lang, !!sub.auto).catch(() => {}).finally(() => {
+        if (i < list.length) setTimeout(next, 120);
+      });
+    };
+    setTimeout(next, 500);
   }
   function prefetchYtInfo(url) {
     if (!isYouTubeUrl(url)) return null;

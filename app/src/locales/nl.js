@@ -63,6 +63,7 @@
   "open_containing": "Bevattende map openen",
   "loop": "Herhalen",
   "add_subtitle": "Ondertitelbestand toevoegen...",
+  "sub_added": "Ondertitels toegevoegd",
   "off": "Uit",
   "unknown": "Onbekend",
   "resume_from": "Verder vanaf {t}",

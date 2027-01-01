@@ -63,6 +63,7 @@
   "open_containing": "Jildini ochish",
   "loop": "Takrorlash",
   "add_subtitle": "Subtitr fayli qo‘shish...",
+  "sub_added": "Subtitrlar qo'shildi",
   "off": "O‘chiq",
   "unknown": "Noma’lum",
   "resume_from": "{t} dan davom ettirish",

@@ -63,6 +63,7 @@
   "open_containing": "Buka folder yang mengandungi",
   "loop": "Gelung",
   "add_subtitle": "Tambah fail sari kata...",
+  "sub_added": "Sari kata ditambah",
   "off": "Mati",
   "unknown": "Tidak diketahui",
   "resume_from": "Sambung dari {t}",

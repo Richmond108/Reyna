@@ -63,6 +63,7 @@
   "open_containing": "Abrir pasta do arquivo",
   "loop": "Repetir",
   "add_subtitle": "Adicionar arquivo de legenda...",
+  "sub_added": "Legendas adicionadas",
   "off": "Desligado",
   "unknown": "Desconhecido",
   "resume_from": "Continuar de {t}",

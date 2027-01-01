@@ -63,6 +63,7 @@
   "open_containing": "Faylnıñ cilbentini aç",
   "loop": "Tekrar",
   "add_subtitle": "Subtitr faylı qoş...",
+  "sub_added": "Subtipler qoşuldı",
   "off": "Qapalı",
   "unknown": "Bilinmegen",
   "resume_from": "{t} vaqtından devam et",

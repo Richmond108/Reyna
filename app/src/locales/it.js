@@ -63,6 +63,7 @@
   "open_containing": "Apri cartella del file",
   "loop": "Ripetizione",
   "add_subtitle": "Aggiungi file sottotitoli...",
+  "sub_added": "Sottotitoli aggiunti",
   "off": "Disattivato",
   "unknown": "Sconosciuto",
   "resume_from": "Continua da {t}",

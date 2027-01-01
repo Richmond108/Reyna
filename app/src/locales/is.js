@@ -63,6 +63,7 @@
   "open_containing": "Opna möppuna sem inniheldur",
   "loop": "Lykkja",
   "add_subtitle": "Bæta við textaskrá...",
+  "sub_added": "Skjátextar bætt við",
   "off": "Af",
   "unknown": "Óþekkt",
   "resume_from": "Halda áfram frá {t}",

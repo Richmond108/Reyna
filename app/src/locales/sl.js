@@ -63,6 +63,7 @@
   "open_containing": "Odpri mapo z datoteko",
   "loop": "Ponavljanje",
   "add_subtitle": "Dodaj datoteko s podnapisi...",
+  "sub_added": "Podnapisi dodani",
   "off": "Izklopljeno",
   "unknown": "Neznano",
   "resume_from": "Nadaljuj od {t}",

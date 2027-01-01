@@ -63,6 +63,7 @@
   "open_containing": "Buka folder lokasi",
   "loop": "Loop",
   "add_subtitle": "Tambah file subtitle...",
+  "sub_added": "Subtitle ditambahkan",
   "off": "Mati",
   "unknown": "Tidak diketahui",
   "resume_from": "Lanjutkan dari {t}",

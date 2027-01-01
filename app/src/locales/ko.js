@@ -63,6 +63,7 @@
   "open_containing": "파일 위치 열기",
   "loop": "반복",
   "add_subtitle": "자막 파일 추가...",
+  "sub_added": "자막이 추가되었습니다",
   "off": "끔",
   "unknown": "알 수 없음",
   "resume_from": "{t}부터 이어 보기",

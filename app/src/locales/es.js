@@ -63,6 +63,7 @@
   "open_containing": "Abrir carpeta contenedora",
   "loop": "Repetir",
   "add_subtitle": "Añadir archivo de subtítulos...",
+  "sub_added": "Subtítulos añadidos",
   "off": "Desactivado",
   "unknown": "Desconocido",
   "resume_from": "Continuar desde {t}",

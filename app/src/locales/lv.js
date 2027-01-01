@@ -63,6 +63,7 @@
   "open_containing": "Atvērt mapi ar failu",
   "loop": "Atkārtošana",
   "add_subtitle": "Pievienot subtitru failu...",
+  "sub_added": "Subtitri pievienoti",
   "off": "Izslēgts",
   "unknown": "Nezināms",
   "resume_from": "Turpināt no {t}",

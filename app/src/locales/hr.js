@@ -63,6 +63,7 @@
   "open_containing": "Otvori mapu datoteke",
   "loop": "Ponavljanje",
   "add_subtitle": "Dodaj datoteku titlova...",
+  "sub_added": "Dodani titlovi",
   "off": "Isključeno",
   "unknown": "Nepoznato",
   "resume_from": "Nastavi od {t}",
