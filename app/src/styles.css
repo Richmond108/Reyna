@@ -6407,3 +6407,6 @@ html[dir="rtl"] .yt-sticky { margin: 0 -28px 0 -48px; padding: 10px 28px 12px 48
 .qrow.is-virtual .grip { visibility: hidden; pointer-events: none; }
 
 .yt-view.is-hero-anim #ytMeta, .yt-view.is-hero-anim #ytStatus, .yt-view.is-hero-anim #ytResults { visibility: hidden; }
+
+/* Mini player: hide every interface layer while the window is still resizing into mini size. */
+.player.mini-switching .mini-ui { opacity: 0 !important; visibility: hidden !important; transition: none !important; animation: none !important; }

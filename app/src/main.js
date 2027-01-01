@@ -3329,10 +3329,9 @@
     customWindowSize = false;
     winMode = 'mini';
     const pv = $('#playerView');
+    clearTimeout(miniAnimTimer); miniAnimTimer = 0;
     pv.classList.remove('ui-idle', 'mini-entering', 'mini-restoring');
-    pv.classList.add('mini-mode', 'mini-entering');
-    clearTimeout(miniAnimTimer);
-    miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-entering'); miniAnimTimer = 0; updateMiniIdleGeometry(); }, 260);
+    pv.classList.add('mini-mode', 'mini-switching');
     const mini = $('#miniUi');
     if (mini) mini.hidden = false;
     closePopovers();
@@ -3340,10 +3339,19 @@
     renderMiniUi();
     miniAspectApplied = 0;
     miniUiGuardUntil = performance.now() + 520;
-    clearTimeout(miniIdleCheckTimer);
-    miniIdleCheckTimer = setTimeout(() => { if (winMode === 'mini' && !miniPointerInside) idleMiniUi(); }, 540);
+    miniPointerInside = false;
     await applyMiniAspect(true);
     await syncMainTopmost();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    updateMiniIdleGeometry();
+    // Keep the interface out of sight until the window has its mini size, then
+    // start in the idle bar state so nothing flashes while the layout settles.
+    if (mini && !miniPointerInside) mini.classList.add('mini-idle');
+    pv.classList.remove('mini-switching');
+    pv.classList.add('mini-entering');
+    miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-entering'); miniAnimTimer = 0; updateMiniIdleGeometry(); }, 260);
+    clearTimeout(miniIdleCheckTimer);
+    miniIdleCheckTimer = setTimeout(() => { if (winMode === 'mini' && !miniPointerInside) idleMiniUi(); }, 540);
     requestAnimationFrame(updateMiniIdleGeometry);
   }
   async function restoreWindowMode(fromEvent) {
