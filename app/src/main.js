@@ -4305,11 +4305,7 @@
   }
   function renderCCMenu() {
     const ytActive = mediaIsYouTube(P.file) && P.ytSubActive ? P.ytSubActive : '';
-    const isYtLoaded = (tr) => {
-      if (!tr || !tr.external) return false;
-      if (Array.isArray(P.ytSubPaths) && P.ytSubPaths.length && P.ytSubPaths.includes(tr.externalFilename)) return true;
-      return !!(P.ytSubLang && tr.lang === P.ytSubLang && P.ytSubTitle && tr.title === P.ytSubTitle);
-    };
+    const isYtLoaded = isYtSubTrack;
     const subs = P.tracks.filter((tr) => tr.type === 'sub' && !isYtLoaded(tr));
     const selSub = P.tracks.find((tr) => tr.type === 'sub' && (P.sid === tr.id || (!P.sid && tr.selected)));
     const activeSub = ccOn() ? selSub : null;
@@ -4332,7 +4328,7 @@
       const key = (sub.auto ? 'a:' : 'm:') + sub.lang;
       const on = ccOn() && ytActive === key;
       const busy = P.ytSubPending === key;
-      const nm = sub.lang.includes('-') ? (sub.name || sub.lang) : (langLabel(sub.lang) || sub.name || sub.lang);
+      const nm = ytSubLabel(sub);
       const meta = [sub.auto ? t('sub_auto_badge') : '', busy ? '…' : ''].filter(Boolean).join(' ');
       return `<button class="sp-track ${on ? 'is-sel' : ''}" data-act="cc-yt" data-lang="${escAttr(sub.lang)}" data-auto="${sub.auto ? '1' : '0'}"${busy ? ' disabled' : ''}><span class="sp-radio"></span><span class="sp-tname">${esc(nm)}</span><span class="sp-tmeta">${esc(meta)}</span></button>`;
     }).join('')}</div></section>` : '';
@@ -4354,25 +4350,12 @@
     initSegIndicators(menu);
   }
     function renderTracksPop() {
-    const ytSubs = mediaIsYouTube(P.file) && Array.isArray(P.ytSubs) ? P.ytSubs : [];
-    const subList = P.tracks.filter((tr) => tr.type === 'sub' && !(ytSubs.length && isYtSubTrack(tr)));
     const audioList = P.tracks.filter((tr) => tr.type === 'audio');
     const videoList = P.tracks.filter((tr) => tr.type === 'video');
     const fname = P.file ? P.file.name : '';
-    const subOff = !ccOn();
     const selAudioId = P.aid !== null && P.aid !== undefined ? P.aid : ((audioList.find((tr) => tr.selected) || {}).id ?? null);
     const selVideoId = P.vid !== null && P.vid !== undefined ? P.vid : ((videoList.find((tr) => tr.selected) || {}).id ?? null);
     const row = (kind, id, primary, secondary, on) => `<button class="trow${on ? ' sel' : ''}" type="button" role="radio" aria-checked="${on ? 'true' : 'false'}" data-act="track" data-kind="${kind}" data-id="${id}"><div class="tx"><div class="p">${esc(primary)}</div><div class="s">${esc(secondary)}</div></div><span class="ck" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></button>`;
-    const ytSubRows = ytSubs.map((sub) => {
-      const key = (sub.auto ? 'a:' : 'm:') + sub.lang;
-      const on = ccOn() && P.ytSubActive === key;
-      const busy = P.ytSubPending === key;
-      const meta = [sub.auto ? t('sub_auto_badge') : '', busy ? '…' : ''].filter(Boolean).join(' ');
-      return `<button class="trow${on ? ' sel' : ''}" type="button" role="radio" aria-checked="${on ? 'true' : 'false'}" data-act="yt-sub" data-lang="${escAttr(sub.lang)}" data-auto="${sub.auto ? '1' : '0'}"${busy ? ' disabled' : ''}><div class="tx"><div class="p">${esc(ytSubLabel(sub))}</div><div class="s">${esc(meta)}</div></div><span class="ck" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></button>`;
-    });
-    const subRows = [row('sub', 'no', t('off'), t('subtitles_hidden'), subOff)]
-      .concat(subList.map((tr, i) => row('sub', tr.id, trackName('sub', tr, i), trackMeta('sub', tr), ccOn() && (P.sid === tr.id || (!P.sid && tr.selected)))))
-      .concat(ytSubRows);
     const ytAudio = mediaIsYouTube(P.file) && Array.isArray(P.ytAudioTracks) ? P.ytAudioTracks : [];
     const ytAudioRows = ytAudio.map((tr) => {
       const on = tr.lang === P.ytAudioLang;
@@ -4391,12 +4374,6 @@
         <button class="bare-btn" type="button" data-act="tracks-close" aria-label="${escAttr(t('close'))}"><svg class="ic"><use href="#i-close"/></svg></button>
       </div>
       <div class="cols">
-        <section class="col" role="radiogroup" aria-label="${escAttr(t('aria_sub_tracks'))}">
-          <div class="col-head"><span class="lbl">${esc(t('tracks_sub'))}</span><span class="tcount">${subRows.length}</span></div>
-          <div class="rows">${subRows.join('')}</div>
-          <button class="loadbtn" type="button" data-act="cc-add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>${esc(t('load_subtitle'))}</span></button>
-          <button class="loadbtn sub-style-btn" type="button" data-act="tracks-style"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>${esc(t('subs_customize'))}</span></button>
-        </section>
         <section class="col" role="radiogroup" aria-label="${escAttr(t('aria_audio_tracks'))}">
           <div class="col-head"><span class="lbl">${esc(t('tracks_audio'))}</span><span class="tcount">${ytAudioRows.length || audioList.length}</span></div>
           <div class="rows">${audioRows.join('')}</div>
