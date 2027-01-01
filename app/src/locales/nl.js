@@ -669,5 +669,9 @@
   "job_err_download_msg": "De video kon niet worden gedownload. Controleer je verbinding en probeer het opnieuw.",
   "job_details": "Technische details tonen",
   "job_retry": "Opnieuw proberen",
-  "job_copy": "Kopiëren"
+  "job_copy": "Kopiëren",
+  "yt_chan_loading": "Laden…",
+  "yt_chan_error": "Kan het kanaal niet openen.",
+  "yt_chan_empty": "Hier is nog niets.",
+  "yt_chan_end": "Geen video's meer"
 };

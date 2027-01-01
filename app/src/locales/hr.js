@@ -674,5 +674,9 @@
   "job_err_download_msg": "Video nije moguće preuzeti. Provjerite vezu i pokušajte ponovno.",
   "job_details": "Prikaži tehničke pojedinosti",
   "job_retry": "Pokušaj ponovno",
-  "job_copy": "Kopiraj"
+  "job_copy": "Kopiraj",
+  "yt_chan_loading": "Učitavanje…",
+  "yt_chan_error": "Nije moguće otvoriti kanal.",
+  "yt_chan_empty": "Ovdje još nema ničega.",
+  "yt_chan_end": "Nema više videozapisa"
 };

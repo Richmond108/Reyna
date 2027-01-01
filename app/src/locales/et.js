@@ -667,5 +667,9 @@
   "job_err_download_msg": "Videot ei õnnestunud alla laadida. Kontrolli ühendust ja proovi uuesti.",
   "job_details": "Kuva tehnilised üksikasjad",
   "job_retry": "Proovi uuesti",
-  "job_copy": "Kopeeri"
+  "job_copy": "Kopeeri",
+  "yt_chan_loading": "Laadimine…",
+  "yt_chan_error": "Kanali avamine ebaõnnestus.",
+  "yt_chan_empty": "Siin pole veel midagi.",
+  "yt_chan_end": "Rohkem videoid ei ole"
 };

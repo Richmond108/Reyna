@@ -667,5 +667,9 @@
   "job_err_download_msg": "Videon kunde inte laddas ner. Kontrollera anslutningen och försök igen.",
   "job_details": "Visa tekniska detaljer",
   "job_retry": "Försök igen",
-  "job_copy": "Kopiera"
+  "job_copy": "Kopiera",
+  "yt_chan_loading": "Läser in…",
+  "yt_chan_error": "Kunde inte öppna kanalen.",
+  "yt_chan_empty": "Här finns inget än.",
+  "yt_chan_end": "Inga fler videor"
 };

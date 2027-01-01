@@ -695,5 +695,9 @@
   "job_err_download_msg": "Methu lawrlwytho'r fideo. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
   "job_details": "Dangos manylion technegol",
   "job_retry": "Rhoi cynnig arall arni",
-  "job_copy": "Copïo"
+  "job_copy": "Copïo",
+  "yt_chan_loading": "Llwytho…",
+  "yt_chan_error": "Nid oedd yn bosibl agor y sianel.",
+  "yt_chan_empty": "Dim byd yma eto.",
+  "yt_chan_end": "Dim mwy o fideos"
 };

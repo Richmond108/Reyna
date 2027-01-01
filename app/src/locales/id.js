@@ -660,5 +660,9 @@
   "job_err_download_msg": "Video tidak dapat diunduh. Periksa koneksi Anda dan coba lagi.",
   "job_details": "Tampilkan detail teknis",
   "job_retry": "Coba lagi",
-  "job_copy": "Salin"
+  "job_copy": "Salin",
+  "yt_chan_loading": "Memuat…",
+  "yt_chan_error": "Tidak dapat membuka saluran.",
+  "yt_chan_empty": "Belum ada apa-apa di sini.",
+  "yt_chan_end": "Tidak ada video lain"
 };

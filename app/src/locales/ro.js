@@ -674,5 +674,9 @@
   "job_err_download_msg": "Videoclipul nu a putut fi descărcat. Verifică conexiunea și încearcă din nou.",
   "job_details": "Afișează detaliile tehnice",
   "job_retry": "Reîncearcă",
-  "job_copy": "Copiază"
+  "job_copy": "Copiază",
+  "yt_chan_loading": "Se încarcă…",
+  "yt_chan_error": "Nu s-a putut deschide canalul.",
+  "yt_chan_empty": "Încă nu e nimic aici.",
+  "yt_chan_end": "Nu mai sunt videoclipuri"
 };

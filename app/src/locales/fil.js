@@ -667,5 +667,9 @@
   "job_err_download_msg": "Hindi ma-download ang video. Suriin ang koneksyon at subukan muli.",
   "job_details": "Ipakita ang teknikal na detalye",
   "job_retry": "Subukan muli",
-  "job_copy": "Kopyahin"
+  "job_copy": "Kopyahin",
+  "yt_chan_loading": "Naglo-load…",
+  "yt_chan_error": "Hindi mabuksan ang channel.",
+  "yt_chan_empty": "Wala pang laman dito.",
+  "yt_chan_end": "Wala nang iba pang video"
 };

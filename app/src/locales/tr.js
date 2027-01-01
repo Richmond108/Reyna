@@ -667,5 +667,9 @@
   "job_err_download_msg": "Video indirilemedi. Bağlantınızı kontrol edin ve yeniden deneyin.",
   "job_details": "Teknik ayrıntıları göster",
   "job_retry": "Yeniden dene",
-  "job_copy": "Kopyala"
+  "job_copy": "Kopyala",
+  "yt_chan_loading": "Yükleniyor…",
+  "yt_chan_error": "Kanal açılamadı.",
+  "yt_chan_empty": "Burada henüz bir şey yok.",
+  "yt_chan_end": "Başka video yok"
 };

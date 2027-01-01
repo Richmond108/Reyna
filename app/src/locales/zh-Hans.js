@@ -663,5 +663,9 @@
   "job_err_download_msg": "无法下载视频。请检查网络连接并重试。",
   "job_details": "显示技术详情",
   "job_retry": "重试",
-  "job_copy": "复制"
+  "job_copy": "复制",
+  "yt_chan_loading": "正在加载…",
+  "yt_chan_error": "无法打开频道。",
+  "yt_chan_empty": "这里还没有内容。",
+  "yt_chan_end": "没有更多视频"
 };

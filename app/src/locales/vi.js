@@ -661,5 +661,9 @@
   "job_err_download_msg": "Không thể tải xuống video. Hãy kiểm tra kết nối và thử lại.",
   "job_details": "Hiện chi tiết kỹ thuật",
   "job_retry": "Thử lại",
-  "job_copy": "Sao chép"
+  "job_copy": "Sao chép",
+  "yt_chan_loading": "Đang tải…",
+  "yt_chan_error": "Không thể mở kênh.",
+  "yt_chan_empty": "Chưa có gì ở đây.",
+  "yt_chan_end": "Không còn video nào nữa"
 };

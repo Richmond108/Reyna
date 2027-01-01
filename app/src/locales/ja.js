@@ -661,5 +661,9 @@
   "job_err_download_msg": "動画をダウンロードできませんでした。接続を確認してもう一度試してください。",
   "job_details": "技術情報を表示",
   "job_retry": "もう一度試す",
-  "job_copy": "コピー"
+  "job_copy": "コピー",
+  "yt_chan_loading": "読み込み中…",
+  "yt_chan_error": "チャンネルを開けませんでした。",
+  "yt_chan_empty": "ここにはまだ何もありません。",
+  "yt_chan_end": "これ以上の動画はありません"
 };

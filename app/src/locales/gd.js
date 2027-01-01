@@ -681,5 +681,9 @@
   "job_err_download_msg": "Cha b' urrainn dhuinn a' bhidio a luchdachadh sìos. Thoir sùil air a' cheangal agad agus feuch a-rithist.",
   "job_details": "Seall am mion-fhiosrachadh teicnigeach",
   "job_retry": "Feuch a-rithist",
-  "job_copy": "Dèan lethbhreac"
+  "job_copy": "Dèan lethbhreac",
+  "yt_chan_loading": "A' luchdadh…",
+  "yt_chan_error": "Cha b' urrainn dhan t-sianal fhosgladh.",
+  "yt_chan_empty": "Chan eil dad an seo fhathast.",
+  "yt_chan_end": "Chan eil tuilleadh bhidiothan ann"
 };

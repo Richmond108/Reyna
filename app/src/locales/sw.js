@@ -667,5 +667,9 @@
   "job_err_download_msg": "Video imeshindwa kupakuliwa. Angalia muunganisho wako na ujaribu tena.",
   "job_details": "Onyesha maelezo ya kiufundi",
   "job_retry": "Jaribu tena",
-  "job_copy": "Nakili"
+  "job_copy": "Nakili",
+  "yt_chan_loading": "Inapakia…",
+  "yt_chan_error": "Imeshindwa kufungua kituo.",
+  "yt_chan_empty": "Bado hakuna kitu hapa.",
+  "yt_chan_end": "Hakuna video zaidi"
 };

@@ -674,5 +674,9 @@
   "job_err_download_msg": "Não foi possível transferir o vídeo. Verifique a sua ligação e tente novamente.",
   "job_details": "Mostrar detalhes técnicos",
   "job_retry": "Tentar novamente",
-  "job_copy": "Copiar"
+  "job_copy": "Copiar",
+  "yt_chan_loading": "A carregar…",
+  "yt_chan_error": "Não foi possível abrir o canal.",
+  "yt_chan_empty": "Ainda aqui não há nada.",
+  "yt_chan_end": "Não há mais vídeos"
 };

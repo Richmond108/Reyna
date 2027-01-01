@@ -667,5 +667,9 @@
   "job_err_download_msg": "Videon lataaminen epäonnistui. Tarkista yhteys ja yritä uudelleen.",
   "job_details": "Näytä tekniset tiedot",
   "job_retry": "Yritä uudelleen",
-  "job_copy": "Kopioi"
+  "job_copy": "Kopioi",
+  "yt_chan_loading": "Ladataan…",
+  "yt_chan_error": "Kanavaa ei voitu avata.",
+  "yt_chan_empty": "Täällä ei ole vielä mitään.",
+  "yt_chan_end": "Ei enempää videoita"
 };

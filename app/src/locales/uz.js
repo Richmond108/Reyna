@@ -669,5 +669,9 @@
   "job_err_download_msg": "Videoni yuklab bo‘lmadi. Ulanishni tekshirib, yana urinib ko‘ring.",
   "job_details": "Texnik tafsilotlarni ko‘rsatish",
   "job_retry": "Yana urinish",
-  "job_copy": "Nusxalash"
+  "job_copy": "Nusxalash",
+  "yt_chan_loading": "Yuklanmoqda…",
+  "yt_chan_error": "Kanalni ochib boʻlmadi.",
+  "yt_chan_empty": "Bu yerda hozircha hech narsa yoʻq.",
+  "yt_chan_end": "Boshqa videolar yoʻq"
 };

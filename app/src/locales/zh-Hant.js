@@ -663,5 +663,9 @@
   "job_err_download_msg": "無法下載影片。請檢查網路連線並重試。",
   "job_details": "顯示技術詳細資料",
   "job_retry": "重試",
-  "job_copy": "複製"
+  "job_copy": "複製",
+  "yt_chan_loading": "正在載入…",
+  "yt_chan_error": "無法開啟頻道。",
+  "yt_chan_empty": "這裡還沒有內容。",
+  "yt_chan_end": "沒有更多影片"
 };

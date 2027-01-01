@@ -669,5 +669,9 @@
   "job_err_download_msg": "Videoen kunne ikke lastes ned. Sjekk tilkoblingen og prøv igjen.",
   "job_details": "Vis tekniske detaljer",
   "job_retry": "Prøv igjen",
-  "job_copy": "Kopier"
+  "job_copy": "Kopier",
+  "yt_chan_loading": "Laster inn…",
+  "yt_chan_error": "Kunne ikke åpne kanalen.",
+  "yt_chan_empty": "Her er det ingenting ennå.",
+  "yt_chan_end": "Ikke flere videoer"
 };

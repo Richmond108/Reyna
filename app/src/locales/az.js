@@ -669,5 +669,9 @@
   "job_err_download_msg": "Videonu yükləmək mümkün olmadı. Bağlantını yoxla və yenidən cəhd et.",
   "job_details": "Texniki detalları göstər",
   "job_retry": "Yenidən cəhd et",
-  "job_copy": "Kopyala"
+  "job_copy": "Kopyala",
+  "yt_chan_loading": "Yüklənir…",
+  "yt_chan_error": "Kanalı açmaq mümkün olmadı.",
+  "yt_chan_empty": "Burada hələ heç nə yoxdur.",
+  "yt_chan_end": "Başqa video yoxdur"
 };

@@ -653,5 +653,9 @@
   "job_err_download_msg": "동영상을 다운로드할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
   "job_details": "기술 정보 보기",
   "job_retry": "다시 시도",
-  "job_copy": "복사"
+  "job_copy": "복사",
+  "yt_chan_loading": "불러오는 중…",
+  "yt_chan_error": "채널을 열 수 없습니다.",
+  "yt_chan_empty": "아직 여기에는 아무것도 없습니다.",
+  "yt_chan_end": "더 이상 동영상이 없습니다"
 };

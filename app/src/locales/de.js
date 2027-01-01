@@ -667,5 +667,9 @@
   "job_err_download_msg": "Das Video konnte nicht heruntergeladen werden. Prüfe deine Verbindung und versuche es erneut.",
   "job_details": "Technische Details anzeigen",
   "job_retry": "Erneut versuchen",
-  "job_copy": "Kopieren"
+  "job_copy": "Kopieren",
+  "yt_chan_loading": "Wird geladen…",
+  "yt_chan_error": "Der Kanal konnte nicht geöffnet werden.",
+  "yt_chan_empty": "Hier gibt es noch nichts.",
+  "yt_chan_end": "Keine weiteren Videos"
 };

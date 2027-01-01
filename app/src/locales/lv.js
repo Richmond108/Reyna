@@ -674,5 +674,9 @@
   "job_err_download_msg": "Neizdevās lejupielādēt video. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
   "job_details": "Rādīt tehniskās detaļas",
   "job_retry": "Mēģināt vēlreiz",
-  "job_copy": "Kopēt"
+  "job_copy": "Kopēt",
+  "yt_chan_loading": "Ielādē…",
+  "yt_chan_error": "Neizdevās atvērt kanālu.",
+  "yt_chan_empty": "Šeit vēl nekas nav.",
+  "yt_chan_end": "Vairāk video nav"
 };

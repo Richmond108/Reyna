@@ -685,5 +685,9 @@
   "job_err_download_msg": "Nepavyko atsisiųsti vaizdo įrašo. Patikrinkite ryšį ir bandykite dar kartą.",
   "job_details": "Rodyti techninę informaciją",
   "job_retry": "Bandyti dar kartą",
-  "job_copy": "Kopijuoti"
+  "job_copy": "Kopijuoti",
+  "yt_chan_loading": "Įkeliama…",
+  "yt_chan_error": "Nepavyko atidaryti kanalo.",
+  "yt_chan_empty": "Čia dar nieko nėra.",
+  "yt_chan_end": "Daugiau vaizdo įrašų nėra"
 };

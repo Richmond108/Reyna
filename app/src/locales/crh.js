@@ -685,5 +685,9 @@
   "job_err_download_msg": "Videonı endirip olmadı. Bağlantıñıznı teşkeriñ ve töbäden sınañ.",
   "job_details": "Tehnik tafsilâtlarnı köster",
   "job_retry": "Töbäden sına",
-  "job_copy": "Kopiyala"
+  "job_copy": "Kopiyala",
+  "yt_chan_loading": "Yüklene…",
+  "yt_chan_error": "Kanalnı açmaq mümkün olmadı.",
+  "yt_chan_empty": "Bu yerde taza bir şey yoq.",
+  "yt_chan_end": "Başqa video yoq"
 };

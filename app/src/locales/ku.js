@@ -667,5 +667,9 @@
   "job_err_download_msg": "Daxistina vîdyoyê nehat kirin. Girêdana xwe kontrol bike û dîsa biceribîne.",
   "job_details": "Hûrgiliyên teknîkî nîşan bide",
   "job_retry": "Dîsa biceribîne",
-  "job_copy": "Kopî bike"
+  "job_copy": "Kopî bike",
+  "yt_chan_loading": "Tê barkirin…",
+  "yt_chan_error": "Kanala venebû.",
+  "yt_chan_empty": "Hêj li vir tiştek tune.",
+  "yt_chan_end": "Vîdyoyên din tune"
 };

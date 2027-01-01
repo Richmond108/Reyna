@@ -688,5 +688,9 @@
   "job_err_download_msg": "Níorbh fhéidir an físeán a íoslódáil. Seiceáil do cheangal agus bain triail as arís.",
   "job_details": "Taispeáin sonraí teicniúla",
   "job_retry": "Bain triail as arís",
-  "job_copy": "Cóipeáil"
+  "job_copy": "Cóipeáil",
+  "yt_chan_loading": "Á lódáil…",
+  "yt_chan_error": "Níorbh fhéidir an cainéal a oscailt.",
+  "yt_chan_empty": "Níl aon rud anseo fós.",
+  "yt_chan_end": "Níl tuilleadh físeán ann"
 };

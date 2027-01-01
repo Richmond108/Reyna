@@ -669,5 +669,9 @@
   "job_err_download_msg": "Nem sikerült letölteni a videót. Ellenőrizd a kapcsolatot, és próbáld újra.",
   "job_details": "Technikai részletek megjelenítése",
   "job_retry": "Újrapróbálás",
-  "job_copy": "Másolás"
+  "job_copy": "Másolás",
+  "yt_chan_loading": "Betöltés…",
+  "yt_chan_error": "Nem sikerült megnyitni a csatornát.",
+  "yt_chan_empty": "Itt még nincs semmi.",
+  "yt_chan_end": "Nincs több videó"
 };

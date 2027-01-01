@@ -685,5 +685,9 @@
   "job_err_download_msg": "Video sa nepodarilo stiahnuť. Skontrolujte pripojenie a skúste to znova.",
   "job_details": "Zobraziť technické podrobnosti",
   "job_retry": "Skúsiť znova",
-  "job_copy": "Kopírovať"
+  "job_copy": "Kopírovať",
+  "yt_chan_loading": "Načítava sa…",
+  "yt_chan_error": "Kanál sa nepodarilo otvoriť.",
+  "yt_chan_empty": "Zatiaľ tu nič nie je.",
+  "yt_chan_end": "Žiadne ďalšie videá"
 };

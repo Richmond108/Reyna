@@ -669,5 +669,9 @@
   "job_err_download_msg": "Ekki tókst að sækja myndbandið. Athugaðu tenginguna og reyndu aftur.",
   "job_details": "Sýna tæknilegar upplýsingar",
   "job_retry": "Reyna aftur",
-  "job_copy": "Afrita"
+  "job_copy": "Afrita",
+  "yt_chan_loading": "Hleð…",
+  "yt_chan_error": "Ekki tókst að opna rásina.",
+  "yt_chan_empty": "Það er ekkert hér enn.",
+  "yt_chan_end": "Engin fleiri myndbönd"
 };

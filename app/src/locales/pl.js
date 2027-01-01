@@ -661,5 +661,9 @@
   "job_err_download_msg": "Nie udało się pobrać wideo. Sprawdź połączenie i spróbuj ponownie.",
   "job_details": "Pokaż szczegóły techniczne",
   "job_retry": "Spróbuj ponownie",
-  "job_copy": "Kopiuj"
+  "job_copy": "Kopiuj",
+  "yt_chan_loading": "Ładowanie…",
+  "yt_chan_error": "Nie udało się otworzyć kanału.",
+  "yt_chan_empty": "Tutaj jeszcze nic nie ma.",
+  "yt_chan_end": "Brak więcej filmów"
 };

@@ -674,5 +674,9 @@
   "job_err_download_msg": "Impossible de télécharger la vidéo. Vérifiez votre connexion et réessayez.",
   "job_details": "Afficher les détails techniques",
   "job_retry": "Réessayer",
-  "job_copy": "Copier"
+  "job_copy": "Copier",
+  "yt_chan_loading": "Chargement…",
+  "yt_chan_error": "Impossible d’ouvrir la chaîne.",
+  "yt_chan_empty": "Rien ici pour le moment.",
+  "yt_chan_end": "Aucune autre vidéo"
 };

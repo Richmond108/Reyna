@@ -667,5 +667,9 @@
   "job_err_download_msg": "Videoen kunne ikke downloades. Tjek din forbindelse, og prøv igen.",
   "job_details": "Vis tekniske detaljer",
   "job_retry": "Prøv igen",
-  "job_copy": "Kopiér"
+  "job_copy": "Kopiér",
+  "yt_chan_loading": "Indlæser…",
+  "yt_chan_error": "Kunne ikke åbne kanalen.",
+  "yt_chan_empty": "Der er ikke noget her endnu.",
+  "yt_chan_end": "Ikke flere videoer"
 };

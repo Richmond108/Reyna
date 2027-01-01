@@ -681,5 +681,9 @@
   "job_err_download_msg": "Videa ni bilo mogoče prenesti. Preverite povezavo in poskusite znova.",
   "job_details": "Prikaži tehnične podrobnosti",
   "job_retry": "Poskusi znova",
-  "job_copy": "Kopiraj"
+  "job_copy": "Kopiraj",
+  "yt_chan_loading": "Nalaganje…",
+  "yt_chan_error": "Kanala ni bilo mogoče odpreti.",
+  "yt_chan_empty": "Tu še ni ničesar.",
+  "yt_chan_end": "Ni več videoposnetkov"
 };

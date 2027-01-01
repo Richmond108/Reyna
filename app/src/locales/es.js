@@ -677,5 +677,9 @@
   "job_err_download_msg": "No se pudo descargar el vídeo. Comprueba tu conexión e inténtalo de nuevo.",
   "job_details": "Mostrar detalles técnicos",
   "job_retry": "Reintentar",
-  "job_copy": "Copiar"
+  "job_copy": "Copiar",
+  "yt_chan_loading": "Cargando…",
+  "yt_chan_error": "No se pudo abrir el canal.",
+  "yt_chan_empty": "Aún no hay nada aquí.",
+  "yt_chan_end": "No hay más videos"
 };

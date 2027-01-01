@@ -660,5 +660,9 @@
   "job_err_download_msg": "Video tidak dapat dimuat turun. Semak sambungan anda dan cuba lagi.",
   "job_details": "Tunjukkan butiran teknikal",
   "job_retry": "Cuba lagi",
-  "job_copy": "Salin"
+  "job_copy": "Salin",
+  "yt_chan_loading": "Memuatkan…",
+  "yt_chan_error": "Tidak dapat membuka saluran.",
+  "yt_chan_empty": "Belum ada apa-apa di sini.",
+  "yt_chan_end": "Tiada lagi video"
 };

@@ -688,5 +688,9 @@
   "job_err_download_msg": "Ma nistgħux inniżżlu l-video. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
   "job_details": "Uri d-dettalji tekniċi",
   "job_retry": "Erġa' pprova",
-  "job_copy": "Ikkopja"
+  "job_copy": "Ikkopja",
+  "yt_chan_loading": "Qed jitgħabba…",
+  "yt_chan_error": "Ma setax jinfetaħ il-kanal.",
+  "yt_chan_empty": "Xejn hawn s'issa.",
+  "yt_chan_end": "M'hemmx aktar vidjows"
 };
