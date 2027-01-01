@@ -5080,7 +5080,7 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
   opacity: 0;
   transform-origin: left top;
   transform: translate(var(--idle-dx, 0px), var(--idle-dy, 0px)) scale(var(--idle-sx, 1), var(--idle-sy, 1));
-  transition: transform .30s cubic-bezier(.3, 0, .2, 1), opacity .10s ease .30s, border-radius .30s ease;
+  transition: transform .12s cubic-bezier(.3, 0, .2, 1), opacity .08s ease .12s, border-radius .12s ease;
 }
 .player .mini-ui.mini-idle .mini-idle-bar {
   opacity: 1;
@@ -5088,7 +5088,7 @@ html[data-theme] .card { border-color: rgb(var(--glow-2) / .14); }
   transform: translate(0px, 0px) scale(1, 1);
   transition: transform .30s cubic-bezier(.3, 0, .2, 1) 0s, opacity 0s linear 0s, border-radius .30s ease 0s;
 }
-.player .mini-ui .mini-seek { opacity: 1; transition: opacity .10s ease .27s; }
+.player .mini-ui .mini-seek { opacity: 1; transition: opacity .10s ease .12s; }
 .player .mini-ui.mini-idle .mini-seek { opacity: 0; transition: opacity 0s linear 0s; pointer-events: none; }
 .player .mini-ui.mini-idle .mini-top, .player .mini-ui.mini-idle .mini-dock, .player .mini-ui.mini-idle .mini-scrim-top, .player .mini-ui.mini-idle .mini-scrim-bottom, .player .mini-ui.mini-idle::after { transition: opacity .12s ease 0s; }
 .player .mini-idle-bar i { border-radius: inherit; }
@@ -6106,12 +6106,13 @@ html[dir="rtl"] .p-rec-pill { right: auto; left: 148px; }
 }
 
 /* Mini player entrance and queue drag motion */
-.player.mini-mode.mini-entering .mini-ui { animation: miniUiIn .24s cubic-bezier(.22,.8,.22,1); }
-@keyframes miniUiIn { from { opacity: .72; transform: scale(1.035); } to { opacity: 1; transform: none; } }
-.player.mini-restoring .p-top { animation: miniTopIn .22s cubic-bezier(.22,.8,.22,1); }
-.player.mini-restoring .p-bottom { animation: miniDockIn .22s cubic-bezier(.22,.8,.22,1); }
-@keyframes miniTopIn { from { transform: translateY(-4px) scale(.99); } to { transform: none; } }
-@keyframes miniDockIn { from { transform: translateY(8px) scale(.985); } to { transform: none; } }
+/* Fade only: a scale or shift here reads as a heartbeat bump on every mode switch. */
+.player.mini-mode.mini-entering .mini-ui { animation: miniUiIn .16s ease-out; }
+@keyframes miniUiIn { from { opacity: .78; } to { opacity: 1; } }
+.player.mini-restoring .p-top { animation: miniTopIn .16s ease-out; }
+.player.mini-restoring .p-bottom { animation: miniDockIn .16s ease-out; }
+@keyframes miniTopIn { from { opacity: .78; } to { opacity: 1; } }
+@keyframes miniDockIn { from { opacity: .78; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .player.mini-mode.mini-entering .mini-ui,
   .player.mini-restoring .p-top,
@@ -6147,7 +6148,7 @@ html[dir="rtl"] .p-rec-pill { right: auto; left: 148px; }
 .mini-time { flex: none; min-width: 34px; font-size: 11px; line-height: 16px; font-weight: 600; color: rgb(255 255 255 / .78); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; text-shadow: 0 1px 2px rgb(0 0 0 / .7); }
 #miniTimePos { text-align: left; }
 #miniTimeDur { text-align: right; }
-.player .mini-ui .mini-thumb { opacity: 0; transform: translate(-50%, -50%) scale(.55); transition: opacity .18s ease .44s, transform .24s cubic-bezier(.22,.8,.22,1) .40s; will-change: opacity, transform; }
+.player .mini-ui .mini-thumb { opacity: 0; transform: translate(-50%, -50%) scale(.55); transition: opacity .14s ease .12s, transform .18s cubic-bezier(.22,.8,.22,1) .10s; will-change: opacity, transform; }
 .player .mini-ui:not(.mini-idle) .mini-thumb { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .player .mini-ui.mini-idle .mini-thumb { opacity: 0; transform: translate(-50%, -50%) scale(.55); transition: opacity .1s ease, transform .12s ease; }
 .settings .ccard .stage { height: 82px !important; padding: 5px 6px 3px !important; display: block !important; overflow: hidden !important; justify-content: flex-start !important; }
@@ -6177,7 +6178,6 @@ html[dir="rtl"] .p-rec-pill { right: auto; left: 148px; }
 .card.is-card-dragging, .row.is-card-dragging { opacity: .5; }
 .queue-panel.is-card-over { outline: 2px solid rgb(var(--accent-rgb) / .75); outline-offset: -6px; }
 .queue-pill.is-card-over .qp-main { border-color: rgb(var(--accent-rgb) / .75); box-shadow: 0 0 0 2px rgb(var(--accent-rgb) / .24), 0 12px 32px rgb(0 0 0 / .5); }
-@keyframes miniUiIn { from { transform: scale(1.025); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .player .mini-ui .mini-thumb { animation: none !important; transition: none !important; }
 }
