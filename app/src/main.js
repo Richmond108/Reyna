@@ -5442,27 +5442,41 @@
     const on = winMode === 'mini' && !!settings.keepMiniOnTop;
     try { await invoke('set_main_topmost', { on }); } catch {}
   }
+  let miniGeomEls = null;
+  function miniGeomNodes() {
+    let n = miniGeomEls;
+    if (!n || !n.root || !n.root.isConnected) {
+      n = miniGeomEls = { root: $('#miniUi'), bar: $('#miniIdleBar'), rail: $('#miniSeek .mini-rail'), top: null, dock: null };
+    }
+    if (n.root && !n.top) {
+      n.top = n.root.querySelector('.mini-top');
+      n.dock = n.root.querySelector('.mini-dock');
+    }
+    return n;
+  }
   function updateMiniIdleGeometry() {
-    const root = $('#miniUi'), bar = $('#miniIdleBar'), rail = $('#miniSeek .mini-rail');
+    const n = miniGeomNodes();
+    const root = n.root, bar = n.bar, rail = n.rail;
     if (!root || !bar || !rail || root.hidden) return;
     const pv = $('#playerView');
     if (pv && pv.classList.contains('mini-entering')) return;
+    // Read every rect before writing any CSS var: one layout pass per call instead of two,
+    // which matters because this runs every frame while the mini player edge is dragged.
     const rr = root.getBoundingClientRect();
     const sr = rail.getBoundingClientRect();
+    const tr = n.top ? n.top.getBoundingClientRect() : null;
+    const dr = n.dock ? n.dock.getBoundingClientRect() : null;
+    const bw0 = bar.offsetWidth, bh = bar.offsetHeight || 5;
     if (!rr.width || !rr.height || !sr.width) return;
     // getBoundingClientRect is scaled by the UI zoom, offsetWidth is not: work in layout px
     const z = uiK() || 1;
     const rw = rr.width / z, rh = rr.height / z;
-    const bw = bar.offsetWidth || rw;
-    const bh = bar.offsetHeight || 5;
+    const bw = bw0 || rw;
     const setv = (el, prop, val) => { if (el.style.getPropertyValue(prop) !== val) el.style.setProperty(prop, val); };
     setv(bar, '--idle-dx', ((sr.left - rr.left) / z).toFixed(2) + 'px');
     setv(bar, '--idle-dy', ((sr.top - rr.bottom) / z + bh).toFixed(2) + 'px');
     setv(bar, '--idle-sx', Math.max(0.001, (sr.width / z) / bw).toFixed(4));
     setv(bar, '--idle-sy', Math.max(0.001, (sr.height / z) / bh).toFixed(4));
-    const top = root.querySelector('.mini-top'), dock = root.querySelector('.mini-dock');
-    const tr = top ? top.getBoundingClientRect() : null;
-    const dr = dock ? dock.getBoundingClientRect() : null;
     const topH = Math.max(0, tr ? (tr.bottom - rr.top) / z : 42);
     const dockH = dr ? Math.max(0, (rr.bottom - dr.top) / z) : 96;
     const fadeTop = Math.max(20, Math.min(64, rh * 0.12));
@@ -9862,11 +9876,14 @@
         if (currentMode === 'player' && winMode !== 'mini') fitToolbarClusters();
       });
     };
-    const miniGeomTick = () => {
-      miniGeomRaf = 0;
-      if (winMode !== 'mini' || !document.documentElement.classList.contains('is-resizing')) return;
-      updateMiniIdleGeometry();
-      miniGeomRaf = requestAnimationFrame(miniGeomTick);
+    // One geometry pass per resize event, not a free-running loop: the DOM resize event is
+    // already coalesced to one per frame while the window is actually changing size.
+    const scheduleMiniGeom = () => {
+      if (miniGeomRaf) return;
+      miniGeomRaf = requestAnimationFrame(() => {
+        miniGeomRaf = 0;
+        if (winMode === 'mini' && document.documentElement.classList.contains('is-resizing')) updateMiniIdleGeometry();
+      });
     };
     const beginResizeFx = () => {
       if (document.hidden) return;
@@ -9874,7 +9891,7 @@
       document.documentElement.classList.add('is-resizing');
       const miniResize = winMode === 'mini';
       if (!miniResize) scheduleResizeFit();
-      if (miniResize && !miniGeomRaf) miniGeomRaf = requestAnimationFrame(miniGeomTick);
+      if (miniResize) scheduleMiniGeom();
       clearTimeout(resizeIdleTimer);
       resizeIdleTimer = setTimeout(() => {
         document.documentElement.classList.remove('is-resizing');
