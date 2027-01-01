@@ -1507,6 +1507,7 @@
     }
   }
   let homeViewInTimer = 0;
+  let playerViewInTimer = 0;
   function setMode(mode) {
     currentMode = mode;
     document.documentElement.setAttribute('data-mode', mode === 'settings' ? 'home' : mode);
@@ -1520,7 +1521,16 @@
       clearTimeout(homeViewInTimer);
       homeViewInTimer = setTimeout(() => homeView.classList.remove('view-in'), 220);
     }
-    $('#playerView').hidden = mode !== 'player';
+    const playerView = $('#playerView');
+    const playerWasHidden = playerView.hidden;
+    playerView.hidden = mode !== 'player';
+    if (mode === 'player' && playerWasHidden) {
+      playerView.classList.remove('view-in');
+      void playerView.offsetWidth;
+      playerView.classList.add('view-in');
+      clearTimeout(playerViewInTimer);
+      playerViewInTimer = setTimeout(() => playerView.classList.remove('view-in'), 280);
+    }
     $('#settingsView').hidden = mode !== 'settings';
     const qCollapseBtn = $('#qCollapse');
     if (qCollapseBtn) qCollapseBtn.hidden = mode !== 'home';
