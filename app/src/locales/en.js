@@ -136,6 +136,7 @@
   "play": "Play",
   "tracks_sub": "Subtitles",
   "tracks_audio": "Audio",
+  "audio_original": "Original",
   "tracks_video": "Video",
   "none": "None",
   "add_sub_file": "Add subtitle file...",

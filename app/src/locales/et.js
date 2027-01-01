@@ -138,6 +138,7 @@
   "play": "Esita",
   "tracks_sub": "Subtiitrid",
   "tracks_audio": "Heli",
+  "audio_original": "Originaal",
   "tracks_video": "Video",
   "none": "Puudub",
   "add_sub_file": "Lisa subtiitrifail...",

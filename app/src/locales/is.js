@@ -138,6 +138,7 @@
   "play": "Spila",
   "tracks_sub": "Textar",
   "tracks_audio": "Hljóð",
+  "audio_original": "Upprunalegt",
   "tracks_video": "Myndband",
   "none": "Ekkert",
   "add_sub_file": "Bæta við textaskrá...",

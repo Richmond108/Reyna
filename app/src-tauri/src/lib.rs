@@ -119,6 +119,29 @@ fn set_window_aspect(window: WebviewWindow, ratio: Option<f64>) -> Result<(), St
     Ok(())
 }
 
+/// Snap the embedded mpv video window to the client area right now. The mpv side
+/// follows parent resizes asynchronously, so a scripted resize (mini player, restore)
+/// would otherwise leave uncovered edges visible until mpv catches up.
+#[tauri::command]
+fn fit_video_child(window: WebviewWindow) -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::Foundation::HWND;
+        let hwnd = window
+            .hwnd()
+            .map_err(|e| e.to_string())?
+            .0 as isize as HWND;
+        if let Some(child) = pipwin::find_mpv_child(hwnd) {
+            pipwin::fit_child_now(child, hwnd)?;
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = window;
+    }
+    Ok(())
+}
+
 fn with_mpv<F>(state: &State<'_, AppState>, f: F) -> Result<Value, String>
 where
     F: FnOnce(&MpvController) -> Result<Value, String>,
@@ -705,6 +728,30 @@ mod pipwin {
 
     pub fn refit_child(child: HWND, parent: HWND) -> Result<(), String> {
         fit_child(child, parent, false)
+    }
+
+    /// Synchronous snap of the mpv child to the parent client area. Used after a
+    /// scripted window resize so the video never leaves uncovered edges on screen.
+    pub fn fit_child_now(child: HWND, parent: HWND) -> Result<(), String> {
+        let mut rect: RECT = unsafe { std::mem::zeroed() };
+        if unsafe { GetClientRect(parent, &mut rect) } == 0 {
+            return Err("cannot read window size".into());
+        }
+        let w = (rect.right - rect.left).max(1);
+        let h = (rect.bottom - rect.top).max(1);
+        unsafe {
+            SetWindowPos(
+                child,
+                std::ptr::null_mut(),
+                0,
+                0,
+                w,
+                h,
+                SWP_NOACTIVATE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOSENDCHANGING,
+            );
+        }
+        apply_clip(child, parent);
+        Ok(())
     }
 
     pub fn refit_child_if_visible(child: HWND, parent: HWND) -> Result<(), String> {
@@ -2061,6 +2108,7 @@ pub fn run() {
             set_close_to_tray,
             set_main_topmost,
             set_window_aspect,
+            fit_video_child,
             open_new_instance,
             copy_image_to_clipboard,
             copy_frame_to_clipboard,

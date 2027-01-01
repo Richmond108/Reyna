@@ -138,6 +138,7 @@
   "play": "Predvajaj",
   "tracks_sub": "Podnapisi",
   "tracks_audio": "Zvok",
+  "audio_original": "Izvirnik",
   "tracks_video": "Video",
   "none": "Brez",
   "add_sub_file": "Dodaj datoteko s podnapisi...",

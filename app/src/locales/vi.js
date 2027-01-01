@@ -138,6 +138,7 @@
   "play": "Phát",
   "tracks_sub": "Phụ đề",
   "tracks_audio": "Âm thanh",
+  "audio_original": "Gốc",
   "tracks_video": "Video",
   "none": "Không có",
   "add_sub_file": "Thêm tệp phụ đề...",

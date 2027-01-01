@@ -138,6 +138,7 @@
   "play": "Oynat",
   "tracks_sub": "Subtitrlar",
   "tracks_audio": "Davuş",
+  "audio_original": "Aslıy",
   "tracks_video": "Video",
   "none": "Yoq",
   "add_sub_file": "Subtitr faylı qoş...",

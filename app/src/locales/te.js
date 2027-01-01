@@ -138,6 +138,7 @@
   "play": "ప్లే చేయండి",
   "tracks_sub": "ఉపశీర్షికలు",
   "tracks_audio": "ఆడియో",
+  "audio_original": "అసలైనది",
   "tracks_video": "వీడియో",
   "none": "లేదు",
   "add_sub_file": "ఉపశీర్షిక ఫైల్ జోడించండి...",

@@ -138,6 +138,7 @@
   "play": "再生",
   "tracks_sub": "字幕",
   "tracks_audio": "音声",
+  "audio_original": "オリジナル",
   "tracks_video": "映像",
   "none": "なし",
   "add_sub_file": "字幕ファイルを追加…",

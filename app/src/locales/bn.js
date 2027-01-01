@@ -142,6 +142,7 @@
   "play": "চালান",
   "tracks_sub": "সাবটাইটেল",
   "tracks_audio": "অডিও",
+  "audio_original": "মূল",
   "tracks_video": "ভিডিও",
   "none": "কোনোটিই না",
   "add_sub_file": "সাবটাইটেল ফাইল যোগ করুন...",

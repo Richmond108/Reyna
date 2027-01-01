@@ -122,6 +122,7 @@
   "play": "Відтворити",
   "tracks_sub": "Підписи",
   "tracks_audio": "Звук",
+  "audio_original": "Оригінал",
   "tracks_video": "Відео",
   "none": "Немає",
   "add_sub_file": "Додати файл підписів...",

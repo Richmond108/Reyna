@@ -6410,3 +6410,10 @@ html[dir="rtl"] .yt-sticky { margin: 0 -28px 0 -48px; padding: 10px 28px 12px 48
 
 /* Mini player: hide every interface layer while the window is still resizing into mini size. */
 .player.mini-switching .mini-ui { opacity: 0 !important; visibility: hidden !important; transition: none !important; animation: none !important; }
+
+/* Tracks columns: at most five rows visible, the rest scrolls inside the column. */
+.tracks-pop .col .rows { max-height: 208px; overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; }
+
+/* Mini player switch: the page behind the player and the player chrome stay hidden until the window has its final size. */
+html.mini-switching #homeView { visibility: hidden !important; }
+.player.mini-switching .p-top, .player.mini-switching .p-bottom, .player.mini-switching .p-scrim, .player.mini-switching .p-empty, .player.mini-switching .p-osd, .player.mini-switching .audio-stage, .player.mini-switching .speed-ctl { opacity: 0 !important; visibility: hidden !important; transition: none !important; animation: none !important; }

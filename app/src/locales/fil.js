@@ -138,6 +138,7 @@
   "play": "I-play",
   "tracks_sub": "Mga subtitle",
   "tracks_audio": "Tunog",
+  "audio_original": "Orihinal",
   "tracks_video": "Video",
   "none": "Wala",
   "add_sub_file": "Magdagdag ng subtitle file...",

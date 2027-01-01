@@ -138,6 +138,7 @@
   "play": "Toista",
   "tracks_sub": "Tekstitys",
   "tracks_audio": "Ääni",
+  "audio_original": "Alkuperäinen",
   "tracks_video": "Video",
   "none": "Ei mitään",
   "add_sub_file": "Lisää tekstitystiedosto...",

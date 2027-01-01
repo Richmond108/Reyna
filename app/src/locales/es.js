@@ -138,6 +138,7 @@
   "play": "Reproducir",
   "tracks_sub": "Subtítulos",
   "tracks_audio": "Audio",
+  "audio_original": "Original",
   "tracks_video": "Vídeo",
   "none": "Ninguno",
   "add_sub_file": "Añadir archivo de subtítulos...",

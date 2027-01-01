@@ -138,6 +138,7 @@
   "play": "Lire",
   "tracks_sub": "Sous-titres",
   "tracks_audio": "Audio",
+  "audio_original": "Original",
   "tracks_video": "Vidéo",
   "none": "Aucun",
   "add_sub_file": "Ajouter un fichier de sous-titres...",

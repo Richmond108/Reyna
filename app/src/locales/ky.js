@@ -138,6 +138,7 @@
   "play": "Ойнотуу",
   "tracks_sub": "Субтитрлер",
   "tracks_audio": "Аудио",
+  "audio_original": "Түпнуска",
   "tracks_video": "Видео",
   "none": "Жок",
   "add_sub_file": "Субтитр файлын кошуу...",

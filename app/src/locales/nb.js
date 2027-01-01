@@ -138,6 +138,7 @@
   "play": "Spill av",
   "tracks_sub": "Undertekster",
   "tracks_audio": "Lyd",
+  "audio_original": "Original",
   "tracks_video": "Video",
   "none": "Ingen",
   "add_sub_file": "Legg til undertekstfil...",

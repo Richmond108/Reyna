@@ -138,6 +138,7 @@
   "play": "Նվագարկել",
   "tracks_sub": "Ենթագրեր",
   "tracks_audio": "Ձայն",
+  "audio_original": "Բնօրինակ",
   "tracks_video": "Տեսանյութ",
   "none": "Չկա",
   "add_sub_file": "Ավելացնել ենթագրերի ֆայլ...",

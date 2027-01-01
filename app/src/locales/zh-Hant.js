@@ -138,6 +138,7 @@
   "play": "播放",
   "tracks_sub": "字幕",
   "tracks_audio": "音訊",
+  "audio_original": "原聲",
   "tracks_video": "影片",
   "none": "無",
   "add_sub_file": "新增字幕檔案...",

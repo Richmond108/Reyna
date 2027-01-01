@@ -138,6 +138,7 @@
   "play": "تشغيل",
   "tracks_sub": "الترجمات",
   "tracks_audio": "الصوت",
+  "audio_original": "أصلي",
   "tracks_video": "الفيديو",
   "none": "لا شيء",
   "add_sub_file": "إضافة ملف ترجمة...",

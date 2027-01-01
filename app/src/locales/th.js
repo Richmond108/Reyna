@@ -138,6 +138,7 @@
   "play": "เล่น",
   "tracks_sub": "คำบรรยาย",
   "tracks_audio": "เสียง",
+  "audio_original": "ต้นฉบับ",
   "tracks_video": "วิดีโอ",
   "none": "ไม่มี",
   "add_sub_file": "เพิ่มไฟล์คำบรรยาย...",

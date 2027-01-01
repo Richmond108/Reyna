@@ -148,6 +148,7 @@
   "play": "Daqq",
   "tracks_sub": "Sottotitli",
   "tracks_audio": "Awdjo",
+  "audio_original": "Oriġinal",
   "tracks_video": "Vidjow",
   "none": "Xejn",
   "add_sub_file": "Żid fajl tas-sottotitli...",

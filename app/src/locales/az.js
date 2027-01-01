@@ -144,6 +144,7 @@
   "play": "Oynat",
   "tracks_sub": "Altyazılar",
   "tracks_audio": "Audio",
+  "audio_original": "Orijinal",
   "tracks_video": "Video",
   "none": "Yoxdur",
   "add_sub_file": "Altyazı faylı əlavə et...",

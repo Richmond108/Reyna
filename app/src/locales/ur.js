@@ -138,6 +138,7 @@
   "play": "چلائیں",
   "tracks_sub": "سب ٹائٹلز",
   "tracks_audio": "آڈیو",
+  "audio_original": "اصل",
   "tracks_video": "ویڈیو",
   "none": "کوئی نہیں",
   "add_sub_file": "سب ٹائٹل فائل شامل کریں...",

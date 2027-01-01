@@ -138,6 +138,7 @@
   "play": "Prehrať",
   "tracks_sub": "Titulky",
   "tracks_audio": "Zvuk",
+  "audio_original": "Originál",
   "tracks_video": "Video",
   "none": "Žiadne",
   "add_sub_file": "Pridať súbor titulkov...",

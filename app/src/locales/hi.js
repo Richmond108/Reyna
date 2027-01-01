@@ -138,6 +138,7 @@
   "play": "चलाएँ",
   "tracks_sub": "सबटाइटल",
   "tracks_audio": "ऑडियो",
+  "audio_original": "मूल",
   "tracks_video": "वीडियो",
   "none": "कोई नहीं",
   "add_sub_file": "सबटाइटल फ़ाइल जोड़ें...",

@@ -138,6 +138,7 @@
   "play": "Redă",
   "tracks_sub": "Subtitrări",
   "tracks_audio": "Audio",
+  "audio_original": "Original",
   "tracks_video": "Video",
   "none": "Niciuna",
   "add_sub_file": "Adaugă fișier de subtitrare...",

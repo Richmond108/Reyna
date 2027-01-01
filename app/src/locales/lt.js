@@ -138,6 +138,7 @@
   "play": "Leisti",
   "tracks_sub": "Subtitrai",
   "tracks_audio": "Garsas",
+  "audio_original": "Originalas",
   "tracks_video": "Vaizdas",
   "none": "Nėra",
   "add_sub_file": "Pridėti subtitrų failą...",

@@ -138,6 +138,7 @@
   "play": "Αναπαραγωγή",
   "tracks_sub": "Υπότιτλοι",
   "tracks_audio": "Ήχος",
+  "audio_original": "Πρωτότυπο",
   "tracks_video": "Βίντεο",
   "none": "Κανένα",
   "add_sub_file": "Προσθήκη αρχείου υποτίτλων...",

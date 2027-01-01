@@ -1279,6 +1279,25 @@ pub async fn ytdl_resolve(
             }
         }
         let duration = info.get("duration").and_then(|v| v.as_f64()).unwrap_or(0.0);
+        let audio_lang = requested
+            .and_then(|arr| {
+                arr.iter().find(|f| {
+                    let v = f.get("vcodec").and_then(|v| v.as_str()).unwrap_or("");
+                    let a = f.get("acodec").and_then(|v| v.as_str()).unwrap_or("");
+                    let has_v = !v.is_empty() && v != "none";
+                    let has_a = !a.is_empty() && a != "none";
+                    has_a && !has_v
+                })
+            })
+            .and_then(|f| f.get("language").and_then(|v| v.as_str()))
+            .map(|v| v.trim().to_string())
+            .unwrap_or_else(|| {
+                info.get("language")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .trim()
+                    .to_string()
+            });
         wait_stream_urls_ready(&urls, &headers);
         Ok(json!({
             "urls": urls,
@@ -1287,6 +1306,8 @@ pub async fn ytdl_resolve(
             "duration": duration,
             "headers": serde_json::Value::Object(headers),
             "subtitles": collect_yt_subtitles(&info),
+            "audio_tracks": collect_yt_audio(&info),
+            "audio_lang": audio_lang,
             "like_count": info.get("like_count").and_then(|v| v.as_f64()).unwrap_or(0.0),
         }))
     })
@@ -1375,6 +1396,93 @@ fn collect_yt_subtitles(info: &serde_json::Value) -> Vec<serde_json::Value> {
             "name": if name.is_empty() { lang.to_string() } else { name },
             "auto": true,
         }));
+    }
+    out
+}
+
+/// YouTube multi-language audio tracks: one best audio-only format per language,
+/// original audio first. Each entry carries its own direct URL so the player can
+/// swap only the audio stream without asking yt-dlp again.
+fn collect_yt_audio(info: &serde_json::Value) -> Vec<serde_json::Value> {
+    let formats = match info.get("formats").and_then(|v| v.as_array()) {
+        Some(a) => a,
+        None => return Vec::new(),
+    };
+    let mut best: Vec<(String, f64, serde_json::Value)> = Vec::new();
+    for f in formats {
+        let vcodec = f.get("vcodec").and_then(|v| v.as_str()).unwrap_or("");
+        let acodec = f.get("acodec").and_then(|v| v.as_str()).unwrap_or("");
+        let has_v = !vcodec.is_empty() && vcodec != "none";
+        let has_a = !acodec.is_empty() && acodec != "none";
+        if has_v || !has_a {
+            continue;
+        }
+        let url = match f.get("url").and_then(|v| v.as_str()) {
+            Some(u) if u.starts_with("http://") || u.starts_with("https://") => u,
+            _ => continue,
+        };
+        let lang = f
+            .get("language")
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .trim()
+            .to_string();
+        if lang.is_empty() {
+            continue;
+        }
+        let note = f
+            .get("format_note")
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .trim()
+            .to_string();
+        let name = note.split(',').next().unwrap_or("").trim().to_string();
+        let lower = note.to_ascii_lowercase();
+        let original = lower.contains("original");
+        let drc = lower.contains("drc");
+        let protocol = f.get("protocol").and_then(|v| v.as_str()).unwrap_or("");
+        let abr = f
+            .get("abr")
+            .and_then(|v| v.as_f64())
+            .or_else(|| f.get("tbr").and_then(|v| v.as_f64()))
+            .unwrap_or(0.0);
+        let mut score = abr;
+        if protocol.contains("m3u8") {
+            score -= 30.0;
+        }
+        if drc {
+            score -= 20.0;
+        }
+        let entry = json!({
+            "lang": lang,
+            "name": name,
+            "original": original,
+            "url": url,
+            "codec": acodec,
+            "abr": abr,
+            "channels": f.get("audio_channels").and_then(|v| v.as_f64()).unwrap_or(0.0),
+            "format_id": f.get("format_id").and_then(|v| v.as_str()).unwrap_or(""),
+        });
+        let key = lang.to_ascii_lowercase();
+        if let Some(slot) = best.iter_mut().find(|(k, _, _)| *k == key) {
+            if score > slot.1 {
+                slot.1 = score;
+                slot.2 = entry;
+            }
+        } else {
+            best.push((key, score, entry));
+        }
+    }
+    let mut out: Vec<serde_json::Value> = best.into_iter().map(|(_, _, v)| v).collect();
+    out.sort_by(|a, b| {
+        let oa = !a.get("original").and_then(|v| v.as_bool()).unwrap_or(false);
+        let ob = !b.get("original").and_then(|v| v.as_bool()).unwrap_or(false);
+        let la = a.get("lang").and_then(|v| v.as_str()).unwrap_or("");
+        let lb = b.get("lang").and_then(|v| v.as_str()).unwrap_or("");
+        oa.cmp(&ob).then_with(|| la.cmp(lb))
+    });
+    if out.len() <= 1 {
+        return Vec::new();
     }
     out
 }

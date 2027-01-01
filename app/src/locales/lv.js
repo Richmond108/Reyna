@@ -138,6 +138,7 @@
   "play": "Atskaņot",
   "tracks_sub": "Subtitri",
   "tracks_audio": "Skaņa",
+  "audio_original": "Oriģināls",
   "tracks_video": "Video",
   "none": "Nav",
   "add_sub_file": "Pievienot subtitru failu...",

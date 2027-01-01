@@ -138,6 +138,7 @@
   "play": "இயக்கு",
   "tracks_sub": "வசன வரிகள்",
   "tracks_audio": "ஒலி",
+  "audio_original": "அசல்",
   "tracks_video": "வீடியோ",
   "none": "இல்லை",
   "add_sub_file": "வசன வரி கோப்பைச் சேர்...",

@@ -138,6 +138,7 @@
   "play": "Репродуцирај",
   "tracks_sub": "Титлови",
   "tracks_audio": "Аудио",
+  "audio_original": "Оригинал",
   "tracks_video": "Видео",
   "none": "Нема",
   "add_sub_file": "Додај датотека со титлови...",

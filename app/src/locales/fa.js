@@ -138,6 +138,7 @@
   "play": "پخش",
   "tracks_sub": "زیرنویس‌ها",
   "tracks_audio": "صدا",
+  "audio_original": "اصلی",
   "tracks_video": "ویدیو",
   "none": "هیچ‌کدام",
   "add_sub_file": "افزودن فایل زیرنویس...",

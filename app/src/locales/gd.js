@@ -146,6 +146,7 @@
   "play": "Cluich",
   "tracks_sub": "Fo-thiotalan",
   "tracks_audio": "Fuaim",
+  "audio_original": "Tùsail",
   "tracks_video": "Bhidio",
   "none": "Chan eil gin",
   "add_sub_file": "Cuir faidhle fo-thiotalan ris...",

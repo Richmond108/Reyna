@@ -144,6 +144,7 @@
   "play": "נגן",
   "tracks_sub": "כתוביות",
   "tracks_audio": "שמע",
+  "audio_original": "מקור",
   "tracks_video": "וידאו",
   "none": "ללא",
   "add_sub_file": "הוסף קובץ כתוביות...",

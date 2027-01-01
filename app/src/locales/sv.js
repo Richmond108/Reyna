@@ -138,6 +138,7 @@
   "play": "Spela upp",
   "tracks_sub": "Undertexter",
   "tracks_audio": "Ljud",
+  "audio_original": "Original",
   "tracks_video": "Video",
   "none": "Inget",
   "add_sub_file": "Lägg till undertextfil...",

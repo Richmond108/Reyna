@@ -146,6 +146,7 @@
   "play": "Прайграць",
   "tracks_sub": "Субтытры",
   "tracks_audio": "Гук",
+  "audio_original": "Арыгінал",
   "tracks_video": "Відэа",
   "none": "Няма",
   "add_sub_file": "Дадаць файл субтытраў...",

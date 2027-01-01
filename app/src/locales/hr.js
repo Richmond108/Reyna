@@ -138,6 +138,7 @@
   "play": "Reproduciraj",
   "tracks_sub": "Titlovi",
   "tracks_audio": "Zvuk",
+  "audio_original": "Izvorno",
   "tracks_video": "Video",
   "none": "Nema",
   "add_sub_file": "Dodaj datoteku titlova...",

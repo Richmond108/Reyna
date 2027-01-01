@@ -138,6 +138,7 @@
   "play": "O‘ynatish",
   "tracks_sub": "Subtitrlar",
   "tracks_audio": "Audio",
+  "audio_original": "Asl",
   "tracks_video": "Video",
   "none": "Yo‘q",
   "add_sub_file": "Subtitr fayli qo‘shish...",

@@ -138,6 +138,7 @@
   "play": "재생",
   "tracks_sub": "자막",
   "tracks_audio": "오디오",
+  "audio_original": "오리지널",
   "tracks_video": "비디오",
   "none": "없음",
   "add_sub_file": "자막 파일 추가...",

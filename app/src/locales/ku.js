@@ -138,6 +138,7 @@
   "play": "Lê bide",
   "tracks_sub": "Jêrnivîs",
   "tracks_audio": "Deng",
+  "audio_original": "ڕەسەن",
   "tracks_video": "Vîdyo",
   "none": "Tune",
   "add_sub_file": "Pele jêrnivîsê zêde bike...",

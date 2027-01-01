@@ -138,6 +138,7 @@
   "play": "Reproduzir",
   "tracks_sub": "Legendas",
   "tracks_audio": "Áudio",
+  "audio_original": "Original",
   "tracks_video": "Vídeo",
   "none": "Nenhum",
   "add_sub_file": "Adicionar arquivo de legenda...",

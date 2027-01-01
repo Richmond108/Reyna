@@ -138,6 +138,7 @@
   "play": "Luaj",
   "tracks_sub": "Titrat",
   "tracks_audio": "Audio",
+  "audio_original": "Origjinal",
   "tracks_video": "Video",
   "none": "Asnjë",
   "add_sub_file": "Shto skedar titrash...",

@@ -138,6 +138,7 @@
   "play": "Abspielen",
   "tracks_sub": "Untertitel",
   "tracks_audio": "Ton",
+  "audio_original": "Original",
   "tracks_video": "Video",
   "none": "Keine",
   "add_sub_file": "Untertiteldatei hinzufügen...",

@@ -180,7 +180,19 @@
       if (/fail|private|unavailable/i.test(u)) throw new Error('mock stream resolve failed');
       const m = u.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       const id = m ? m[1] : 'demoVideo';
-      return { urls: [`https://mock.googlevideo.example/videoplayback?id=${id}`], headers: {}, subtitles: [{ lang: 'uk', name: 'Ukrainian', auto: false }, { lang: 'en-orig', name: 'English (Original)', auto: true }], like_count: 19601998 };
+      return { urls: [`https://mock.googlevideo.example/videoplayback?id=${id}`], headers: {}, subtitles: [{ lang: 'uk', name: 'Ukrainian', auto: false }, { lang: 'en-orig', name: 'English (Original)', auto: true }], like_count: 19601998, audio_lang: 'en',
+        audio_tracks: [
+          { lang: 'en', name: 'English original (default)', original: true, url: `https://mock.googlevideo.example/audio?id=${id}&l=en`, codec: 'opus', abr: 139.8, channels: 2, format_id: '251-28' },
+          { lang: 'ar', name: 'Arabic', original: false, url: `https://mock.googlevideo.example/audio?id=${id}&l=ar`, codec: 'opus', abr: 141.8, channels: 2, format_id: '251-16' },
+          { lang: 'de', name: 'German', original: false, url: `https://mock.googlevideo.example/audio?id=${id}&l=de`, codec: 'opus', abr: 139.3, channels: 2, format_id: '251-10' },
+          { lang: 'en-US', name: 'English (US)', original: false, url: `https://mock.googlevideo.example/audio?id=${id}&l=en-US`, codec: 'opus', abr: 137.5, channels: 2, format_id: '251-6' },
+          { lang: 'es', name: 'Spanish', original: false, url: `https://mock.googlevideo.example/audio?id=${id}&l=es`, codec: 'opus', abr: 140.6, channels: 2, format_id: '251-12' },
+          { lang: 'fr', name: 'French', original: false, url: `https://mock.googlevideo.example/audio?id=${id}&l=fr`, codec: 'opus', abr: 137.0, channels: 2, format_id: '251-5' },
+          { lang: 'ja', name: 'Japanese', original: false, url: `https://mock.googlevideo.example/audio?id=${id}&l=ja`, codec: 'opus', abr: 135.1, channels: 2, format_id: '251-1' },
+          { lang: 'pl', name: 'Polish', original: false, url: `https://mock.googlevideo.example/audio?id=${id}&l=pl`, codec: 'opus', abr: 142.9, channels: 2, format_id: '251-19' },
+          { lang: 'ru', name: 'Russian', original: false, url: `https://mock.googlevideo.example/audio?id=${id}&l=ru`, codec: 'opus', abr: 143.4, channels: 2, format_id: '251-21' },
+          { lang: 'uk', name: 'Ukrainian', original: false, url: `https://mock.googlevideo.example/audio?id=${id}&l=uk`, codec: 'opus', abr: 139.0, channels: 2, format_id: '251-8' },
+        ] };
     }
     if (cmd === 'ytdl_subtitle_fetch') return 'C:\\Users\\Richard\\AppData\\Local\\Temp\\reyna_sub.vtt';
     if (cmd === 'ytdl_dislikes') return { likes: 19601998, dislikes: 524446, views: 1850046413 };
@@ -2922,6 +2934,7 @@
     active: false, file: null, paused: true, failed: false, time: 0, duration: 0, volume: 100, muted: false,
     speed: 1, tracks: [], sid: null, aid: null, vid: null,
     ytSubs: [], ytSubActive: '', ytSubPending: '', ytSubPath: '', ytSubLang: '', ytSubTitle: '', ytSubPaths: [],
+    ytAudioTracks: [], ytAudioLang: '', ytAudioBusy: false, ytStream: null,
     ytLikes: 0, ytDislikes: null,
     queue: [], qIndex: -1, loop: 'off', shuffle: false, loading: false, ended: false, qSearch: '', qSortDir: 'asc', dropAfter: false,
     idleTimer: null, lastSave: 0, saveTimer: null, dragSrc: -1, dropTarget: -1, isFs: false,
@@ -3053,6 +3066,27 @@
     }
     return lang || (t('tracks_sub') + ' ' + (index + 1));
   }
+  function ytAudioLabel(tr) {
+    let base = '';
+    try {
+      const dn = new Intl.DisplayNames([normalizeLang(settings.language) || 'en', 'en'], { type: 'language' });
+      base = dn.of(tr.lang) || '';
+    } catch { base = ''; }
+    if (!base) {
+      try { base = new Intl.DisplayNames(['en'], { type: 'language' }).of(tr.lang) || ''; } catch {}
+    }
+    if (!base) base = LANG_NAMES[tr.lang] || tr.name || tr.lang;
+    if (base) base = base.charAt(0).toUpperCase() + base.slice(1);
+    if (tr.original) base += ' (' + t('audio_original') + ')';
+    return base;
+  }
+  function ytAudioMeta(tr) {
+    const parts = [];
+    if (tr.codec) parts.push(codecLabel(tr.codec));
+    if (tr.abr) parts.push(Math.round(tr.abr) + ' kbps');
+    if (tr.channels) parts.push(channelLabel(tr.channels));
+    return parts.filter(Boolean).join(' · ');
+  }
   function fmtDelayPlain(d) {
     const v = Number(d) || 0;
     return (v > 0 ? '+' : '') + t('sec_short', { n: v.toFixed(1) });
@@ -3109,7 +3143,13 @@
     P.duration = item.duration || 0;
     P.tracks = [];
     P.sid = null; P.aid = null; P.vid = null;
+    const keepYtAudio = opts && opts.keepYtAudio ? opts.keepYtAudio : null;
+    const keepYtSub = opts && opts.keepYtSub ? opts.keepYtSub : null;
     P.ytSubs = []; P.ytSubActive = ''; P.ytSubPending = ''; P.ytSubPath = ''; P.ytSubLang = ''; P.ytSubTitle = ''; P.ytSubPaths = [];
+    P.ytAudioTracks = keepYtAudio && Array.isArray(keepYtAudio.tracks) ? keepYtAudio.tracks : [];
+    P.ytAudioLang = keepYtAudio ? String(keepYtAudio.lang || '') : '';
+    P.ytAudioBusy = false;
+    P.ytStream = null;
     P.ytLikes = 0; P.ytDislikes = null;
     P.nextYtPrefetchDone = '';
     P.speed = 1;
@@ -3133,17 +3173,34 @@
       const quality = yt ? normalizeUrlQuality(item.quality || settings.urlQuality) : null;
       let stream = null;
       if (yt) {
-        stream = await resolveYtStream(item.path, quality).catch(() => null);
+        const override = opts && opts.ytStream ? opts.ytStream : null;
+        stream = override || await resolveYtStream(item.path, quality).catch(() => null);
         if (!alive()) { cancel(); return; }
+        P.ytStream = stream || null;
+        if (stream && !keepYtAudio) {
+          P.ytAudioTracks = Array.isArray(stream.audioTracks) ? stream.audioTracks : [];
+          P.ytAudioLang = stream.audioLang || '';
+        }
         P.ytSubs = stream && Array.isArray(stream.subtitles) ? stream.subtitles : [];
         P.ytLikes = stream && Number(stream.likes) > 0 ? Number(stream.likes) : 0;
         P.ytDislikes = null;
         updatePlayerChrome();
+        if (!$('#tracksPop').hidden) renderTracksPop();
         loadYtRatings(item.path);
       }
       await invoke('mpv_load', { file: item.path, start: startAt && startAt > 4 ? startAt : null, paused: pausedStart, quality, stream });
       if (!alive()) { cancel(); return; }
       if (yt) prefetchYtInfo(item.path);
+      if (yt && keepYtSub && keepYtSub.path) {
+        // An audio or quality switch reloads mpv, so bring the chosen YouTube subtitle back.
+        P.ytSubPaths = [keepYtSub.path];
+        P.ytSubActive = keepYtSub.key || '';
+        P.ytSubLang = keepYtSub.lang || '';
+        P.ytSubTitle = keepYtSub.title || '';
+        P.ytSubPath = keepYtSub.path;
+        invoke('mpv_add_subtitle', { path: keepYtSub.path, title: keepYtSub.title, lang: keepYtSub.lang }).catch(() => {});
+        setTimeout(refreshTracks, 450);
+      }
       await invoke('mpv_set_speed', { speed: P.speed || 1 });
       if (!alive()) { cancel(); return; }
       resetSubStyleIpcCache();
@@ -3249,6 +3306,11 @@
     await setWindowMinSize(min.w, min.h);
     const size = miniWindowSizeForAspect(aspect);
     await setLogicalWindowSize(size.w, size.h);
+    await fitVideoChild();
+  }
+  async function fitVideoChild() {
+    if (PREVIEW) return;
+    try { await invoke('fit_video_child'); } catch {}
   }
   function screenPhysicalSize() {
     const dpr = Number(window.devicePixelRatio) || 1;
@@ -3331,23 +3393,28 @@
     const pv = $('#playerView');
     clearTimeout(miniAnimTimer); miniAnimTimer = 0;
     pv.classList.remove('ui-idle', 'mini-entering', 'mini-restoring');
-    pv.classList.add('mini-mode', 'mini-switching');
+    // Every interface layer and the page behind the player stay hidden while the window
+    // takes its mini size, so nothing shows through or flashes during the switch.
+    pv.classList.add('mini-switching');
+    document.documentElement.classList.add('mini-switching');
     const mini = $('#miniUi');
-    if (mini) mini.hidden = false;
+    if (mini) { mini.hidden = false; mini.classList.add('mini-idle'); }
     closePopovers();
     closeQueuePanel(true);
     renderMiniUi();
     miniAspectApplied = 0;
     miniUiGuardUntil = performance.now() + 520;
     miniPointerInside = false;
+    await new Promise((r) => requestAnimationFrame(r));
     await applyMiniAspect(true);
     await syncMainTopmost();
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    pv.classList.add('mini-mode');
     updateMiniIdleGeometry();
-    // Keep the interface out of sight until the window has its mini size, then
-    // start in the idle bar state so nothing flashes while the layout settles.
+    await new Promise((r) => requestAnimationFrame(r));
     if (mini && !miniPointerInside) mini.classList.add('mini-idle');
     pv.classList.remove('mini-switching');
+    document.documentElement.classList.remove('mini-switching');
     pv.classList.add('mini-entering');
     miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-entering'); miniAnimTimer = 0; updateMiniIdleGeometry(); }, 260);
     clearTimeout(miniIdleCheckTimer);
@@ -3363,6 +3430,13 @@
     clearTimeout(miniIdleCheckTimer); miniIdleCheckTimer = 0;
     miniUiGuardUntil = performance.now() + 520;
     const mini = $('#miniUi');
+    if (prev === 'mini') {
+      // Freeze the whole interface and the page behind the player until the window
+      // has its normal size and position, so no layer is seen mid-resize.
+      if (pv) pv.classList.add('mini-switching');
+      document.documentElement.classList.add('mini-switching');
+      await new Promise((r) => requestAnimationFrame(r));
+    }
     await syncMainTopmost();
     customWindowSize = false;
     await exitFullscreenForWindowChange();
@@ -3371,9 +3445,14 @@
       miniAspectApplied = 0;
       try { await invoke('set_main_backdrop', { enabled: true }); } catch {}
       normalMinApplied = 0;
-      await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
-      if (validNormalBounds(savedNormalBounds)) await setPhysicalWindowBounds(savedNormalBounds);
-      else await resetWindowToNormalBounds();
+      if (validNormalBounds(savedNormalBounds)) {
+        await setPhysicalWindowBounds(savedNormalBounds);
+        await setWindowMinSize(WIN_MIN_W, WIN_MIN_H);
+      } else {
+        await resetWindowToNormalBounds();
+      }
+      await fitVideoChild();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     }
     if (pv) {
       if (mini) { mini.hidden = true; mini.classList.remove('mini-idle'); }
@@ -3388,6 +3467,11 @@
           miniAnimTimer = setTimeout(() => { pv.classList.remove('mini-restoring'); miniAnimTimer = 0; }, 260);
         }
       }
+    }
+    if (prev === 'mini') {
+      if (pv) pv.classList.remove('mini-switching');
+      document.documentElement.classList.remove('mini-switching');
+      document.documentElement.classList.remove('is-resizing');
     }
     await syncFullscreenState();
     applyAudioLayout();
@@ -4272,7 +4356,14 @@
     const row = (kind, id, primary, secondary, on) => `<button class="trow${on ? ' sel' : ''}" type="button" role="radio" aria-checked="${on ? 'true' : 'false'}" data-act="track" data-kind="${kind}" data-id="${id}"><div class="tx"><div class="p">${esc(primary)}</div><div class="s">${esc(secondary)}</div></div><span class="ck" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></button>`;
     const subRows = [row('sub', 'no', t('off'), t('subtitles_hidden'), subOff)]
       .concat(subList.map((tr, i) => row('sub', tr.id, trackName('sub', tr, i), trackMeta('sub', tr), ccOn() && (P.sid === tr.id || (!P.sid && tr.selected)))));
-    const audioRows = audioList.length
+    const ytAudio = mediaIsYouTube(P.file) && Array.isArray(P.ytAudioTracks) ? P.ytAudioTracks : [];
+    const ytAudioRows = ytAudio.map((tr) => {
+      const on = tr.lang === P.ytAudioLang;
+      return `<button class="trow${on ? ' sel' : ''}" type="button" role="radio" aria-checked="${on ? 'true' : 'false'}" data-act="yt-audio" data-lang="${escAttr(tr.lang)}"${P.ytAudioBusy ? ' disabled' : ''}><div class="tx"><div class="p">${esc(ytAudioLabel(tr))}</div><div class="s">${esc(ytAudioMeta(tr))}</div></div><span class="ck" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></button>`;
+    });
+    const audioRows = ytAudioRows.length
+      ? ytAudioRows
+      : audioList.length
       ? audioList.map((tr, i) => row('audio', tr.id, trackName('audio', tr, i), trackMeta('audio', tr), selAudioId === tr.id))
       : [`<div class="track-empty">${esc(t('none'))}</div>`];
     const videoRows = videoList.map((tr, i) => row('video', tr.id, trackName('video', tr, i), trackMeta('video', tr), selVideoId === tr.id))
@@ -4290,7 +4381,7 @@
           <button class="loadbtn sub-style-btn" type="button" data-act="tracks-style"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>${esc(t('subs_customize'))}</span></button>
         </section>
         <section class="col" role="radiogroup" aria-label="${escAttr(t('aria_audio_tracks'))}">
-          <div class="col-head"><span class="lbl">${esc(t('tracks_audio'))}</span><span class="tcount">${audioList.length}</span></div>
+          <div class="col-head"><span class="lbl">${esc(t('tracks_audio'))}</span><span class="tcount">${ytAudioRows.length || audioList.length}</span></div>
           <div class="rows">${audioRows.join('')}</div>
         </section>
         <section class="col" role="radiogroup" aria-label="${escAttr(t('aria_video_tracks'))}">
@@ -4486,8 +4577,14 @@
       if (!Array.isArray(P.ytSubPaths)) P.ytSubPaths = [];
       if (!P.ytSubPaths.includes(path)) P.ytSubPaths.push(path);
       P.ytSubActive = key;
-      await invoke('mpv_add_subtitle', { path, title, lang });
-      osd(t('add_subtitle'));
+      const existing = P.tracks.find((tr) => tr && tr.type === 'sub' && tr.external && tr.externalFilename === path);
+      if (existing) {
+        // The same subtitle file is already in the playlist: select it instead of adding a copy.
+        setTrack('sub', existing.id);
+      } else {
+        await invoke('mpv_add_subtitle', { path, title, lang });
+        osd(t('add_subtitle'));
+      }
       setTimeout(refreshTracks, 450);
       setTimeout(refreshTracks, 900);
     } catch (e) {
@@ -6096,6 +6193,7 @@
           applySubDelayValue(0, true);
           break;
         }
+        case 'yt-audio': switchYtAudio(act.dataset.lang); break;
         case 'track': {
           const kind = act.dataset.kind;
           const id = act.dataset.id === 'no' ? 'no' : parseInt(act.dataset.id, 10);
@@ -7609,7 +7707,18 @@
     const duration = Number(res.duration) > 0 ? Number(res.duration) : 0;
     const subtitles = Array.isArray(res.subtitles) ? res.subtitles.filter((x) => x && typeof x.lang === 'string' && x.lang.trim()).map((x) => ({ lang: String(x.lang).trim(), name: String(x.name || x.lang).trim(), auto: !!x.auto })) : [];
     const likes = Number(res.like_count) > 0 ? Number(res.like_count) : 0;
-    return { urls, headers, kinds, meta, duration, subtitles, likes };
+    const audioTracks = Array.isArray(res.audio_tracks) ? res.audio_tracks.filter((x) => x && typeof x.lang === 'string' && x.lang && typeof x.url === 'string' && /^https?:\/\//i.test(x.url)).map((x) => ({
+      lang: String(x.lang),
+      name: String(x.name || ''),
+      original: !!x.original,
+      url: x.url,
+      codec: String(x.codec || ''),
+      abr: Number(x.abr) > 0 ? Number(x.abr) : 0,
+      channels: Number(x.channels) > 0 ? Number(x.channels) : 0,
+      formatId: String(x.format_id || ''),
+    })) : [];
+    const audioLang = typeof res.audio_lang === 'string' ? res.audio_lang : '';
+    return { urls, headers, kinds, meta, duration, subtitles, likes, audioTracks, audioLang };
   }
   function ytStreamCacheGet(key) {
     const e = ytStreamCache.get(key);
@@ -7786,7 +7895,52 @@
     if (idx >= 0) { P.queue[idx].quality = next; P.queue[idx].isUrl = true; }
     const pos = Number(P.time) || 0;
     const wasPaused = !!P.paused;
-    await doPlay(P.file, pos, { paused: wasPaused, qualityChange: true });
+    const wantLang = P.ytAudioLang;
+    const subState = P.ytSubActive && P.ytSubPath ? { key: P.ytSubActive, lang: P.ytSubLang, title: P.ytSubTitle, path: P.ytSubPath } : null;
+    await doPlay(P.file, pos, { paused: wasPaused, qualityChange: true, keepYtSub: subState });
+    if (wantLang && wantLang !== P.ytAudioLang && (P.ytAudioTracks || []).some((x) => x.lang === wantLang)) await switchYtAudio(wantLang);
+  }
+  async function switchYtAudio(lang) {
+    if (!P.file || !mediaIsYouTube(P.file) || !P.ytStream) return;
+    const tracks = Array.isArray(P.ytAudioTracks) ? P.ytAudioTracks : [];
+    const tr = tracks.find((x) => x && x.lang === lang);
+    if (!tr || !tr.url) return;
+    if (P.ytAudioBusy || P.ytAudioLang === lang) return;
+    const cur = P.ytStream;
+    const kinds0 = Array.isArray(cur.kinds) ? cur.kinds : [];
+    const urls0 = Array.isArray(cur.urls) ? cur.urls : [];
+    const vi = urls0.findIndex((u, i) => kinds0[i] === 'video' || kinds0[i] === 'av');
+    const videoUrl = vi >= 0 ? urls0[vi] : '';
+    const videoMeta = vi >= 0 && Array.isArray(cur.meta) && cur.meta[vi] ? cur.meta[vi] : {};
+    const audioMeta = {};
+    if (tr.codec) audioMeta.codec = tr.codec;
+    const urls = [];
+    const kinds = [];
+    const meta = [];
+    if (videoUrl) { urls.push(videoUrl); kinds.push('video'); meta.push(videoMeta); }
+    urls.push(tr.url); kinds.push('audio'); meta.push(audioMeta);
+    const stream = {
+      urls, kinds, meta,
+      headers: cur.headers || {},
+      duration: cur.duration || 0,
+      subtitles: Array.isArray(cur.subtitles) ? cur.subtitles : [],
+      likes: cur.likes || 0,
+      audioTracks: tracks,
+      audioLang: lang,
+    };
+    const subState = P.ytSubActive && P.ytSubPath ? { key: P.ytSubActive, lang: P.ytSubLang, title: P.ytSubTitle, path: P.ytSubPath } : null;
+    const pos = Number(P.time) || 0;
+    const wasPaused = !!P.paused;
+    P.ytAudioBusy = true;
+    P.ytAudioLang = lang;
+    if (!$('#tracksPop').hidden) renderTracksPop();
+    try {
+      await doPlay(P.file, pos, { paused: wasPaused, qualityChange: true, ytStream: stream, keepYtAudio: { tracks, lang }, keepYtSub: subState });
+    } catch (e) { toast(esc(String(e))); }
+    finally {
+      P.ytAudioBusy = false;
+      if (!$('#tracksPop').hidden) renderTracksPop();
+    }
   }
   function showToolsDialog() {
     const local = currentLocalFile();

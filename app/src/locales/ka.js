@@ -138,6 +138,7 @@
   "play": "დაკვრა",
   "tracks_sub": "სუბტიტრები",
   "tracks_audio": "აუდიო",
+  "audio_original": "ორიგინალი",
   "tracks_video": "ვიდეო",
   "none": "არცერთი",
   "add_sub_file": "სუბტიტრის ფაილის დამატება...",

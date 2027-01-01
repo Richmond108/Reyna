@@ -138,6 +138,7 @@
   "play": "Seinn",
   "tracks_sub": "Fotheidil",
   "tracks_audio": "Fuaim",
+  "audio_original": "Buntús",
   "tracks_video": "Físeán",
   "none": "Níl aon cheann",
   "add_sub_file": "Cuir comhad fotheideal leis...",

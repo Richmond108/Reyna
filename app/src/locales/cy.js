@@ -138,6 +138,7 @@
   "play": "Chwarae",
   "tracks_sub": "Isdeitlau",
   "tracks_audio": "Sain",
+  "audio_original": "Gwreiddiol",
   "tracks_video": "Fideo",
   "none": "Dim",
   "add_sub_file": "Ychwanegu ffeil isdeitlau...",

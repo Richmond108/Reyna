@@ -138,6 +138,7 @@
   "play": "Main",
   "tracks_sub": "Sari kata",
   "tracks_audio": "Audio",
+  "audio_original": "Asal",
   "tracks_video": "Video",
   "none": "Tiada",
   "add_sub_file": "Tambah fail sari kata...",

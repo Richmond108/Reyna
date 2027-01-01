@@ -138,6 +138,7 @@
   "play": "Lejátszás",
   "tracks_sub": "Feliratok",
   "tracks_audio": "Hang",
+  "audio_original": "Eredeti",
   "tracks_video": "Videó",
   "none": "Nincs",
   "add_sub_file": "Feliratfájl hozzáadása...",

@@ -138,6 +138,7 @@
   "play": "Oynat",
   "tracks_sub": "Altyazılar",
   "tracks_audio": "Ses",
+  "audio_original": "Orijinal",
   "tracks_video": "Video",
   "none": "Yok",
   "add_sub_file": "Altyazı dosyası ekle...",

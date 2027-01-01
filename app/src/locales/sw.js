@@ -142,6 +142,7 @@
   "play": "Cheza",
   "tracks_sub": "Manukuu",
   "tracks_audio": "Sauti",
+  "audio_original": "Asili",
   "tracks_video": "Video",
   "none": "Hakuna",
   "add_sub_file": "Ongeza faili ya manukuu...",

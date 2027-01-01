@@ -138,6 +138,7 @@
   "play": "Afspelen",
   "tracks_sub": "Ondertitels",
   "tracks_audio": "Audio",
+  "audio_original": "Origineel",
   "tracks_video": "Video",
   "none": "Geen",
   "add_sub_file": "Ondertitelbestand toevoegen...",

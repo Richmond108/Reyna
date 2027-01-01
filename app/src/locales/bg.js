@@ -138,6 +138,7 @@
   "play": "Възпроизвеждане",
   "tracks_sub": "Субтитри",
   "tracks_audio": "Аудио",
+  "audio_original": "Оригинал",
   "tracks_video": "Видео",
   "none": "Няма",
   "add_sub_file": "Добавете файл със субтитри...",

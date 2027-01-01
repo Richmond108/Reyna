@@ -138,6 +138,7 @@
   "play": "Putar",
   "tracks_sub": "Subtitle",
   "tracks_audio": "Audio",
+  "audio_original": "Asli",
   "tracks_video": "Video",
   "none": "Tidak ada",
   "add_sub_file": "Tambah file subtitle...",

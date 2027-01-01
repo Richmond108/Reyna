@@ -136,6 +136,7 @@
   "play": "Odtwórz",
   "tracks_sub": "Napisy",
   "tracks_audio": "Dźwięk",
+  "audio_original": "Oryginał",
   "tracks_video": "Wideo",
   "none": "Brak",
   "add_sub_file": "Dodaj plik napisów...",

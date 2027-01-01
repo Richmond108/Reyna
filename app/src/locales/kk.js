@@ -144,6 +144,7 @@
   "play": "Ойнату",
   "tracks_sub": "Субтитрлер",
   "tracks_audio": "Дыбыс",
+  "audio_original": "Түпнұсқа",
   "tracks_video": "Бейне",
   "none": "Жоқ",
   "add_sub_file": "Субтитр файлын қосу...",
